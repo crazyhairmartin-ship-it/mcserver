@@ -44,6 +44,14 @@ public final class QuestAreas {
         return ALLOWED.getOrDefault(player, List.of());
     }
 
+    /**
+     * Blocks a survival player may still break inside an area: their gravestone, or a death near a quest character
+     * leaves their things locked up (emily, 2026-11-10).
+     */
+    public static boolean alwaysBreakable(String blockId) {
+        return "gravestone:gravestone".equals(blockId);
+    }
+
     public static boolean inside(List<Area> list, String dimension, int x, int y, int z) {
         for (Area a : list) {
             if (a.dimension().equals(dimension) && x >= a.min()[0] && x <= a.max()[0] && y >= a.min()[1]

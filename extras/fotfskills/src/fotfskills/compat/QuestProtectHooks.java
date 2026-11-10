@@ -147,9 +147,10 @@ public final class QuestProtectHooks {
                 pos.m_123341_(), pos.m_123342_(), pos.m_123343_());
     }
 
-    /** A protected area stops this player breaking or placing this block here (ops and crops are let through). */
+    /** A protected area stops this player breaking or placing this block here (ops, crops and graves are let through). */
     private static boolean areaBlocks(Player player, ServerLevel level, BlockPos pos, BlockState state) {
-        if (player.m_20310_(2) || !inArea(level, pos)) {
+        if (player.m_20310_(2) || !inArea(level, pos)
+                || QuestAreas.alwaysBreakable(BuiltInRegistries.f_256975_.m_7981_(state.m_60734_()).toString())) {
             return false;
         }
         ResourceLocation crops = ResourceLocation.m_135820_("minecraft:crops");

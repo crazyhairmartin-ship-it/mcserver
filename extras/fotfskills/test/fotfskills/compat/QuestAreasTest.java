@@ -20,6 +20,9 @@ public final class QuestAreasTest {
                 "bad input gives no areas");
         check(QuestAreas.parse("[{\"dimension\": \"d\", \"min\": [5, 5, 5], \"max\": [0, 0, 0]}]").get(0).min()[0] == 0,
                 "min and max are put in order");
+        check(QuestAreas.alwaysBreakable("gravestone:gravestone"), "a player's gravestone can be broken in an area");
+        check(!QuestAreas.alwaysBreakable("minecraft:stone") && !QuestAreas.alwaysBreakable("minecraft:chest"),
+                "other blocks stay protected");
         System.out.println("QuestAreasTest ok");
     }
 
