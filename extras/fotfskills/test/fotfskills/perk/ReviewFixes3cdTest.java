@@ -6,6 +6,7 @@ import java.util.UUID;
 public final class ReviewFixes3cdTest {
     public static void main(String[] args) {
         check(BookSaverRule.isBreak(true, 249, 250, false), "a tool at its last point of durability broke");
+        check(BookSaverRule.isBreak(true, 68, 64, false), "a fishing rod that lost 5 at once reeling in a mob broke");
         check(!BookSaverRule.isBreak(true, 0, 250, false), "an undamaged sword put in an item frame is not a break");
         check(!BookSaverRule.isBreak(false, 0, 0, false), "throwing the last javelin is not a break");
         check(!BookSaverRule.isBreak(true, 250, 250, true), "gear enchanted by Enchanted Crafts never becomes a book");

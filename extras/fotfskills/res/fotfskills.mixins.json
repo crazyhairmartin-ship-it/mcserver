@@ -9,6 +9,7 @@
     "OreScentColourMixin",
     "VillageWaystoneLockMixin",
     "ItemStackDurabilityMixin",
+    "ItemStackBreakMixin",
     "FishingHookMixin",
     "AbstractArrowAccessor",
     "ServerPlayerGameModeMixin",

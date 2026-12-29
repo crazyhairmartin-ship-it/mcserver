@@ -22,7 +22,6 @@ import net.minecraft.world.item.enchantment.EnchantmentHelper;
 import net.minecraft.world.item.enchantment.EnchantmentInstance;
 import net.minecraftforge.event.ItemAttributeModifierEvent;
 import net.minecraftforge.event.entity.player.AnvilRepairEvent;
-import net.minecraftforge.event.entity.player.PlayerDestroyItemEvent;
 import net.minecraftforge.event.entity.player.PlayerEvent;
 import net.minecraftforge.eventbus.api.SubscribeEvent;
 import net.minecraftforge.items.ItemHandlerHelper;
@@ -98,15 +97,18 @@ public final class CraftPerks {
         }
     }
 
-    @SubscribeEvent
-    public void onBreak(PlayerDestroyItemEvent event) {
-        ItemStack original = event.getOriginal();
-        if (!(event.getEntity() instanceof ServerPlayer player) || Perks.get(player, "book_saver") <= 0
-                || !BookSaverRule.isBreak(original.m_41763_(), original.m_41773_(), original.m_41776_(),
-                        original.m_41783_() != null && original.m_41783_().m_128441_(PERK_ENCHANTED))) {
+    /**
+     * Book Saver, called by ItemStackBreakMixin at the moment an item really breaks from durability loss (just before
+     * the stack shrinks), so it works however many points the last hit took: a fishing rod loses 3 reeling in an item
+     * and 5 reeling in a mob. Item frames, allays and the last thrown javelin never reach this.
+     */
+    public static void saveBook(ServerPlayer player, ItemStack breaking) {
+        if (Perks.get(player, "book_saver") <= 0
+                || !BookSaverRule.isBreak(breaking.m_41763_(), breaking.m_41773_(), breaking.m_41776_(),
+                        breaking.m_41783_() != null && breaking.m_41783_().m_128441_(PERK_ENCHANTED))) {
             return;
         }
-        Map<Enchantment, Integer> enchants = EnchantmentHelper.m_44831_(event.getOriginal());
+        Map<Enchantment, Integer> enchants = EnchantmentHelper.m_44831_(breaking);
         if (enchants.isEmpty()) {
             return;
         }
