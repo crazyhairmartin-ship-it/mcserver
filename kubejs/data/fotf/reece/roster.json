@@ -1,10 +1,36 @@
 {
-  "_about": "Reece's town crew. Areas and homes face south (NBT facing 3). An area's pos is where its entity is summoned; size is [width west, height up, depth south], starting at the block under pos (homes: at pos; always 3x4x3). limit -1 = no trade limit. build: run a structure's commands in order only when its check block is not already there.",
+  "_about": "Reece's town crew. Areas and homes face south (NBT facing 3). An area's pos is where its entity is summoned; size is [width west, height up, depth south], starting at the block under pos (homes: at pos; always 3x4x3). limit -1 = no trade limit. extra_areas: more animal pens for the same worker. fq_npc_positions: where the quest characters really stood (tools/reece/survey.py). build: run a structure's commands in order only when its check block is not already there.",
   "owner": "22edbd24-d543-39f2-80cf-cbbb5f43cee4",
   "centre": [3354, 69, -4124],
   "radius": 64,
-  "forceload": [[3318, -4163], [3406, -4066]],
+  "forceload": [[3318, -4173], [3415, -4066]],
   "villager_target": 1,
+  "fq_npc_positions": {
+    "agathe": [3372, 61, -4101],
+    "bess": [3356, 68, -4116],
+    "bram": [3396, 64, -4103],
+    "brannock": [3362, 73, -4082],
+    "corvin": [3345, 67, -4133],
+    "dagna": [3346, 68, -4073],
+    "edda": [3385, 64, -4101],
+    "fern": [3417, 63, -4120],
+    "gil": [3408, 63, -4056],
+    "hale": [3370, 63, -4089],
+    "halloway": [3417, 63, -4068],
+    "ilse": [3373, 77, -4094],
+    "juniper": [3375, 64, -4077],
+    "maren": [3350, 67, -4124],
+    "marta": [3404, 63, -4090],
+    "nell": [3322, 69, -4093],
+    "odile": [3392, 64, -4081],
+    "olsen": [3354, 67, -4145],
+    "orrin": [3339, 71, -4061],
+    "pip": [3293, 52, -4059],
+    "rue": [3316, 68, -4130],
+    "vesna": [3335, 68, -4102],
+    "vworp": [3375, 69, -4075],
+    "wren": [3377, 65, -4101]
+  },
   "noble": {"pos": [3375, 67, -4133]},
   "storage": {"pos": [3373, 68, -4123], "size": [5, 2, 3]},
   "containers": [
@@ -13,12 +39,12 @@
     [3369, 68, -4122],
     [3369, 68, -4121],
     [3373, 68, -4121],
-    [3398, 64, -4104],
-    [3399, 64, -4104],
-    [3400, 64, -4104],
-    [3365, 67, -4135],
-    [3366, 67, -4135],
-    [3367, 67, -4135]
+    [3382, 65, -4130],
+    [3383, 65, -4130],
+    [3384, 65, -4130],
+    [3368, 67, -4142],
+    [3369, 67, -4142],
+    [3370, 67, -4142]
   ],
   "workers": [
     {
@@ -35,32 +61,42 @@
     {
       "id": "farmer_2",
       "entity": "workers:farmer",
-      "home": [3345, 67, -4153],
+      "home": [3382, 67, -4142],
       "area": {"type": "workers:croparea", "pos": [3406, 63, -4098], "size": [9, 2, 9], "seed": "minecraft:carrot"}
     },
     {
       "id": "fisherman",
       "entity": "workers:fisherman",
-      "home": [3354, 66, -4153],
+      "home": [3388, 67, -4142],
       "area": {"type": "workers:fishingarea", "pos": [3335, 67, -4118], "size": [7, 2, 2]}
     },
     {
       "id": "animal_farmer",
       "entity": "workers:animal_farmer",
       "home": [3381, 67, -4153],
-      "area": {"type": "workers:animalpenarea", "pos": [3394, 67, -4162], "size": [12, 4, 12], "animal": "sheep"}
+      "area": {"type": "workers:animalpenarea", "pos": [3394, 67, -4162], "size": [12, 4, 12], "animal": "sheep"},
+      "extra_areas": [
+        {
+          "type": "workers:animalpenarea",
+          "pos": [3400, 68, -4173],
+          "size": [10, 4, 10],
+          "animal": "chicken",
+          "special": false
+        },
+        {"type": "workers:animalpenarea", "pos": [3415, 67, -4164], "size": [10, 4, 10], "animal": "cow"}
+      ]
     },
     {
       "id": "cook",
       "entity": "workers:cook",
-      "home": [3363, 66, -4143],
-      "area": {"type": "workers:kitchenarea", "pos": [3400, 64, -4104], "size": [5, 3, 2]}
+      "home": [3371, 67, -4160],
+      "area": {"type": "workers:kitchenarea", "pos": [3385, 65, -4130], "size": [5, 3, 5]}
     },
     {
       "id": "merchant",
       "entity": "workers:merchant",
-      "home": [3363, 66, -4153],
-      "area": {"type": "workers:marketarea", "pos": [3368, 67, -4135], "size": [5, 3, 5]}
+      "home": [3377, 67, -4160],
+      "area": {"type": "workers:marketarea", "pos": [3371, 67, -4142], "size": [5, 3, 5]}
     },
     {
       "id": "storekeeper",
@@ -109,49 +145,59 @@
       "give": {"item": "minecraft:white_wool", "count": 4},
       "cost": {"item": "minecraft:emerald", "count": 1},
       "limit": -1
+    },
+    {
+      "give": {"item": "minecraft:egg", "count": 8},
+      "cost": {"item": "minecraft:emerald", "count": 1},
+      "limit": -1
+    },
+    {
+      "give": {"item": "minecraft:milk_bucket", "count": 1},
+      "cost": {"item": "minecraft:emerald", "count": 2},
+      "limit": -1
     }
   ],
   "build": [
     {
       "name": "home of farmer_2",
-      "check": [3344, 70, -4152, "minecraft:spruce_planks"],
+      "check": [3381, 70, -4141, "minecraft:spruce_planks"],
       "commands": [
-        "fill 3342 67 -4154 3346 72 -4150 air",
-        "fill 3342 66 -4154 3346 66 -4150 spruce_planks",
-        "fill 3342 67 -4154 3346 69 -4154 stripped_spruce_log",
-        "fill 3342 67 -4150 3346 69 -4150 stripped_spruce_log",
-        "fill 3342 67 -4154 3342 69 -4150 stripped_spruce_log",
-        "fill 3346 67 -4154 3346 69 -4150 stripped_spruce_log",
-        "fill 3342 70 -4154 3346 70 -4150 spruce_planks",
-        "fill 3343 66 -4149 3345 66 -4149 dirt_path",
-        "fill 3343 67 -4149 3345 68 -4149 air",
-        "setblock 3344 67 -4150 oak_door[half=lower,facing=north]",
-        "setblock 3344 68 -4150 oak_door[half=upper,facing=north]",
-        "setblock 3343 67 -4153 red_bed[part=head,facing=north]",
-        "setblock 3343 67 -4152 red_bed[part=foot,facing=north]",
-        "setblock 3345 67 -4153 chest[facing=south]",
-        "setblock 3344 69 -4152 lantern[hanging=true]"
+        "fill 3379 67 -4143 3383 72 -4139 air",
+        "fill 3379 66 -4143 3383 66 -4139 spruce_planks",
+        "fill 3379 67 -4143 3383 69 -4143 stripped_spruce_log",
+        "fill 3379 67 -4139 3383 69 -4139 stripped_spruce_log",
+        "fill 3379 67 -4143 3379 69 -4139 stripped_spruce_log",
+        "fill 3383 67 -4143 3383 69 -4139 stripped_spruce_log",
+        "fill 3379 70 -4143 3383 70 -4139 spruce_planks",
+        "fill 3380 66 -4138 3382 66 -4138 dirt_path",
+        "fill 3380 67 -4138 3382 68 -4138 air",
+        "setblock 3381 67 -4139 oak_door[half=lower,facing=north]",
+        "setblock 3381 68 -4139 oak_door[half=upper,facing=north]",
+        "setblock 3380 67 -4142 red_bed[part=head,facing=north]",
+        "setblock 3380 67 -4141 red_bed[part=foot,facing=north]",
+        "setblock 3382 67 -4142 chest[facing=south]",
+        "setblock 3381 69 -4141 lantern[hanging=true]"
       ]
     },
     {
       "name": "home of fisherman",
-      "check": [3353, 69, -4152, "minecraft:spruce_planks"],
+      "check": [3387, 70, -4141, "minecraft:spruce_planks"],
       "commands": [
-        "fill 3351 66 -4154 3355 71 -4150 air",
-        "fill 3351 65 -4154 3355 65 -4150 spruce_planks",
-        "fill 3351 66 -4154 3355 68 -4154 stripped_spruce_log",
-        "fill 3351 66 -4150 3355 68 -4150 stripped_spruce_log",
-        "fill 3351 66 -4154 3351 68 -4150 stripped_spruce_log",
-        "fill 3355 66 -4154 3355 68 -4150 stripped_spruce_log",
-        "fill 3351 69 -4154 3355 69 -4150 spruce_planks",
-        "fill 3352 65 -4149 3354 65 -4149 dirt_path",
-        "fill 3352 66 -4149 3354 67 -4149 air",
-        "setblock 3353 66 -4150 oak_door[half=lower,facing=north]",
-        "setblock 3353 67 -4150 oak_door[half=upper,facing=north]",
-        "setblock 3352 66 -4153 red_bed[part=head,facing=north]",
-        "setblock 3352 66 -4152 red_bed[part=foot,facing=north]",
-        "setblock 3354 66 -4153 chest[facing=south]",
-        "setblock 3353 68 -4152 lantern[hanging=true]"
+        "fill 3385 67 -4143 3389 72 -4139 air",
+        "fill 3385 66 -4143 3389 66 -4139 spruce_planks",
+        "fill 3385 67 -4143 3389 69 -4143 stripped_spruce_log",
+        "fill 3385 67 -4139 3389 69 -4139 stripped_spruce_log",
+        "fill 3385 67 -4143 3385 69 -4139 stripped_spruce_log",
+        "fill 3389 67 -4143 3389 69 -4139 stripped_spruce_log",
+        "fill 3385 70 -4143 3389 70 -4139 spruce_planks",
+        "fill 3386 66 -4138 3388 66 -4138 dirt_path",
+        "fill 3386 67 -4138 3388 68 -4138 air",
+        "setblock 3387 67 -4139 oak_door[half=lower,facing=north]",
+        "setblock 3387 68 -4139 oak_door[half=upper,facing=north]",
+        "setblock 3386 67 -4142 red_bed[part=head,facing=north]",
+        "setblock 3386 67 -4141 red_bed[part=foot,facing=north]",
+        "setblock 3388 67 -4142 chest[facing=south]",
+        "setblock 3387 69 -4141 lantern[hanging=true]"
       ]
     },
     {
@@ -177,44 +223,44 @@
     },
     {
       "name": "home of cook",
-      "check": [3362, 69, -4142, "minecraft:spruce_planks"],
+      "check": [3370, 70, -4159, "minecraft:spruce_planks"],
       "commands": [
-        "fill 3360 66 -4144 3364 71 -4140 air",
-        "fill 3360 65 -4144 3364 65 -4140 spruce_planks",
-        "fill 3360 66 -4144 3364 68 -4144 stripped_spruce_log",
-        "fill 3360 66 -4140 3364 68 -4140 stripped_spruce_log",
-        "fill 3360 66 -4144 3360 68 -4140 stripped_spruce_log",
-        "fill 3364 66 -4144 3364 68 -4140 stripped_spruce_log",
-        "fill 3360 69 -4144 3364 69 -4140 spruce_planks",
-        "fill 3361 65 -4139 3363 65 -4139 dirt_path",
-        "fill 3361 66 -4139 3363 67 -4139 air",
-        "setblock 3362 66 -4140 oak_door[half=lower,facing=north]",
-        "setblock 3362 67 -4140 oak_door[half=upper,facing=north]",
-        "setblock 3361 66 -4143 red_bed[part=head,facing=north]",
-        "setblock 3361 66 -4142 red_bed[part=foot,facing=north]",
-        "setblock 3363 66 -4143 chest[facing=south]",
-        "setblock 3362 68 -4142 lantern[hanging=true]"
+        "fill 3368 67 -4161 3372 72 -4157 air",
+        "fill 3368 66 -4161 3372 66 -4157 spruce_planks",
+        "fill 3368 67 -4161 3372 69 -4161 stripped_spruce_log",
+        "fill 3368 67 -4157 3372 69 -4157 stripped_spruce_log",
+        "fill 3368 67 -4161 3368 69 -4157 stripped_spruce_log",
+        "fill 3372 67 -4161 3372 69 -4157 stripped_spruce_log",
+        "fill 3368 70 -4161 3372 70 -4157 spruce_planks",
+        "fill 3369 66 -4156 3371 66 -4156 dirt_path",
+        "fill 3369 67 -4156 3371 68 -4156 air",
+        "setblock 3370 67 -4157 oak_door[half=lower,facing=north]",
+        "setblock 3370 68 -4157 oak_door[half=upper,facing=north]",
+        "setblock 3369 67 -4160 red_bed[part=head,facing=north]",
+        "setblock 3369 67 -4159 red_bed[part=foot,facing=north]",
+        "setblock 3371 67 -4160 chest[facing=south]",
+        "setblock 3370 69 -4159 lantern[hanging=true]"
       ]
     },
     {
       "name": "home of merchant",
-      "check": [3362, 69, -4152, "minecraft:spruce_planks"],
+      "check": [3376, 70, -4159, "minecraft:spruce_planks"],
       "commands": [
-        "fill 3360 66 -4154 3364 71 -4150 air",
-        "fill 3360 65 -4154 3364 65 -4150 spruce_planks",
-        "fill 3360 66 -4154 3364 68 -4154 stripped_spruce_log",
-        "fill 3360 66 -4150 3364 68 -4150 stripped_spruce_log",
-        "fill 3360 66 -4154 3360 68 -4150 stripped_spruce_log",
-        "fill 3364 66 -4154 3364 68 -4150 stripped_spruce_log",
-        "fill 3360 69 -4154 3364 69 -4150 spruce_planks",
-        "fill 3361 65 -4149 3363 65 -4149 dirt_path",
-        "fill 3361 66 -4149 3363 67 -4149 air",
-        "setblock 3362 66 -4150 oak_door[half=lower,facing=north]",
-        "setblock 3362 67 -4150 oak_door[half=upper,facing=north]",
-        "setblock 3361 66 -4153 red_bed[part=head,facing=north]",
-        "setblock 3361 66 -4152 red_bed[part=foot,facing=north]",
-        "setblock 3363 66 -4153 chest[facing=south]",
-        "setblock 3362 68 -4152 lantern[hanging=true]"
+        "fill 3374 67 -4161 3378 72 -4157 air",
+        "fill 3374 66 -4161 3378 66 -4157 spruce_planks",
+        "fill 3374 67 -4161 3378 69 -4161 stripped_spruce_log",
+        "fill 3374 67 -4157 3378 69 -4157 stripped_spruce_log",
+        "fill 3374 67 -4161 3374 69 -4157 stripped_spruce_log",
+        "fill 3378 67 -4161 3378 69 -4157 stripped_spruce_log",
+        "fill 3374 70 -4161 3378 70 -4157 spruce_planks",
+        "fill 3375 66 -4156 3377 66 -4156 dirt_path",
+        "fill 3375 67 -4156 3377 68 -4156 air",
+        "setblock 3376 67 -4157 oak_door[half=lower,facing=north]",
+        "setblock 3376 68 -4157 oak_door[half=upper,facing=north]",
+        "setblock 3375 67 -4160 red_bed[part=head,facing=north]",
+        "setblock 3375 67 -4159 red_bed[part=foot,facing=north]",
+        "setblock 3377 67 -4160 chest[facing=south]",
+        "setblock 3376 69 -4159 lantern[hanging=true]"
       ]
     },
     {
@@ -251,27 +297,34 @@
     },
     {
       "name": "kitchen",
-      "check": [3400, 64, -4104, "minecraft:chest"],
+      "check": [3383, 68, -4128, "minecraft:spruce_slab"],
       "commands": [
-        "setblock 3398 64 -4104 smoker[facing=south] keep",
-        "setblock 3399 64 -4104 furnace[facing=south] keep",
-        "setblock 3400 64 -4104 chest[facing=south] keep"
+        "fill 3381 65 -4130 3385 70 -4126 air",
+        "fill 3381 64 -4130 3385 64 -4126 spruce_planks",
+        "fill 3381 65 -4130 3381 67 -4130 oak_fence",
+        "fill 3381 65 -4126 3381 67 -4126 oak_fence",
+        "fill 3385 65 -4130 3385 67 -4130 oak_fence",
+        "fill 3385 65 -4126 3385 67 -4126 oak_fence",
+        "fill 3381 68 -4130 3385 68 -4126 spruce_slab",
+        "setblock 3382 65 -4130 smoker[facing=south]",
+        "setblock 3383 65 -4130 furnace[facing=south]",
+        "setblock 3384 65 -4130 chest[facing=south]"
       ]
     },
     {
       "name": "market stall",
-      "check": [3366, 70, -4133, "minecraft:spruce_slab"],
+      "check": [3369, 70, -4140, "minecraft:spruce_slab"],
       "commands": [
-        "fill 3364 67 -4135 3368 72 -4131 air",
-        "fill 3364 66 -4135 3368 66 -4131 spruce_planks",
-        "fill 3364 67 -4135 3364 69 -4135 oak_fence",
-        "fill 3364 67 -4131 3364 69 -4131 oak_fence",
-        "fill 3368 67 -4135 3368 69 -4135 oak_fence",
-        "fill 3368 67 -4131 3368 69 -4131 oak_fence",
-        "fill 3364 70 -4135 3368 70 -4131 spruce_slab",
-        "setblock 3365 67 -4135 chest[facing=south,type=right]",
-        "setblock 3366 67 -4135 chest[facing=south,type=left]",
-        "setblock 3367 67 -4135 chest[facing=south]"
+        "fill 3367 67 -4142 3371 72 -4138 air",
+        "fill 3367 66 -4142 3371 66 -4138 spruce_planks",
+        "fill 3367 67 -4142 3367 69 -4142 oak_fence",
+        "fill 3367 67 -4138 3367 69 -4138 oak_fence",
+        "fill 3371 67 -4142 3371 69 -4142 oak_fence",
+        "fill 3371 67 -4138 3371 69 -4138 oak_fence",
+        "fill 3367 70 -4142 3371 70 -4138 spruce_slab",
+        "setblock 3368 67 -4142 chest[facing=south,type=right]",
+        "setblock 3369 67 -4142 chest[facing=south,type=left]",
+        "setblock 3370 67 -4142 chest[facing=south]"
       ]
     },
     {
@@ -303,6 +356,40 @@
         "summon minecraft:sheep 3388.5 67 -4156.5 {PersistenceRequired:1b}",
         "summon minecraft:sheep 3390.5 67 -4157.5 {PersistenceRequired:1b}",
         "summon minecraft:sheep 3389.5 67 -4159.5 {PersistenceRequired:1b}"
+      ]
+    },
+    {
+      "name": "chicken pen",
+      "check": [3391, 68, -4164, "minecraft:oak_fence"],
+      "commands": [
+        "fill 3391 68 -4173 3400 75 -4164 air",
+        "fill 3391 67 -4173 3400 67 -4164 grass_block",
+        "fill 3391 68 -4173 3400 68 -4173 oak_fence",
+        "fill 3391 68 -4164 3400 68 -4164 oak_fence",
+        "fill 3391 68 -4173 3391 68 -4164 oak_fence",
+        "fill 3400 68 -4173 3400 68 -4164 oak_fence",
+        "setblock 3396 68 -4164 oak_fence_gate[facing=south]",
+        "summon minecraft:chicken 3394.5 68 -4168.5 {PersistenceRequired:1b}",
+        "summon minecraft:chicken 3396.5 68 -4167.5 {PersistenceRequired:1b}",
+        "summon minecraft:chicken 3397.5 68 -4169.5 {PersistenceRequired:1b}",
+        "summon minecraft:chicken 3395.5 68 -4166.5 {PersistenceRequired:1b}"
+      ]
+    },
+    {
+      "name": "cow pen",
+      "check": [3406, 67, -4155, "minecraft:oak_fence"],
+      "commands": [
+        "fill 3406 67 -4164 3415 74 -4155 air",
+        "fill 3406 66 -4164 3415 66 -4155 grass_block",
+        "fill 3406 67 -4164 3415 67 -4164 oak_fence",
+        "fill 3406 67 -4155 3415 67 -4155 oak_fence",
+        "fill 3406 67 -4164 3406 67 -4155 oak_fence",
+        "fill 3415 67 -4164 3415 67 -4155 oak_fence",
+        "setblock 3411 67 -4155 oak_fence_gate[facing=south]",
+        "summon minecraft:cow 3409.5 67 -4159.5 {PersistenceRequired:1b}",
+        "summon minecraft:cow 3411.5 67 -4158.5 {PersistenceRequired:1b}",
+        "summon minecraft:cow 3412.5 67 -4160.5 {PersistenceRequired:1b}",
+        "summon minecraft:cow 3410.5 67 -4157.5 {PersistenceRequired:1b}"
       ]
     }
   ]

@@ -35,12 +35,12 @@ Exit code 0 means every check passed.
 | Subcommand | What it checks |
 |---|---|
 | `boot` | Server started, no mixin failures, Curios slots (count printed), both mods loaded, TPS 20, server configs |
-| `roster` | `kubejs/data/fotf/reece/roster.json`: the crew, and nothing but crop farms inside a protected box. Needs no server |
+| `roster` | `kubejs/data/fotf/reece/roster.json`: the crew, and nothing but crop farms inside a protected box or near where a quest character really stands (`fq_npc_positions`). Needs no server |
 
 ## Survey
 
 `python -I tools/reece/survey.py` force-loads Reece on the test server and writes `survey.txt` (beds, containers, water,
-farmland, entities, rooms that already count as homes, and a top-down map). `slice Y X1 Z1 X2 Z2` prints one layer of the
+farmland, entities, rooms that already count as homes, quest character positions and a top-down map), then removes the force-load. `slice Y X1 Z1 X2 Z2` prints one layer of the
 last save, and `home X Y Z` says whether a home area there passes the mod's home rule.
 
 ## Server configs

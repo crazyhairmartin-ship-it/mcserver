@@ -6,6 +6,8 @@
 
 `slice` and `home` read the last save and print to the terminal. Block reading uses tools/seams/anvil.py.
 """
+import json
+import math
 import sys
 import time
 from pathlib import Path
@@ -141,9 +143,12 @@ def glyph(world, boxed, x, z):
 
 def survey():
     print(rcon(f"forceload add {X1} {Z1} {X2} {Z2}"))
-    time.sleep(20)
-    print(rcon("save-all flush"))
-    time.sleep(5)
+    try:
+        time.sleep(20)
+        print(rcon("save-all flush"))
+        time.sleep(5)
+    finally:
+        print(rcon(f"forceload remove {X1} {Z1} {X2} {Z2}"))
     world = World()
     boxes = quest_boxes()
     out = [f"Reece survey: centre {CENTRE}, radius {RADIUS}, x {X1}..{X2}, z {Z1}..{Z2}", "", "PROTECTED BOXES"]
@@ -176,19 +181,23 @@ def survey():
                 f"outside={sum(not boxed(*p) for p in v)}" for (cx, cz), v in sorted(cells.items())]
 
     out += ["", "ENTITIES (items left out)"]
-    villagers = 0
+    villagers, characters = 0, {}
     for cx in range(X1 >> 4, (X2 >> 4) + 1):
         for cz in range(Z1 >> 4, (Z2 >> 4) + 1):
             for e in (world.chunk("entities", cx, cz) or {}).get("Entities", []):
                 pos = [round(v, 1) for v in e["Pos"]]
                 tags = e.get("Tags", [])
-                quest = any(t.startswith("fq_npc.") for t in tags)
+                names = [t.removeprefix("fq_npc.") for t in tags if t.startswith("fq_npc.")]
+                quest = bool(names)
+                characters.update({name: [math.floor(v) for v in e["Pos"]] for name in names})
                 if e["id"] == "minecraft:villager" and not quest:
                     villagers += (pos[0] - CENTRE[0]) ** 2 + (pos[2] - CENTRE[2]) ** 2 <= RADIUS ** 2
                 if e["id"] != "minecraft:item":
                     profession = e.get("VillagerData", {}).get("profession", "")
                     out.append(f"  {e['id']} {pos} {profession} {' '.join(tags)}".rstrip())
     out += ["", f"ORDINARY VILLAGERS within radius {RADIUS}: {villagers}"]
+    out += ["", 'QUEST CHARACTER POSITIONS (copy into roster.json as "fq_npc_positions")',
+            json.dumps(dict(sorted(characters.items())))]
 
     out += ["", "HOME CANDIDATES (existing rooms passing the home rule, outside every box; one per bed)"]
     for x, y, z, _ in found["BEDS"]:

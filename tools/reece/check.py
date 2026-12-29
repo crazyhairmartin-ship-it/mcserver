@@ -5,6 +5,7 @@
 Exit code 0 means every check passed. See README.md for how to start the test server.
 """
 import json
+import math
 import re
 import subprocess
 import sys
@@ -208,6 +209,35 @@ def boxes_hit(box: tuple[tuple, tuple], protected: list[dict]) -> list[str]:
     return [p["id"] for p in protected if all(low[i] <= p["max"][i] and high[i] >= p["min"][i] for i in range(3))]
 
 
+# The box the quest generator puts around each character (tools/quests/make_quests.py: AREA_SIDE, BELOW, ABOVE).
+NPC_SIDE, NPC_BELOW, NPC_ABOVE = 12, 6, 16
+
+
+def npc_boxes(positions: dict) -> list[dict]:
+    """Boxes around the quest characters where they really stood at survey time (roster "fq_npc_positions")."""
+    return [{"id": name, "min": [x - NPC_SIDE, y - NPC_BELOW, z - NPC_SIDE],
+             "max": [x + NPC_SIDE, y + NPC_ABOVE, z + NPC_SIDE]} for name, (x, y, z) in positions.items()]
+
+
+def command_box(command: str) -> tuple[tuple, tuple]:
+    """Inclusive (min, max) blocks a build command touches: fill, setblock or summon."""
+    words = command.split()
+    if words[0] == "fill":
+        a, b = words[1:4], words[4:7]
+    elif words[0] == "setblock":
+        a = b = words[1:4]
+    elif words[0] == "summon":
+        a = b = words[2:5]
+    else:
+        raise CheckError(f"unknown build command: {command}")
+    a, b = [math.floor(float(v)) for v in a], [math.floor(float(v)) for v in b]
+    return tuple(map(min, a, b)), tuple(map(max, a, b))
+
+
+def worker_areas(worker: dict) -> list[dict]:
+    return [worker["area"], *worker.get("extra_areas", [])]
+
+
 def roster(report: Report) -> None:
     if not ROSTER.is_file():
         report.check("roster exists", False, f"no {ROSTER}")
@@ -227,8 +257,8 @@ def roster(report: Report) -> None:
     ids = [w["id"] for w in data["workers"]]
     report.check("worker ids are unique", len(ids) == len(set(ids)))
 
-    areas = {w["id"]: (w["area"]["type"], area_box(w["area"]["type"], w["area"]["pos"], w["area"]["size"]))
-             for w in data["workers"]}
+    areas = {w["id"] + (f" extra {n}" if n else ""): (a["type"], area_box(a["type"], a["pos"], a["size"]))
+             for w in data["workers"] for n, a in enumerate(worker_areas(w))}
     homes = {f"home of {w['id']}": ("workers:homearea", area_box("workers:homearea", w["home"], HOME_SIZE))
              for w in data["workers"]}
     bad = {name: hits for name, (kind, box) in areas.items()
@@ -240,6 +270,20 @@ def roster(report: Report) -> None:
     bad = {str(c): hits for c in containers if (hits := boxes_hit((c, c), protected))}
     report.check("no town container is inside a protected box", bool(containers) and not bad,
                  str(bad or f"{len(containers)} containers"))
+
+    # npc_positions.json (behind the generated boxes) can be out of date, so also check where they really stand.
+    real = npc_boxes(data["fq_npc_positions"])
+    report.check("surveyed quest character positions loaded", bool(real), f"{len(real)} characters")
+    volumes = {name: box for name, (kind, box) in {**areas, **homes}.items() if kind != "workers:croparea"}
+    volumes |= {f"container {c}": (c, c) for c in containers}
+    volumes |= {f"build '{s['name']}' #{n}": command_box(command)
+                for s in data["build"] for n, command in enumerate(s["commands"])}
+    bad = {}
+    for name, box in volumes.items():
+        if hits := boxes_hit(box, real):
+            bad.setdefault(name.split(" #")[0], set()).update(hits)
+    report.check("nothing but crop farms is near a quest character's real position", not bad,
+                 "; ".join(f"{name}: {','.join(sorted(hits))}" for name, hits in bad.items()))
 
     # The mod refuses overlapping areas when a player places them, so the roster must not overlap either.
     # The storekeeper's area is the town storage itself, so it appears once.
@@ -266,6 +310,8 @@ def main(argv: list[str]) -> int:
         COMMANDS[argv[0]](report)
     except (CheckError, subprocess.TimeoutExpired, tomllib.TOMLDecodeError, json.JSONDecodeError) as error:
         report.check(argv[0], False, str(error))
+    except KeyError as error:
+        report.check(argv[0], False, f"missing key {error}")
     print(f"{argv[0]}: " + (f"{report.failed} check(s) FAILED" if report.failed else "all checks passed"))
     return 1 if report.failed else 0
 

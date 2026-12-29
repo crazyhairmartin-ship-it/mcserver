@@ -2265,7 +2265,7 @@ hash = "7ba24e1a11f678a1dc981e68a3fbbe08386d07eace56cc0c735de873334e2a30"
 
 [[files]]
 file = "kubejs/data/fotf/reece/roster.json"
-hash = "61da819e55aa0d5d87a0b6c109cbe2923f761cef84a2c41e324a2e3b7bd86982"
+hash = "30e8e2504fad9984c2c51525054a7e72fc7a2a874dede8bf3ae4c3ff5c755011"
 
 [[files]]
 file = "kubejs/data/fotf/tags/items/lantern_backpacks.json"
