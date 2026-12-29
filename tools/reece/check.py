@@ -4,18 +4,26 @@
 
 Exit code 0 means every check passed. See README.md for how to start the test server.
 """
+import json
 import re
 import subprocess
 import sys
 import time
 import tomllib
 import uuid
+from collections import Counter
 from pathlib import Path
 
 CONTAINER = "fotf-updtest"
 DATA = Path(__file__).resolve().parents[3] / "server-updtest" / "data"
 LOG = DATA / "logs" / "latest.log"
 SERVERCONFIG = DATA / "world" / "serverconfig"
+PACK = Path(__file__).resolve().parents[2]
+ROSTER = PACK / "kubejs" / "data" / "fotf" / "reece" / "roster.json"
+QUEST_GIVERS = PACK / "kubejs" / "server_scripts" / "quest_givers.generated.js"
+
+# How many of each worker the town has. A lumberjack is optional (at most one).
+CREW = {"farmer": 2, "fisherman": 1, "animal_farmer": 1, "cook": 1, "merchant": 1, "storekeeper": 1}
 
 ANSI = re.compile(r"\x1b\[[0-9;]*m")
 
@@ -56,6 +64,9 @@ WORKERS_CONFIG = {
     "FishermanCost": 10,
     "AnimalFarmerCost": 20,
 }
+
+
+HOME_SIZE = [3, 4, 3]
 
 
 class CheckError(Exception):
@@ -172,9 +183,76 @@ def boot(report: Report) -> None:
     check_config(report, "workers-server.toml", WORKERS_CONFIG)
 
 
+def quest_boxes() -> list[dict]:
+    """The protected boxes the game enforces (global.QUEST_AREAS in the generated quest script), overworld only."""
+    text = QUEST_GIVERS.read_text(encoding="utf-8")
+    start = text.index("[", text.index("global.QUEST_AREAS ="))
+    boxes, _ = json.JSONDecoder().raw_decode(text, start)
+    return [box for box in boxes if box["dimension"] == "minecraft:overworld"]
+
+
+def area_box(kind: str, pos: list[int], size: list[int]) -> tuple[tuple, tuple]:
+    """Inclusive (min, max) blocks of a work area summoned at feet position pos, facing south.
+
+    Mirrors Workers' AbstractWorkAreaEntity.createArea: the box starts at the block under the entity (a home area
+    starts at the entity's own block) and reaches `size` = [width west, height up, depth south].
+    """
+    (x, y, z), (width, height, depth) = pos, size
+    if kind != "workers:homearea":
+        y -= 1
+    return (x - width + 1, y, z), (x, y + height, z + depth - 1)
+
+
+def boxes_hit(box: tuple[tuple, tuple], protected: list[dict]) -> list[str]:
+    low, high = box
+    return [p["id"] for p in protected if all(low[i] <= p["max"][i] and high[i] >= p["min"][i] for i in range(3))]
+
+
+def roster(report: Report) -> None:
+    if not ROSTER.is_file():
+        report.check("roster exists", False, f"no {ROSTER}")
+        return
+    data = json.loads(ROSTER.read_text(encoding="utf-8"))
+    report.check("roster parses", True)
+    protected = quest_boxes()
+    report.check("protected boxes loaded", bool(protected), f"{len(protected)} boxes")
+
+    professions = Counter(w["entity"].removeprefix("workers:") for w in data["workers"])
+    wrong = [f"{p}={professions[p]} (want {n})" for p, n in CREW.items() if professions[p] != n]
+    extra = sorted(set(professions) - set(CREW) - {"lumberjack"})
+    wrong += [f"unexpected {p}" for p in extra]
+    if professions["lumberjack"] > 1:
+        wrong.append("more than one lumberjack")
+    report.check("crew has the required professions", not wrong, ", ".join(wrong) or f"{sum(professions.values())} workers")
+    ids = [w["id"] for w in data["workers"]]
+    report.check("worker ids are unique", len(ids) == len(set(ids)))
+
+    areas = {w["id"]: (w["area"]["type"], area_box(w["area"]["type"], w["area"]["pos"], w["area"]["size"]))
+             for w in data["workers"]}
+    homes = {f"home of {w['id']}": ("workers:homearea", area_box("workers:homearea", w["home"], HOME_SIZE))
+             for w in data["workers"]}
+    bad = {name: hits for name, (kind, box) in areas.items()
+           if kind != "workers:croparea" and (hits := boxes_hit(box, protected))}
+    report.check("work areas stay out of protected boxes (crop farms may overlap)", not bad, str(bad or ""))
+    bad = {name: hits for name, (_, box) in homes.items() if (hits := boxes_hit(box, protected))}
+    report.check("no home is inside a protected box", not bad, str(bad or ""))
+    containers = data["containers"]
+    bad = {str(c): hits for c in containers if (hits := boxes_hit((c, c), protected))}
+    report.check("no town container is inside a protected box", bool(containers) and not bad,
+                 str(bad or f"{len(containers)} containers"))
+
+    # The mod refuses overlapping areas when a player places them, so the roster must not overlap either.
+    # The storekeeper's area is the town storage itself, so it appears once.
+    boxes = [(name, box) for name, (_, box) in {**areas, **homes}.items()]
+    overlaps = [f"{a} / {b}" for i, (a, first) in enumerate(boxes) for b, second in boxes[i + 1:]
+                if boxes_hit(first, [{"id": b, "min": second[0], "max": second[1]}])]
+    report.check("areas and homes don't overlap", not overlaps, ", ".join(overlaps))
+
+
 # Later tasks add their subcommands here: name -> function(report).
 COMMANDS = {
     "boot": boot,
+    "roster": roster,
 }
 
 
@@ -186,7 +264,7 @@ def main(argv: list[str]) -> int:
     report = Report()
     try:
         COMMANDS[argv[0]](report)
-    except (CheckError, subprocess.TimeoutExpired, tomllib.TOMLDecodeError) as error:
+    except (CheckError, subprocess.TimeoutExpired, tomllib.TOMLDecodeError, json.JSONDecodeError) as error:
         report.check(argv[0], False, str(error))
     print(f"{argv[0]}: " + (f"{report.failed} check(s) FAILED" if report.failed else "all checks passed"))
     return 1 if report.failed else 0
