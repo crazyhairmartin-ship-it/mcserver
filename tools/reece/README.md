@@ -1,0 +1,47 @@
+# Reece workforce checks
+
+`check.py` checks the Reece workforce on the throwaway test server (`../server-updtest`, container `fotf-updtest`,
+port 25567). It never talks to the live server. Needs Python 3.11 or newer.
+
+## Start the test server
+
+The test world is a copy of the live world, at `server-updtest/data/world`. To copy it, run `save-off`,
+`save-all flush`, copy, then `save-on` on the live server (run `save-on` even if the copy fails).
+
+Serve the pack locally, because raw GitHub returns HTTP 429 on a full install:
+
+```sh
+# in pack/
+packwiz serve --port 8088
+
+# in server-updtest/
+PACKWIZ_URL=http://host.docker.internal:8088/pack.toml docker compose up -d
+```
+
+Pass `PACKWIZ_URL` on **every** `up`. Without it, compose recreates the container against the GitHub branch in its
+compose file, and that install leaves other mod versions behind in `data/mods`. If that happens, delete
+`server-updtest/data` and start again.
+
+A first boot takes 10 to 15 minutes. Wait for `Done (` in `docker logs fotf-updtest`.
+
+## Run a check
+
+```sh
+python -I tools/reece/check.py boot
+```
+
+Exit code 0 means every check passed.
+
+| Subcommand | What it checks |
+|---|---|
+| `boot` | Server started, no mixin failures, Curios slots (count printed), both mods loaded, TPS 20, server configs |
+
+## Server configs
+
+`defaultconfigs/recruits-server.toml` and `workers-server.toml` hold the settings. Forge copies them into
+`world/serverconfig/` when a world has no such file yet. They don't overwrite an existing file, so after changing one,
+stop the server and copy it into `world/serverconfig/` yourself. Forge rewrites those files on shutdown.
+
+Recruits has no on/off switch for sieges. A siege needs a claim and claiming is off, so none can start.
+
+Workers' allay replacement (`WorkersReplaceAllay`) is off, so allays stay vanilla.

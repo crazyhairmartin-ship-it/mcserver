@@ -676,8 +676,16 @@ file = "defaultconfigs/parcool-server.toml"
 hash = "c2a643fe6649616b7144d0265a41ed63b954a11ba3e427c50061031206033031"
 
 [[files]]
+file = "defaultconfigs/recruits-server.toml"
+hash = "d0e38c71a6f4c67e1150182709395149272f021895c523982a556654852ccbb7"
+
+[[files]]
 file = "defaultconfigs/trophymanager-server.toml"
 hash = "1526d4814c09a3962d0118d67c623ef5e899c14b6bfe8a7a372f006046923484"
+
+[[files]]
+file = "defaultconfigs/workers-server.toml"
+hash = "c2ec68a2a8cfd945aaaaf17494d2367aa25ae773097453741c659336c4a6c3f6"
 
 [[files]]
 file = "kubejs/assets/alexscaves/lang/en_us.json"
@@ -3953,6 +3961,16 @@ metafile = true
 [[files]]
 file = "mods/travelers-titles.pw.toml"
 hash = "546925f67d4dd17ea5f2717efde7991e8c61540e81319507f1fe1daa016a819f"
+metafile = true
+
+[[files]]
+file = "mods/villager-recruits.pw.toml"
+hash = "67d1d671f8246b013531c0991e2c3a97453667533252642c9daa55dda5a166d6"
+metafile = true
+
+[[files]]
+file = "mods/villager-workers.pw.toml"
+hash = "ab42a961d8ff197cc348768196d9405d4fda85f093aa5789f67019bedd44d6d5"
 metafile = true
 
 [[files]]
