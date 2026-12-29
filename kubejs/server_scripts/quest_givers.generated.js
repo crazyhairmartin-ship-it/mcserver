@@ -22153,14 +22153,14 @@ global.QUEST_AREAS = [
     "id": "bram",
     "dimension": "minecraft:overworld",
     "min": [
-      3406,
-      57,
-      -4133
+      3384,
+      58,
+      -4115
     ],
     "max": [
-      3430,
-      79,
-      -4109
+      3408,
+      80,
+      -4091
     ]
   },
   {
@@ -22209,14 +22209,14 @@ global.QUEST_AREAS = [
     "id": "edda",
     "dimension": "minecraft:overworld",
     "min": [
-      3288,
-      72,
-      -4100
+      3373,
+      58,
+      -4113
     ],
     "max": [
-      3312,
-      94,
-      -4076
+      3397,
+      80,
+      -4089
     ]
   },
   {
@@ -22377,14 +22377,14 @@ global.QUEST_AREAS = [
     "id": "olsen",
     "dimension": "minecraft:overworld",
     "min": [
-      3296,
-      64,
-      -4176
+      3342,
+      61,
+      -4157
     ],
     "max": [
-      3320,
-      86,
-      -4152
+      3366,
+      83,
+      -4133
     ]
   },
   {

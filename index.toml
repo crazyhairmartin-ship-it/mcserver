@@ -2949,7 +2949,7 @@ hash = "4a222ca42cf774949f3641073c499c97a656cdd5de894773e4ba548c0565ab0d"
 
 [[files]]
 file = "kubejs/server_scripts/quest_givers.generated.js"
-hash = "f10f9406076e2ae5f6b6de2a9d2a4817f888fa58c70a6f42112926a8c3414e14"
+hash = "ad33d44dc6c09cfdb162a58da0a8a3398346a65f802b7bd2a4eb1da1960c3f4b"
 
 [[files]]
 file = "kubejs/server_scripts/quest_givers.js"
