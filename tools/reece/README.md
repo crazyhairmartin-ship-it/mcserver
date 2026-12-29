@@ -36,6 +36,12 @@ Exit code 0 means every check passed.
 |---|---|
 | `boot` | Server started, no mixin failures, Curios slots (count printed), both mods loaded, TPS 20, server configs |
 | `roster` | `kubejs/data/fotf/reece/roster.json`: the crew, and nothing but crop farms inside a protected box or near where a quest character really stands (`fq_npc_positions`). Needs no server |
+| `setup` | Runs `/reece setup` twice: one owned worker per roster entry, the noble, every area and home, the trades, and no change the second time |
+| `teardown` | Runs `/reece teardown`, checks builds and chest contents survive, then runs setup again |
+| `guards` | Takes 20 minutes (one in-game day). Guard Villagers among the workers: no guard attacks, everyone at full health |
+
+In game, ops have `/reece setup`, `/reece status` and `/reece teardown` (`kubejs/server_scripts/reece_setup.js`). Setup
+and teardown load the town first and log `[reece] setup done` / `[reece] teardown done` when finished.
 
 ## Survey
 

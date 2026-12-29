@@ -293,10 +293,169 @@ def roster(report: Report) -> None:
     report.check("areas and homes don't overlap", not overlaps, ", ".join(overlaps))
 
 
+def uuid_ints(text: str) -> str:
+    """A UUID as `data get` prints it: [I; a, b, c, d] (signed 32-bit)."""
+    raw = uuid.UUID(text).bytes
+    return "[I; " + ", ".join(str(int.from_bytes(raw[i:i + 4], "big", signed=True)) for i in range(0, 16, 4)) + "]"
+
+
+def data_get(target: str, path: str) -> str:
+    out = rcon(f"data get {target} {path}")
+    return out.split(": ", 1)[1] if ": " in out else out
+
+
+def run_reece(sub: str) -> str:
+    """Run /reece <sub> and, for setup and teardown, wait for its log line saying it finished."""
+    marker = mark()
+    out = rcon(f"reece {sub}")
+    if "Unknown or incomplete command" in out or "Incorrect argument" in out:
+        raise CheckError(f"/reece {sub}: {out}")
+    if sub != "status":
+        deadline = time.monotonic() + 90
+        while not any(f"[reece] {sub} done" in line for line in log_since(marker)):
+            failed = [line for line in log_since(marker) if "reece" in line and "ERROR" in line]
+            if failed or time.monotonic() > deadline:
+                raise CheckError(f"/reece {sub} never finished: {failed[:2] or out}")
+            time.sleep(2)
+    return out
+
+
+def area_entities(data: dict) -> list[tuple[str, str, list[int]]]:
+    """(label, entity type, summon position) of every work area and home."""
+    areas = [(w["id"], a["type"], a["pos"]) for w in data["workers"] for a in worker_areas(w)]
+    return areas + [("home of " + w["id"], "workers:homearea", w["home"]) for w in data["workers"]]
+
+
+def at(pos: list[int], distance: float) -> str:
+    return f"x={pos[0] + 0.5},y={pos[1]},z={pos[2] + 0.5},distance=..{distance}"
+
+
+def census(data: dict) -> dict:
+    counts = {"workers": count("@e[tag=reece_worker]"),
+              "nobles": count(f"@e[type=recruits:villager_noble,{at(data['noble']['pos'], 2)}]"),
+              "villagers": count("@e[type=minecraft:villager]")}
+    for label, kind, pos in area_entities(data):
+        counts[f"{label} {kind} {pos}"] = count(f"@e[type={kind},{at(pos, 0.6)}]")
+    return counts
+
+
+def setup(report: Report) -> None:
+    data = json.loads(ROSTER.read_text(encoding="utf-8"))
+    workers = data["workers"]
+    start = mark()
+    villagers = count("@e[type=minecraft:villager]")
+    run_reece("setup")
+    time.sleep(3)
+    first = census(data)
+
+    report.check("one worker per roster entry", first["workers"] == len(workers), f"{first['workers']}/{len(workers)}")
+    owner = uuid_ints(data["owner"])
+    for worker in workers:
+        target = f"entity @e[tag=reece.{worker['id']},limit=1]"
+        got = data_get(target, "OwnerUUID")
+        report.check(f"{worker['id']} is owned by the Reece owner", got == owner, got)
+        for key in ("homeAreaUUID", "UpkeepUUID"):
+            got = data_get(target, key)
+            report.check(f"{worker['id']} has {key}", got.startswith("[I;"), got)
+    report.check("exactly one noble at the hiring hall", first["nobles"] == 1, str(first["nobles"]))
+    wrong = {k: n for k, n in first.items() if k not in ("workers", "nobles", "villagers") and n != 1}
+    report.check("every work area and home exists at its pos", not wrong, str(wrong or len(area_entities(data))))
+    report.check("setup did not add or remove villagers", first["villagers"] == villagers,
+                 f"{villagers} -> {first['villagers']}")
+
+    trades = data_get("entity @e[tag=reece.merchant,limit=1]", "Trades")
+    report.check("merchant has the roster trades", trades.count("tradeItem:") == len(data["trades"]),
+                 f"{trades.count('tradeItem:')}/{len(data['trades'])}")
+
+    run_reece("setup")
+    time.sleep(3)
+    second = census(data)
+    report.check("running setup again changes no counts", first == second,
+                 str({k: (first[k], second[k]) for k in first if first[k] != second[k]}))
+    seeds = [line for line in log_since(start) if "[reece] seed " in line]
+    report.check("supplies are seeded at most once", len(seeds) <= 1, f"{len(seeds)} seed lines")
+    status = run_reece("status")
+    # Empty buckets stay in storage until a milk sale; the tools may already be in the workers' hands.
+    report.check("supplies were seeded", bool(re.search(r"storage: .*bucket", status)))
+    present = [w["id"] for w in workers if re.search(rf"{w['id']}: present", status)]
+    report.check("status lists every worker as present", len(present) == len(workers), status)
+    errors = [line for line in log_since(start) if "reece_setup" in line and ("ERROR" in line or "Error" in line)]
+    report.check("no script errors", not errors, "; ".join(errors[:3]))
+
+
+GUARD = "guardvillagers:guard"
+DAY_SECONDS = 1200
+
+
+def guards(report: Report) -> None:
+    """One in-game day (20 minutes) with Guard Villagers among the workers."""
+    data = json.loads(ROSTER.read_text(encoding="utf-8"))
+    ids = [w["id"] for w in data["workers"]]
+    spots = [data["centre"], data["noble"]["pos"], data["workers"][-1]["home"]]
+    for x, y, z in spots:
+        rcon(f"summon {GUARD} {x} {y} {z + 4} {{Tags:[\"reece_testguard\"],PersistenceRequired:1b}}")
+    start = mark()
+    try:
+        report.check("guards are near", count("@e[tag=reece_testguard]") == len(spots))
+        deadline = time.monotonic() + DAY_SECONDS
+        while time.monotonic() < deadline:
+            time.sleep(60)
+        hurt = [line.split("[reece] ", 1)[1] for line in log_since(start) if "[reece] hurt " in line]
+        report.check("no guard attacked a worker", not [h for h in hurt if "guardvillagers" in h], str(hurt[:5]))
+        for wid in ids:
+            target = f"@e[tag=reece.{wid},limit=1]"
+            if not count(target):
+                report.check(f"{wid} is at full health", False, "not found")
+                continue
+            health = float(data_get(f"entity {target}", "Health").rstrip("f"))
+            out = rcon(f"attribute {target} minecraft:generic.max_health get")
+            top = float(out.rsplit(" ", 1)[1])
+            report.check(f"{wid} is at full health", health >= top - 0.01, f"{health}/{top}" + (f" hurt: {hurt}" if health < top else ""))
+    finally:
+        rcon("kill @e[tag=reece_testguard]")
+
+
+def teardown(report: Report) -> None:
+    """Teardown removes what setup added and keeps builds and chest contents; setup afterwards restores it."""
+    data = json.loads(ROSTER.read_text(encoding="utf-8"))
+    run_reece("setup")
+    chests = {tuple(c): data_get("block {} {} {}".format(*c), "Items") for c in data["containers"]}
+    run_reece("teardown")
+    time.sleep(3)
+    after = census(data)
+    left = {k: n for k, n in after.items() if k != "villagers" and n}
+    report.check("teardown removes workers, areas and noble", not left and not count("@e[tag=reece_worker]"), str(left))
+    out = rcon("forceload query")
+    report.check("teardown removes the force-load", "No force loaded chunks" in out, out)
+    missing = [s["name"] for s in data["build"]
+               if "Test passed" not in rcon("execute if block {} {} {} {}".format(*s["check"]))]
+    # Unloaded blocks can't be tested, so load the town for the look and let go again.
+    if missing:
+        low, high = data["forceload"]
+        rcon(f"forceload add {low[0]} {low[1]} {high[0]} {high[1]}")
+        time.sleep(3)
+        missing = [s["name"] for s in data["build"]
+                   if "Test passed" not in rcon("execute if block {} {} {} {}".format(*s["check"]))]
+    report.check("builds are still there", not missing, ", ".join(missing))
+    stacks = lambda text: len(re.findall(r"\bCount: ", text))
+    lost = []
+    for c, before in chests.items():
+        now = data_get("block {} {} {}".format(*c), "Items")
+        if stacks(now) < stacks(before):
+            lost.append(f"{c}: {stacks(before)} -> {stacks(now)}")
+    report.check("chests keep their contents", not lost, "; ".join(lost))
+    run_reece("setup")
+    time.sleep(3)
+    report.check("setup restores the crew", count("@e[tag=reece_worker]") == len(data["workers"]))
+
+
 # Later tasks add their subcommands here: name -> function(report).
 COMMANDS = {
     "boot": boot,
     "roster": roster,
+    "setup": setup,
+    "guards": guards,
+    "teardown": teardown,
 }
 
 
