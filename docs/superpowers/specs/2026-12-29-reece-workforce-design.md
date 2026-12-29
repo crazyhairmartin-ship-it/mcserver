@@ -1,6 +1,6 @@
 # Reece runs itself: Villager Workers design
 
-Date: 2026-12-29. Status: draft, waiting for Dylan's approval.
+Date: 2026-12-29. Status: approved by Dylan 2026-12-29.
 
 ## Intent
 
