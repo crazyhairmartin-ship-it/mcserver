@@ -13570,8 +13570,8 @@ global.QUEST_GIVERS = [
     "stage": "fq.skill_crafting.guild_warehouse.build4",
     "type": "build",
     "keys": [
-      "obscuras_storage:crafting_terminal",
-      "obscuras_storage:inventory_cable"
+      "simple_storage_remastered:crafting_terminal",
+      "simple_storage_remastered:inventory_cable"
     ],
     "counts": [
       1,
@@ -13592,7 +13592,7 @@ global.QUEST_GIVERS = [
     "stage": "fq.skill_crafting.sorting_room.build1",
     "type": "build",
     "keys": [
-      "obscuras_storage:item_filter",
+      "simple_storage_remastered:item_filter",
       "minecraft:hopper",
       "minecraft:barrel"
     ],
@@ -13813,7 +13813,7 @@ global.QUEST_GIVERS = [
       "another_furniture:oak_bench",
       "furniture:oak_bench",
       "supplementaries:bunting",
-      "obscuras_storage:crafting_terminal",
+      "simple_storage_remastered:crafting_terminal",
       "handcrafted:bear_trophy"
     ],
     "counts": [

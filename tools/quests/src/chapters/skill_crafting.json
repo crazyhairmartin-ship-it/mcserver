@@ -648,19 +648,19 @@
       ],
       "tasks": [
         {
-          "item": "obscuras_storage:inventory_cable",
+          "item": "simple_storage_remastered:inventory_cable",
           "count": 8,
           "crafted": true,
           "title": "Make cables for the warehouse"
         },
         {
-          "item": "obscuras_storage:inventory_connector",
+          "item": "simple_storage_remastered:inventory_connector",
           "count": 2,
           "crafted": true,
           "title": "Make connectors for the chests"
         },
         {
-          "item": "obscuras_storage:crafting_terminal",
+          "item": "simple_storage_remastered:crafting_terminal",
           "crafted": true,
           "title": "Make the terminal the founder drew"
         },
@@ -670,8 +670,8 @@
         {
           "build": {
             "blocks": {
-              "obscuras_storage:crafting_terminal": 1,
-              "obscuras_storage:inventory_cable": 6
+              "simple_storage_remastered:crafting_terminal": 1,
+              "simple_storage_remastered:inventory_cable": 6
             },
             "radius": 12
           },
@@ -680,14 +680,14 @@
       ],
       "rewards": [
         {
-          "item": "obscuras_storage:crafting_terminal"
+          "item": "simple_storage_remastered:crafting_terminal"
         },
         {
           "skill": "craft",
           "xp": 320
         }
       ],
-      "icon": "obscuras_storage:crafting_terminal"
+      "icon": "simple_storage_remastered:crafting_terminal"
     },
     {
       "id": "sorting_room",
@@ -700,7 +700,7 @@
       ],
       "tasks": [
         {
-          "item": "obscuras_storage:item_filter",
+          "item": "simple_storage_remastered:item_filter",
           "count": 2,
           "crafted": true,
           "title": "Make filters to sort the deliveries"
@@ -708,7 +708,7 @@
         {
           "build": {
             "blocks": {
-              "obscuras_storage:item_filter": 2,
+              "simple_storage_remastered:item_filter": 2,
               "minecraft:hopper": 4,
               "minecraft:barrel": 4
             },
@@ -1160,7 +1160,7 @@
       ],
       "tasks": [
         {
-          "item": "obscuras_storage:wireless_terminal",
+          "item": "simple_storage_remastered:wireless_terminal",
           "crafted": true,
           "title": "Build a wireless terminal"
         },
@@ -1171,14 +1171,14 @@
       ],
       "rewards": [
         {
-          "item": "obscuras_storage:adv_wireless_terminal"
+          "item": "simple_storage_remastered:adv_wireless_terminal"
         },
         {
           "skill": "craft",
           "xp": 480
         }
       ],
-      "icon": "obscuras_storage:wireless_terminal"
+      "icon": "simple_storage_remastered:wireless_terminal"
     },
     {
       "id": "sea_bridge",
@@ -1297,7 +1297,7 @@
               "another_furniture:oak_bench": 4,
               "furniture:oak_bench": 2,
               "supplementaries:bunting": 4,
-              "obscuras_storage:crafting_terminal": 1,
+              "simple_storage_remastered:crafting_terminal": 1,
               "handcrafted:bear_trophy": 1
             },
             "radius": 12

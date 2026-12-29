@@ -2990,12 +2990,12 @@
    "nullscape:dragon_skeleton"
   ]
  },
- "obscuras_storage": {
+ "simple_storage_remastered": {
   "name": "Obscura's Simple Storage (Tom's Simple Storage Fork)",
   "slug": "obscuras-simple-storage",
   "side": "both",
   "mod_ids": [
-   "obscuras_storage"
+   "simple_storage_remastered"
   ],
   "counts": {
    "items": 45

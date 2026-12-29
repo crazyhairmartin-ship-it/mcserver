@@ -162,7 +162,7 @@ hash = "8479b00c2acf3f4ad338e6e76fc4c6cb3abe67eb92d5e75d6af72117ce85630b"
 
 [[files]]
 file = "config/ftbquests/quests/chapters/skill_crafting.snbt"
-hash = "13ac6951c56982ba706533212e75e2bbce3619276589841e99f0fcb926cade91"
+hash = "c7974e77a7abd57ea498460debd013449d28710435dacb140f2e97e436a0aea7"
 
 [[files]]
 file = "config/ftbquests/quests/chapters/skill_defense.snbt"
@@ -345,8 +345,8 @@ file = "config/inventoryprofilesnext/integrationHints/fotf_layout.json"
 hash = "8585a6b98dadd39dd9e319e2e7e4c3f905608507acf95239f04a815da09683af"
 
 [[files]]
-file = "config/inventoryprofilesnext/integrationHints/obscuras_storage.json"
-hash = "98215b99823dca30aeba96302fe0dfe278bc480f504e2b9935199a5acce8cc3c"
+file = "config/inventoryprofilesnext/integrationHints/simple_storage_remastered.json"
+hash = "9220931972c7d6a9337f68f1991f520e39d40291b8aa52a0c7462ffe33483c11"
 
 [[files]]
 file = "config/inventoryprofilesnext/inventoryprofiles.json"
@@ -2949,7 +2949,7 @@ hash = "4a222ca42cf774949f3641073c499c97a656cdd5de894773e4ba548c0565ab0d"
 
 [[files]]
 file = "kubejs/server_scripts/quest_givers.generated.js"
-hash = "8b0c0ada9dd7aedd7d7b6bfb0a4ff07e4c86d76f64a1b61f1521fc78195cc313"
+hash = "f10f9406076e2ae5f6b6de2a9d2a4817f888fa58c70a6f42112926a8c3414e14"
 
 [[files]]
 file = "kubejs/server_scripts/quest_givers.js"
@@ -3317,7 +3317,7 @@ metafile = true
 
 [[files]]
 file = "mods/fotfmail.pw.toml"
-hash = "1451338d0de0d1cac4b1f8f24612058cb8d0505b4c4f759997221eedbf538438"
+hash = "08a09a3b6a56b0b6967a96c40316806d9f9c92fc75d426a524811f548fc6c1c4"
 metafile = true
 
 [[files]]
@@ -3327,7 +3327,7 @@ metafile = true
 
 [[files]]
 file = "mods/fotfskills.pw.toml"
-hash = "fbec8e0915e49a5e27beb9a479a50031537a8c59c126ac3f89a2a5429109727b"
+hash = "be5339614eb6a3919f5197d49ed72a5f748651a7dbffb077f885bb243456042e"
 metafile = true
 
 [[files]]
@@ -3707,7 +3707,7 @@ metafile = true
 
 [[files]]
 file = "mods/obscuras-simple-storage.pw.toml"
-hash = "c240a47a846f27226cd94bebff3f4518928ee4ecbfe3d68081447cfca69fc5d4"
+hash = "84c799b80367384b89878fb5d3e37461150f2db5c113b8e25ff311137f729c53"
 metafile = true
 
 [[files]]

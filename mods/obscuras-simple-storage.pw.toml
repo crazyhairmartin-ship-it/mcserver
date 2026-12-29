@@ -1,13 +1,13 @@
-name = "Obscura's Simple Storage"
-filename = "obscuras_simple_storage-forge-mc1.20.1-v5.1.1.jar"
+name = "Simple Storage Remastered"
+filename = "simple_storage_remastered-forge-1.20.1-7.1.2.jar"
 side = "both"
 
 [download]
 hash-format = "sha1"
-hash = "7d0777b73278772f24558c0a230a9182a7fdf45b"
+hash = "e9f5cb5d234495bef85bd0afe6a27f42b4bc52fd"
 mode = "metadata:curseforge"
 
 [update]
 [update.curseforge]
-file-id = 9148641
+file-id = 10658212
 project-id = 1475987

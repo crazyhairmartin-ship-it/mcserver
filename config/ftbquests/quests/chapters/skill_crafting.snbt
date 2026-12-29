@@ -730,12 +730,12 @@
 				"08A0E2C9723F44FE"
 			]
 			description: ["The founder's blueprints show a warehouse under the workshop. Dig it out and wire it with storage cables, connectors and a crafting terminal."]
-			icon: "obscuras_storage:crafting_terminal"
+			icon: "simple_storage_remastered:crafting_terminal"
 			id: "71201033D00144CC"
 			rewards: [
 				{
 					id: "417D8D5E072EAB14"
-					item: "obscuras_storage:crafting_terminal"
+					item: "simple_storage_remastered:crafting_terminal"
 					type: "item"
 				}
 				{
@@ -752,7 +752,7 @@
 				{
 					count: 8L
 					id: "10AEA2C0C1FF1E22"
-					item: "obscuras_storage:inventory_cable"
+					item: "simple_storage_remastered:inventory_cable"
 					only_from_crafting: true
 					title: "Make cables for the warehouse"
 					type: "item"
@@ -760,14 +760,14 @@
 				{
 					count: 2L
 					id: "57BF7F12C3342966"
-					item: "obscuras_storage:inventory_connector"
+					item: "simple_storage_remastered:inventory_connector"
 					only_from_crafting: true
 					title: "Make connectors for the chests"
 					type: "item"
 				}
 				{
 					id: "1B2A89970C9C028E"
-					item: "obscuras_storage:crafting_terminal"
+					item: "simple_storage_remastered:crafting_terminal"
 					only_from_crafting: true
 					title: "Make the terminal the founder drew"
 					type: "item"
@@ -817,7 +817,7 @@
 				{
 					count: 2L
 					id: "3B348D9B040918A2"
-					item: "obscuras_storage:item_filter"
+					item: "simple_storage_remastered:item_filter"
 					only_from_crafting: true
 					title: "Make filters to sort the deliveries"
 					type: "item"
@@ -1346,12 +1346,12 @@
 		{
 			dependencies: ["2915087534960C16"]
 			description: ["The warehouse has outgrown walking. Build a wireless terminal and pull items from the network from anywhere in Reece."]
-			icon: "obscuras_storage:wireless_terminal"
+			icon: "simple_storage_remastered:wireless_terminal"
 			id: "05759EB72D85EE9F"
 			rewards: [
 				{
 					id: "41C8BDE05E891869"
-					item: "obscuras_storage:adv_wireless_terminal"
+					item: "simple_storage_remastered:adv_wireless_terminal"
 					type: "item"
 				}
 				{
@@ -1367,7 +1367,7 @@
 			tasks: [
 				{
 					id: "5F0A55AF9E1F94FE"
-					item: "obscuras_storage:wireless_terminal"
+					item: "simple_storage_remastered:wireless_terminal"
 					only_from_crafting: true
 					title: "Build a wireless terminal"
 					type: "item"

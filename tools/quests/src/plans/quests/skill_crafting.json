@@ -302,7 +302,7 @@
       ],
       "summary": "The founder's blueprints show a warehouse under the workshop. Dig it out and wire it with Obscura's storage: inventory cables, connectors and a storage terminal.",
       "mods": [
-        "obscuras_storage"
+        "simple_storage_remastered"
       ],
       "landmarks": [],
       "reward": "Crafting XP, a crafting terminal"
@@ -320,7 +320,7 @@
       ],
       "summary": "Odile commissions a sorting room where every delivery sorts itself: item filters, tag filters and hoppers into the right crates. When it works, she gives you her prototype attractor that never made it into production.",
       "mods": [
-        "obscuras_storage",
+        "simple_storage_remastered",
         "artifacts"
       ],
       "landmarks": [],
@@ -523,7 +523,7 @@
       ],
       "summary": "The warehouse has outgrown walking. Build a wireless terminal and pull items from the network from anywhere in Reece.",
       "mods": [
-        "obscuras_storage"
+        "simple_storage_remastered"
       ],
       "landmarks": [],
       "reward": "Crafting XP, an advanced wireless terminal blueprint"

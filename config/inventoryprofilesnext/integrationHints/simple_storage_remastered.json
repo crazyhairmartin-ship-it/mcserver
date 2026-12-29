@@ -1,5 +1,5 @@
 {
-    "com.obscura.storage.gui.StorageTerminalScreen": {
+    "com.obscura.storage.screen.StorageTerminalScreen": {
         "playerSideOnly": true,
         "buttonHints": {
             "MOVE_TO_CONTAINER": {
@@ -19,7 +19,7 @@
             }
         }
     },
-    "com.obscura.storage.gui.CraftingTerminalScreen": {
+    "com.obscura.storage.screen.CraftingTerminalScreen": {
         "playerSideOnly": true,
         "buttonHints": {
             "MOVE_TO_CONTAINER": {
@@ -39,7 +39,7 @@
             }
         }
     },
-    "com.obscura.storage.gui.AbstractStorageTerminalScreen": {
+    "com.obscura.storage.screen.AbstractStorageTerminalScreen": {
         "playerSideOnly": true,
         "buttonHints": {
             "MOVE_TO_CONTAINER": {

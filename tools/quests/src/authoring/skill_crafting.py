@@ -140,24 +140,24 @@ ACT2 = [
                   "title": "Rebuild houses and a bridge for the returning families"}],
           rewards=[reward_item("minecraft:bell"), reward_item("minecraft:stone_bricks", 64), skill("craft", 320)]),
 
-    quest("guild_warehouse", "The Warehouse", icon="obscuras_storage:crafting_terminal",
+    quest("guild_warehouse", "The Warehouse", icon="simple_storage_remastered:crafting_terminal",
           after=["sacks_and_jars", "engineers_blueprints"],
           text=["The founder's blueprints show a warehouse under the workshop. Dig it out and wire it with storage "
                 "cables, connectors and a crafting terminal."],
-          tasks=[item("obscuras_storage:inventory_cable", 8, crafted=True, title="Make cables for the warehouse"),
-                 item("obscuras_storage:inventory_connector", 2, crafted=True, title="Make connectors for the chests"),
-                 item("obscuras_storage:crafting_terminal", crafted=True, title="Make the terminal the founder drew"),
+          tasks=[item("simple_storage_remastered:inventory_cable", 8, crafted=True, title="Make cables for the warehouse"),
+                 item("simple_storage_remastered:inventory_connector", 2, crafted=True, title="Make connectors for the chests"),
+                 item("simple_storage_remastered:crafting_terminal", crafted=True, title="Make the terminal the founder drew"),
                  {"place": "reece"},
-                 {"build": {"blocks": {"obscuras_storage:crafting_terminal": 1, "obscuras_storage:inventory_cable": 6},
+                 {"build": {"blocks": {"simple_storage_remastered:crafting_terminal": 1, "simple_storage_remastered:inventory_cable": 6},
                             "radius": 12}, "title": "Wire the workshop's warehouse"}],
-          rewards=[reward_item("obscuras_storage:crafting_terminal"), skill("craft", 320)]),
+          rewards=[reward_item("simple_storage_remastered:crafting_terminal"), skill("craft", 320)]),
 
     quest("sorting_room", "The Sorting Room", icon="artifacts:universal_attractor", after=["guild_warehouse"],
           signature="artifacts:universal_attractor",
           text=["Odile commissions a sorting room where every delivery sorts itself: item filters and hoppers into the "
                 "right crates. When it works, she gives you her prototype attractor."],
-          tasks=[item("obscuras_storage:item_filter", 2, crafted=True, title="Make filters to sort the deliveries"),
-                 {"build": {"blocks": {"obscuras_storage:item_filter": 2, "minecraft:hopper": 4, "minecraft:barrel": 4},
+          tasks=[item("simple_storage_remastered:item_filter", 2, crafted=True, title="Make filters to sort the deliveries"),
+                 {"build": {"blocks": {"simple_storage_remastered:item_filter": 2, "minecraft:hopper": 4, "minecraft:barrel": 4},
                             "radius": 10}, "title": "Build a room that sorts every delivery into its crate"}],
           rewards=[reward_item("artifacts:universal_attractor"), skill("craft", 380)]),
 
@@ -252,12 +252,12 @@ ACT3 = [
                             "radius": 12}, "title": "Fit the lift's machinery from cellar to roof"}],
           rewards=[reward_item("furniture:blueprints"), skill("craft", 470)]),
 
-    quest("wireless_workshop", "Anywhere in the Workshop", icon="obscuras_storage:wireless_terminal", after=["sorting_room"],
+    quest("wireless_workshop", "Anywhere in the Workshop", icon="simple_storage_remastered:wireless_terminal", after=["sorting_room"],
           text=["The warehouse has outgrown walking. Build a wireless terminal and pull items from the network from "
                 "anywhere in Reece."],
-          tasks=[item("obscuras_storage:wireless_terminal", crafted=True, title="Build a wireless terminal"),
+          tasks=[item("simple_storage_remastered:wireless_terminal", crafted=True, title="Build a wireless terminal"),
                  {"place": "reece", "title": "Use it from anywhere in Reece"}],
-          rewards=[reward_item("obscuras_storage:adv_wireless_terminal"), skill("craft", 480)]),
+          rewards=[reward_item("simple_storage_remastered:adv_wireless_terminal"), skill("craft", 480)]),
 
     quest("sea_bridge", "Bridge to the Island", icon="mcwbridges:balustrade_stone_bricks_bridge",
           after=["washed_out_bridge", "ruined_town"],
@@ -286,7 +286,7 @@ ACT4 = [
                 "traditions, a stage, the warehouse below and the trophy wall."],
           tasks=[{"place": "reece"},
                  {"build": {"blocks": {"handcrafted:oak_table": 2, "another_furniture:oak_bench": 4, "furniture:oak_bench": 2,
-                                       "supplementaries:bunting": 4, "obscuras_storage:crafting_terminal": 1, "handcrafted:bear_trophy": 1},
+                                       "supplementaries:bunting": 4, "simple_storage_remastered:crafting_terminal": 1, "handcrafted:bear_trophy": 1},
                             "radius": 12}, "title": "Raise the guild hall, furnished in all three traditions"}],
           rewards=[reward_item("minecraft:white_banner", name="The Guild Banner"), reward_item("minecraft:emerald", 12), skill("craft", 740)]),
 
