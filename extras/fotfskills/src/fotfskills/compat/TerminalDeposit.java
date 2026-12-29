@@ -1,9 +1,9 @@
 package fotfskills.compat;
 
-import com.obscura.storage.gui.StorageTerminalMenu;
-import com.obscura.storage.tile.StorageTerminalBlockEntity;
-import com.obscura.storage.util.ItemKey;
-import com.obscura.storage.util.StorageSnapshot;
+import com.obscura.storage.menu.StorageTerminalMenu;
+import com.obscura.storage.block.entity.StorageTerminalBlockEntity;
+import com.obscura.storage.oldstorage.ItemKey;
+import com.obscura.storage.oldstorage.StorageSnapshot;
 import net.minecraft.server.level.ServerPlayer;
 import net.minecraft.world.entity.player.Inventory;
 import net.minecraft.world.item.ItemStack;

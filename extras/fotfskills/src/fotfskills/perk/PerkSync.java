@@ -67,7 +67,7 @@ public final class PerkSync {
                 .encoder((msg, buf) -> buf.writeLong(msg.locked())).decoder(buf -> new DepositMatching(buf.readLong()))
                 .consumerMainThread((msg, context) -> {
                     ServerPlayer player = context.get().getSender();
-                    if (player != null && net.minecraftforge.fml.ModList.get().isLoaded("obscuras_storage")) {
+                    if (player != null && net.minecraftforge.fml.ModList.get().isLoaded("simple_storage_remastered")) {
                         fotfskills.compat.TerminalDeposit.depositMatching(player, msg.locked());
                     }
                     context.get().setPacketHandled(true);

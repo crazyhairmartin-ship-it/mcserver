@@ -1,6 +1,6 @@
 package fotfskills.client;
 
-import com.obscura.storage.gui.AbstractStorageTerminalScreen;
+import com.obscura.storage.screen.AbstractStorageTerminalScreen;
 import fotfskills.mixin.ContainerScreenAccessor;
 import fotfskills.perk.PerkSync;
 import net.minecraft.client.gui.components.AbstractWidget;

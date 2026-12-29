@@ -17,7 +17,7 @@ public final class ClientInit {
                     .addListener(BanisterCornerModels::onModifyBakingResult);
         }
         net.minecraftforge.fml.javafmlmod.FMLJavaModLoadingContext.get().getModEventBus().addListener(DaleEarsLayer::onAddLayers);
-        if (net.minecraftforge.fml.ModList.get().isLoaded("obscuras_storage")) {
+        if (net.minecraftforge.fml.ModList.get().isLoaded("simple_storage_remastered")) {
             MinecraftForge.EVENT_BUS.register(new TerminalDepositButton());
         }
         if (net.minecraftforge.fml.ModList.get().isLoaded("curios")) {
