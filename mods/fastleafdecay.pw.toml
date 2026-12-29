@@ -1,13 +1,13 @@
 name = "FastLeafDecay"
-filename = "fastleafdecay-forge-1.20-26.3.jar"
+filename = "fastleafdecay-forge-2.2.0-[MC 1.20-1.20.4].jar"
 side = "both"
 
 [download]
-url = "https://cdn.modrinth.com/data/FnE6S0Zk/versions/Zl6rNgdD/fastleafdecay-forge-1.20-26.3.jar"
+url = "https://cdn.modrinth.com/data/FnE6S0Zk/versions/yt3mcdo8/fastleafdecay-forge-2.2.0-%5BMC%201.20-1.20.4%5D.jar"
 hash-format = "sha512"
-hash = "08afd68f829d6fc988f8c3d75081f4949d31e5c8581775a44d97ff8316f23fd24507bc56bf37b6184fc83ea3d1c553edd5a3239c99454f49c133012cb4b2d790"
+hash = "92cff7f003b14643bb80a12f68dd455ed54c0c4ceab427b6e29937db0898a9a586381464f534a9f445b1c081da271b714016c385bc1b0b2c90c855fd80e2dc79"
 
 [update]
 [update.modrinth]
 mod-id = "FnE6S0Zk"
-version = "Zl6rNgdD"
+version = "yt3mcdo8"

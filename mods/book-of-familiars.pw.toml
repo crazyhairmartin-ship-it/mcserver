@@ -1,13 +1,13 @@
 name = "Book of Familiars"
-filename = "bookoffamiliars-forge-1.20.1-2.2.2.jar"
+filename = "bookoffamiliars-forge-1.20.1-2.2.3.jar"
 side = "both"
 
 [download]
-url = "https://cdn.modrinth.com/data/iMn5Yv5Q/versions/yaIzmlzs/bookoffamiliars-forge-1.20.1-2.2.2.jar"
+url = "https://cdn.modrinth.com/data/iMn5Yv5Q/versions/9xPB6Pzs/bookoffamiliars-forge-1.20.1-2.2.3.jar"
 hash-format = "sha512"
-hash = "4160de8e004326c84bb7eb0c43f6e23dee02823a99c0b045ea92c7ebcad06cd8f80f8ecb3e910d35a7da373628b57e0d3ba00118ec63d8bccf27404533307dac"
+hash = "ee356aadbf73cae76d65203afa28c943ea936b0e0f3202a1df01104f165bfab47f70461d1810d6f10f5618e3c0d8fe1ba26d04890f99bb5e2fad1a78b02a6e79"
 
 [update]
 [update.modrinth]
 mod-id = "iMn5Yv5Q"
-version = "yaIzmlzs"
+version = "9xPB6Pzs"

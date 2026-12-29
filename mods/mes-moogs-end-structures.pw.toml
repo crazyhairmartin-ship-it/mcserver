@@ -1,13 +1,13 @@
 name = "MES - Moog's End Structures"
-filename = "MoogsEndStructures-universal-1.20-2.1.0.jar"
+filename = "MoogsEndStructures-universal-1.20-2.2.0.jar"
 side = "both"
 
 [download]
-url = "https://cdn.modrinth.com/data/r4PuRGfV/versions/ROvChtQg/MoogsEndStructures-universal-1.20-2.1.0.jar"
+url = "https://cdn.modrinth.com/data/r4PuRGfV/versions/go76wyIR/MoogsEndStructures-universal-1.20-2.2.0.jar"
 hash-format = "sha512"
-hash = "2638eb5697278f63dc06095702f0cfc1258cf59526be23ac19d5866f33c3f04c5079218eea656dd3ecbd9dc2fdbc5492037625cf9c7a2e9deaa2ece8943e38f1"
+hash = "25b833b12e1f8579be256db192bf3acd3162d410be151ad072a9cb8f88bf30e7f4a41aade53d8dab8395bc74af53c640a7ff5c14716a43531e69cf5d9597ef64"
 
 [update]
 [update.modrinth]
 mod-id = "r4PuRGfV"
-version = "ROvChtQg"
+version = "go76wyIR"

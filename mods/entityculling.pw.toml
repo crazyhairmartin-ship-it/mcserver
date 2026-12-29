@@ -1,13 +1,13 @@
 name = "Entity Culling"
-filename = "entityculling-forge-1.11.3-mc1.20.1.jar"
+filename = "entityculling-forge-1.12.3-mc1.20.1.jar"
 side = "client"
 
 [download]
-url = "https://cdn.modrinth.com/data/NNAgCjsB/versions/HUUJcFnt/entityculling-forge-1.11.3-mc1.20.1.jar"
+url = "https://cdn.modrinth.com/data/NNAgCjsB/versions/cpYS7AdN/entityculling-forge-1.12.3-mc1.20.1.jar"
 hash-format = "sha512"
-hash = "be5be53897ae7403a202e4b0b094701bcc4ecdb94afcf2ea144cd07d9a4553a1fc6a88917732a72c477d01c33583162cffb9c4a19d259089deb018878eec1da8"
+hash = "064a3b6f7bc625fe3dfe467eae4533cc7c53df4eacba53d81d945881900d906d1491875038cd1971806295d4150e0f44cfb70c7d982f3a86cb744771c0839ac3"
 
 [update]
 [update.modrinth]
 mod-id = "NNAgCjsB"
-version = "HUUJcFnt"
+version = "cpYS7AdN"

@@ -1,13 +1,13 @@
 name = "Moog's Structure Lib (moogs_structures)"
-filename = "MoogsStructureLib-forge-1.20-3.4.2.jar"
+filename = "MoogsStructureLib-forge-1.20-4.1.2.jar"
 side = "both"
 
 [download]
 hash-format = "sha1"
-hash = "f91a62466de6e9b3a1166a1e88a837668cbb6eae"
+hash = "89b1739e1d4f9d4f9a9857675aef93fe2e251d70"
 mode = "metadata:curseforge"
 
 [update]
 [update.curseforge]
-file-id = 9047285
+file-id = 10471057
 project-id = 1337167

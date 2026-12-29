@@ -1,13 +1,13 @@
 name = "Bok's Banging Butterflies"
-filename = "butterflies-7.10.11.jar"
+filename = "butterflies-7.13.4.jar"
 side = "both"
 
 [download]
-url = "https://cdn.modrinth.com/data/hUw80ZZs/versions/JqMjo3EC/butterflies-7.10.11.jar"
+url = "https://cdn.modrinth.com/data/hUw80ZZs/versions/n41FglzI/butterflies-7.13.4.jar"
 hash-format = "sha512"
-hash = "249f4a12afd5c2321ca8a6a8a83fc01d4e88a814c6f31ac0099e822b7d3f89f39097c99db9ba0454eacdbd1371a81220f5290919f02da35d57d3bb6d919701f0"
+hash = "b7685ac3a8fc224a55d21539f319bbccbf4ef66b74f2bfb36704e5eb64aee3fd6b2f11a84c9849a193168fb0ea7a8eea3c00e093757c191397078ba86f062bf6"
 
 [update]
 [update.modrinth]
 mod-id = "hUw80ZZs"
-version = "JqMjo3EC"
+version = "n41FglzI"

@@ -1,13 +1,13 @@
 name = "CreativeCore"
-filename = "CreativeCore_FORGE_v2.12.40_mc1.20.1.jar"
+filename = "CreativeCore_FORGE_v2.12.44_mc1.20.1.jar"
 side = "client"
 
 [download]
 hash-format = "sha1"
-hash = "f8b65310e0183630dd00c1ade12f9b6ecd243287"
+hash = "a8f6599957530576aa1d36a259fa44bfec5ad932"
 mode = "metadata:curseforge"
 
 [update]
 [update.curseforge]
-file-id = 8947229
+file-id = 10405793
 project-id = 257814

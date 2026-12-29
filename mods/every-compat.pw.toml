@@ -1,13 +1,13 @@
 name = "Every Compat (Wood Good)"
-filename = "everycomp-1.20-2.9.28-forge.jar"
+filename = "everycomp-1.20-2.9.33-forge.jar"
 side = "both"
 
 [download]
 hash-format = "sha1"
-hash = "9bd0e105c977fcebd3aec7d59f2a46a93b189342"
+hash = "303aaf1864b6d3404ddff5eaec3dbc275cc9888d"
 mode = "metadata:curseforge"
 
 [update]
 [update.curseforge]
-file-id = 9318794
+file-id = 10665734
 project-id = 628539

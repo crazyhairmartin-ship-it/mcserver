@@ -1,13 +1,13 @@
 name = "3D Skin Layers"
-filename = "skinlayers3d-forge-1.11.4-mc1.20.1.jar"
+filename = "skinlayers3d-forge-1.12.0-mc1.20.1.jar"
 side = "client"
 
 [download]
-url = "https://cdn.modrinth.com/data/zV5r3pPn/versions/6NG8MGVh/skinlayers3d-forge-1.11.4-mc1.20.1.jar"
+url = "https://cdn.modrinth.com/data/zV5r3pPn/versions/dLPnlqQ2/skinlayers3d-forge-1.12.0-mc1.20.1.jar"
 hash-format = "sha512"
-hash = "e47eb9baa6c54921f2bd2a7fd481f9b44c041a67060f633fa60074c44b67505d9cf8d5e8549713f7ea3ec51edaf1559e87d7b6e06932158b257f71a1cc0e2eb4"
+hash = "a44cd465714c254d59cf04682162565e0df8c23d5758c978bef312c1aa80d8c7acf359ec05b252604a9fa45665de9fbe29b56b5be5e2c14e639ce2c6434a3d3a"
 
 [update]
 [update.modrinth]
 mod-id = "zV5r3pPn"
-version = "6NG8MGVh"
+version = "dLPnlqQ2"
