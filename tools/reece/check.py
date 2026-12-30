@@ -390,7 +390,7 @@ def setup(report: Report) -> None:
         hold, x = data_get(target, "ShouldHoldPos"), data_get(target, "HoldPosX")
         report.check(f"{worker['id']} is not ordered to hold the world origin",
                      hold != "1b" and x != "0.0d", f"ShouldHoldPos={hold} HoldPosX={x}")
-    report.check("exactly one noble at the hiring hall", first["nobles"] == 1, str(first["nobles"]))
+    report.check("exactly one noble", first["nobles"] == 1, str(first["nobles"]))
     wrong = {k: n for k, n in first.items() if k not in ("workers", "nobles", "villagers") and n != 1}
     report.check("every work area and home exists at its pos", not wrong, str(wrong or len(area_entities(data))))
     unnamed = count("@e[tag=reece_area]") - count("@e[tag=reece_area,nbt={CustomName:'{\"text\":\"\"}'}]")
@@ -1143,14 +1143,14 @@ def hiring(report: Report) -> None:
 
         ids = hireling_ids()
         spots = [position(v) for v in ids]
-        columns = {(math.floor(p[0]), math.floor(p[2])) for p in spots}
-        report.check("hirelings stand on distinct spots, none on the noble's",
-                     len(columns) == want and (noble[0], noble[2]) not in columns, str(sorted(columns)))
-        report.check("hirelings are within 8 blocks of the noble",
-                     count(f"@e[tag=reece_hireling,{near},distance=..8]") == want)
-        for key in ("NoAI", "PersistenceRequired"):
-            n = count(f"@e[type=minecraft:villager,tag=reece_hireling,nbt={{{key}:1b}}]")
-            report.check(f"every hireling has {key}", n == want, f"{n}/{want}")
+        time.sleep(60)
+        moved = sum(position(v) != p for v, p in zip(ids, spots))
+        report.check("hirelings stroll about", moved >= want // 2, f"{moved}/{want} moved in a minute")
+        report.check("hirelings stay around the lodge", count(f"@e[tag=reece_hireling,{near},distance=..14]") == want)
+        n = count("@e[type=minecraft:villager,tag=reece_hireling,nbt={PersistenceRequired:1b}]")
+        report.check("every hireling has PersistenceRequired", n == want, f"{n}/{want}")
+        n = count('@e[type=minecraft:villager,tag=reece_hireling,nbt={VillagerData:{profession:"minecraft:none"}}]')
+        report.check("no hireling took a job", n == want, f"{n}/{want}")
 
         over = []
         for _ in range(3):
@@ -1161,11 +1161,11 @@ def hiring(report: Report) -> None:
 
         # one that was carried off comes back instead of being replaced
         stray = one_hireling()
-        rcon(f"tp {stray} {noble[0] - 10} {noble[1] + 8} {noble[2]}")
+        rcon(f"tp {stray} {noble[0] - 20} {noble[1] + 8} {noble[2]}")
         wait_checks(1)
         time.sleep(2)
         report.check("a moved hireling is put back, not replaced",
-                     count(HIRELINGS) == want and count(f"@e[tag=reece_hireling,{near},distance=..8]") == want)
+                     count(HIRELINGS) == want and count(f"@e[tag=reece_hireling,{near},distance=..14]") == want)
 
         plain = summon_villager([noble[0] + 0.5, noble[1], noble[2] + 4.5], ["reece_testcrowd"])
         outs = [rcon(f"reece hiretest {plain} workers:farmer"), rcon(f"reece nobletest {plain}"),

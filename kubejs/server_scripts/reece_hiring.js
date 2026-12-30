@@ -1,4 +1,4 @@
-// Reece's hiring hall: what the noble offers, and two op-only probes for testing that run the mod's own code
+// Hiring at the Hunters' Lodge: what the noble offers, and two op-only probes for testing that run the mod's own code
 // (a client can't be scripted to press Hire):
 //   /reece hiretest <villager uuid> <recruit type>   the noble hires, with a client having picked that villager
 //   /reece nobletest <villager uuid>                 the mod tries to make that villager a noble

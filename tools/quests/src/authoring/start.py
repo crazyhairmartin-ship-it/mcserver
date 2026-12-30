@@ -138,10 +138,10 @@ Q = [
           rewards=[give('minecraft:potion{Potion:"minecraft:healing"}', "A healing potion")]),
 
     quest("many_hands", "Many Hands", icon="minecraft:emerald", after=["welcome"],
-          text=["There are people at Reece's hiring hall looking for work, and the noble there takes emeralds.",
+          text=["There are people looking for work at the hunters' lodge on the hill west of Reece, and the noble there takes emeralds.",
                 "Hire a worker of your own (soldiers don't count). The book notices within a minute or so."],
           giver={"type": "character", "character": "maren", "accept": "I'll find someone",
-                 "lines": ["Doing every chore yourself, dearie? Hire some help at the hall."]},
+                 "lines": ["Doing every chore yourself, dearie? Hire some help up at the hunters' lodge."]},
           tasks=[{"stage": "fotf_hired_worker", "title": "Hire a worker of your own"}],
           rewards=[skill("farm", 30), reward_item("minecraft:emerald", 4)]),
 ]

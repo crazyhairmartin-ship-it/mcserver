@@ -3,7 +3,7 @@
 //   - replaces a worker missing for 2 checks in a row
 //   - sends home a worker that has been away from its work and home for 10 minutes
 //   - moves market earnings into town storage
-//   - keeps villager_target hirelings (tagged reece_hireling, no AI) at the hiring hall for the noble to hire
+//   - keeps villager_target hirelings (tagged reece_hireling) in the Hunters' Lodge for the noble to hire
 //   - tops storage up to a floor of food, emeralds and empty buckets
 // Every check also, town or no town, gives the stage fotf_hired_worker (a quest task) to each online player who owns a
 // worker loaded in their level.
@@ -35,6 +35,8 @@ const REECE_BUCKET_FLOOR = 4 // milk sales take buckets out of town
 // A hire uses up an unemployed, grown villager within 32 blocks of the player, who stands by the noble.
 const REECE_HIRE_REACH = 30
 const REECE_SHORT_REPEAT = 10 // checks before an unchanged "no room" warning is logged again
+const REECE_HIRELING_ROAM = 6 // how far they stroll from the roster's noble.centre
+const REECE_HIRELING_STRAY = 14 // further than this they were carried off
 const REECE_HIRED_STAGE = 'fotf_hired_worker'
 // the workers' own list of food they won't eat (FoodBlackList in recruits-server.toml)
 let $ReeceRecruitsConfig = Java.loadClass('com.talhanation.recruits.config.RecruitsServerConfig')
@@ -282,9 +284,41 @@ global.REECE_VILLAGERS = server => {
   }).length
 }
 
+// Gives a hireling something to do. A villager's own brain would find a job, a bed or a partner, so it is emptied and
+// replaced with plain goals: stroll around the lodge, look at players and each other. The game rebuilds the brain
+// whenever it loads a villager, so this runs each time one joins the world.
+function reeceEnliven(villager) {
+  let load = name => Java.loadClass('net.minecraft.world.entity.' + name)
+  let $Stroll = load('ai.goal.WaterAvoidingRandomStrollGoal')
+  let $Return = load('ai.goal.MoveTowardsRestrictionGoal')
+  let $Float = load('ai.goal.FloatGoal')
+  let $LookAt = load('ai.goal.LookAtPlayerGoal')
+  let $LookAround = load('ai.goal.RandomLookAroundGoal')
+  let [x, y, z] = global.REECE_ROSTER().noble.centre
+  villager.getBrain().removeAllBehaviors()
+  villager.restrictTo(new BlockPos(x, y, z), REECE_HIRELING_ROAM)
+  let goals = villager.goalSelector
+  goals.addGoal(0, new $Float(villager))
+  goals.addGoal(1, new $Return(villager, 0.5))
+  goals.addGoal(2, new $LookAt(villager, load('player.Player'), 5))
+  goals.addGoal(3, new $Stroll(villager, 0.45))
+  goals.addGoal(4, new $LookAt(villager, load('npc.Villager'), 5))
+  goals.addGoal(5, new $LookAround(villager))
+}
+
+EntityEvents.spawned('minecraft:villager', event => {
+  let villager = event.entity
+  if (villager.level.clientSide || !villager.tags.contains('reece_hireling') || reeceQuest(villager)) return
+  try {
+    reeceEnliven(villager)
+  } catch (e) {
+    console.error(`[reece] hireling goals failed: ${e}`)
+  }
+})
+
 // Recruits uses up a villager for every hire, and the hire button needs more than two unemployed ones around. The
-// hirelings stand still on the roster's spots, so they can't take jobs, breed or wander off; one that was moved
-// anyway is put back, which keeps their number at the target.
+// roster's spots are where new ones appear; one that ends up well away from the lodge is put back, which keeps their
+// number at the target.
 function reeceRefill(server, roster, state) {
   let level = server.overworld()
   let on = (e, spot) => Math.abs(e.y - spot[1]) < 1 && reeceFlat(e, spot[0] + 0.5, spot[2] + 0.5) < 0.6
@@ -299,7 +333,9 @@ function reeceRefill(server, roster, state) {
     console.info('[reece] villager protected')
   })
 
-  hirelings.filter(e => !roster.noble.spots.some(spot => on(e, spot))).forEach(stray => {
+  let [hallX, hallY, hallZ] = roster.noble.centre
+  hirelings.filter(e => e.isPassenger() || Math.abs(e.y - hallY) > 6 ||
+    reeceFlat(e, hallX + 0.5, hallZ + 0.5) > REECE_HIRELING_STRAY).forEach(stray => {
     if (!free.length) return
     let [x, y, z] = free.shift()
     stray.stopRiding()
@@ -311,7 +347,7 @@ function reeceRefill(server, roster, state) {
   while (missing > 0 && free.length) {
     let [x, y, z] = free.shift()
     let villager = level.createEntity('minecraft:villager')
-    villager.mergeNbt($ReeceHirelingParser.parseTag('{NoAI:1b,PersistenceRequired:1b,Invulnerable:1b,Tags:["reece_hireling"]}'))
+    villager.mergeNbt($ReeceHirelingParser.parseTag('{PersistenceRequired:1b,Invulnerable:1b,Tags:["reece_hireling"]}'))
     villager.setPosition(x + 0.5, y, z + 0.5)
     villager.spawn()
     console.info('[reece] villager +1')
@@ -319,7 +355,7 @@ function reeceRefill(server, roster, state) {
   }
   let check = state.getInt('checks')
   if (missing > 0 && (!reeceNoRoomAt || check - reeceNoRoomAt >= REECE_SHORT_REPEAT)) {
-    console.warn(`[reece] villager short: no free spot at the hiring hall for ${missing}`)
+    console.warn(`[reece] villager short: no free spot in the lodge for ${missing}`)
     reeceNoRoomAt = check
   }
 }

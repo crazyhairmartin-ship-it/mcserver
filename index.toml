@@ -198,7 +198,7 @@ hash = "170b15b552c68163a769bbe9b0c1bb421337adc0d6a4246fef863a1d776bcb79"
 
 [[files]]
 file = "config/ftbquests/quests/chapters/start.snbt"
-hash = "ca038b8e5952d1df301de3d4deceaea8e6bdb6e686c8e762f7ba8b2dfae6d053"
+hash = "14f628ccb4fd78e0a48d67368d24ccdc05e0de2b733106f012c15ab724d30d7e"
 
 [[files]]
 file = "config/ftbquests/quests/chapters/twilight.snbt"
@@ -2265,7 +2265,7 @@ hash = "7ba24e1a11f678a1dc981e68a3fbbe08386d07eace56cc0c735de873334e2a30"
 
 [[files]]
 file = "kubejs/data/fotf/reece/roster.json"
-hash = "eb6687341755d197f2a98973f62e39fb2a5aecaaeec8d01f183dc3f55f464ea6"
+hash = "2c348eba7ee6d4fc9bdb46a1065be1e28354af15e564570cfa8429333b301dc4"
 
 [[files]]
 file = "kubejs/data/fotf/tags/items/lantern_backpacks.json"
@@ -2961,7 +2961,7 @@ hash = "4a222ca42cf774949f3641073c499c97a656cdd5de894773e4ba548c0565ab0d"
 
 [[files]]
 file = "kubejs/server_scripts/quest_givers.generated.js"
-hash = "a9944fdb6658fa5b1e6ec161843c069094c4d0a5633166fd4ad874f49e89456c"
+hash = "c468c6dbe84ea92c42c30c62b24dabd8b5fd01a93d2849ec110b40bef7a0895e"
 
 [[files]]
 file = "kubejs/server_scripts/quest_givers.js"
@@ -2981,7 +2981,7 @@ hash = "8e217cd37f136f07e0229950605abcaef240ffcbaf197baa837bfa3d36327929"
 
 [[files]]
 file = "kubejs/server_scripts/reece_hiring.js"
-hash = "4b14cfe0565dc464d7e86a437ae95576ba9036a8048489625b45e411dd00a4fa"
+hash = "cace3d601c99353bdc941061eca07643edbdb9d46300b38c7dd22c35f2de2101"
 
 [[files]]
 file = "kubejs/server_scripts/reece_lock.js"
@@ -2989,11 +2989,11 @@ hash = "159662abb0ee85eb13c57243337651fea06643a373a12d20b3f18a94919a6a5a"
 
 [[files]]
 file = "kubejs/server_scripts/reece_safety.js"
-hash = "dfa8ad789e732ce0f669a3c3f6e97761f3d6c1070d04053eddb077bdcffdfc45"
+hash = "be27158d32f4e8277221bea661644d7a2416f2ce0b11a7e3aa0c624bc5ebb869"
 
 [[files]]
 file = "kubejs/server_scripts/reece_setup.js"
-hash = "7a4acad8ea86233c3f7735afd373a13af1e2bdeaebb1db941aefdad6fbee3255"
+hash = "517c4e81079b2dc5609e0001ad275204ee0721fb07374f580151b2725670acfb"
 
 [[files]]
 file = "kubejs/server_scripts/saddle_recipe.js"

@@ -58,7 +58,7 @@ Every action is a `[reece]` log line. Ops can see its counters with `/reece debu
 
 The hiring noble (`kubejs/server_scripts/reece_hiring.js`) offers every Recruits soldier and Workers profession. Each
 hire uses up an unemployed villager nearby, and the hire button needs at least 3, so the safety net keeps
-`villager_target` hirelings (tagged `reece_hireling`, no AI) on the roster's `noble.spots`; teardown removes them. Quest characters are excluded by fotfskills mixins, everywhere in the world.
+`villager_target` hirelings (tagged `reece_hireling`; they stroll in the Hunters' Lodge and never take a job) that appear on the roster's `noble.spots`; teardown removes them. Quest characters are excluded by fotfskills mixins, everywhere in the world.
 Ops' `/reece hiretest <villager uuid> <type>` and `/reece nobletest <villager uuid>` are for this check; they really do
 use up the villager, and only accept one tagged `reece_hiretest` (`hiretest` also takes a hireling).
 

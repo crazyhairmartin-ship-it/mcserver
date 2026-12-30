@@ -131,28 +131,6 @@ def market():
     return b
 
 
-def hiring_hall():
-    x1, z1, x2, z2 = 3372, -4136, 3378, -4130
-    b = Build("hiring hall", [3375, 70, -4133, "minecraft:oak_log"], [(3371, 67, -4136, 3379, 76, -4129)])
-    b.ring(x1, z1, x2, z2, 62, 66, stone)
-    b.box(x1 + 1, 66, z1 + 1, x2 - 1, 66, z2 - 1, "spruce_planks")
-    b.box(3374, 66, -4134, 3376, 66, -4132, "pink_terracotta")
-    posts(b, x1, z1, x2, z2, 67, 69)
-    b.box(x1 + 1, 67, z1, x2 - 1, 67, z1, "oak_fence")
-    b.box(x2, 67, z1 + 1, x2, 67, z2 - 1, "oak_fence")
-    beams(b, x1, z1, x2, z2, 70)
-    b.box(x1 + 1, 70, -4133, x2 - 1, 70, -4133, "oak_log[axis=x]")
-    gable_roof(b, x1, z1, x2, z2, 70, "white_terracotta", north=0)
-    b.set(3375, 71, z2, "glass_pane")
-    for x in (3373, 3375, 3377):
-        b.set(x, 69, -4133, "lantern[hanging=true]")
-    for x in (x1, x2):
-        b.set(x, 69, z2 + 1, "pink_wall_banner[facing=south]")
-    b.box(3374, 65, z2 + 1, 3376, 65, z2 + 1, stone)
-    b.box(3374, 66, z2 + 1, 3376, 66, z2 + 1, "stone_brick_stairs[facing=north]")
-    return b
-
-
 def kitchen():
     x1, z1, x2, z2 = 3381, -4131, 3385, -4126
     b = Build("kitchen", [3383, 68, -4126, "minecraft:oak_log"], [(3380, 65, -4133, 3386, 75, -4125)])
@@ -273,7 +251,7 @@ def main():
     roster = json.loads(ROSTER.read_text(encoding="utf-8"))
     old = {s["name"]: s for s in roster["build"]}
     builds = [old["crop field 1"], field_trim().entry(), farmhouse().entry(), old["storage chests"], kitchen().entry(),
-              market().entry(), hiring_hall().entry(),
+              market().entry(),
               pen(PENS["sheep pen"], 3383, -4162, 3394, -4151, 67, 3388),
               pen(PENS["chicken pen"], 3391, -4173, 3400, -4164, 68, 3396),
               pen(PENS["cow pen"], 3406, -4164, 3415, -4155, 67, 3411),

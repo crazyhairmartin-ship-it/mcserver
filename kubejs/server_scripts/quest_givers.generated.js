@@ -5718,7 +5718,7 @@ global.QUEST_GIVERS = [
     "stage": "fq.start.many_hands",
     "type": "character",
     "lines": [
-      "Doing every chore yourself, dearie? Hire some help at the hall."
+      "Doing every chore yourself, dearie? Hire some help up at the hunters' lodge."
     ],
     "accept": "I'll find someone",
     "requires": [],

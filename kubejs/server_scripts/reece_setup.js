@@ -65,15 +65,22 @@ function reeceTagged(server, tag) {
 
 global.REECE_FIND = (server, id) => reeceTagged(server, 'reece.' + id)[0] || null
 
+// the town, and the lodge where the noble is
+function reeceForceloads() {
+  let roster = global.REECE_ROSTER()
+  return [roster.forceload, roster.noble.forceload]
+}
+
 global.REECE_READY = server => {
   let level = reeceLevel(server)
-  let [low, high] = global.REECE_ROSTER().forceload
-  for (let cx = low[0] >> 4; cx <= high[0] >> 4; cx++) {
-    for (let cz = low[1] >> 4; cz <= high[1] >> 4; cz++) {
-      if (!level.areEntitiesLoaded($ReeceChunkPos.asLong(cx, cz))) return false
+  return reeceForceloads().every(([low, high]) => {
+    for (let cx = low[0] >> 4; cx <= high[0] >> 4; cx++) {
+      for (let cz = low[1] >> 4; cz <= high[1] >> 4; cz++) {
+        if (!level.areEntitiesLoaded($ReeceChunkPos.asLong(cx, cz))) return false
+      }
     }
-  }
-  return true
+    return true
+  })
 }
 
 // ---- areas ----
@@ -209,7 +216,7 @@ function reeceSpawnNoble(server, roster) {
   let [x, y, z] = roster.noble.pos
   let noble = reeceLevel(server).createEntity('recruits:villager_noble')
   noble.initSpawn()
-  // NoAI keeps them in the hiring hall; players can still trade with them
+  // NoAI keeps them at their spot in the lodge; players can still trade with them
   reeceMerge(noble, '{Tags:["reece_noble"],PersistenceRequired:1b,NoAI:1b,Invulnerable:1b}')
   noble.setPosition(x + 0.5, y, z + 0.5)
   noble.setHealth(noble.getMaxHealth())
@@ -300,8 +307,8 @@ function reeceTotals(server, roster, area) {
 
 // force-loads the town, then runs action once its entities are there
 function reeceWhenReady(server, label, action) {
-  let [low, high] = global.REECE_ROSTER().forceload
-  server.runCommandSilent(`forceload add ${low[0]} ${low[1]} ${high[0]} ${high[1]}`)
+  reeceForceloads().forEach(([low, high]) =>
+    server.runCommandSilent(`forceload add ${low[0]} ${low[1]} ${high[0]} ${high[1]}`))
   let attempt = tries => {
     try {
       if (global.REECE_READY(server)) {
@@ -375,8 +382,8 @@ function reeceTeardown(server) {
     villager.tags.forEach(tag => { if (String(tag).startsWith('fq_npc.')) quest = true })
     if (!quest) villager.discard()
   })
-  let [low, high] = roster.forceload
-  server.runCommandSilent(`forceload remove ${low[0]} ${low[1]} ${high[0]} ${high[1]}`)
+  reeceForceloads().forEach(([low, high]) =>
+    server.runCommandSilent(`forceload remove ${low[0]} ${low[1]} ${high[0]} ${high[1]}`))
 }
 
 function reeceStatus(server) {
