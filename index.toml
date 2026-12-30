@@ -3189,7 +3189,7 @@ hash = "bdd1bdba743e7f22acd85bd967e590dca54db51fa50ac4c9628c1c9b5b8ad01f"
 
 [[files]]
 file = "kubejs/server_scripts/reece_setup.js"
-hash = "a0cb49d757ad59fbfd83dd5adc692f4f2d35a394d07e84a539aeb87ef7d927cf"
+hash = "1af51dcf498625fbd8043032431f0268841c25a2e70bf3eb59e7ee48add5cdab"
 
 [[files]]
 file = "kubejs/server_scripts/reece_town.js"
@@ -3555,7 +3555,7 @@ metafile = true
 
 [[files]]
 file = "mods/fotfskills.pw.toml"
-hash = "2c37da872229c42fbdbaaca1fa721e75c90f749430031432c86803a42a44b147"
+hash = "e6128e42f1bf0c1288f9fc92a63e8bfd74777f52caa62d6a4d4bce6ea83c7515"
 metafile = true
 
 [[files]]
