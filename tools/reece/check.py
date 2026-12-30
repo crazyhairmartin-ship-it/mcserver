@@ -870,7 +870,9 @@ def safety_topup(report: Report, data: dict) -> None:
     wait_checks(1)
     start = mark()
     remove_items(market, lambda item: item == "minecraft:emerald")
-    remove_items(storage, lambda item: item in FOOD or item in ("minecraft:emerald", "minecraft:bucket"))
+    # modded catches (fish, clams) are food too, and this test only knows vanilla nutrition: clear them out
+    remove_items(storage, lambda item: item in FOOD or item in ("minecraft:emerald", "minecraft:bucket")
+                 or not item.startswith("minecraft:"))
     wait_checks(1)
     now = totals(storage)
     food, emeralds, buckets = bread_equivalent(now), now["minecraft:emerald"], now["minecraft:bucket"]
@@ -879,6 +881,11 @@ def safety_topup(report: Report, data: dict) -> None:
     lines = logged(start, r"\[reece\] topup food=\d+ emeralds=\d+ buckets=\d+")
     report.check("(d) log has '[reece] topup food=… emeralds=… buckets=…'", len(lines) == 1,
                  lines[0].split("[reece] ")[1] if lines else "no line")
+    # or the merchant would carry the town's emergency food off to the market and sell it
+    sold = {trade["give"]["item"] for trade in data["trades"]}
+    report.check("(d) the food added is something the merchant doesn't sell",
+                 now["minecraft:baked_potato"] >= 12 and "minecraft:baked_potato" not in sold,
+                 f"{now['minecraft:baked_potato']} baked potatoes")
     again = mark()
     ran = wait_checks(1)
     report.check("(d) no top-up while at or above the floor", ran and not logged(again, r"\[reece\] topup"))

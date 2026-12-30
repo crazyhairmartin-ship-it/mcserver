@@ -50,7 +50,8 @@ again, and it builds over that structure's chests, wiping what's in them.
 
 Every 60 s, while the town is set up, the safety net (`kubejs/server_scripts/reece_safety.js`) removes duplicate
 workers, replaces a worker missing for two checks, sends home one that has been away from both its work and its home for
-10 minutes, moves market emeralds into storage, and tops storage up to 16 bread of food, 8 emeralds and 4 empty buckets.
+10 minutes, moves market emeralds into storage, and tops storage up to 16 bread's worth of food (in baked potatoes, which the merchant doesn't sell), 8 emeralds and 4
+empty buckets.
 Every action is a `[reece]` log line. Ops can see its counters with `/reece debug`; `/reece debug fast` shortens the
 10 minutes to 1 for testing and switches itself off after 10 checks.
 

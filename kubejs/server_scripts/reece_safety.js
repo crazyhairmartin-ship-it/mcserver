@@ -23,6 +23,8 @@ const REECE_AWAY_MARGIN = 16
 const REECE_AT_HOME = 8 // this close to home a worker is resting, not stuck
 const REECE_FOOD_FLOOR = 16 // in bread
 const REECE_BREAD_NUTRITION = 5
+// Feeds like bread, but isn't a trade good: the merchant would carry bread off to the market and sell it.
+const REECE_TOPUP_FOOD = 'minecraft:baked_potato'
 const REECE_EMERALD_FLOOR = 8
 const REECE_BUCKET_FLOOR = 4 // milk sales take buckets out of town
 
@@ -191,14 +193,14 @@ function reeceTopUp(server, roster, state) {
 
   // puts in `count` of an item and says how many fitted
   let add = (id, count) => count > 0 ? count - global.REECE_STORE(server, Item.of(id, count)).count : 0
-  let bread = Math.ceil((REECE_FOOD_FLOOR * REECE_BREAD_NUTRITION - nutrition) / REECE_BREAD_NUTRITION)
-  let wanted = [Math.max(bread, 0), Math.max(REECE_EMERALD_FLOOR - emeralds, 0), Math.max(REECE_BUCKET_FLOOR - buckets, 0)]
+  let food = Math.ceil((REECE_FOOD_FLOOR * REECE_BREAD_NUTRITION - nutrition) / REECE_BREAD_NUTRITION)
+  let wanted = [Math.max(food, 0), Math.max(REECE_EMERALD_FLOOR - emeralds, 0), Math.max(REECE_BUCKET_FLOOR - buckets, 0)]
   if (!wanted.some(n => n > 0)) return
-  let added = [add('minecraft:bread', wanted[0]), add('minecraft:emerald', wanted[1]), add('minecraft:bucket', wanted[2])]
+  let added = [add(REECE_TOPUP_FOOD, wanted[0]), add('minecraft:emerald', wanted[1]), add('minecraft:bucket', wanted[2])]
   if (added.some((n, i) => n < wanted[i])) console.warn('[reece] topup short: no room in town storage')
   if (!added.some(n => n > 0)) return
   state.putInt('topups', state.getInt('topups') + 1)
-  // food is counted in bread
+  // a baked potato is one bread's worth, so food= reads in bread
   console.info(`[reece] topup food=${added[0]} emeralds=${added[1]} buckets=${added[2]}`)
 }
 
