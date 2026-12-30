@@ -136,6 +136,14 @@ Q = [
           text=["Sister Wren has been watching the forest. She'd like a word."],
           tasks=[talk_char("wren", ["The forest has gone quiet. The old spirits no longer answer my prayers.", "I don't know what's wrong. Will you help me find out?"])],
           rewards=[give('minecraft:potion{Potion:"minecraft:healing"}', "A healing potion")]),
+
+    quest("many_hands", "Many Hands", icon="minecraft:emerald", after=["welcome"],
+          text=["There are people at Reece's hiring hall looking for work, and the noble there takes emeralds.",
+                "Hire a worker of your own (soldiers don't count). The book notices within a minute or so."],
+          giver={"type": "character", "character": "maren", "accept": "I'll find someone",
+                 "lines": ["Doing every chore yourself, dearie? Hire some help at the hall."]},
+          tasks=[{"stage": "fotf_hired_worker", "title": "Hire a worker of your own"}],
+          rewards=[skill("farm", 30), reward_item("minecraft:emerald", 4)]),
 ]
 
 chapter("start", "Welcome to Reece", "Your first day in the forest", "minecraft:oak_sapling", "start", 0, Q)

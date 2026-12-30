@@ -5,10 +5,13 @@
 //   - moves market earnings into town storage
 //   - keeps villager_target hirelings (tagged reece_hireling, no AI) at the hiring hall for the noble to hire
 //   - tops storage up to a floor of food, emeralds and empty buckets
+// Every check also, town or no town, gives the stage fotf_hired_worker (a quest task) to each online player who owns a
+// worker loaded in their level.
 // Every action is a "[reece]" log line. State is in server.persistentData.reece. Ops only:
 //   /reece debug        checks run, misses and away timers
 //   /reece debug fast   send workers home after 1 minute instead of 10 (ends by itself; never saved)
 //   /reece debug off    back to 10 minutes
+//   /reece debug owns <player uuid>   would that owner get the stage, going by the command's level
 //
 // The only entities it moves or removes are tagged reece_worker or reece_hireling, never a quest character (fq_npc.*).
 //
@@ -32,6 +35,7 @@ const REECE_BUCKET_FLOOR = 4 // milk sales take buckets out of town
 // A hire uses up an unemployed, grown villager within 32 blocks of the player, who stands by the noble.
 const REECE_HIRE_REACH = 30
 const REECE_SHORT_REPEAT = 10 // checks before an unchanged "no room" warning is logged again
+const REECE_HIRED_STAGE = 'fotf_hired_worker'
 // the workers' own list of food they won't eat (FoodBlackList in recruits-server.toml)
 let $ReeceRecruitsConfig = Java.loadClass('com.talhanation.recruits.config.RecruitsServerConfig')
 let $ReeceHirelingParser = Java.loadClass('net.minecraft.nbt.TagParser')
@@ -231,6 +235,31 @@ function reeceQuest(entity) {
   return quest
 }
 
+// The owners (UUID strings) of the workers loaded in a level. Soldiers are another mod's namespace and don't count,
+// and Reece's own crew belong to roster.owner, which is no player.
+function reeceWorkerOwners(level) {
+  let owners = {}
+  level.getEntities().forEach(e => {
+    if (!e.isAlive() || String(e.type).indexOf('workers:') !== 0) return
+    let nbt = e.nbt
+    if (nbt.getBoolean('isOwned') && nbt.hasUUID('OwnerUUID')) owners[String(nbt.getUUID('OwnerUUID'))] = true
+  })
+  return owners
+}
+
+// The stage stays on the player, so someone who hires before taking the quest completes it on accepting.
+function reeceHiredStage(server) {
+  let owners = {} // per level, so each is searched once
+  server.players.forEach(player => {
+    if (player.stages.has(REECE_HIRED_STAGE)) return
+    let dimension = String(player.level.dimension)
+    if (!owners[dimension]) owners[dimension] = reeceWorkerOwners(player.level)
+    if (!owners[dimension][String(player.uuid)]) return
+    player.stages.add(REECE_HIRED_STAGE)
+    console.info(`[reece] hired stage ${player.username}`)
+  })
+}
+
 // The loaded villagers this feature spawned for hiring. A hire replaces one with a new entity, without the tag.
 function reeceHirelings(server) {
   let found = []
@@ -264,6 +293,12 @@ function reeceRefill(server, roster, state) {
     level.getBlock(x, y - 1, z).id !== 'minecraft:air' && level.getBlock(x, y, z).id === 'minecraft:air' &&
     level.getBlock(x, y + 1, z).id === 'minecraft:air' && !hirelings.some(e => on(e, [x, y, z])))
 
+  // a zombie would otherwise make one a motionless zombie villager that has lost its tag
+  hirelings.filter(e => !e.nbt.getBoolean('Invulnerable')).forEach(e => {
+    e.setInvulnerable(true)
+    console.info('[reece] villager protected')
+  })
+
   hirelings.filter(e => !roster.noble.spots.some(spot => on(e, spot))).forEach(stray => {
     if (!free.length) return
     let [x, y, z] = free.shift()
@@ -276,7 +311,7 @@ function reeceRefill(server, roster, state) {
   while (missing > 0 && free.length) {
     let [x, y, z] = free.shift()
     let villager = level.createEntity('minecraft:villager')
-    villager.mergeNbt($ReeceHirelingParser.parseTag('{NoAI:1b,PersistenceRequired:1b,Tags:["reece_hireling"]}'))
+    villager.mergeNbt($ReeceHirelingParser.parseTag('{NoAI:1b,PersistenceRequired:1b,Invulnerable:1b,Tags:["reece_hireling"]}'))
     villager.setPosition(x + 0.5, y, z + 0.5)
     villager.spawn()
     console.info('[reece] villager +1')
@@ -298,6 +333,13 @@ global.REECE_TICK = server => {
   let state = reeceState(server)
   state.putInt('checks', state.getInt('checks') + 1)
   server.persistentData.put('reece', state)
+
+  // before the town's guards: a hired worker counts wherever it is
+  try {
+    reeceHiredStage(server)
+  } catch (e) {
+    console.error(`[reece] hired stage failed: ${e}`)
+  }
 
   // misses only count in a row: one seen before the town unloaded says nothing about now
   if (!global.REECE_READY(server)) state.remove('missing')
@@ -334,7 +376,7 @@ ServerEvents.tick(event => {
 })
 
 ServerEvents.commandRegistry(event => {
-  let { commands: Commands } = event
+  let { commands: Commands, arguments: Arguments } = event
   let say = (ctx, text) => ctx.source.sendSuccess(Text.of(text), false)
   let report = ctx => {
     let state = reeceState(ctx.source.server)
@@ -361,5 +403,10 @@ ServerEvents.commandRegistry(event => {
   event.register(Commands.literal('reece').requires(src => src.hasPermission(2))
     .then(Commands.literal('debug').requires(src => src.hasPermission(2)).executes(report)
       .then(Commands.literal('fast').executes(ctx => fast(ctx, REECE_FAST_CHECKS)))
-      .then(Commands.literal('off').executes(ctx => fast(ctx, 0)))))
+      .then(Commands.literal('off').executes(ctx => fast(ctx, 0)))
+      .then(Commands.literal('owns').then(Commands.argument('uuid', Arguments.STRING.create(event)).executes(ctx => {
+        let uuid = String(Arguments.STRING.getResult(ctx, 'uuid'))
+        say(ctx, `owns a worker: ${reeceWorkerOwners(ctx.source.level)[uuid] ? 'yes' : 'no'}`)
+        return 1
+      })))))
 })

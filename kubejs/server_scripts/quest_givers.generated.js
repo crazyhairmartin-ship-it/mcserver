@@ -5714,6 +5714,19 @@ global.QUEST_GIVERS = [
     "open_task": ""
   },
   {
+    "quest": "start:many_hands",
+    "stage": "fq.start.many_hands",
+    "type": "character",
+    "lines": [
+      "Doing every chore yourself, dearie? Hire some help at the hall."
+    ],
+    "accept": "I'll find someone",
+    "requires": [],
+    "name": "",
+    "match": "character",
+    "character": "maren"
+  },
+  {
     "quest": "twilight:naga",
     "stage": "fq.twilight.naga.spawn0",
     "type": "spawn",

@@ -88,7 +88,7 @@
 			]
 			title: "Read the Field Guide"
 			x: 1.5d
-			y: -1.5d
+			y: -2.25d
 		}
 		{
 			dependencies: ["2145643E4E5C72B6"]
@@ -133,7 +133,7 @@
 			]
 			title: "Old Streets, New Roofs"
 			x: 1.5d
-			y: 0.0d
+			y: -0.75d
 		}
 		{
 			dependencies: ["28E2BBA8904B0982"]
@@ -335,7 +335,7 @@
 			]
 			title: "Timber!"
 			x: 1.5d
-			y: 1.5d
+			y: 0.75d
 		}
 		{
 			dependencies: ["26DF669B755491EA"]
@@ -833,6 +833,52 @@
 			]
 			title: "The Cleric's Worry"
 			x: 4.5d
+			y: 2.25d
+		}
+		{
+			dependencies: ["2145643E4E5C72B6"]
+			description: [
+				"There are people at Reece's hiring hall looking for work, and the noble there takes emeralds."
+				""
+				"Hire a worker of your own (soldiers don't count). The book notices within a minute or so."
+			]
+			icon: "minecraft:emerald"
+			id: "4312A649350259ED"
+			invisible: true
+			invisible_until_tasks: 1
+			rewards: [
+				{
+					command: "/puffish_skills experience add {p} puffish_skills:farm 30"
+					elevate_perms: true
+					icon: "minecraft:iron_hoe"
+					id: "05ACB9C9A16C60EF"
+					silent: true
+					title: "+30 Farming XP"
+					type: "command"
+				}
+				{
+					count: 4
+					id: "2569D8840F65F3D8"
+					item: "minecraft:emerald"
+					type: "item"
+				}
+			]
+			tasks: [
+				{
+					id: "295CE537440FDDB5"
+					stage: "fq.start.many_hands"
+					title: "Accepted"
+					type: "gamestage"
+				}
+				{
+					id: "40E1FDFE601E1316"
+					stage: "fotf_hired_worker"
+					title: "Hire a worker of your own"
+					type: "gamestage"
+				}
+			]
+			title: "Many Hands"
+			x: 1.5d
 			y: 2.25d
 		}
 	]

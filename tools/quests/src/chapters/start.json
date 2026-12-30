@@ -674,6 +674,42 @@
       "icon": "minecraft:candle",
       "shape": "diamond",
       "size": 1.25
+    },
+    {
+      "id": "many_hands",
+      "title": "Many Hands",
+      "after": [
+        "welcome"
+      ],
+      "text": [
+        "There are people at Reece's hiring hall looking for work, and the noble there takes emeralds.",
+        "Hire a worker of your own (soldiers don't count). The book notices within a minute or so."
+      ],
+      "tasks": [
+        {
+          "stage": "fotf_hired_worker",
+          "title": "Hire a worker of your own"
+        }
+      ],
+      "rewards": [
+        {
+          "skill": "farm",
+          "xp": 30
+        },
+        {
+          "item": "minecraft:emerald",
+          "count": 4
+        }
+      ],
+      "icon": "minecraft:emerald",
+      "giver": {
+        "type": "character",
+        "character": "maren",
+        "accept": "I'll find someone",
+        "lines": [
+          "Doing every chore yourself, dearie? Hire some help at the hall."
+        ]
+      }
     }
   ]
 }
