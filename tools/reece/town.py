@@ -1428,9 +1428,9 @@ def main():
     town.grow()
     town.fishing_dock()
     town.boat_landing()
-    # boats, minecarts, and the castle's golems out of its new walls: one function for each patch of ground they need loaded
+    # boats, minecarts (loaded: an empty one picks up the miners), and the castle's golems out of its new walls: one function for each patch of ground they need loaded
     things = [(x, z, f'summon boat {x}.5 63 {z}.5 {{Rotation:[{turned}f,0f],Type:"{wood}",Tags:["reece_town"]}}') for x, z, turned, wood in town.boats]
-    things += [(x, z, f'summon minecart {x}.5 {y} {z}.5 {{Tags:["reece_town"]}}') for x, y, z in town.carts]
+    things += [(x, z, f'summon chest_minecart {x}.5 {y} {z}.5 {{Tags:["reece_town"],CustomDisplayTile:1b,DisplayState:{{Name:"minecraft:raw_iron_block"}},DisplayOffset:6}}') for x, y, z in town.carts]
     things.append((3368, -4092, "tp @e[type=minecraft:iron_golem,x=3360,y=62,z=-4096,dx=16,dy=27,dz=16] 3367.5 63 -4092"))
     patches = {}
     for x, z, text in things:

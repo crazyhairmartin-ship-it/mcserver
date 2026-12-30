@@ -265,6 +265,19 @@ function reeceFooting(level, x, y, z) {
   return best
 }
 
+// Those with several fields or pens pick the next one from what lies within 64 blocks of them. Back from a far store
+// that can be none at all, and they would stand there until bedtime: walk them towards the nearest.
+const REECE_SIGHT = 60
+function reeceBackToWork(entry, worker) {
+  if (!entry.extra_areas || !worker.getNavigation().isDone() || worker.needsToSleep() || worker.needsToGetToChest()) return
+  let off = area => Math.max(Math.abs(area.pos[0] - worker.x), Math.abs(area.pos[2] - worker.z))
+  let nearest = [entry.area].concat(entry.extra_areas).sort((a, b) => off(a) - off(b))[0]
+  if (off(nearest) <= REECE_SIGHT) return
+  let [x, y, z] = nearest.gate || nearest.pos
+  worker.getNavigation().moveTo(x + 0.5, y, z + 0.5, 0.8)
+  if (!reeceStuck[entry.id] || !reeceStuck[entry.id][2]) console.info(`[reece] ${entry.id} back to work`)
+}
+
 function reeceUnstick(server, roster) {
   let level = server.overworld()
   let uuids = server.persistentData.getCompound('reece').getCompound('uuid')
@@ -272,6 +285,11 @@ function reeceUnstick(server, roster) {
     if (!uuids.contains(entry.id) || entry.trades || entry.spot || entry.entity === 'workers:storekeeper') return
     let worker = level.getEntity($ReeceTownUUID.fromString(uuids.getString(entry.id)))
     if (!worker || !worker.isAlive()) return
+    if (worker.isPassenger()) { // an empty boat takes along whoever brushes against it
+      worker.stopRiding()
+      console.info(`[reece] ${entry.id} out of a vehicle`)
+    }
+    reeceBackToWork(entry, worker)
     let last = reeceStuck[entry.id]
     if (!last || Math.abs(worker.x - last[0]) + Math.abs(worker.z - last[1]) > 0.7) {
       reeceStuck[entry.id] = [worker.x, worker.z, 0]
