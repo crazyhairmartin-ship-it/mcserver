@@ -3,16 +3,18 @@
 //   - replaces a worker missing for 2 checks in a row
 //   - sends home a worker that has been away from its work and home for 10 minutes
 //   - moves market earnings into town storage
+//   - brings the villagers the hiring noble can use back up to the roster's villager_target
 //   - tops storage up to a floor of food, emeralds and empty buckets
 // Every action is a "[reece]" log line. State is in server.persistentData.reece. Ops only:
 //   /reece debug        checks run, misses and away timers
 //   /reece debug fast   send workers home after 1 minute instead of 10 (ends by itself; never saved)
 //   /reece debug off    back to 10 minutes
 //
-// Only entities tagged reece_worker are ever touched, and never a quest character (fq_npc.*).
+// The only entities it moves or removes are tagged reece_worker, and never a quest character (fq_npc.*).
 //
-// Global:
-//   REECE_TICK(server)  one check, now
+// Globals:
+//   REECE_TICK(server)       one check, now
+//   REECE_VILLAGERS(server)  how many villagers a hire at Reece's noble could use
 
 const REECE_CHECK_TICKS = 1200
 const REECE_MISSES = 2
@@ -27,6 +29,9 @@ const REECE_BREAD_NUTRITION = 5
 const REECE_TOPUP_FOOD = 'minecraft:baked_potato'
 const REECE_EMERALD_FLOOR = 8
 const REECE_BUCKET_FLOOR = 4 // milk sales take buckets out of town
+// A hire uses up an unemployed, grown villager within 32 blocks of the player, who stands by the noble.
+const REECE_HIRE_REACH = 30
+const REECE_VILLAGER_CAP = 3 // times villager_target: no more are added once the town has this many, jobs or not
 const REECE_SHORT_REPEAT = 10 // checks before an unchanged "no room" warning is logged again
 // the workers' own list of food they won't eat (FoodBlackList in recruits-server.toml)
 let $ReeceRecruitsConfig = Java.loadClass('com.talhanation.recruits.config.RecruitsServerConfig')
@@ -219,6 +224,44 @@ function reeceTopUp(server, roster, state) {
   console.info(`[reece] topup food=${added[0]} emeralds=${added[1]} buckets=${added[2]}`)
 }
 
+// The town's ordinary villagers (not quest characters or anyone of Reece's crew): how many there are within the
+// radius, and how many of those a hire could use.
+function reeceVillagers(server, roster) {
+  let [cx, , cz] = roster.centre
+  let [nx, , nz] = roster.noble.pos
+  let total = 0, hireable = 0
+  server.overworld().getEntities().forEach(e => {
+    if (!e.isAlive() || String(e.type) !== 'minecraft:villager' || reeceFlat(e, cx, cz) > roster.radius) return
+    if (e.tags.contains('reece_worker') || e.tags.contains('reece_noble')) return
+    let quest = false
+    e.tags.forEach(tag => { if (String(tag).startsWith('fq_npc.')) quest = true })
+    if (quest) return
+    total++
+    let nbt = e.nbt
+    if (nbt.getInt('Age') >= 0 && String(nbt.getCompound('VillagerData').getString('profession')) === 'minecraft:none' &&
+      Math.abs(e.x - nx - 0.5) <= REECE_HIRE_REACH && Math.abs(e.z - nz - 0.5) <= REECE_HIRE_REACH) hireable++
+  })
+  return { total: total, hireable: hireable }
+}
+
+global.REECE_VILLAGERS = server => reeceVillagers(server, global.REECE_ROSTER()).hireable
+
+// Recruits uses up a villager for every hire, so hiring at Reece would slowly empty it (and the hire button needs
+// more than two around). New ones arrive at the hiring hall.
+function reeceRefill(server, roster) {
+  let level = server.overworld()
+  let [x, y, z] = roster.noble.pos
+  if (!level.isLoaded(new BlockPos(x, y, z))) return
+  let villagers = reeceVillagers(server, roster)
+  let room = roster.villager_target * REECE_VILLAGER_CAP - villagers.total
+  for (let n = Math.min(roster.villager_target - villagers.hireable, room); n > 0; n--) {
+    let villager = level.createEntity('minecraft:villager')
+    villager.setPosition(x + 0.5, y, z + 0.5)
+    villager.spawn()
+    console.info('[reece] villager +1')
+  }
+}
+
 function reeceState(server) {
   return server.persistentData.getCompound('reece')
 }
@@ -241,6 +284,7 @@ global.REECE_TICK = server => {
       reeceWorkers(server, roster, state)
       reeceMarketToStorage(server, roster)
       reeceTopUp(server, roster, state)
+      reeceRefill(server, roster)
     }
   }
 
@@ -275,7 +319,9 @@ ServerEvents.commandRegistry(event => {
       })
       return parts.join(',') || 'none'
     }
+    let roster = global.REECE_ROSTER()
     say(ctx, `safety: checks=${state.getInt('checks')} topups=${state.getInt('topups')} ` +
+      `villagers=${global.REECE_VILLAGERS(ctx.source.server)}/${roster.villager_target} ` +
       `fast=${reeceFastLeft > 0 ? 'on' : 'off'} missing=${list('missing')} away=${list('away')}`)
     return 1
   }

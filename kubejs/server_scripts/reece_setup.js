@@ -190,8 +190,13 @@ global.REECE_SPAWN_WORKER = (server, entry) => {
   return String(worker.uuid)
 }
 
+// spawns the hiring noble if it's missing, and gives it its offers either way
 function reeceSpawnNoble(server, roster) {
-  if (reeceTagged(server, 'reece_noble').length) return
+  let there = reeceTagged(server, 'reece_noble')
+  if (there.length) {
+    there.forEach(noble => global.REECE_NOBLE_OFFERS(noble))
+    return
+  }
   let [x, y, z] = roster.noble.pos
   let noble = reeceLevel(server).createEntity('recruits:villager_noble')
   noble.initSpawn()
@@ -200,6 +205,7 @@ function reeceSpawnNoble(server, roster) {
   noble.setPosition(x + 0.5, y, z + 0.5)
   noble.setHealth(noble.getMaxHealth())
   noble.spawn()
+  global.REECE_NOBLE_OFFERS(noble)
   console.info(`[reece] spawn noble ${noble.uuid} at ${roster.noble.pos.join(' ')}`)
 }
 

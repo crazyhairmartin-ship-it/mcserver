@@ -32,7 +32,9 @@
     "EntityNameMixin",
     "BanisterBlockMixin",
     "BloodCauldronReachMixin",
-    "ScrollForgeXpMixin"
+    "ScrollForgeXpMixin",
+    "VillagerEventsMixin",
+    "MessageHireFromNobleVillagerMixin"
   ],
   "client": [
     "WeaponLayoutMixin",

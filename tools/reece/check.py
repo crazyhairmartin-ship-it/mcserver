@@ -1014,6 +1014,136 @@ def safety(report: Report) -> None:
     report.check("no script errors", not errors, "; ".join(errors[:3]))
 
 
+# the noble must offer every Villager Workers profession and the Recruits soldiers
+NOBLE_OFFERS = {f"workers:{t}" for t in ("farmer", "lumberjack", "miner", "builder", "merchant", "fisherman",
+                                         "animal_farmer", "courier", "cook", "craftsman", "storekeeper")} | {
+    f"recruits:{t}" for t in ("recruit", "recruit_shieldman", "bowman", "crossbowman", "nomad", "horseman")}
+# the hire screen's button needs more than 2 unemployed villagers nearby (NobleTradeScreen.updateHireButtonState)
+HIRE_BUTTON_NEEDS = 3
+
+
+def offers() -> list[str]:
+    return re.findall(r'recruitType: "([^"]+)"', data_get("entity @e[tag=reece_noble,limit=1]", "Trades"))
+
+
+def villager_counts() -> tuple[int, int]:
+    """(villagers a hire could use, target) as the safety net sees them; (-1, -1) if it doesn't count them."""
+    match = re.search(r"villagers=(\d+)/(\d+)", safety_state() or "")
+    return (int(match[1]), int(match[2])) if match else (-1, -1)
+
+
+def summon_villager(pos: list[float], tags: list[str], profession: str = "minecraft:none") -> str:
+    """A villager that stays put; returns its UUID."""
+    vid = str(uuid.uuid4())
+    rcon("summon minecraft:villager {} {} {} {{UUID:{},NoAI:1b,PersistenceRequired:1b,Tags:[{}],"
+         "VillagerData:{{profession:\"{}\",level:2,type:\"minecraft:plains\"}}}}".format(
+             *pos, uuid_ints(vid).replace(" ", ""), ",".join(f'"{t}"' for t in tags), profession))
+    time.sleep(1)
+    return vid
+
+
+def alive(vid: str, kind: str = "minecraft:villager") -> bool:
+    return "Test failed" not in (out := rcon(f"execute if entity {vid}")) and "No entity" not in out \
+        and entity_type(vid) == kind
+
+
+def entity_type(vid: str) -> str:
+    for kind in ("minecraft:villager", "recruits:villager_noble"):
+        if count(f"@e[type={kind},nbt={{UUID:{uuid_ints(vid).replace(' ', '')}}}]"):
+            return kind
+    return ""
+
+
+def hiring(report: Report) -> None:
+    """The noble's offers, the villager refill, and that no quest character is ever hired or made a noble."""
+    data = json.loads(ROSTER.read_text(encoding="utf-8"))
+    npcs = sorted(data["fq_npc_positions"])
+    noble = data["noble"]["pos"]
+    cx, cy, cz = data["centre"]
+    ordinary = f"@e[type=minecraft:villager,tag=!fq_npc,tag=!fq_npc.testdummy,x={cx},y={cy},z={cz},distance=..96]"
+    run_reece("setup")
+    time.sleep(3)
+    before = {n: entity_uuid(f"@e[tag=fq_npc.{n},limit=1]") for n in npcs}
+    start = mark()
+    try:
+        first = offers()
+        report.check("the noble offers every profession and the soldiers", NOBLE_OFFERS <= set(first),
+                     f"missing {sorted(NOBLE_OFFERS - set(first))}")
+        run_reece("setup")
+        time.sleep(3)
+        second = offers()
+        report.check("setup again leaves the same offers, no duplicates",
+                     sorted(second) == sorted(set(first)) and len(first) == len(set(first)),
+                     f"{len(first)} then {len(second)}")
+
+        rcon(f"kill {ordinary}")
+        wait_checks(2)
+        time.sleep(2)
+        have, target = villager_counts()
+        report.check("the villagers are refilled to the target", have == target >= HIRE_BUTTON_NEEDS
+                     and count(ordinary) == target, f"{have}/{target}, {count(ordinary)} in town")
+        report.check("log has '[reece] villager +1'", bool(logged(start, r"\[reece\] villager \+1")))
+        wait_checks(1)
+        time.sleep(2)
+        report.check("never above the target", count(ordinary) == target, f"{count(ordinary)}/{target}")
+
+        # a quest character with no job, 2 blocks from the noble: the nearest thing a client could pick
+        dummy = summon_villager([noble[0] + 2.5, noble[1], noble[2] + 0.5], ["fq_npc", "fq_npc.testdummy"])
+        for n, kind in enumerate(("workers:farmer", "recruits:bowman"), 1):
+            hired = f"@e[type={kind},tag=!reece_worker]"
+            was, villagers = count(hired), count(ordinary)
+            out = rcon(f"reece hiretest {dummy} {kind}")
+            time.sleep(2)
+            report.check(f"hire {n} ({kind}) succeeds with another villager",
+                         count(hired) == was + 1 and count(ordinary) == villagers - 1 and "paid=0" not in out,
+                         f"{out}; hired {count(hired) - was}, villagers {villagers} -> {count(ordinary)}")
+            report.check(f"hire {n} left the quest character alone", entity_type(dummy) == "minecraft:villager")
+        wait_checks(1)
+        time.sleep(2)
+        report.check("the hired villagers are replaced", count(ordinary) == villager_counts()[1],
+                     f"{count(ordinary)}")
+
+        rcon(f"kill {ordinary}")
+        was = count("@e[type=workers:farmer,tag=!reece_worker]")
+        out = rcon(f"reece hiretest {dummy} workers:farmer")
+        time.sleep(2)
+        report.check("with only a quest character near, the hire fails and costs nothing",
+                     "paid=0" in out and count("@e[type=workers:farmer,tag=!reece_worker]") == was, out)
+        report.check("that quest character is still a villager", entity_type(dummy) == "minecraft:villager")
+
+        rcon(f"reece nobletest {dummy}")
+        time.sleep(1)
+        report.check("a quest character can't become a noble", entity_type(dummy) == "minecraft:villager")
+        # the mod turns an unemployed villager with a soldier's job into that soldier on its own
+        soldier = summon_villager([noble[0] - 1.5, noble[1], noble[2] + 0.5],
+                                  ["fq_npc", "fq_npc.testdummy"], "recruits:recruit")
+        time.sleep(3)
+        report.check("a quest character can't be converted by its profession",
+                     entity_type(soldier) == "minecraft:villager")
+
+        # other villagers keep the mod's behaviour
+        nobles = count("@e[type=recruits:villager_noble,tag=!reece_noble]")
+        plain = summon_villager([noble[0] + 0.5, noble[1], noble[2] + 4.5], ["reece_hiretest"])
+        out = rcon(f"reece nobletest {plain}")
+        time.sleep(1)
+        report.check("an ordinary villager can still become a noble",
+                     count("@e[type=recruits:villager_noble,tag=!reece_noble]") == nobles + 1, out)
+    finally:
+        rcon("kill @e[tag=fq_npc.testdummy]")
+        rcon("kill @e[tag=reece_hiretest]")
+        near = "x={},y={},z={},distance=..8".format(*noble)
+        rcon(f"kill @e[type=workers:farmer,tag=!reece_worker,{near}]")
+        rcon(f"kill @e[type=recruits:bowman,{near}]")
+        rcon(f"kill @e[type=recruits:recruit,{near}]")
+        rcon(f"kill @e[type=recruits:villager_noble,tag=!reece_noble,{near}]")
+    after = {n: entity_uuid(f"@e[tag=fq_npc.{n},limit=1]") for n in npcs}
+    counts = {n: count(f"@e[tag=fq_npc.{n}]") for n in npcs}
+    report.check("every quest character is still there with its own UUID",
+                 after == before and set(counts.values()) == {1}, f"{len(npcs)} checked")
+    errors = logged(start, r"reece_hiring.*(ERROR|Error)|\[reece\] (probe|safety).*failed|[Mm]ixin.*(fail|rror)")
+    report.check("no script errors", not errors, "; ".join(errors[:3]))
+
+
 # Later tasks add their subcommands here: name -> function(report).
 COMMANDS = {
     "boot": boot,
@@ -1023,6 +1153,7 @@ COMMANDS = {
     "teardown": teardown,
     "lock": lock,
     "safety": safety,
+    "hiring": hiring,
 }
 
 

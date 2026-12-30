@@ -4,7 +4,7 @@
   "centre": [3354, 69, -4124],
   "radius": 64,
   "forceload": [[3318, -4173], [3415, -4066]],
-  "villager_target": 1,
+  "villager_target": 3,
   "fq_npc_positions": {
     "agathe": [3372, 61, -4101],
     "bess": [3356, 68, -4116],
