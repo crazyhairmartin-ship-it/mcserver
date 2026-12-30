@@ -1,19 +1,22 @@
 // Reece's working town: the crew, their work areas and homes, the market and the hiring noble, all from
-// kubejs/data/fotf/reece/roster.json. Ops only:
-//   /reece setup     spawns whatever is missing and places whatever is absent (safe to run again)
-//   /reece status    who is where, and what the storage and market hold
-//   /reece teardown  removes workers, areas, noble, hirelings and force-loads; builds and chest contents stay
+// kubejs/data/fotf/reece/roster.json (written by tools/reece/crew.py). Ops only:
+//   /reece setup     builds the outskirts once (reece_town.js), then spawns and places whatever is missing (safe to run again)
+//   /reece status    who is where, and what the stores hold
+//   /reece teardown  removes workers, areas, noble, hirelings, pen animals and force-loads; builds and chest contents stay
 // Worker and area NBT keys are Villager Workers' / Recruits' own (AbstractWorkAreaEntity, AbstractWorkerEntity,
-// AbstractRecruitEntity, WorkersMerchantTrade).
+// AbstractRecruitEntity, WorkersMerchantTrade, CourierRoute).
 //
 // Globals for the other Reece scripts:
 //   REECE_ROSTER()                      the parsed roster
 //   REECE_READY(server)                 true once the town's entities are loaded (check before trusting REECE_FIND)
 //   REECE_FIND(server, id)              the loaded entity tagged reece.<id>, or null
 //   REECE_SPAWN_WORKER(server, entry)   spawns a roster worker at its home and returns its UUID string
-//   REECE_SUPPLIES                      what setup put into town storage, once
-//   REECE_CONTAINERS(server, area)      the loaded chests of a roster work area
-//   REECE_STORE(server, stack)          puts a stack into town storage; returns what didn't fit
+//   REECE_WORK_AREAS(entry)             a roster worker's areas (none for a courier)
+//   REECE_AREA_BOX(area)                [x1, z1, x2, z2] it covers, whichever way it faces
+//   REECE_FIND_AREA(server, type, pos)  the loaded area entity there, or null
+//   REECE_PLACE_AREA(server, area)      places a roster area unless it is there; returns its entity
+//   REECE_CONTAINERS(server, area)      the loaded chests of a store or work area
+//   REECE_STORE(server, stack, store)   puts a stack into a store (its id; the market's if left out); returns what didn't fit
 //   REECE_HOME_SPOT(server, home)       [x, y, z] to stand at inside a home
 //   REECE_DISCARD_WORKER(server, w)     removes a worker and the chunks they force-load
 
@@ -22,18 +25,13 @@ let $ReeceUUID = Java.loadClass('java.util.UUID')
 let $ReeceChunkPos = Java.loadClass('net.minecraft.world.level.ChunkPos')
 let $ReeceChunkManager = Java.loadClass('net.minecraftforge.common.world.ForgeChunkManager')
 
-const REECE_FACING_SOUTH = 3
+const REECE_FACINGS = { north: 2, south: 3, west: 4, east: 5 }
 const REECE_HOME_SIZE = [3, 4, 3]
-const REECE_ANIMALS = { chicken: 0, cow: 1, sheep: 2 }
-const REECE_MAX_ANIMALS = 8 // the animal farmer culls a pen down to this many
-// Tools and materials the crew takes from storage. Buckets leave town with each milk sale; coal fires the stoves.
-global.REECE_SUPPLIES = [
-  ['minecraft:stone_hoe', 1], ['minecraft:stone_hoe', 1], ['minecraft:fishing_rod', 1], ['minecraft:stone_axe', 1],
-  ['minecraft:shears', 1], ['minecraft:wheat', 32], ['minecraft:wheat_seeds', 32], ['minecraft:carrot', 16],
-  ['minecraft:coal', 16], ['minecraft:bucket', 16]
-]
+const REECE_ANIMALS = { chicken: 0, cow: 1, sheep: 2, pig: 3 }
+const REECE_MAX_ANIMALS = 8 // herders cull a pen down to this many
 
-global.REECE_ROSTER = () => JSON.parse(String(JsonIO.readString('kubejs/data/fotf/reece/roster.json')))
+let reeceRoster = null // read once; a reload reads it again
+global.REECE_ROSTER = () => reeceRoster || (reeceRoster = JSON.parse(String(JsonIO.readString('kubejs/data/fotf/reece/roster.json'))))
 
 // ---- small helpers ----
 
@@ -68,7 +66,7 @@ global.REECE_FIND = (server, id) => reeceTagged(server, 'reece.' + id)[0] || nul
 // the town, and the lodge where the noble is
 function reeceForceloads() {
   let roster = global.REECE_ROSTER()
-  return [roster.forceload, roster.noble.forceload]
+  return roster.forceloads.concat([roster.noble.forceload], global.REECE_MINE_GROUND(roster))
 }
 
 global.REECE_READY = server => {
@@ -85,40 +83,58 @@ global.REECE_READY = server => {
 
 // ---- areas ----
 
-// every work area in the roster, homes and storage included: {type, pos, size, spec}
+global.REECE_WORK_AREAS = entry => entry.rooms ? [global.REECE_MINE_AREA(entry)] : (entry.area ? [entry.area] : []).concat(entry.extra_areas || [])
+
+global.REECE_AREA_BOX = area => {
+  let [x, , z] = area.pos
+  let [width, , depth] = area.size
+  let facing = area.facing || 'south'
+  if (facing === 'south') return [x - width + 1, z, x, z + depth - 1]
+  if (facing === 'north') return [x, z - depth + 1, x + width - 1, z]
+  if (facing === 'west') return [x - depth + 1, z - width + 1, x, z]
+  return [x, z, x + depth - 1, z + width - 1]
+}
+
+// every area in the roster, stores and homes included
 function reeceAreaList(roster) {
-  let list = []
+  let list = roster.stores.map(s => ({ type: 'workers:storagearea', pos: s.pos, size: s.size }))
   roster.workers.forEach(w => {
-    let own = [w.area].concat(w.extra_areas || [])
-    own.forEach(a => list.push({ type: a.type, pos: a.pos, size: a.size, spec: a }))
-    list.push({ type: 'workers:homearea', pos: w.home, size: REECE_HOME_SIZE, spec: {} })
+    list = list.concat(global.REECE_WORK_AREAS(w))
+    list.push({ type: 'workers:homearea', pos: w.home, size: REECE_HOME_SIZE })
   })
   return list
 }
 
-function reeceFindArea(server, type, pos) {
-  return reeceEntities(server, e => String(e.type) === type && Math.abs(e.x - pos[0] - 0.5) < 0.6 &&
+global.REECE_FIND_AREA = (server, type, pos) => reeceEntities(server, e => String(e.type) === type && Math.abs(e.x - pos[0] - 0.5) < 0.6 &&
     Math.abs(e.y - pos[1]) < 0.6 && Math.abs(e.z - pos[2] - 0.5) < 0.6)[0] || null
+
+// {type|x,y,z: entity} of every area there is, so that setup needn't search the world for each one
+function reeceAreaIndex(server) {
+  let index = {}
+  reeceEntities(server, e => String(e.type).indexOf('workers:') === 0 && String(e.type).endsWith('area')).forEach(e => {
+    index[`${e.type}|${Math.floor(e.x)},${Math.round(e.y)},${Math.floor(e.z)}`] = e
+  })
+  return index
 }
 
-function reecePlaceArea(server, roster, area) {
-  let there = reeceFindArea(server, area.type, area.pos)
-  if (there) {
-    if (!there.hasCustomName()) there.setCustomName(Text.of('')) // see below
-    // the cook would otherwise walk town food out to villagers, quest characters included
-    if (area.type === 'workers:kitchenarea') there.setFeedVillagers(false)
-    return
-  }
+function reeceMakeArea(server, roster, area) {
   let [width, height, depth] = area.size
-  let nbt = ['playerName:"Reece"', `width:${width}`,
-    `height:${height}`, `depth:${depth}`, `facing:${REECE_FACING_SOUTH}`, 'teamAccess:0b', 'Tags:["reece_area"]']
-  if (area.type === 'workers:croparea') nbt.push(`seedItem:{id:"${area.spec.seed}",Count:1b}`, 'fieldType:0')
+  let nbt = ['playerName:"Reece"', `width:${width}`, `height:${height}`, `depth:${depth}`,
+    `facing:${REECE_FACINGS[area.facing || 'south']}`, 'teamAccess:0b', 'Tags:["reece_area"]']
+  // a missing boolean reads as false and a missing number as 0, so write out every setting
+  if (area.type === 'workers:croparea') nbt.push(`seedItem:{id:"${area.seed}",Count:1b}`, 'fieldType:0')
   if (area.type === 'workers:animalpenarea') {
-    // a missing boolean reads as false and a missing maxAnimals as 0 (cull everything), so write them all
-    nbt.push(`animalType:${REECE_ANIMALS[area.spec.animal]}`, `special:${area.spec.special === false ? 0 : 1}b`,
-      'breed:1b', 'slaughter:1b', 'gather:1b', `maxAnimals:${REECE_MAX_ANIMALS}`)
+    // gather would lure any animal within 32 blocks, players' own included: the pens are stocked by reece_town.js instead
+    nbt.push(`animalType:${REECE_ANIMALS[area.animal]}`, 'special:1b', 'breed:1b', 'slaughter:1b', 'gather:0b',
+      `maxAnimals:${REECE_MAX_ANIMALS}`)
   }
-  if (area.type === 'workers:marketarea') nbt.push('isOpen:1b', 'useStorage:1b', 'marketName:"Reece Market"')
+  if (area.type === 'workers:lumberarea') {
+    nbt.push(`saplingItem:{id:"${area.sapling}",Count:1b}`, 'replantTrees:1b', 'stripLogs:0b', 'shearLeaves:0b')
+  }
+  if (area.type === 'workers:miningarea') {
+    nbt.push('closeFloor:1b', 'closeFluids:1b', 'mineWallOres:0b', 'fillItem:{id:"minecraft:cobblestone",Count:1b}', 'miningMode:0', 'keepOn:0b')
+  }
+  if (area.type === 'workers:marketarea') nbt.push('isOpen:1b', 'useStorage:1b', `marketName:"${area.name}"`)
   if (area.type === 'workers:homearea') nbt.push('aboveFloor:1b')
   if (area.type === 'workers:kitchenarea') nbt.push('feedVillagers:0b')
 
@@ -131,7 +147,20 @@ function reecePlaceArea(server, roster, area) {
   entity.setPosition(area.pos[0] + 0.5, area.pos[1], area.pos[2] + 0.5)
   entity.spawn()
   console.info(`[reece] area ${area.type} at ${area.pos.join(' ')}`)
+  return entity
 }
+
+function reecePlaceArea(server, roster, area, index) {
+  let key = `${area.type}|${area.pos.join(',')}`
+  let there = index[key]
+  if (!there) return index[key] = reeceMakeArea(server, roster, area)
+  if (!there.hasCustomName()) there.setCustomName(Text.of('')) // see above
+  // the cook would otherwise walk town food out to villagers, quest characters included
+  if (area.type === 'workers:kitchenarea') there.setFeedVillagers(false)
+  return there
+}
+
+global.REECE_PLACE_AREA = (server, area) => reecePlaceArea(server, global.REECE_ROSTER(), area, reeceAreaIndex(server))
 
 // ---- workers ----
 
@@ -155,7 +184,28 @@ function reeceTradeNbt(trade) {
     'isVillagerTrade:0b,villagerMode:"SELL",useStorage:1b,storageAmount:0}'
 }
 
-global.REECE_SPAWN_WORKER = (server, entry) => {
+// "{RouteId..}": the way round for a courier. At a store they take up to 8 kinds of goods; at the market they leave everything.
+function reeceRouteNbt(route, index) {
+  let roster = global.REECE_ROSTER()
+  let points = route.map((stop, n) => {
+    let actions = []
+    if (stop.store) {
+      let store = roster.stores.filter(s => s.id === stop.store)[0]
+      let area = index[`workers:storagearea|${store.pos.join(',')}`]
+      let target = `SourceType:"STORAGE",WaitSeconds:0` + (area ? `,TargetId:${reeceUuidNbt(area.uuid)},TargetName:"${store.name}"` : '')
+      if (stop.put) actions.push(`{ActionType:"PUT_ANY",${target}}`)
+      ;(stop.take || []).forEach(([id, count]) =>
+        actions.push(`{ActionType:"TAKE",Item:{id:"${id}",Count:1b},Amount:${count},${target}}`))
+    }
+    let [x, y, z] = stop.pos
+    return `{X:${x},Y:${y},Z:${z},DisplayName:"${stop.store || 'way ' + n}",Actions:[${actions.join(',')}]}`
+  })
+  return `{RouteId:${reeceUuidNbt($ReeceUUID.randomUUID())},Waypoints:[${points.join(',')}]}`
+}
+
+global.REECE_SPAWN_WORKER = (server, entry) => reeceSpawnWorker(server, entry, reeceAreaIndex(server))
+
+function reeceSpawnWorker(server, entry, index) {
   let roster = global.REECE_ROSTER()
   let level = reeceLevel(server)
   let worker = level.createEntity(entry.entity)
@@ -166,16 +216,17 @@ global.REECE_SPAWN_WORKER = (server, entry) => {
   // createEntity skips finalizeSpawn, so ask the mod for the name, cost and equipment a new worker gets
   worker.initSpawn()
 
-  // FollowState 0 = free to work (merchant, cook and storekeeper start out holding position)
-  let nbt = [`OwnerUUID:${reeceUuidNbt(roster.owner)}`, 'isOwned:1b', 'FollowState:0', 'ShouldHoldPos:0b',
+  // FollowState 0 = free to work, 6 = at work, which a courier has to be to set out (merchant, cook and storekeeper start out holding position)
+  let nbt = [`OwnerUUID:${reeceUuidNbt(roster.owner)}`, 'isOwned:1b', `FollowState:${entry.route ? 6 : 0}`, 'ShouldHoldPos:0b',
     'PersistenceRequired:1b',
     `Tags:["reece_worker","reece.${entry.id}"]`]
-  let storage = reeceFindArea(server, 'workers:storagearea', roster.storage.pos)
+  let storage = index[`workers:storagearea|${roster.stores.filter(s => s.id === entry.store)[0].pos.join(',')}`]
   if (storage) nbt.push(`UpkeepUUID:${reeceUuidNbt(storage.uuid)}`)
-  let area = reeceFindArea(server, entry.area.type, entry.area.pos)
+  let place = global.REECE_WORK_AREAS(entry)[0]
+  let area = place && index[`${place.type}|${place.pos.join(',')}`]
   if (area) {
     area.setBeingWorkedOn(false)
-    // someone with several areas (the animal farmer's pens) picks among them; everyone else is tied to their own
+    // someone with several areas (pens, fields, woods) picks among them; everyone else is tied to their own
     if (!entry.extra_areas) nbt.push(`assignedWorkArea:${reeceUuidNbt(area.uuid)}`)
     if (entry.entity === 'workers:storekeeper') {
       let [x, y, z] = entry.area.pos
@@ -188,9 +239,13 @@ global.REECE_SPAWN_WORKER = (server, entry) => {
   }
   if (entry.entity === 'workers:merchant') {
     // trader level 4 allows 12 trades; level 1 only 3
-    nbt.push('TraderLevel:4', `Trades:{Trades:[${roster.trades.map(reeceTradeNbt).join(',')}]}`)
+    nbt.push('TraderLevel:4', `Trades:{Trades:[${entry.trades.map(reeceTradeNbt).join(',')}]}`)
   }
-  let home = reeceFindArea(server, 'workers:homearea', entry.home)
+  if (entry.route) {
+    nbt.push(`CourierRoute:${reeceRouteNbt(entry.route, index)}`, 'currentWaypointIndex:0', 'returning:0b', 'shouldCycle:1b',
+      'pendingShouldCycle:1b', 'useVehicleInventory:0b')
+  }
+  let home = index[`workers:homearea|${entry.home.join(',')}`]
   if (home) nbt.push(`homeAreaUUID:${reeceUuidNbt(home.uuid)}`)
   reeceMerge(worker, `{${nbt.join(',')}}`)
 
@@ -201,7 +256,7 @@ global.REECE_SPAWN_WORKER = (server, entry) => {
     home.setPlayerHome(true) // nobody else claims it
   }
   console.info(`[reece] spawn ${entry.id} ${worker.uuid} at ${x} ${y} ${z}` +
-    (area && home && storage ? '' : ' (missing: ' + [!area && 'work area', !home && 'home', !storage && 'storage']
+    ((area || !entry.area) && home && storage ? '' : ' (missing: ' + [entry.area && !area && 'work area', !home && 'home', !storage && 'storage']
       .filter(m => m).join(', ') + ')'))
   return String(worker.uuid)
 }
@@ -246,20 +301,20 @@ global.REECE_DISCARD_WORKER = (server, worker) => {
 
 // ---- containers ----
 
-// the roster containers inside a work area's footprint (the area faces south: west of pos and south of it)
+// the roster containers inside an area's footprint
 function reeceContainers(roster, area) {
-  let [x, , z] = area.pos
-  let [width, , depth] = area.size
-  return roster.containers.filter(c => c[0] <= x && c[0] > x - width && c[2] >= z && c[2] < z + depth)
+  let [x1, z1, x2, z2] = global.REECE_AREA_BOX(area)
+  return roster.containers.filter(c => c[0] >= x1 && c[0] <= x2 && c[2] >= z1 && c[2] <= z2)
 }
 
 function reeceChest(server, pos) {
   return reeceLevel(server).getBlock(pos[0], pos[1], pos[2]).entity
 }
 
-// puts a stack into town storage, topping up matching stacks first; returns what didn't fit
-function reeceStore(server, roster, stack) {
-  let chests = reeceContainers(roster, roster.storage).map(pos => reeceChest(server, pos)).filter(chest => chest)
+// puts a stack into a store, topping up matching stacks first; returns what didn't fit
+function reeceStore(server, roster, stack, id) {
+  let store = roster.stores.filter(s => s.id === (id || 'market'))[0]
+  let chests = reeceContainers(roster, store).map(pos => reeceChest(server, pos)).filter(chest => chest)
   let left = stack.copy()
   let matches = slot => String(slot.id) === String(left.id) && !slot.hasNBT() && !left.hasNBT()
   for (let pass = 0; pass < 2; pass++) {
@@ -284,10 +339,26 @@ function reeceStore(server, roster, stack) {
   return left
 }
 
-global.REECE_STORE = (server, stack) => reeceStore(server, global.REECE_ROSTER(), stack)
+global.REECE_STORE = (server, stack, id) => reeceStore(server, global.REECE_ROSTER(), stack, id)
 global.REECE_CONTAINERS = (server, area) => reeceContainers(global.REECE_ROSTER(), area)
   .map(pos => reeceChest(server, pos)).filter(chest => chest)
 global.REECE_HOME_SPOT = (server, home) => reeceStandingSpot(reeceLevel(server), home)
+
+// Where someone may be working: whoever has several areas picks among all of that kind in reach, not only their own.
+function reeceReach(entry) {
+  if (!entry.extra_areas) return global.REECE_WORK_AREAS(entry)
+  let all = []
+  global.REECE_ROSTER().workers.forEach(w => { if (w.entity === entry.entity) all = all.concat(global.REECE_WORK_AREAS(w)) })
+  return all
+}
+
+// how far someone is from the edge of the nearest place they may work; 0 when inside one
+global.REECE_DISTANCE = (worker, entry) => Math.min.apply(null, reeceReach(entry).map(area => {
+  let [x1, z1, x2, z2] = global.REECE_AREA_BOX(area)
+  let dx = Math.max(x1 - worker.x, 0, worker.x - x2 - 1)
+  let dz = Math.max(z1 - worker.z, 0, worker.z - z2 - 1)
+  return Math.sqrt(dx * dx + dz * dz)
+}))
 
 // "12 wheat, 3 bread" for the containers of a work area
 function reeceTotals(server, roster, area) {
@@ -328,33 +399,26 @@ function reeceWhenReady(server, label, action) {
 
 function reeceSetup(server) {
   let roster = global.REECE_ROSTER()
-  let level = reeceLevel(server)
+  global.REECE_MINES_START(server)
+  let index = reeceAreaIndex(server)
+  reeceAreaList(roster).forEach(area => reecePlaceArea(server, roster, area, index))
 
-  // Structures first. Never rebuild one that is there: the commands clear the space, chests and all.
-  roster.build.forEach(structure => {
-    let [x, y, z, block] = structure.check
-    if (level.getBlock(x, y, z).id === block) return
-    structure.commands.forEach(command => server.runCommandSilent(command))
-    console.info(`[reece] build ${structure.name}`)
-  })
-
-  reeceAreaList(roster).forEach(area => reecePlaceArea(server, roster, area))
-
-  if (!server.persistentData.getBoolean('reeceSeeded')) {
+  if (!server.persistentData.getBoolean('reeceTownSeeded')) {
     let stored = 0
-    global.REECE_SUPPLIES.forEach(([id, count]) => {
-      if (reeceStore(server, roster, Item.of(id, count)).isEmpty()) {
-        stored++
-        console.info(`[reece] seed ${count} ${id}`)
-      } else console.warn(`[reece] seed failed, no room for ${id}`)
+    roster.opening.forEach(([id, count]) => {
+      if (reeceStore(server, roster, Item.of(id, count)).isEmpty()) stored++
+      else console.warn(`[reece] seed failed, no room for ${id}`)
     })
+    console.info(`[reece] seeded ${stored} goods`)
     // nothing stored (no chests, or all full): try again on the next setup
-    if (stored > 0) server.persistentData.putBoolean('reeceSeeded', true)
+    if (stored > 0) server.persistentData.putBoolean('reeceTownSeeded', true)
   }
+  global.REECE_TOPUP(server) // tools and wages before anyone turns up for work
 
   roster.workers.forEach(entry => {
-    if (!global.REECE_FIND(server, entry.id)) global.REECE_SPAWN_WORKER(server, entry)
+    if (!global.REECE_FIND(server, entry.id)) reeceSpawnWorker(server, entry, index)
   })
+  global.REECE_POPULATE(server)
   reeceSpawnNoble(server, roster)
 }
 
@@ -366,7 +430,8 @@ function reeceTeardown(server) {
     for (let slot = 0; slot < carried.getContainerSize(); slot++) {
       let stack = carried.getItem(slot)
       if (stack.isEmpty()) continue
-      let left = reeceStore(server, roster, stack)
+      let entry = roster.workers.filter(w => worker.tags.contains('reece.' + w.id))[0]
+      let left = reeceStore(server, roster, stack, entry && entry.store)
       carried.setItem(slot, left.isEmpty() ? Item.empty : left)
     }
     console.info(`[reece] remove ${worker.uuid} ${worker.getName().getString()}`)
@@ -377,11 +442,13 @@ function reeceTeardown(server) {
     area.discard()
   })
   reeceTagged(server, 'reece_noble').forEach(noble => noble.discard())
-  reeceTagged(server, 'reece_hireling').forEach(villager => {
+  reeceTagged(server, 'reece_animal').forEach(animal => animal.discard())
+  reeceTagged(server, 'reece_hireling').concat(reeceTagged(server, 'reece_resident')).forEach(villager => {
     let quest = false
     villager.tags.forEach(tag => { if (String(tag).startsWith('fq_npc.')) quest = true })
     if (!quest) villager.discard()
   })
+  server.persistentData.putBoolean('reeceResidents', false) // so the next setup brings new ones
   reeceForceloads().forEach(([low, high]) =>
     server.runCommandSilent(`forceload remove ${low[0]} ${low[1]} ${high[0]} ${high[1]}`))
 }
@@ -392,18 +459,13 @@ function reeceStatus(server) {
   let lines = roster.workers.map(entry => {
     let worker = global.REECE_FIND(server, entry.id)
     if (!worker) return `${entry.id}: ${ready ? 'missing' : 'unloaded'}`
-    // distance from the middle of the nearest of their areas
-    let distance = Math.min.apply(null, [entry.area].concat(entry.extra_areas || []).map(a => {
-      let dx = worker.x - (a.pos[0] + 1 - a.size[0] / 2)
-      let dz = worker.z - (a.pos[2] + a.size[2] / 2)
-      return Math.sqrt(dx * dx + dz * dz)
-    }))
-    return `${entry.id}: present, ${Math.round(distance)} blocks from their area`
+    let at = `${entry.id}: present at ${Math.floor(worker.x)} ${Math.floor(worker.y)} ${Math.floor(worker.z)}`
+    if (entry.route) return `${at}, stop ${worker.nbt.getInt('currentWaypointIndex')} of ${entry.route.length}`
+    return `${at}, ${Math.round(global.REECE_DISTANCE(worker, entry))} blocks from their work`
   })
   lines.push(`noble: ${reeceTagged(server, 'reece_noble').length ? 'present' : ready ? 'missing' : 'unloaded'}`)
-  let market = roster.workers.filter(w => w.area.type === 'workers:marketarea')[0].area
-  lines.push(`storage: ${reeceTotals(server, roster, roster.storage)}`)
-  lines.push(`market: ${reeceTotals(server, roster, market)}`)
+  roster.stores.forEach(store => lines.push(`${store.name}: ${reeceTotals(server, roster, store)}`))
+  roster.workers.filter(w => w.trades).forEach(w => lines.push(`${w.area.name}: ${reeceTotals(server, roster, w.area)}`))
   return lines
 }
 
@@ -417,12 +479,20 @@ ServerEvents.commandRegistry(event => {
     return 1
   }
   event.register(Commands.literal('reece').requires(src => src.hasPermission(2))
-    .then(Commands.literal('setup').executes(ctx => run(ctx, 'setup', reeceSetup)))
+    .then(Commands.literal('setup').executes(ctx => {
+      let server = ctx.source.server
+      say(ctx, 'Reece setup: see the log for "[reece] setup done". The first time, the outskirts are built, which takes a few minutes.')
+      global.REECE_BUILD(server, () => reeceWhenReady(server, 'setup', () => reeceSetup(server)))
+      return 1
+    }))
     .then(Commands.literal('teardown').executes(ctx => run(ctx, 'teardown', reeceTeardown)))
     .then(Commands.literal('status').executes(ctx => {
       reeceStatus(ctx.source.server).forEach(line => say(ctx, line))
       return 1
-    })))
+    }).then(Commands.literal('stock').executes(ctx => { // the stores and stalls alone: rcon cuts a long answer short
+      reeceStatus(ctx.source.server).filter(line => line.indexOf(': present') < 0).forEach(line => say(ctx, line))
+      return 1
+    }))))
 })
 
 // So a hurt worker's attacker shows up in the log.

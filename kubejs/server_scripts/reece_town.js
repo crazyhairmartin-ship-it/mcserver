@@ -1,0 +1,275 @@
+// Reece's outskirts: building them once, moving two quest characters onto the docks made for them, stocking the pens,
+// and helping anyone of the crew who is stuck. The blocks are in the functions fotf:reece/build_<n> and crops_<n>
+// (tools/reece/town.py), run one at a time with their ground loaded.
+//
+// Globals:
+//   REECE_BUILD(server, then)   builds what isn't built yet, then calls then()
+//   REECE_POPULATE(server)      pen animals and residents, and the two characters' places (safe to call again)
+//   REECE_UPKEEP(server)        one round of looking after the pens (reece_safety.js calls it every minute)
+//
+// server.persistentData: reeceTown (built), reeceTownPart (how many steps are done, so a restart half way carries on).
+
+const REECE_PEN_START = 4 // animals a new pen gets
+const REECE_PEN_LOW = 2 // fewer grown ones than this can't breed: bring in another
+
+let $ReeceTownUUID = Java.loadClass('java.util.UUID')
+let $ReeceTownParser = Java.loadClass('net.minecraft.nbt.TagParser')
+
+global.REECE_BUILD = (server, then) => {
+  let data = server.persistentData
+  if (data.getBoolean('reeceTown')) return then()
+  let build = global.REECE_ROSTER().build
+  let level = server.overworld()
+  let steps = []
+  build.parts.forEach(part => steps.push({ run: `reece/build_${part.n}`, load: part.load }))
+  // a second round: crops need light, which has only settled once the ground is cleared
+  build.parts.filter(part => part.crops).forEach(part => steps.push({ run: `reece/crops_${part.n}`, load: part.load }))
+  steps.push({ run: 'reece/boats', load: [[3390, -4080], [3445, -4025]] })
+
+  let drops = level.gameRules.getBoolean(Java.loadClass('net.minecraft.world.level.GameRules').RULE_DOBLOCKDROPS)
+  let finish = () => {
+    server.runCommandSilent(`gamerule doTileDrops ${drops}`)
+    data.putBoolean('reeceTown', true)
+    console.info('[reece] town built')
+    then()
+  }
+  let step = n => {
+    if (n >= steps.length) return finish()
+    let { run, load } = steps[n]
+    let [[x1, z1], [x2, z2]] = load
+    let ground = `${x1} ${z1} ${x2} ${z2}`
+    server.runCommandSilent(`forceload add ${ground}`)
+    let wait = tries => {
+      let there = true
+      for (let cx = x1 >> 4; cx <= x2 >> 4; cx++) {
+        for (let cz = z1 >> 4; cz <= z2 >> 4; cz++) if (!level.hasChunk(cx, cz)) there = false
+      }
+      if (!there && tries > 0) return server.scheduleInTicks(20, () => wait(tries - 1))
+      if (!there) {
+        server.runCommandSilent(`forceload remove ${ground}`)
+        server.runCommandSilent(`gamerule doTileDrops ${drops}`)
+        return console.error(`[reece] building stopped at ${run}: its ground never loaded. /reece setup carries on from there.`)
+      }
+      server.scheduleInTicks(60, () => { // time for light and neighbours
+        server.runCommandSilent(`function fotf:${run}`)
+        console.info(`[reece] built ${run} (${n + 1} of ${steps.length})`)
+        data.putInt('reeceTownPart', n + 1)
+        server.runCommandSilent(`forceload remove ${ground}`)
+        server.scheduleInTicks(5, () => step(n + 1))
+      })
+    }
+    wait(60)
+  }
+  server.runCommandSilent('gamerule doTileDrops false')
+  step(data.getInt('reeceTownPart'))
+}
+
+// ---- who lives there ----
+
+function reeceTownSpawn(server, type, spot, nbt) {
+  let entity = server.overworld().createEntity(type)
+  entity.mergeNbt($ReeceTownParser.parseTag(nbt))
+  entity.setPosition(spot[0] + 0.5, spot[1], spot[2] + 0.5)
+  entity.spawn()
+}
+
+function reecePens(roster) {
+  let pens = []
+  roster.workers.forEach(w => global.REECE_WORK_AREAS(w).forEach(area => {
+    if (area.type === 'workers:animalpenarea') pens.push(area)
+  }))
+  return pens
+}
+
+// grown animals of its kind inside a pen
+function reecePenCount(server, pen) {
+  let [x1, z1, x2, z2] = global.REECE_AREA_BOX(pen)
+  let count = 0
+  server.overworld().getEntities().forEach(e => {
+    if (e.isAlive() && String(e.type) === pen.entity && e.x >= x1 && e.x <= x2 + 1 && e.z >= z1 && e.z <= z2 + 1 &&
+      !e.isBaby()) count++
+  })
+  return count
+}
+
+function reeceStockPen(server, pen, upTo) {
+  let missing = upTo - reecePenCount(server, pen)
+  for (let n = 0; n < missing; n++) {
+    reeceTownSpawn(server, pen.entity, pen.spots[n % pen.spots.length], '{PersistenceRequired:1b,Tags:["reece_animal"]}')
+  }
+  return Math.max(missing, 0)
+}
+
+global.REECE_POPULATE = server => {
+  let roster = global.REECE_ROSTER()
+  // Gil and Halloway each have a dock now. Only their place changes; they stay who and what they are.
+  Object.keys(roster.npc_moves).forEach(who => {
+    let { pos, yaw } = roster.npc_moves[who]
+    server.runCommandSilent(`tp @e[tag=fq_npc.${who},limit=1] ${pos.join(' ')} ${yaw} 0`)
+  })
+
+  let brought = 0
+  reecePens(roster).forEach(pen => { brought += reeceStockPen(server, pen, REECE_PEN_START) })
+  if (brought) console.info(`[reece] animals +${brought}`)
+
+  // ordinary villagers for the houses nobody of the crew lives in: they find their own work at the shops
+  if (server.persistentData.getBoolean('reeceResidents')) return
+  roster.residents.forEach(home => {
+    let spot = global.REECE_HOME_SPOT(server, home)
+    reeceTownSpawn(server, 'minecraft:villager', [Math.floor(spot[0]), spot[1], Math.floor(spot[2])], '{PersistenceRequired:1b,Tags:["reece_resident"]}')
+  })
+  server.persistentData.putBoolean('reeceResidents', true)
+  console.info(`[reece] residents +${roster.residents.length}`)
+}
+
+// ---- upkeep ----
+
+// Pen animals that got out go back into the nearest pen of their kind. Only the ones brought here, and never a named or
+// leashed one.
+function reeceStrays(server, pens) {
+  let back = 0
+  server.overworld().getEntities().forEach(e => {
+    if (!e.isAlive() || !e.tags.contains('reece_animal') || e.hasCustomName() || e.isLeashed() || e.isPassenger()) return
+    let own = pens.filter(pen => String(e.type) === pen.entity)
+    let inside = own.some(pen => {
+      let [x1, z1, x2, z2] = global.REECE_AREA_BOX(pen)
+      return e.x >= x1 && e.x <= x2 + 1 && e.z >= z1 && e.z <= z2 + 1
+    })
+    if (inside || !own.length) return
+    let far = pen => Math.pow(pen.pos[0] - e.x, 2) + Math.pow(pen.pos[2] - e.z, 2)
+    let [x, y, z] = own.sort((a, b) => far(a) - far(b))[0].spots[back % 3]
+    e.teleportTo(x + 0.5, y, z + 0.5)
+    back++
+  })
+  if (back) console.info(`[reece] strays back ${back}`)
+}
+
+// ---- every second: gates, fishermen, anyone stuck ----
+
+// Herders leave gates open behind them. Shut any that nobody stands by.
+function reeceGates(server, roster) {
+  let level = server.overworld()
+  reecePens(roster).forEach(pen => {
+    let [x, y, z] = pen.gate
+    if (!level.isLoaded(new BlockPos(x, y, z))) return
+    let gate = level.getBlock(x, y, z)
+    if (String(gate.properties.get('open')) !== 'true') return
+    let by = level.getEntitiesWithin(AABB.of(x - 1, y - 1, z - 1, x + 2, y + 2, z + 2)).filter(e => e.isLiving())
+    if (by.length) return
+    gate.set(gate.id, { facing: String(gate.properties.get('facing')), in_wall: 'false', open: 'false', powered: 'false' })
+  })
+}
+
+// The mod lets a fisherman cast from anywhere within 20 blocks; walk them on to their place at the edge of the landing.
+function reeceFishers(server, roster) {
+  let uuids = server.persistentData.getCompound('reece').getCompound('uuid')
+  roster.workers.filter(w => w.spot).forEach(entry => {
+    if (!uuids.contains(entry.id)) return
+    let fisher = server.overworld().getEntity($ReeceTownUUID.fromString(uuids.getString(entry.id)))
+    if (!fisher || !fisher.isAlive() || fisher.getFollowState() !== 6 || fisher.needsToSleep() || fisher.needsToGetToChest()) return
+    let [x, y, z] = entry.spot
+    let away = Math.sqrt(Math.pow(fisher.x - x - 0.5, 2) + Math.pow(fisher.z - z - 0.5, 2))
+    if (away > 1 && away < 32) fisher.getNavigation().moveTo(x + 0.5, y, z + 0.5, 0.8)
+  })
+}
+
+// Someone who wants to be elsewhere but hasn't moved for a while is helped on: two steps further along their path (caught on
+// a small tree, a fence corner), or, where there is no path at all (fallen into the well, up on a hedge), to a spot by
+// the place they were heading for.
+const REECE_PATIENCE = 6 // seconds
+let reeceStuck = {}
+let reeceFreed = {}
+
+// the nearest place to stand by [x, y, z]
+function reeceFooting(level, x, y, z) {
+  let best = null
+  let clear = pos => {
+    let state = level.getBlockState(pos)
+    return state.getFluidState().isEmpty() && state.getCollisionShape(level, pos).isEmpty()
+  }
+  for (let i = -3; i <= 3; i++) {
+    for (let k = -3; k <= 3; k++) {
+      for (let j = 3; j >= -12; j--) {
+        let cost = Math.abs(i) + Math.abs(k) + Math.abs(j)
+        if (best && cost >= best.cost) continue
+        let floor = new BlockPos(x + i, y + j - 1, z + k)
+        let id = String(level.getBlock(floor).id)
+        if (/leaves|log|fence|wall/.test(id) || !level.getBlockState(floor).isFaceSturdy(level, floor, 'up')) continue
+        if (clear(floor.above()) && clear(floor.above().above())) best = { x: x + i, y: y + j, z: z + k, cost: cost }
+      }
+    }
+  }
+  return best
+}
+
+function reeceUnstick(server, roster) {
+  let level = server.overworld()
+  let uuids = server.persistentData.getCompound('reece').getCompound('uuid')
+  roster.workers.forEach(entry => {
+    if (!uuids.contains(entry.id) || entry.trades || entry.spot || entry.entity === 'workers:storekeeper') return
+    let worker = level.getEntity($ReeceTownUUID.fromString(uuids.getString(entry.id)))
+    if (!worker || !worker.isAlive()) return
+    let last = reeceStuck[entry.id]
+    if (!last || Math.abs(worker.x - last[0]) + Math.abs(worker.z - last[1]) > 0.7) {
+      reeceStuck[entry.id] = [worker.x, worker.z, 0]
+      return
+    }
+    // goals keep starting their path afresh, so a second without one doesn't clear the count: only getting somewhere does
+    let way = worker.getNavigation().getPath()
+    if (!way) return
+    let left = way.getNodeCount() - way.getNextNodeIndex()
+    let to = way.getTarget()
+    let going = left > 2 && !worker.getNavigation().isDone()
+    // miners and woodcutters work standing still, on blocks up to ten away
+    let far = Math.sqrt(Math.pow(to.x + 0.5 - worker.x, 2) + Math.pow(to.y + 0.5 - worker.y, 2) + Math.pow(to.z + 0.5 - worker.z, 2))
+    let working = (entry.rooms || entry.entity === 'workers:lumberjack') && !worker.isInWater() && !worker.needsToGetToChest()
+    let cut = left <= 2 && !way.canReach() && far > (working ? 10.5 : 4)
+    if (!going && !cut || ++last[2] < REECE_PATIENCE) return
+    delete reeceStuck[entry.id]
+    let on = null
+    if (cut && working && entry.rooms) {
+      // the block a miner picked can't be got at yet: have them look over the room again, nearest first
+      let looked = false
+      worker.goalSelector.getRunningGoals().forEach(running => {
+        let goal = running.getGoal()
+        if (String(goal.getClass().getSimpleName()) !== 'MinerWorkGoal' || String(goal.state) !== 'MINING' || !goal.stackToBreak) return
+        goal.stackToBreak.clear()
+        goal.blockPos = null
+        looked = true
+      })
+      if (looked) return
+    }
+    if (going) {
+      // caught again close by: further along this time
+      let before = reeceFreed[entry.id]
+      let again = before && Math.abs(before.x - worker.x) + Math.abs(before.z - worker.z) < 5 ? before.again + 1 : 0
+      on = way.getNodePos(Math.min(way.getNextNodeIndex() + 2 + again * 3, way.getNodeCount() - 1))
+      reeceFreed[entry.id] = { x: on.x, z: on.z, again: again }
+    } else on = reeceFooting(level, to.x, to.y, to.z)
+    if (!on) return
+    worker.teleportTo(on.x + 0.5, on.y, on.z + 0.5)
+    console.info(`[reece] freed ${entry.id} at ${on.x} ${on.y} ${on.z}${cut ? ' (no way there)' : ''}`)
+  })
+}
+
+let reeceTownTicks = 0
+ServerEvents.tick(event => {
+  if (++reeceTownTicks % 20) return
+  if (!event.server.persistentData.getBoolean('reeceTown')) return
+  try {
+    let roster = global.REECE_ROSTER()
+    reeceGates(event.server, roster)
+    reeceFishers(event.server, roster)
+    reeceUnstick(event.server, roster)
+  } catch (e) {
+    if (reeceTownTicks % 1200 === 0) console.error(`[reece] town tick failed: ${e}`)
+  }
+})
+
+global.REECE_UPKEEP = server => {
+  let roster = global.REECE_ROSTER()
+  let brought = 0
+  reeceStrays(server, reecePens(roster))
+  reecePens(roster).forEach(pen => { brought += reeceStockPen(server, pen, REECE_PEN_LOW) })
+  if (brought) console.info(`[reece] animals +${brought}`)
+}

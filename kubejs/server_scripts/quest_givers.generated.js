@@ -22250,14 +22250,14 @@ global.QUEST_AREAS = [
     "id": "gil",
     "dimension": "minecraft:overworld",
     "min": [
-      3396,
-      57,
-      -4068
+      3422,
+      59,
+      -4082
     ],
     "max": [
-      3420,
-      79,
-      -4044
+      3446,
+      81,
+      -4058
     ]
   },
   {
@@ -22278,14 +22278,14 @@ global.QUEST_AREAS = [
     "id": "halloway",
     "dimension": "minecraft:overworld",
     "min": [
-      3405,
-      57,
-      -4080
+      3397,
+      59,
+      -4051
     ],
     "max": [
-      3429,
-      79,
-      -4056
+      3421,
+      81,
+      -4027
     ]
   },
   {

@@ -186,12 +186,12 @@
 	#Pickup configuration for animal-farmers
 	#	(takes effect after restart)
 	#	Items in this list will be picked up, for example: ["minecraft:sugar", "minecraft:stone", ...]
-	AnimalFarmerPickup = ["minecraft:feather", "minecraft:leather", "minecraft:milk_bucket", "minecraft:chicken", "minecraft:mutton", "minecraft:egg", "minecraft:prokchop", "minecraft:beef", "minecraft:rabbit", "naturalist:duck", "naturalist:venison", "naturalist:fur", "naturalist:bushmeat", "naturalist:antler", "naturalist:duck_egg", "farmersdelight:ham"]
+	AnimalFarmerPickup = ["minecraft:feather", "minecraft:leather", "minecraft:milk_bucket", "minecraft:chicken", "minecraft:mutton", "minecraft:egg", "minecraft:porkchop", "minecraft:beef", "minecraft:rabbit", "naturalist:duck", "naturalist:venison", "naturalist:fur", "naturalist:bushmeat", "naturalist:antler", "naturalist:duck_egg", "farmersdelight:ham", "wildernature:turkey_meat", "meadow:raw_buffalo_meat"]
 	#
 	#Pickup configuration for farmers
 	#	(takes effect after restart)
 	#	Items in this list will be picked up, for example: ["minecraft:sugar", "minecraft:stone", ...]
-	FarmerPickup = ["minecraft:wheat", "minecraft:wheat_seeds", "minecraft:beetroot_seeds", "minecraft:beetroot_seeds", "minecraft:carrot", "minecraft:potato", "minecraft:poisonous_potato", "minecraft:pumpkin", "minecraft:pumpkin_seeds", "minecraft:melon", "minecraft:melon_seeds", "minecraft:melon_slice", "supplementaries:flax", "farmersdelight:straw", "herbalbrews:green_tea_leaf"]
+	FarmerPickup = ["minecraft:wheat", "minecraft:beetroot", "minecraft:wheat_seeds", "minecraft:beetroot_seeds", "minecraft:beetroot_seeds", "minecraft:carrot", "minecraft:potato", "minecraft:poisonous_potato", "minecraft:pumpkin", "minecraft:pumpkin_seeds", "minecraft:melon", "minecraft:melon_seeds", "minecraft:melon_slice", "supplementaries:flax", "farmersdelight:straw", "herbalbrews:green_tea_leaf", "farm_and_charm:corn", "farm_and_charm:kernels", "farm_and_charm:barley", "farm_and_charm:barley_seeds", "farm_and_charm:oat", "farm_and_charm:oat_seeds", "farm_and_charm:lettuce", "farm_and_charm:lettuce_seeds", "farm_and_charm:strawberry", "farm_and_charm:strawberry_seeds", "farmersdelight:onion", "farmersdelight:cabbage", "farmersdelight:cabbage_seeds", "supplementaries:flax_seeds", "herbalbrews:tea_blossom", "herbalbrews:coffee_beans", "snowyspirit:ginger", "snowyspirit:ginger_flower"]
 	#
 	#Pickup configuration for lumberjacks
 	#	(takes effect after restart)

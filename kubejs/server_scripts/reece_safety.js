@@ -1,10 +1,12 @@
 // Reece's safety net. Every 60 s, while the town is set up and its entities are loaded:
 //   - removes extra copies of a worker (their belongings go to storage)
 //   - replaces a worker missing for 2 checks in a row
-//   - sends home a worker that has been away from its work and home for 10 minutes
-//   - moves market earnings into town storage
+//   - sends home a worker that has been away from its work and home for 10 minutes, or a courier that got stuck
+//   - moves the stalls' earnings into the market store
 //   - keeps villager_target hirelings (tagged reece_hireling) in the Hunters' Lodge for the noble to hire
-//   - tops storage up to a floor of food, emeralds and empty buckets
+//   - tops every store up to its floor: food and emeralds for wages, and the tools, seeds and saplings used there
+//   - throws out what a store has far too much of, so it can't fill up with cobblestone
+//   - restocks a pen that has nearly died out and opens the next room of a mine (reece_town.js, reece_mines.js)
 // Every check also, town or no town, gives the stage fotf_hired_worker (a quest task) to each online player who owns a
 // worker loaded in their level.
 // Every action is a "[reece]" log line. State is in server.persistentData.reece. Ops only:
@@ -17,6 +19,7 @@
 //
 // Globals:
 //   REECE_TICK(server)       one check, now
+//   REECE_TOPUP(server)      tops up every store
 //   REECE_VILLAGERS(server)  how many hirelings a hire at Reece's noble could use
 
 const REECE_CHECK_TICKS = 1200
@@ -31,7 +34,7 @@ const REECE_BREAD_NUTRITION = 5
 // Feeds like bread, but isn't a trade good: the merchant would carry bread off to the market and sell it.
 const REECE_TOPUP_FOOD = 'minecraft:baked_potato'
 const REECE_EMERALD_FLOOR = 8
-const REECE_BUCKET_FLOOR = 4 // milk sales take buckets out of town
+const REECE_STORE_CAP = 256 // of any one item; the rest of a glut goes
 // A hire uses up an unemployed, grown villager within 32 blocks of the player, who stands by the noble.
 const REECE_HIRE_REACH = 30
 const REECE_SHORT_REPEAT = 10 // checks before an unchanged "no room" warning is logged again
@@ -43,8 +46,8 @@ let $ReeceRecruitsConfig = Java.loadClass('com.talhanation.recruits.config.Recru
 let $ReeceHirelingParser = Java.loadClass('net.minecraft.nbt.TagParser')
 
 let reeceTicks = 0
-let reeceShort = '' // the last "no room" warning, and the check it was logged at
-let reeceShortAt = 0
+let reeceShort = {} // per store: the last "no room" warning, and the check it was logged at
+let reeceStops = {} // per courier: where they were at the last check
 let reeceNoRoomAt = 0 // the check the last "no room for a hireling" warning was logged at
 let reeceFastLeft = 0 // checks left in debug fast mode; in memory only, so a restart clears it
 
@@ -66,7 +69,7 @@ function reeceSafetyWorkers(server, roster) {
 
 // setup has run and teardown hasn't: the town's storage area is there
 function reeceSetUp(server, roster) {
-  let [x, y, z] = roster.storage.pos
+  let [x, y, z] = roster.stores.filter(s => s.id === 'market')[0].pos
   let there = false
   server.overworld().getEntities().forEach(e => {
     if (e.tags.contains('reece_area') && String(e.type) === 'workers:storagearea' &&
@@ -84,10 +87,13 @@ function reeceFlat(entity, x, z) {
 // away from every one of their areas, and not at home
 function reeceAway(worker, entry) {
   if (reeceFlat(worker, entry.home[0] + 0.5, entry.home[2] + 0.5) <= REECE_AT_HOME) return false
-  return [entry.area].concat(entry.extra_areas || []).every(a =>
-    // areas face south: west of pos and south of it
-    reeceFlat(worker, a.pos[0] + 1 - a.size[0] / 2, a.pos[2] + a.size[2] / 2) >
-      Math.max(a.size[0], a.size[2]) + REECE_AWAY_MARGIN)
+  if (entry.route) { // always on the road, so away means not getting anywhere
+    let last = reeceStops[entry.id]
+    let stuck = last && reeceFlat(worker, last[0], last[1]) < 3
+    reeceStops[entry.id] = [worker.x, worker.z]
+    return Boolean(stuck)
+  }
+  return global.REECE_DISTANCE(worker, entry) > REECE_AWAY_MARGIN
 }
 
 // keeps the copy nearest home; the others hand their belongings to storage and go
@@ -100,7 +106,7 @@ function reeceDedupe(server, entry, copies) {
     for (let slot = 0; slot < carried.getContainerSize(); slot++) {
       let stack = carried.getItem(slot)
       if (stack.isEmpty()) continue
-      let left = global.REECE_STORE(server, stack)
+      let left = global.REECE_STORE(server, stack, entry.store)
       if (!left.isEmpty()) extra.spawnAtLocation(left) // storage is full: leave it on the ground
       carried.setItem(slot, Item.empty)
     }
@@ -181,54 +187,84 @@ function reeceWorkers(server, roster, state) {
 }
 
 function reeceMarketToStorage(server, roster) {
-  let market = roster.workers.filter(w => w.area.type === 'workers:marketarea')[0].area
   let moved = 0
-  global.REECE_CONTAINERS(server, market).forEach(chest => {
+  roster.workers.filter(w => w.trades).forEach(w => global.REECE_CONTAINERS(server, w.area).forEach(chest => {
     for (let slot = 0; slot < chest.getContainerSize(); slot++) {
       let stack = chest.getItem(slot)
       if (stack.isEmpty() || String(stack.id) !== 'minecraft:emerald') continue
-      let left = global.REECE_STORE(server, stack)
+      let left = global.REECE_STORE(server, stack, 'market')
       moved += stack.count - left.count
       chest.setItem(slot, left.isEmpty() ? Item.empty : left)
       chest.setChanged()
     }
-  })
+  }))
   if (moved) console.info(`[reece] market→storage ${moved}`)
 }
 
-function reeceTopUp(server, roster, state) {
-  let nutrition = 0, emeralds = 0, buckets = 0
-  let refused = []
-  $ReeceRecruitsConfig.FoodBlackList.get().forEach(id => refused.push(String(id)))
-  global.REECE_CONTAINERS(server, roster.storage).forEach(chest => {
+// One store: count, throw out the glut, then fill up to its floors. Returns whether anything was added.
+function reeceTopUpStore(server, store, refused, check) {
+  let caps = global.REECE_ROSTER().caps
+  let nutrition = 0
+  let counts = {}
+  let dropped = 0
+  global.REECE_CONTAINERS(server, store).forEach(chest => {
     for (let slot = 0; slot < chest.getContainerSize(); slot++) {
       let stack = chest.getItem(slot)
       if (stack.isEmpty()) continue
-      if (stack.isEdible() && refused.indexOf(String(stack.id)) < 0) nutrition += stack.getItem().getFoodProperties().getNutrition() * stack.count
-      if (String(stack.id) === 'minecraft:emerald') emeralds += stack.count
-      if (String(stack.id) === 'minecraft:bucket') buckets += stack.count
+      let id = String(stack.id)
+      let spare = (counts[id] || 0) + stack.count - (caps[id] || REECE_STORE_CAP)
+      if (spare > 0 && id !== 'minecraft:emerald') {
+        let gone = Math.min(spare, stack.count)
+        stack.shrink(gone)
+        chest.setChanged()
+        dropped += gone
+      }
+      counts[id] = (counts[id] || 0) + stack.count
+      if (!stack.isEmpty() && stack.isEdible() && refused.indexOf(id) < 0) nutrition += stack.getItem().getFoodProperties().getNutrition() * stack.count
     }
   })
+  if (dropped) console.info(`[reece] ${store.id} cleared out ${dropped}`)
 
-  // puts in `count` of an item and says how many fitted
-  let add = (id, count) => count > 0 ? count - global.REECE_STORE(server, Item.of(id, count)).count : 0
-  let food = Math.ceil((REECE_FOOD_FLOOR * REECE_BREAD_NUTRITION - nutrition) / REECE_BREAD_NUTRITION)
-  let wanted = [Math.max(food, 0), Math.max(REECE_EMERALD_FLOOR - emeralds, 0), Math.max(REECE_BUCKET_FLOOR - buckets, 0)]
-  if (!wanted.some(n => n > 0)) return
-  let added = [add(REECE_TOPUP_FOOD, wanted[0]), add('minecraft:emerald', wanted[1]), add('minecraft:bucket', wanted[2])]
-  let short = added.map((n, i) => wanted[i] - n)
-  if (short.some(n => n > 0)) {
-    let check = state.getInt('checks')
-    if (String(short) !== reeceShort || check - reeceShortAt >= REECE_SHORT_REPEAT) {
-      console.warn(`[reece] topup short: no room in town storage for food=${short[0]} emeralds=${short[1]} buckets=${short[2]}`)
-      reeceShort = String(short)
-      reeceShortAt = check
+  let wanted = [[REECE_TOPUP_FOOD, Math.ceil((REECE_FOOD_FLOOR * REECE_BREAD_NUTRITION - nutrition) / REECE_BREAD_NUTRITION)],
+    ['minecraft:emerald', REECE_EMERALD_FLOOR - (counts['minecraft:emerald'] || 0)]]
+  Object.keys(store.floors).forEach(id => wanted.push([id, store.floors[id] - (counts[id] || 0)]))
+  let added = []
+  let short = []
+  wanted.filter(w => w[1] > 0).forEach(([id, count]) => {
+    let left = count
+    while (left > 0) { // tools don't stack
+      let stack = Item.of(id, 1)
+      stack.setCount(Math.min(left, stack.getMaxStackSize()))
+      let put = stack.count - global.REECE_STORE(server, stack, store.id).count
+      left -= put
+      if (put < stack.count) break
     }
-  } else reeceShort = ''
-  if (!added.some(n => n > 0)) return
-  state.putInt('topups', state.getInt('topups') + 1)
-  // a baked potato is one bread's worth, so food= reads in bread
-  console.info(`[reece] topup food=${added[0]} emeralds=${added[1]} buckets=${added[2]}`)
+    let name = id.replace('minecraft:', '')
+    if (count > left) added.push(`${count - left} ${name}`)
+    if (left > 0) short.push(`${left} ${name}`)
+  })
+  if (short.length) {
+    let last = reeceShort[store.id]
+    if (!last || last.text !== short.join(', ') || check - last.at >= REECE_SHORT_REPEAT) {
+      console.warn(`[reece] topup short: no room in ${store.id} for ${short.join(', ')}`)
+      reeceShort[store.id] = { text: short.join(', '), at: check }
+    }
+  } else delete reeceShort[store.id]
+  // a baked potato is one bread's worth of food
+  if (added.length) console.info(`[reece] topup ${store.id}: ${added.join(', ')}`)
+  return added.length > 0
+}
+
+global.REECE_TOPUP = server => {
+  let state = reeceState(server)
+  let refused = []
+  $ReeceRecruitsConfig.FoodBlackList.get().forEach(id => refused.push(String(id)))
+  let added = false
+  global.REECE_ROSTER().stores.forEach(store => {
+    if (reeceTopUpStore(server, store, refused, state.getInt('checks'))) added = true
+  })
+  if (added) state.putInt('topups', state.getInt('topups') + 1)
+  server.persistentData.put('reece', state)
 }
 
 function reeceQuest(entity) {
@@ -388,7 +424,9 @@ global.REECE_TICK = server => {
     } else {
       reeceWorkers(server, roster, state)
       reeceMarketToStorage(server, roster)
-      reeceTopUp(server, roster, state)
+      global.REECE_MINES(server) // first: what comes up by the lift counts for the stores
+      global.REECE_TOPUP(server)
+      global.REECE_UPKEEP(server)
       reeceRefill(server, roster, state)
     }
   }

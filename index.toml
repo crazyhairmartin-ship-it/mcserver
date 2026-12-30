@@ -685,7 +685,7 @@ hash = "1526d4814c09a3962d0118d67c623ef5e899c14b6bfe8a7a372f006046923484"
 
 [[files]]
 file = "defaultconfigs/workers-server.toml"
-hash = "c2ec68a2a8cfd945aaaaf17494d2367aa25ae773097453741c659336c4a6c3f6"
+hash = "7a7bd52866632129e131cab0aac137720adea91790d0d3d6310a4f29dc559a77"
 
 [[files]]
 file = "kubejs/assets/alexscaves/lang/en_us.json"
@@ -2252,6 +2252,198 @@ file = "kubejs/data/fotf/forge/biome_modifier/tf_wildlife_magical.json"
 hash = "a2d23ac9a8734d2e2113153e321a2f260363e3b952f956fb2ec3c8fb67ddca37"
 
 [[files]]
+file = "kubejs/data/fotf/functions/reece/boats.mcfunction"
+hash = "67dbaa7fd025e87fdff84b579dd9d80b1661b2f4b5535982bf733f9b139d3f32"
+
+[[files]]
+file = "kubejs/data/fotf/functions/reece/build_1.mcfunction"
+hash = "393193b14d69ab47bf377a1c34df1f9e73e902332915231f1b84762561b0f846"
+
+[[files]]
+file = "kubejs/data/fotf/functions/reece/build_10.mcfunction"
+hash = "dbeb5bb6d74005c7f409e1224e17be6ab6a5b3534364208fd9b5f17f32bcbd73"
+
+[[files]]
+file = "kubejs/data/fotf/functions/reece/build_11.mcfunction"
+hash = "9ec1235051b9b42505518b950d30a53bc9ff17eea47d85d5035d4c7895aa9e04"
+
+[[files]]
+file = "kubejs/data/fotf/functions/reece/build_12.mcfunction"
+hash = "06919405eb89260255e7090a80de772695c333ba772819b4a6270e6050fd65bd"
+
+[[files]]
+file = "kubejs/data/fotf/functions/reece/build_13.mcfunction"
+hash = "ba4700f2ec2e9ac7a82ab6c43b37ce5d8a682a4ef607793d044f4e92186eca02"
+
+[[files]]
+file = "kubejs/data/fotf/functions/reece/build_14.mcfunction"
+hash = "5e4dca7c0dd3b05bc6fbdfeefb3768ed09ec9a6ab35477180423892bb62d62ca"
+
+[[files]]
+file = "kubejs/data/fotf/functions/reece/build_15.mcfunction"
+hash = "03bc8c6d4dd7f8cfeb8deb8db4f69f4abe829a51de50293096c6feb91d1a6053"
+
+[[files]]
+file = "kubejs/data/fotf/functions/reece/build_16.mcfunction"
+hash = "25b35ffcd4e848d4c2b5048527e204cd89c7525e0aa9a0e4e74dd054322a86ca"
+
+[[files]]
+file = "kubejs/data/fotf/functions/reece/build_17.mcfunction"
+hash = "eae7e3d7c6c162604bac98b908dd46b2cfd47655197e1d52dd17f2c014f3195a"
+
+[[files]]
+file = "kubejs/data/fotf/functions/reece/build_18.mcfunction"
+hash = "4e68d7bc90b66d3ee350aa34e9c01d2afadaca8998fcc26fb09ffc92381272d2"
+
+[[files]]
+file = "kubejs/data/fotf/functions/reece/build_19.mcfunction"
+hash = "07ae232d0a2b587f7f039826e1fe6ae987ba1f2952d0a2d5e43877886f61c002"
+
+[[files]]
+file = "kubejs/data/fotf/functions/reece/build_2.mcfunction"
+hash = "93c0320339ac97eaa00ee3257c8490f3c6d758ddcba2d3675310338e139c150b"
+
+[[files]]
+file = "kubejs/data/fotf/functions/reece/build_20.mcfunction"
+hash = "04065548a20140248150466e351a12832c1246ff6941ea465e9676ba8e4aa074"
+
+[[files]]
+file = "kubejs/data/fotf/functions/reece/build_21.mcfunction"
+hash = "e3821cca9335f9885c157a4bab14613e1219b66886c56f2171b54272f6713a51"
+
+[[files]]
+file = "kubejs/data/fotf/functions/reece/build_22.mcfunction"
+hash = "ecebab00b14bb4ff471bd7427bd24f16a8744a4f10f73354cb92292cddba9e48"
+
+[[files]]
+file = "kubejs/data/fotf/functions/reece/build_23.mcfunction"
+hash = "d410cb5fb96ccbbe5f8da50741d0a535ff49087b3e129ea7382b22a2d12ee460"
+
+[[files]]
+file = "kubejs/data/fotf/functions/reece/build_24.mcfunction"
+hash = "383bf1d24b5e6ba0e081061f7e1b6afedd5a0227da79253b13bcdfc0b6535491"
+
+[[files]]
+file = "kubejs/data/fotf/functions/reece/build_25.mcfunction"
+hash = "7ae656ef9db496b2112beda18fa47b67e8df3cfed5b8a3a9962929ecd36b7c97"
+
+[[files]]
+file = "kubejs/data/fotf/functions/reece/build_26.mcfunction"
+hash = "120bf125f676c3e588c12d07c29625203deea309a921aa41c12e137be2aaeb8e"
+
+[[files]]
+file = "kubejs/data/fotf/functions/reece/build_27.mcfunction"
+hash = "80f08fbbc7fc37e282e7c73e39668bd9936fb36eb8c40bb493899d3a9e9f26f8"
+
+[[files]]
+file = "kubejs/data/fotf/functions/reece/build_28.mcfunction"
+hash = "7994462350d78b1504c0e7dbddd67833abcbabcb8fd80449c3346f6b48dc48c1"
+
+[[files]]
+file = "kubejs/data/fotf/functions/reece/build_29.mcfunction"
+hash = "df7e8c4168568039c2e14526c8f259c67ccd350705085453c816481ba49105de"
+
+[[files]]
+file = "kubejs/data/fotf/functions/reece/build_3.mcfunction"
+hash = "aa06f7338c8836fed80296d081f4dc740861c8f706626d045cf004320f069754"
+
+[[files]]
+file = "kubejs/data/fotf/functions/reece/build_30.mcfunction"
+hash = "cb848238c0c53983db3be475743084bf354cd045ab076fb3f1829e6008e509aa"
+
+[[files]]
+file = "kubejs/data/fotf/functions/reece/build_31.mcfunction"
+hash = "91e8acc22c4fff3162a1a90719486f41ca6da8ddab7b48b98660894c2c0f3fd2"
+
+[[files]]
+file = "kubejs/data/fotf/functions/reece/build_32.mcfunction"
+hash = "ed8e232ce76deaa8b79d713397607195c3a6373732201aeeaf870f61dfd170c8"
+
+[[files]]
+file = "kubejs/data/fotf/functions/reece/build_33.mcfunction"
+hash = "e76e24184ba7c4f525f8520c11a4774462e2614a1b3e38c37b77fbacc1f11c33"
+
+[[files]]
+file = "kubejs/data/fotf/functions/reece/build_34.mcfunction"
+hash = "23e0575f87ea56f1ae8b4d3b8e7f333c46cf3b5576c377c063d3bde9ab2412df"
+
+[[files]]
+file = "kubejs/data/fotf/functions/reece/build_35.mcfunction"
+hash = "f82b16af6e1a6533466998e1fb03847247f8610f9c8654aa513325fdb3a5d24d"
+
+[[files]]
+file = "kubejs/data/fotf/functions/reece/build_36.mcfunction"
+hash = "99da66909f5ccb28b220723a1aa6e1909d95f8c2f8c43f2c6ffa070b574c6b31"
+
+[[files]]
+file = "kubejs/data/fotf/functions/reece/build_4.mcfunction"
+hash = "73a5f351794668290b78ddf0b694d5a62e585f754fc68065f310e1bae30ed2cb"
+
+[[files]]
+file = "kubejs/data/fotf/functions/reece/build_5.mcfunction"
+hash = "fb300ed83a3ddd16b74fc9d54ca8ec19f7c7e4a4804a58af7ccc481b92395df7"
+
+[[files]]
+file = "kubejs/data/fotf/functions/reece/build_6.mcfunction"
+hash = "9c894f253c8218aeb5a73d0969c019a782bc324d9b47d60ec66f39e847826be8"
+
+[[files]]
+file = "kubejs/data/fotf/functions/reece/build_7.mcfunction"
+hash = "90e37535302ec33bcb34779c0f035e1472381e091e26c7c940dd81600d902cf4"
+
+[[files]]
+file = "kubejs/data/fotf/functions/reece/build_8.mcfunction"
+hash = "da30559f136e7f56c20919f721dc23cfe7f6b1d9c0a1bc3c53ee205f9414c595"
+
+[[files]]
+file = "kubejs/data/fotf/functions/reece/build_9.mcfunction"
+hash = "32dafd0496f890372bad68fd2f4dbc18e71ceac2f9b8480cbdf77f5779ad9df1"
+
+[[files]]
+file = "kubejs/data/fotf/functions/reece/crops_16.mcfunction"
+hash = "6d84d630de1b293974d42a01c26819d2613bdbb1ee4229ec2873f06087e9e1ea"
+
+[[files]]
+file = "kubejs/data/fotf/functions/reece/crops_21.mcfunction"
+hash = "36b86b2e3fece775a2e4dd1ac142f25ff4b02294fcd93abb951880a770005ac4"
+
+[[files]]
+file = "kubejs/data/fotf/functions/reece/crops_22.mcfunction"
+hash = "559c7a479f249a5ad4f0ff7b572ac325f9ad0d0f9d4c697e296f80a32e3e3bc8"
+
+[[files]]
+file = "kubejs/data/fotf/functions/reece/crops_26.mcfunction"
+hash = "e77faaf028dd39458818c70efb2ae0cf9f1f45dd6e1cc05e7d8c3aa90637c459"
+
+[[files]]
+file = "kubejs/data/fotf/functions/reece/crops_27.mcfunction"
+hash = "52db252306649898d4aa687bcdbfe6b11276b11a254bcad4bdc94b74b650b8dc"
+
+[[files]]
+file = "kubejs/data/fotf/functions/reece/crops_28.mcfunction"
+hash = "0de9b5d895e3e41f1a40728bd96ac2916ee0cddb88e5fbf1992a44880a935d10"
+
+[[files]]
+file = "kubejs/data/fotf/functions/reece/crops_30.mcfunction"
+hash = "238391807beb3fc70094be8d695deb0f3d662cf025bbb5fddc492d524fc7a3f7"
+
+[[files]]
+file = "kubejs/data/fotf/functions/reece/crops_31.mcfunction"
+hash = "08b654931dd6fbf35e10d9f1fe0617a779ed7e88dfdde7168af0f2f2e8be0f5c"
+
+[[files]]
+file = "kubejs/data/fotf/functions/reece/crops_33.mcfunction"
+hash = "f385a0ff14a6a70436c2ab199e445c9d9b48c303a469d980ee08760da6b91d94"
+
+[[files]]
+file = "kubejs/data/fotf/functions/reece/crops_34.mcfunction"
+hash = "3adf1f8370f554e3d6fd0483527b702ed4a72083345e3d87697e1b0905f184b4"
+
+[[files]]
+file = "kubejs/data/fotf/functions/reece/crops_35.mcfunction"
+hash = "a8bd2568297471632e805c38248a84184125d979518f6197e7e7d71fa84c0034"
+
+[[files]]
 file = "kubejs/data/fotf/loot_modifiers/dungeon_artifacts.json"
 hash = "b5e470f68c0ed38478081dfd0c5b4a9e2ed5418c074a79c29bf6a5c8946ec182"
 
@@ -2265,7 +2457,7 @@ hash = "7ba24e1a11f678a1dc981e68a3fbbe08386d07eace56cc0c735de873334e2a30"
 
 [[files]]
 file = "kubejs/data/fotf/reece/roster.json"
-hash = "2c348eba7ee6d4fc9bdb46a1065be1e28354af15e564570cfa8429333b301dc4"
+hash = "3255d9a2ddc4bdecc5afb407241058806fedbc17a8a28592616f3afbf2166769"
 
 [[files]]
 file = "kubejs/data/fotf/tags/items/lantern_backpacks.json"
@@ -2961,7 +3153,7 @@ hash = "4a222ca42cf774949f3641073c499c97a656cdd5de894773e4ba548c0565ab0d"
 
 [[files]]
 file = "kubejs/server_scripts/quest_givers.generated.js"
-hash = "c468c6dbe84ea92c42c30c62b24dabd8b5fd01a93d2849ec110b40bef7a0895e"
+hash = "7a14bc3e646d18c3a057f11f7b246a39e479cac718b840a9cb9f866f70c6e8bd"
 
 [[files]]
 file = "kubejs/server_scripts/quest_givers.js"
@@ -2988,12 +3180,20 @@ file = "kubejs/server_scripts/reece_lock.js"
 hash = "159662abb0ee85eb13c57243337651fea06643a373a12d20b3f18a94919a6a5a"
 
 [[files]]
+file = "kubejs/server_scripts/reece_mines.js"
+hash = "244cf0953c0ac884c767f5ea8559796756d38f38b2086406febb738270ecf72d"
+
+[[files]]
 file = "kubejs/server_scripts/reece_safety.js"
-hash = "be27158d32f4e8277221bea661644d7a2416f2ce0b11a7e3aa0c624bc5ebb869"
+hash = "bdd1bdba743e7f22acd85bd967e590dca54db51fa50ac4c9628c1c9b5b8ad01f"
 
 [[files]]
 file = "kubejs/server_scripts/reece_setup.js"
-hash = "517c4e81079b2dc5609e0001ad275204ee0721fb07374f580151b2725670acfb"
+hash = "a0cb49d757ad59fbfd83dd5adc692f4f2d35a394d07e84a539aeb87ef7d927cf"
+
+[[files]]
+file = "kubejs/server_scripts/reece_town.js"
+hash = "88ca6de55797422fc173f4e7e7da1441b69afbeca669795faca06a0740421f0c"
 
 [[files]]
 file = "kubejs/server_scripts/saddle_recipe.js"

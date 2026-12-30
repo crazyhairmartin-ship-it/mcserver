@@ -1,1581 +1,4929 @@
 {
-  "_about": "Reece's town crew. Areas and homes face south (NBT facing 3). An area's pos is where its entity is summoned; size is [width west, height up, depth south], starting at the block under pos (homes: at pos; always 3x4x3). limit -1 = no trade limit. extra_areas: more animal pens for the same worker. fq_npc_positions: where the quest characters really stood (tools/reece/survey.py). build: run a structure's commands in order only when its check block is not already there. noble: the hiring noble in the Hunters' Lodge west of town; centre is what the villagers for hire stroll around, spots is where they appear, forceload is the lodge's own.",
-  "owner": "22edbd24-d543-39f2-80cf-cbbb5f43cee4",
-  "centre": [
-    3354,
-    69,
-    -4124
+ "_about": "Written by tools/reece/crew.py from town_sites.json; edit those, not this. An area's pos is where its entity is summoned and size is [width, height, depth]: facing south (the default) it runs west and south from pos, facing north east and north, facing west west and north, facing east east and south. A home is 3x4x3, west and south of its pos.",
+ "owner": "22edbd24-d543-39f2-80cf-cbbb5f43cee4",
+ "centre": [3354, 69, -4124],
+ "radius": 64,
+ "forceloads": [
+  [
+   [3344, -4272],
+   [3375, -4241]
   ],
-  "radius": 64,
-  "forceload": [
-    [
-      3318,
-      -4173
-    ],
-    [
-      3415,
-      -4066
-    ]
+  [
+   [3552, -4272],
+   [3583, -4241]
   ],
-  "villager_target": 6,
-  "fq_npc_positions": {
-    "agathe": [
-      3372,
-      61,
-      -4101
-    ],
-    "bess": [
-      3356,
-      68,
-      -4116
-    ],
-    "bram": [
-      3396,
-      64,
-      -4103
-    ],
-    "brannock": [
-      3362,
-      73,
-      -4082
-    ],
-    "corvin": [
-      3345,
-      67,
-      -4133
-    ],
-    "dagna": [
-      3346,
-      68,
-      -4073
-    ],
-    "edda": [
-      3385,
-      64,
-      -4101
-    ],
-    "fern": [
-      3417,
-      63,
-      -4120
-    ],
-    "gil": [
-      3408,
-      63,
-      -4056
-    ],
-    "hale": [
-      3370,
-      63,
-      -4089
-    ],
-    "halloway": [
-      3417,
-      63,
-      -4068
-    ],
-    "ilse": [
-      3373,
-      77,
-      -4094
-    ],
-    "juniper": [
-      3375,
-      64,
-      -4077
-    ],
-    "maren": [
-      3350,
-      67,
-      -4124
-    ],
-    "marta": [
-      3404,
-      63,
-      -4090
-    ],
-    "nell": [
-      3322,
-      69,
-      -4093
-    ],
-    "odile": [
-      3392,
-      64,
-      -4081
-    ],
-    "olsen": [
-      3354,
-      67,
-      -4145
-    ],
-    "orrin": [
-      3339,
-      71,
-      -4061
-    ],
-    "pip": [
-      3293,
-      52,
-      -4059
-    ],
-    "rue": [
-      3316,
-      68,
-      -4130
-    ],
-    "vesna": [
-      3335,
-      68,
-      -4102
-    ],
-    "vworp": [
-      3375,
-      69,
-      -4075
-    ],
-    "wren": [
-      3377,
-      65,
-      -4101
-    ],
-    "orla": [
-      3158,
-      117,
-      -4075
-    ],
-    "tobiah": [
-      3161,
-      117,
-      -4073
-    ]
-  },
-  "noble": {
-    "pos": [
-      3164,
-      117,
-      -4077
-    ],
-    "centre": [
-      3161,
-      117,
-      -4073
-    ],
-    "forceload": [
-      [
-        3152,
-        -4080
-      ],
-      [
-        3167,
-        -4065
-      ]
-    ],
-    "spots": [
-      [
-        3161,
-        117,
-        -4076
-      ],
-      [
-        3163,
-        117,
-        -4074
-      ],
-      [
-        3162,
-        117,
-        -4071
-      ],
-      [
-        3164,
-        117,
-        -4070
-      ],
-      [
-        3158,
-        117,
-        -4070
-      ],
-      [
-        3161,
-        117,
-        -4070
-      ]
-    ]
-  },
-  "storage": {
-    "pos": [
-      3373,
-      68,
-      -4123
-    ],
-    "size": [
-      5,
-      2,
-      3
-    ]
-  },
-  "containers": [
-    [
-      3372,
-      68,
-      -4123
-    ],
-    [
-      3373,
-      68,
-      -4123
-    ],
-    [
-      3369,
-      68,
-      -4122
-    ],
-    [
-      3369,
-      68,
-      -4121
-    ],
-    [
-      3373,
-      68,
-      -4121
-    ],
-    [
-      3382,
-      65,
-      -4130
-    ],
-    [
-      3383,
-      65,
-      -4130
-    ],
-    [
-      3384,
-      65,
-      -4130
-    ],
-    [
-      3368,
-      67,
-      -4142
-    ],
-    [
-      3369,
-      67,
-      -4142
-    ],
-    [
-      3370,
-      67,
-      -4142
-    ]
+  [
+   [3328, -4256],
+   [3343, -4241]
   ],
-  "workers": [
-    {
-      "id": "farmer_1",
-      "entity": "workers:farmer",
-      "home": [
-        3387,
-        65,
-        -4122
-      ],
-      "area": {
-        "type": "workers:croparea",
-        "pos": [
-          3415,
-          64,
-          -4141
-        ],
-        "size": [
-          9,
-          2,
-          9
-        ],
-        "seed": "minecraft:wheat_seeds"
-      }
-    },
-    {
-      "id": "farmer_2",
-      "entity": "workers:farmer",
-      "home": [
-        3386,
-        64,
-        -4094
-      ],
-      "area": {
-        "type": "workers:croparea",
-        "pos": [
-          3406,
-          63,
-          -4098
-        ],
-        "size": [
-          9,
-          2,
-          9
-        ],
-        "seed": "minecraft:carrot"
-      }
-    },
-    {
-      "id": "fisherman",
-      "entity": "workers:fisherman",
-      "home": [
-        3344,
-        68,
-        -4115
-      ],
-      "area": {
-        "type": "workers:fishingarea",
-        "pos": [
-          3335,
-          67,
-          -4118
-        ],
-        "size": [
-          7,
-          2,
-          2
-        ]
-      }
-    },
-    {
-      "id": "animal_farmer",
-      "entity": "workers:animal_farmer",
-      "home": [
-        3381,
-        67,
-        -4153
-      ],
-      "area": {
-        "type": "workers:animalpenarea",
-        "pos": [
-          3394,
-          67,
-          -4162
-        ],
-        "size": [
-          12,
-          4,
-          12
-        ],
-        "animal": "sheep"
-      },
-      "extra_areas": [
-        {
-          "type": "workers:animalpenarea",
-          "pos": [
-            3400,
-            68,
-            -4173
-          ],
-          "size": [
-            10,
-            4,
-            10
-          ],
-          "animal": "chicken",
-          "special": false
-        },
-        {
-          "type": "workers:animalpenarea",
-          "pos": [
-            3415,
-            67,
-            -4164
-          ],
-          "size": [
-            10,
-            4,
-            10
-          ],
-          "animal": "cow"
-        }
-      ]
-    },
-    {
-      "id": "cook",
-      "entity": "workers:cook",
-      "home": [
-        3364,
-        65,
-        -4102
-      ],
-      "area": {
-        "type": "workers:kitchenarea",
-        "pos": [
-          3385,
-          65,
-          -4130
-        ],
-        "size": [
-          5,
-          3,
-          5
-        ]
-      }
-    },
-    {
-      "id": "merchant",
-      "entity": "workers:merchant",
-      "home": [
-        3345,
-        68,
-        -4128
-      ],
-      "area": {
-        "type": "workers:marketarea",
-        "pos": [
-          3371,
-          67,
-          -4142
-        ],
-        "size": [
-          5,
-          3,
-          5
-        ]
-      }
-    },
-    {
-      "id": "storekeeper",
-      "entity": "workers:storekeeper",
-      "home": [
-        3364,
-        68,
-        -4117
-      ],
-      "area": {
-        "type": "workers:storagearea",
-        "pos": [
-          3373,
-          68,
-          -4123
-        ],
-        "size": [
-          5,
-          2,
-          3
-        ]
-      }
-    }
+  [
+   [3536, -4256],
+   [3551, -4113]
   ],
-  "trades": [
-    {
-      "give": {
-        "item": "minecraft:wheat",
-        "count": 16
-      },
-      "cost": {
-        "item": "minecraft:emerald",
-        "count": 1
-      },
-      "limit": -1
-    },
-    {
-      "give": {
-        "item": "minecraft:carrot",
-        "count": 16
-      },
-      "cost": {
-        "item": "minecraft:emerald",
-        "count": 1
-      },
-      "limit": -1
-    },
-    {
-      "give": {
-        "item": "minecraft:bread",
-        "count": 6
-      },
-      "cost": {
-        "item": "minecraft:emerald",
-        "count": 1
-      },
-      "limit": -1
-    },
-    {
-      "give": {
-        "item": "minecraft:cod",
-        "count": 8
-      },
-      "cost": {
-        "item": "minecraft:emerald",
-        "count": 1
-      },
-      "limit": -1
-    },
-    {
-      "give": {
-        "item": "minecraft:cooked_cod",
-        "count": 5
-      },
-      "cost": {
-        "item": "minecraft:emerald",
-        "count": 1
-      },
-      "limit": -1
-    },
-    {
-      "give": {
-        "item": "minecraft:cooked_salmon",
-        "count": 4
-      },
-      "cost": {
-        "item": "minecraft:emerald",
-        "count": 1
-      },
-      "limit": -1
-    },
-    {
-      "give": {
-        "item": "minecraft:cooked_mutton",
-        "count": 4
-      },
-      "cost": {
-        "item": "minecraft:emerald",
-        "count": 1
-      },
-      "limit": -1
-    },
-    {
-      "give": {
-        "item": "minecraft:white_wool",
-        "count": 4
-      },
-      "cost": {
-        "item": "minecraft:emerald",
-        "count": 1
-      },
-      "limit": -1
-    },
-    {
-      "give": {
-        "item": "minecraft:egg",
-        "count": 8
-      },
-      "cost": {
-        "item": "minecraft:emerald",
-        "count": 1
-      },
-      "limit": -1
-    },
-    {
-      "give": {
-        "item": "minecraft:milk_bucket",
-        "count": 1
-      },
-      "cost": {
-        "item": "minecraft:emerald",
-        "count": 2
-      },
-      "limit": -1
-    }
+  [
+   [3584, -4256],
+   [3615, -4241]
   ],
-  "build": [
-    {
-      "name": "trees",
-      "check": [
-        3369,
-        70,
-        -4138,
-        "minecraft:oak_log"
-      ],
-      "commands": [
-        "setblock 3366 75 -4136 air",
-        "fill 3367 74 -4137 3368 74 -4137 air",
-        "setblock 3368 73 -4139 air",
-        "fill 3368 76 -4138 3368 77 -4138 air",
-        "fill 3369 72 -4139 3371 72 -4139 air",
-        "fill 3369 73 -4138 3370 73 -4138 air",
-        "fill 3369 75 -4138 3369 76 -4138 air",
-        "setblock 3370 72 -4150 air",
-        "fill 3370 75 -4139 3370 76 -4139 air",
-        "fill 3370 78 -4143 3370 78 -4142 air",
-        "fill 3371 67 -4139 3371 71 -4139 air",
-        "fill 3371 71 -4151 3372 71 -4151 air",
-        "fill 3371 73 -4152 3373 73 -4152 air",
-        "fill 3371 73 -4141 3371 73 -4139 air",
-        "setblock 3371 74 -4142 air",
-        "fill 3371 74 -4139 3371 79 -4139 air",
-        "fill 3371 77 -4141 3371 77 -4140 air",
-        "fill 3373 66 -4152 3373 72 -4152 air",
-        "fill 3373 74 -4152 3373 78 -4152 air",
-        "fill 3374 73 -4151 3375 73 -4151 air",
-        "fill 3374 74 -4154 3374 74 -4153 air",
-        "setblock 3374 75 -4152 air",
-        "fill 3374 77 -4152 3375 77 -4152 air",
-        "fill 3375 75 -4156 3375 75 -4155 air",
-        "setblock 3375 75 -4153 air",
-        "fill 3376 74 -4150 3377 74 -4150 air",
-        "setblock 3376 76 -4153 air",
-        "setblock 3377 76 -4154 air",
-        "fill 3378 75 -4158 3379 75 -4158 air",
-        "fill 3380 74 -4158 3381 74 -4158 air",
-        "fill 3382 67 -4150 3382 75 -4150 air",
-        "fill 3382 73 -4158 3384 73 -4158 air",
-        "setblock 3382 73 -4156 air",
-        "setblock 3382 74 -4161 air",
-        "setblock 3383 72 -4157 air",
-        "fill 3383 73 -4160 3383 73 -4159 air",
-        "setblock 3383 76 -4159 air",
-        "fill 3384 67 -4158 3384 72 -4158 air",
-        "fill 3384 74 -4158 3384 79 -4158 air",
-        "setblock 3384 77 -4162 air",
-        "fill 3385 71 -4149 3387 71 -4149 air",
-        "setblock 3385 76 -4161 air",
-        "setblock 3385 76 -4159 air",
-        "fill 3385 78 -4157 3385 78 -4156 air",
-        "fill 3386 67 -4160 3386 81 -4160 air",
-        "fill 3386 68 -4149 3386 70 -4149 air",
-        "setblock 3386 71 -4148 air",
-        "fill 3386 72 -4162 3386 72 -4161 air",
-        "fill 3386 72 -4150 3386 72 -4149 air",
-        "fill 3386 73 -4164 3386 73 -4163 air",
-        "setblock 3386 73 -4149 air",
-        "fill 3386 75 -4162 3386 75 -4161 air",
-        "setblock 3386 77 -4161 air",
-        "setblock 3387 72 -4160 air",
-        "setblock 3387 77 -4162 air",
-        "fill 3387 78 -4160 3388 78 -4160 air",
-        "fill 3387 79 -4159 3387 79 -4158 air",
-        "setblock 3388 72 -4159 air",
-        "setblock 3388 79 -4158 air",
-        "setblock 3388 80 -4157 air",
-        "fill 3389 66 -4138 3389 71 -4138 air",
-        "setblock 3389 73 -4159 air",
-        "setblock 3389 76 -4139 air",
-        "setblock 3389 80 -4156 air",
-        "setblock 3390 71 -4137 air",
-        "setblock 3390 73 -4158 air",
-        "setblock 3390 73 -4133 air",
-        "setblock 3390 75 -4138 air",
-        "fill 3391 67 -4161 3391 74 -4161 air",
-        "fill 3391 68 -4165 3391 75 -4165 air",
-        "fill 3391 71 -4160 3391 71 -4159 air",
-        "fill 3391 71 -4136 3392 71 -4136 air",
-        "fill 3391 72 -4164 3391 72 -4163 air",
-        "setblock 3391 72 -4158 air",
-        "fill 3391 72 -4135 3391 72 -4134 air",
-        "setblock 3391 73 -4166 air",
-        "fill 3391 73 -4162 3392 73 -4162 air",
-        "setblock 3391 74 -4158 air",
-        "setblock 3391 75 -4137 air",
-        "setblock 3391 75 -4134 air",
-        "fill 3392 64 -4134 3392 64 -4130 air",
-        "fill 3392 66 -4136 3392 70 -4136 air",
-        "setblock 3392 72 -4166 air",
-        "fill 3392 72 -4136 3392 77 -4136 air",
-        "fill 3392 72 -4135 3392 72 -4134 air",
-        "setblock 3392 73 -4167 air",
-        "fill 3392 74 -4169 3392 74 -4168 air",
-        "setblock 3392 74 -4137 air",
-        "setblock 3392 75 -4135 air",
-        "setblock 3393 77 -4165 air",
-        "setblock 3394 67 -4156 air",
-        "setblock 3394 74 -4167 air",
-        "setblock 3394 76 -4165 air",
-        "fill 3395 64 -4134 3395 64 -4131 air",
-        "setblock 3395 65 -4136 air",
-        "fill 3395 74 -4166 3396 74 -4166 air",
-        "fill 3395 76 -4166 3397 76 -4166 air",
-        "fill 3395 80 -4163 3395 80 -4162 air",
-        "fill 3396 67 -4166 3396 73 -4166 air",
-        "setblock 3396 72 -4165 air",
-        "setblock 3396 75 -4166 air",
-        "fill 3396 77 -4166 3396 81 -4166 air",
-        "fill 3396 79 -4165 3396 79 -4164 air",
-        "setblock 3397 72 -4164 air",
-        "setblock 3397 73 -4163 air",
-        "fill 3397 75 -4168 3397 75 -4167 air",
-        "setblock 3397 75 -4165 air",
-        "setblock 3397 79 -4166 air",
-        "setblock 3398 75 -4164 air",
-        "setblock 3398 76 -4165 air",
-        "fill 3398 77 -4164 3400 77 -4164 air",
-        "fill 3398 79 -4167 3399 79 -4167 air",
-        "setblock 3399 76 -4163 air",
-        "setblock 3399 77 -4165 air",
-        "setblock 3400 75 -4163 air",
-        "fill 3400 76 -4164 3401 76 -4164 air",
-        "setblock 3400 79 -4166 air",
-        "setblock 3401 74 -4163 air",
-        "fill 3401 78 -4165 3401 78 -4164 air",
-        "fill 3402 74 -4164 3402 75 -4164 air",
-        "setblock 3402 78 -4165 air",
-        "fill 3403 67 -4164 3403 81 -4164 air",
-        "fill 3403 73 -4163 3403 73 -4162 air",
-        "setblock 3403 79 -4165 air",
-        "setblock 3403 80 -4166 air",
-        "setblock 3404 72 -4158 air",
-        "fill 3404 73 -4164 3404 74 -4164 air",
-        "setblock 3404 77 -4164 air",
-        "fill 3405 71 -4158 3407 71 -4158 air",
-        "setblock 3405 73 -4165 air",
-        "setblock 3405 74 -4164 air",
-        "setblock 3405 77 -4163 air",
-        "fill 3406 67 -4141 3407 67 -4141 air",
-        "setblock 3406 74 -4165 air",
-        "setblock 3406 75 -4164 air",
-        "setblock 3406 78 -4163 air",
-        "fill 3407 64 -4141 3407 66 -4141 air",
-        "fill 3407 67 -4158 3407 70 -4158 air",
-        "setblock 3407 67 -4142 air",
-        "fill 3407 68 -4141 3407 69 -4141 air",
-        "setblock 3407 68 -4140 air",
-        "setblock 3407 71 -4157 air",
-        "fill 3407 72 -4158 3407 74 -4158 air",
-        "setblock 3407 73 -4159 air",
-        "setblock 3407 75 -4165 air",
-        "setblock 3408 68 -4141 air",
-        "fill 3408 76 -4165 3409 76 -4165 air",
-        "setblock 3412 64 -4138 air"
-      ]
-    },
-    {
-      "name": "crop field 1",
-      "check": [
-        3411,
-        63,
-        -4137,
-        "minecraft:spruce_slab"
-      ],
-      "commands": [
-        "fill 3407 64 -4141 3415 67 -4133 air",
-        "fill 3407 63 -4141 3415 63 -4133 dirt",
-        "setblock 3411 63 -4137 spruce_slab[type=bottom,waterlogged=true]",
-        "fill 3390 64 -4136 3398 67 -4128 air replace oak_log",
-        "fill 3390 64 -4136 3398 67 -4128 air replace oak_leaves",
-        "fill 3390 64 -4136 3398 67 -4128 air replace moss_carpet"
-      ]
-    },
-    {
-      "name": "crop field 1 trim",
-      "check": [
-        3411,
-        65,
-        -4143,
-        "minecraft:hay_block"
-      ],
-      "commands": [
-        "fill 3410 64 -4143 3412 66 -4143 air",
-        "setblock 3411 63 -4143 grass_block",
-        "setblock 3406 63 -4132 oak_log",
-        "setblock 3411 64 -4143 oak_fence",
-        "setblock 3406 64 -4142 oak_log",
-        "setblock 3416 64 -4142 oak_log",
-        "setblock 3406 64 -4132 oak_log",
-        "setblock 3416 64 -4132 oak_log",
-        "setblock 3410 65 -4143 oak_fence",
-        "setblock 3411 65 -4143 hay_block",
-        "setblock 3412 65 -4143 oak_fence",
-        "setblock 3406 65 -4142 oak_log",
-        "setblock 3416 65 -4142 oak_log",
-        "setblock 3406 65 -4132 oak_log",
-        "setblock 3416 65 -4132 oak_log",
-        "setblock 3411 66 -4143 carved_pumpkin[facing=south]",
-        "setblock 3406 66 -4142 lantern",
-        "setblock 3416 66 -4142 lantern",
-        "setblock 3406 66 -4132 lantern",
-        "setblock 3416 66 -4132 lantern"
-      ]
-    },
-    {
-      "name": "home of animal_farmer",
-      "check": [
-        3380,
-        71,
-        -4152,
-        "minecraft:white_terracotta"
-      ],
-      "commands": [
-        "fill 3377 67 -4156 3383 78 -4148 air",
-        "fill 3378 65 -4154 3379 65 -4154 mossy_stone_bricks",
-        "setblock 3380 65 -4154 stone_bricks",
-        "setblock 3381 65 -4154 mossy_stone_bricks",
-        "setblock 3382 65 -4154 stone_bricks",
-        "fill 3378 65 -4153 3379 65 -4151 stone_bricks",
-        "setblock 3380 65 -4153 mossy_stone_bricks",
-        "fill 3381 65 -4153 3381 65 -4151 stone_bricks",
-        "setblock 3382 65 -4153 cracked_stone_bricks",
-        "setblock 3380 65 -4152 cracked_stone_bricks",
-        "setblock 3382 65 -4152 mossy_stone_bricks",
-        "setblock 3380 65 -4151 mossy_stone_bricks",
-        "setblock 3382 65 -4151 cracked_stone_bricks",
-        "fill 3378 65 -4150 3379 65 -4150 mossy_stone_bricks",
-        "setblock 3380 65 -4150 stone_bricks",
-        "setblock 3381 65 -4150 mossy_stone_bricks",
-        "setblock 3382 65 -4150 stone_bricks",
-        "setblock 3380 66 -4155 bricks",
-        "fill 3378 66 -4154 3379 66 -4154 stone_bricks",
-        "setblock 3380 66 -4154 mossy_stone_bricks",
-        "setblock 3381 66 -4154 stone_bricks",
-        "setblock 3382 66 -4154 cracked_stone_bricks",
-        "setblock 3378 66 -4153 mossy_stone_bricks",
-        "fill 3379 66 -4153 3381 66 -4151 spruce_planks",
-        "fill 3382 66 -4153 3382 66 -4151 stone_bricks",
-        "setblock 3378 66 -4152 cracked_stone_bricks",
-        "setblock 3378 66 -4151 mossy_stone_bricks",
-        "fill 3378 66 -4150 3379 66 -4150 stone_bricks",
-        "setblock 3380 66 -4150 mossy_stone_bricks",
-        "setblock 3381 66 -4150 stone_bricks",
-        "setblock 3382 66 -4150 cracked_stone_bricks",
-        "fill 3378 66 -4149 3379 66 -4149 grass_block",
-        "setblock 3380 66 -4149 dirt_path",
-        "fill 3381 66 -4149 3382 66 -4149 grass_block",
-        "setblock 3380 67 -4155 bricks",
-        "setblock 3378 67 -4154 oak_log",
-        "fill 3379 67 -4154 3381 67 -4154 white_terracotta",
-        "setblock 3382 67 -4154 oak_log",
-        "fill 3378 67 -4153 3378 67 -4151 white_terracotta",
-        "setblock 3381 67 -4153 chest[facing=south]",
-        "fill 3382 67 -4153 3382 67 -4151 white_terracotta",
-        "setblock 3378 67 -4150 oak_log",
-        "setblock 3379 67 -4150 white_terracotta",
-        "setblock 3381 67 -4150 white_terracotta",
-        "setblock 3382 67 -4150 oak_log",
-        "setblock 3380 68 -4155 bricks",
-        "setblock 3378 68 -4154 oak_log",
-        "fill 3379 68 -4154 3381 68 -4154 white_terracotta",
-        "setblock 3382 68 -4154 oak_log",
-        "setblock 3378 68 -4153 white_terracotta",
-        "setblock 3382 68 -4153 white_terracotta",
-        "setblock 3378 68 -4152 glass_pane",
-        "setblock 3382 68 -4152 glass_pane",
-        "setblock 3378 68 -4151 white_terracotta",
-        "setblock 3382 68 -4151 white_terracotta",
-        "setblock 3378 68 -4150 oak_log",
-        "setblock 3379 68 -4150 white_terracotta",
-        "setblock 3381 68 -4150 white_terracotta",
-        "setblock 3382 68 -4150 oak_log",
-        "setblock 3380 69 -4155 bricks",
-        "setblock 3378 69 -4154 oak_log",
-        "fill 3379 69 -4154 3381 69 -4154 white_terracotta",
-        "setblock 3382 69 -4154 oak_log",
-        "setblock 3378 69 -4153 white_terracotta",
-        "setblock 3382 69 -4153 white_terracotta",
-        "setblock 3378 69 -4152 glass_pane",
-        "setblock 3382 69 -4152 glass_pane",
-        "setblock 3378 69 -4151 white_terracotta",
-        "setblock 3382 69 -4151 white_terracotta",
-        "setblock 3378 69 -4150 oak_log",
-        "fill 3379 69 -4150 3381 69 -4150 white_terracotta",
-        "setblock 3382 69 -4150 oak_log",
-        "setblock 3380 70 -4155 bricks",
-        "setblock 3378 70 -4154 oak_log",
-        "fill 3379 70 -4154 3381 70 -4154 white_terracotta",
-        "setblock 3382 70 -4154 oak_log",
-        "fill 3378 70 -4153 3378 70 -4151 white_terracotta",
-        "fill 3382 70 -4153 3382 70 -4151 white_terracotta",
-        "setblock 3378 70 -4150 oak_log",
-        "fill 3379 70 -4150 3381 70 -4150 white_terracotta",
-        "setblock 3382 70 -4150 oak_log",
-        "fill 3377 71 -4155 3377 71 -4149 spruce_stairs[facing=east]",
-        "setblock 3378 71 -4155 spruce_stairs[facing=west,half=top]",
-        "setblock 3380 71 -4155 bricks",
-        "setblock 3382 71 -4155 spruce_stairs[facing=east,half=top]",
-        "fill 3383 71 -4155 3383 71 -4149 spruce_stairs[facing=west]",
-        "setblock 3378 71 -4154 oak_log",
-        "fill 3379 71 -4154 3381 71 -4150 white_terracotta",
-        "setblock 3382 71 -4154 oak_log",
-        "fill 3378 71 -4153 3378 71 -4151 white_terracotta",
-        "fill 3382 71 -4153 3382 71 -4151 white_terracotta",
-        "setblock 3378 71 -4150 oak_log",
-        "setblock 3382 71 -4150 oak_log",
-        "setblock 3378 71 -4149 spruce_stairs[facing=west,half=top]",
-        "setblock 3382 71 -4149 spruce_stairs[facing=east,half=top]",
-        "setblock 3378 72 -4155 spruce_stairs[facing=east]",
-        "fill 3379 72 -4155 3379 72 -4149 white_terracotta",
-        "setblock 3380 72 -4155 bricks",
-        "fill 3381 72 -4155 3381 72 -4149 white_terracotta",
-        "setblock 3382 72 -4155 spruce_stairs[facing=west]",
-        "fill 3378 72 -4154 3378 72 -4150 brick_stairs[facing=east]",
-        "fill 3380 72 -4154 3380 72 -4149 white_terracotta",
-        "fill 3382 72 -4154 3382 72 -4150 brick_stairs[facing=west]",
-        "setblock 3378 72 -4149 spruce_stairs[facing=east]",
-        "setblock 3382 72 -4149 spruce_stairs[facing=west]",
-        "setblock 3379 73 -4155 spruce_stairs[facing=east]",
-        "setblock 3380 73 -4155 bricks",
-        "setblock 3381 73 -4155 spruce_stairs[facing=west]",
-        "fill 3379 73 -4154 3379 73 -4150 brick_stairs[facing=east]",
-        "fill 3380 73 -4154 3380 73 -4149 spruce_planks",
-        "fill 3381 73 -4154 3381 73 -4150 brick_stairs[facing=west]",
-        "setblock 3379 73 -4149 spruce_stairs[facing=east]",
-        "setblock 3381 73 -4149 spruce_stairs[facing=west]",
-        "setblock 3380 74 -4155 bricks",
-        "fill 3380 74 -4154 3380 74 -4149 spruce_slab",
-        "fill 3380 75 -4156 3380 75 -4154 bricks",
-        "setblock 3379 75 -4155 bricks",
-        "setblock 3381 75 -4155 bricks",
-        "setblock 3380 76 -4156 spruce_slab",
-        "setblock 3379 76 -4155 spruce_slab",
-        "setblock 3380 76 -4155 campfire",
-        "setblock 3381 76 -4155 spruce_slab",
-        "setblock 3380 76 -4154 spruce_slab",
-        "setblock 3379 67 -4153 pink_bed[part=head,facing=north]",
-        "setblock 3379 67 -4152 pink_bed[part=foot,facing=north]",
-        "setblock 3380 67 -4150 oak_door[half=lower,facing=north]",
-        "setblock 3378 67 -4149 allium",
-        "setblock 3379 67 -4149 lily_of_the_valley",
-        "setblock 3381 67 -4149 lily_of_the_valley",
-        "setblock 3382 67 -4149 allium",
-        "setblock 3380 68 -4150 oak_door[half=upper,facing=north]",
-        "setblock 3380 70 -4152 lantern[hanging=true]"
-      ]
-    },
-    {
-      "name": "storage chests",
-      "check": [
-        3373,
-        68,
-        -4123,
-        "minecraft:chest"
-      ],
-      "commands": [
-        "setblock 3372 68 -4123 chest[facing=south,type=right] keep",
-        "setblock 3373 68 -4123 chest[facing=south,type=left] keep",
-        "setblock 3369 68 -4122 chest[facing=east,type=left] keep",
-        "setblock 3369 68 -4121 chest[facing=east,type=right] keep",
-        "setblock 3373 68 -4121 chest[facing=west] keep"
-      ]
-    },
-    {
-      "name": "kitchen",
-      "check": [
-        3383,
-        68,
-        -4126,
-        "minecraft:oak_log"
-      ],
-      "commands": [
-        "fill 3380 65 -4133 3386 75 -4125 air",
-        "setblock 3383 61 -4132 bricks",
-        "setblock 3381 61 -4131 stone_bricks",
-        "setblock 3382 61 -4131 cracked_stone_bricks",
-        "setblock 3383 61 -4131 stone_bricks",
-        "fill 3384 61 -4131 3385 61 -4131 cracked_stone_bricks",
-        "setblock 3381 61 -4130 mossy_stone_bricks",
-        "setblock 3385 61 -4130 stone_bricks",
-        "setblock 3381 61 -4129 stone_bricks",
-        "setblock 3385 61 -4129 mossy_stone_bricks",
-        "setblock 3381 61 -4128 cracked_stone_bricks",
-        "setblock 3385 61 -4128 stone_bricks",
-        "setblock 3381 61 -4127 stone_bricks",
-        "setblock 3385 61 -4127 cracked_stone_bricks",
-        "setblock 3381 61 -4126 cracked_stone_bricks",
-        "setblock 3382 61 -4126 stone_bricks",
-        "setblock 3383 61 -4126 mossy_stone_bricks",
-        "fill 3384 61 -4126 3385 61 -4126 stone_bricks",
-        "setblock 3383 62 -4132 bricks",
-        "setblock 3381 62 -4131 mossy_stone_bricks",
-        "setblock 3382 62 -4131 stone_bricks",
-        "setblock 3383 62 -4131 cracked_stone_bricks",
-        "fill 3384 62 -4131 3385 62 -4131 stone_bricks",
-        "setblock 3381 62 -4130 stone_bricks",
-        "setblock 3385 62 -4130 cracked_stone_bricks",
-        "setblock 3381 62 -4129 cracked_stone_bricks",
-        "setblock 3385 62 -4129 stone_bricks",
-        "setblock 3381 62 -4128 stone_bricks",
-        "setblock 3385 62 -4128 mossy_stone_bricks",
-        "setblock 3381 62 -4127 mossy_stone_bricks",
-        "setblock 3385 62 -4127 stone_bricks",
-        "setblock 3381 62 -4126 stone_bricks",
-        "setblock 3382 62 -4126 mossy_stone_bricks",
-        "setblock 3383 62 -4126 stone_bricks",
-        "fill 3384 62 -4126 3385 62 -4126 mossy_stone_bricks",
-        "setblock 3383 63 -4132 bricks",
-        "setblock 3381 63 -4131 stone_bricks",
-        "setblock 3382 63 -4131 cracked_stone_bricks",
-        "setblock 3383 63 -4131 stone_bricks",
-        "fill 3384 63 -4131 3385 63 -4131 cracked_stone_bricks",
-        "setblock 3381 63 -4130 mossy_stone_bricks",
-        "setblock 3385 63 -4130 stone_bricks",
-        "setblock 3381 63 -4129 stone_bricks",
-        "setblock 3385 63 -4129 mossy_stone_bricks",
-        "setblock 3381 63 -4128 cracked_stone_bricks",
-        "setblock 3385 63 -4128 stone_bricks",
-        "setblock 3381 63 -4127 stone_bricks",
-        "setblock 3385 63 -4127 cracked_stone_bricks",
-        "setblock 3381 63 -4126 cracked_stone_bricks",
-        "setblock 3382 63 -4126 stone_bricks",
-        "setblock 3383 63 -4126 mossy_stone_bricks",
-        "fill 3384 63 -4126 3385 63 -4126 stone_bricks",
-        "setblock 3382 63 -4125 mossy_stone_bricks",
-        "setblock 3383 63 -4125 stone_bricks",
-        "setblock 3384 63 -4125 mossy_stone_bricks",
-        "setblock 3383 64 -4132 bricks",
-        "setblock 3381 64 -4131 mossy_stone_bricks",
-        "setblock 3382 64 -4131 stone_bricks",
-        "setblock 3383 64 -4131 cracked_stone_bricks",
-        "fill 3384 64 -4131 3385 64 -4131 stone_bricks",
-        "setblock 3381 64 -4130 stone_bricks",
-        "fill 3382 64 -4130 3384 64 -4127 spruce_planks",
-        "setblock 3385 64 -4130 cracked_stone_bricks",
-        "setblock 3381 64 -4129 cracked_stone_bricks",
-        "setblock 3385 64 -4129 stone_bricks",
-        "setblock 3381 64 -4128 stone_bricks",
-        "setblock 3385 64 -4128 mossy_stone_bricks",
-        "setblock 3381 64 -4127 mossy_stone_bricks",
-        "setblock 3385 64 -4127 stone_bricks",
-        "setblock 3381 64 -4126 stone_bricks",
-        "setblock 3382 64 -4126 mossy_stone_bricks",
-        "setblock 3383 64 -4126 stone_bricks",
-        "fill 3384 64 -4126 3385 64 -4126 mossy_stone_bricks",
-        "fill 3382 64 -4125 3384 64 -4125 stone_brick_stairs[facing=north]",
-        "fill 3383 65 -4132 3383 65 -4131 bricks",
-        "setblock 3381 65 -4131 oak_log",
-        "setblock 3382 65 -4131 bricks",
-        "setblock 3384 65 -4131 bricks",
-        "setblock 3385 65 -4131 oak_log",
-        "fill 3381 65 -4130 3381 65 -4127 white_terracotta",
-        "setblock 3382 65 -4130 smoker[facing=south]",
-        "setblock 3383 65 -4130 furnace[facing=south]",
-        "setblock 3384 65 -4130 chest[facing=south]",
-        "fill 3385 65 -4130 3385 65 -4127 white_terracotta",
-        "setblock 3382 65 -4127 hay_block",
-        "setblock 3381 65 -4126 oak_log",
-        "setblock 3385 65 -4126 oak_log",
-        "fill 3383 66 -4132 3383 66 -4131 bricks",
-        "setblock 3381 66 -4131 oak_log",
-        "setblock 3382 66 -4131 bricks",
-        "setblock 3384 66 -4131 bricks",
-        "setblock 3385 66 -4131 oak_log",
-        "setblock 3381 66 -4130 white_terracotta",
-        "setblock 3385 66 -4130 white_terracotta",
-        "fill 3381 66 -4129 3381 66 -4128 glass_pane",
-        "fill 3385 66 -4129 3385 66 -4128 glass_pane",
-        "setblock 3381 66 -4127 white_terracotta",
-        "setblock 3385 66 -4127 white_terracotta",
-        "setblock 3381 66 -4126 oak_log",
-        "setblock 3385 66 -4126 oak_log",
-        "fill 3383 67 -4132 3383 67 -4131 bricks",
-        "setblock 3381 67 -4131 oak_log",
-        "setblock 3382 67 -4131 bricks",
-        "setblock 3384 67 -4131 bricks",
-        "setblock 3385 67 -4131 oak_log",
-        "setblock 3381 67 -4130 white_terracotta",
-        "setblock 3385 67 -4130 white_terracotta",
-        "fill 3381 67 -4129 3381 67 -4128 glass_pane",
-        "fill 3385 67 -4129 3385 67 -4128 glass_pane",
-        "setblock 3381 67 -4127 white_terracotta",
-        "setblock 3385 67 -4127 white_terracotta",
-        "setblock 3381 67 -4126 oak_log",
-        "setblock 3385 67 -4126 oak_log",
-        "fill 3380 68 -4132 3380 68 -4125 spruce_stairs[facing=east]",
-        "setblock 3381 68 -4132 spruce_stairs[facing=west,half=top]",
-        "setblock 3383 68 -4132 bricks",
-        "setblock 3385 68 -4132 spruce_stairs[facing=east,half=top]",
-        "fill 3386 68 -4132 3386 68 -4125 spruce_stairs[facing=west]",
-        "fill 3381 68 -4131 3385 68 -4131 oak_log[axis=x]",
-        "fill 3381 68 -4130 3381 68 -4127 oak_log[axis=z]",
-        "fill 3385 68 -4130 3385 68 -4127 oak_log[axis=z]",
-        "fill 3382 68 -4128 3384 68 -4128 oak_log[axis=x]",
-        "fill 3381 68 -4126 3385 68 -4126 oak_log[axis=x]",
-        "setblock 3381 68 -4125 spruce_stairs[facing=west,half=top]",
-        "setblock 3385 68 -4125 spruce_stairs[facing=east,half=top]",
-        "setblock 3381 69 -4132 spruce_stairs[facing=east]",
-        "setblock 3382 69 -4132 spruce_stairs[facing=west,half=top]",
-        "setblock 3383 69 -4132 bricks",
-        "setblock 3384 69 -4132 spruce_stairs[facing=east,half=top]",
-        "setblock 3385 69 -4132 spruce_stairs[facing=west]",
-        "fill 3381 69 -4131 3381 69 -4126 brick_stairs[facing=east]",
-        "fill 3382 69 -4131 3384 69 -4131 white_terracotta",
-        "fill 3385 69 -4131 3385 69 -4126 brick_stairs[facing=west]",
-        "fill 3382 69 -4126 3384 69 -4126 white_terracotta",
-        "setblock 3381 69 -4125 spruce_stairs[facing=east]",
-        "setblock 3382 69 -4125 spruce_stairs[facing=west,half=top]",
-        "setblock 3384 69 -4125 spruce_stairs[facing=east,half=top]",
-        "setblock 3385 69 -4125 spruce_stairs[facing=west]",
-        "setblock 3382 70 -4132 spruce_stairs[facing=east]",
-        "setblock 3383 70 -4132 bricks",
-        "setblock 3384 70 -4132 spruce_stairs[facing=west]",
-        "fill 3382 70 -4131 3382 70 -4126 brick_stairs[facing=east]",
-        "fill 3383 70 -4131 3383 70 -4125 spruce_planks",
-        "fill 3384 70 -4131 3384 70 -4126 brick_stairs[facing=west]",
-        "setblock 3382 70 -4125 spruce_stairs[facing=east]",
-        "setblock 3384 70 -4125 spruce_stairs[facing=west]",
-        "setblock 3383 71 -4132 bricks",
-        "fill 3383 71 -4131 3383 71 -4125 spruce_slab",
-        "fill 3383 72 -4133 3383 72 -4131 bricks",
-        "setblock 3382 72 -4132 bricks",
-        "setblock 3384 72 -4132 bricks",
-        "setblock 3383 73 -4133 spruce_slab",
-        "setblock 3382 73 -4132 spruce_slab",
-        "setblock 3383 73 -4132 campfire",
-        "setblock 3384 73 -4132 spruce_slab",
-        "setblock 3383 73 -4131 spruce_slab",
-        "setblock 3383 67 -4128 lantern[hanging=true]"
-      ]
-    },
-    {
-      "name": "market stall",
-      "check": [
-        3369,
-        70,
-        -4138,
-        "minecraft:oak_log"
-      ],
-      "commands": [
-        "fill 3366 67 -4144 3372 75 -4137 air",
-        "fill 3367 64 -4143 3367 64 -4142 stone_bricks",
-        "fill 3368 64 -4143 3369 64 -4143 cracked_stone_bricks",
-        "setblock 3370 64 -4143 stone_bricks",
-        "setblock 3371 64 -4143 mossy_stone_bricks",
-        "setblock 3371 64 -4142 cracked_stone_bricks",
-        "setblock 3367 64 -4141 mossy_stone_bricks",
-        "setblock 3371 64 -4141 stone_bricks",
-        "setblock 3367 64 -4140 stone_bricks",
-        "setblock 3371 64 -4140 mossy_stone_bricks",
-        "setblock 3367 64 -4139 cracked_stone_bricks",
-        "fill 3371 64 -4139 3371 64 -4138 stone_bricks",
-        "setblock 3367 64 -4138 mossy_stone_bricks",
-        "fill 3368 64 -4138 3369 64 -4138 stone_bricks",
-        "setblock 3370 64 -4138 mossy_stone_bricks",
-        "setblock 3367 65 -4143 mossy_stone_bricks",
-        "fill 3368 65 -4143 3369 65 -4143 stone_bricks",
-        "setblock 3370 65 -4143 mossy_stone_bricks",
-        "fill 3371 65 -4143 3371 65 -4142 stone_bricks",
-        "setblock 3367 65 -4142 cracked_stone_bricks",
-        "setblock 3367 65 -4141 stone_bricks",
-        "setblock 3371 65 -4141 mossy_stone_bricks",
-        "setblock 3367 65 -4140 mossy_stone_bricks",
-        "setblock 3371 65 -4140 stone_bricks",
-        "fill 3367 65 -4139 3367 65 -4138 stone_bricks",
-        "setblock 3371 65 -4139 cracked_stone_bricks",
-        "fill 3368 65 -4138 3369 65 -4138 cracked_stone_bricks",
-        "setblock 3370 65 -4138 stone_bricks",
-        "setblock 3371 65 -4138 mossy_stone_bricks",
-        "fill 3367 66 -4143 3367 66 -4142 stone_bricks",
-        "fill 3368 66 -4143 3369 66 -4143 mossy_stone_bricks",
-        "setblock 3370 66 -4143 stone_bricks",
-        "setblock 3371 66 -4143 cracked_stone_bricks",
-        "fill 3368 66 -4142 3370 66 -4139 spruce_planks",
-        "setblock 3371 66 -4142 mossy_stone_bricks",
-        "setblock 3367 66 -4141 cracked_stone_bricks",
-        "setblock 3371 66 -4141 stone_bricks",
-        "setblock 3367 66 -4140 stone_bricks",
-        "setblock 3371 66 -4140 cracked_stone_bricks",
-        "setblock 3367 66 -4139 mossy_stone_bricks",
-        "fill 3371 66 -4139 3371 66 -4138 stone_bricks",
-        "setblock 3367 66 -4138 cracked_stone_bricks",
-        "fill 3368 66 -4138 3369 66 -4138 stone_bricks",
-        "setblock 3370 66 -4138 cracked_stone_bricks",
-        "setblock 3367 67 -4143 oak_log",
-        "fill 3368 67 -4143 3370 67 -4143 pink_terracotta",
-        "setblock 3371 67 -4143 oak_log",
-        "setblock 3368 67 -4142 chest[facing=south,type=right]",
-        "setblock 3369 67 -4142 chest[facing=south,type=left]",
-        "setblock 3370 67 -4142 chest[facing=south]",
-        "fill 3367 67 -4141 3367 67 -4139 spruce_slab[type=top]",
-        "fill 3371 67 -4141 3371 67 -4139 spruce_slab[type=top]",
-        "setblock 3367 67 -4138 oak_log",
-        "setblock 3368 67 -4138 hay_block",
-        "setblock 3370 67 -4138 pumpkin",
-        "setblock 3371 67 -4138 oak_log",
-        "setblock 3367 68 -4143 oak_log",
-        "setblock 3368 68 -4143 pink_terracotta",
-        "setblock 3369 68 -4143 glass_pane",
-        "setblock 3370 68 -4143 pink_terracotta",
-        "setblock 3371 68 -4143 oak_log",
-        "setblock 3367 68 -4138 oak_log",
-        "setblock 3371 68 -4138 oak_log",
-        "setblock 3367 69 -4143 oak_log",
-        "setblock 3368 69 -4143 pink_terracotta",
-        "setblock 3369 69 -4143 glass_pane",
-        "setblock 3370 69 -4143 pink_terracotta",
-        "setblock 3371 69 -4143 oak_log",
-        "setblock 3367 69 -4138 oak_log",
-        "setblock 3371 69 -4138 oak_log",
-        "fill 3366 70 -4144 3366 70 -4137 spruce_stairs[facing=east]",
-        "setblock 3367 70 -4144 spruce_stairs[facing=west,half=top]",
-        "setblock 3371 70 -4144 spruce_stairs[facing=east,half=top]",
-        "fill 3372 70 -4144 3372 70 -4137 spruce_stairs[facing=west]",
-        "fill 3367 70 -4143 3371 70 -4143 oak_log[axis=x]",
-        "fill 3367 70 -4142 3367 70 -4139 oak_log[axis=z]",
-        "fill 3371 70 -4142 3371 70 -4139 oak_log[axis=z]",
-        "fill 3368 70 -4140 3370 70 -4140 oak_log[axis=x]",
-        "fill 3367 70 -4138 3371 70 -4138 oak_log[axis=x]",
-        "setblock 3367 70 -4137 spruce_stairs[facing=west,half=top]",
-        "setblock 3371 70 -4137 spruce_stairs[facing=east,half=top]",
-        "setblock 3367 71 -4144 spruce_stairs[facing=east]",
-        "setblock 3368 71 -4144 spruce_stairs[facing=west,half=top]",
-        "setblock 3370 71 -4144 spruce_stairs[facing=east,half=top]",
-        "setblock 3371 71 -4144 spruce_stairs[facing=west]",
-        "fill 3367 71 -4143 3367 71 -4138 brick_stairs[facing=east]",
-        "fill 3368 71 -4143 3370 71 -4143 pink_terracotta",
-        "fill 3371 71 -4143 3371 71 -4138 brick_stairs[facing=west]",
-        "fill 3368 71 -4138 3370 71 -4138 pink_terracotta",
-        "setblock 3367 71 -4137 spruce_stairs[facing=east]",
-        "setblock 3368 71 -4137 spruce_stairs[facing=west,half=top]",
-        "setblock 3370 71 -4137 spruce_stairs[facing=east,half=top]",
-        "setblock 3371 71 -4137 spruce_stairs[facing=west]",
-        "setblock 3368 72 -4144 spruce_stairs[facing=east]",
-        "fill 3369 72 -4144 3369 72 -4137 spruce_planks",
-        "setblock 3370 72 -4144 spruce_stairs[facing=west]",
-        "fill 3368 72 -4143 3368 72 -4138 brick_stairs[facing=east]",
-        "fill 3370 72 -4143 3370 72 -4138 brick_stairs[facing=west]",
-        "setblock 3368 72 -4137 spruce_stairs[facing=east]",
-        "setblock 3370 72 -4137 spruce_stairs[facing=west]",
-        "fill 3369 73 -4144 3369 73 -4137 spruce_slab",
-        "setblock 3367 68 -4141 pink_carpet",
-        "setblock 3371 68 -4141 pink_carpet",
-        "setblock 3367 68 -4140 potted_allium",
-        "setblock 3371 68 -4140 potted_lily_of_the_valley",
-        "setblock 3367 68 -4139 white_carpet",
-        "setblock 3371 68 -4139 white_carpet",
-        "setblock 3369 69 -4140 lantern[hanging=true]",
-        "setblock 3367 69 -4137 pink_wall_banner[facing=south]",
-        "setblock 3371 69 -4137 pink_wall_banner[facing=south]"
-      ]
-    },
-    {
-      "name": "sheep pen",
-      "check": [
-        3383,
-        67,
-        -4151,
-        "minecraft:oak_log"
-      ],
-      "commands": [
-        "fill 3383 67 -4162 3394 74 -4151 air",
-        "fill 3383 66 -4162 3394 66 -4151 grass_block",
-        "fill 3383 67 -4162 3394 67 -4162 oak_fence",
-        "fill 3383 67 -4151 3394 67 -4151 oak_fence",
-        "fill 3383 67 -4162 3383 67 -4151 oak_fence",
-        "fill 3394 67 -4162 3394 67 -4151 oak_fence",
-        "setblock 3388 67 -4151 oak_fence_gate[facing=south]",
-        "setblock 3383 67 -4162 oak_log",
-        "setblock 3394 67 -4162 oak_log",
-        "setblock 3390 67 -4161 oak_log",
-        "fill 3391 67 -4161 3392 67 -4161 hay_block",
-        "setblock 3393 67 -4161 oak_log",
-        "setblock 3390 67 -4159 oak_fence",
-        "setblock 3393 67 -4159 oak_fence",
-        "setblock 3383 67 -4151 oak_log",
-        "setblock 3387 67 -4151 oak_log",
-        "setblock 3389 67 -4151 oak_log",
-        "setblock 3394 67 -4151 oak_log",
-        "setblock 3383 68 -4162 oak_log",
-        "setblock 3394 68 -4162 oak_log",
-        "setblock 3390 68 -4161 oak_log",
-        "setblock 3393 68 -4161 oak_log",
-        "setblock 3390 68 -4159 oak_fence",
-        "setblock 3393 68 -4159 oak_fence",
-        "setblock 3383 68 -4151 oak_log",
-        "setblock 3387 68 -4151 oak_log",
-        "setblock 3389 68 -4151 oak_log",
-        "setblock 3394 68 -4151 oak_log",
-        "fill 3389 69 -4159 3393 69 -4159 spruce_planks",
-        "fill 3389 69 -4158 3393 69 -4158 spruce_stairs[facing=north]",
-        "fill 3389 70 -4161 3393 70 -4160 brick_slab",
-        "fill 3389 70 -4159 3393 70 -4159 brick_stairs[facing=north]",
-        "setblock 3383 69 -4162 lantern",
-        "setblock 3394 69 -4162 lantern",
-        "setblock 3383 69 -4151 lantern",
-        "setblock 3387 69 -4151 lantern",
-        "setblock 3389 69 -4151 lantern",
-        "setblock 3394 69 -4151 lantern",
-        "summon minecraft:sheep 3386.5 67 -4157.5 {PersistenceRequired:1b}",
-        "summon minecraft:sheep 3388.5 67 -4156.5 {PersistenceRequired:1b}",
-        "summon minecraft:sheep 3387.5 67 -4154.5 {PersistenceRequired:1b}",
-        "summon minecraft:sheep 3386.5 67 -4159.5 {PersistenceRequired:1b}"
-      ]
-    },
-    {
-      "name": "chicken pen",
-      "check": [
-        3391,
-        68,
-        -4164,
-        "minecraft:oak_log"
-      ],
-      "commands": [
-        "fill 3391 68 -4173 3400 75 -4164 air",
-        "fill 3391 67 -4173 3400 67 -4164 grass_block",
-        "fill 3391 68 -4173 3400 68 -4173 oak_fence",
-        "fill 3391 68 -4164 3400 68 -4164 oak_fence",
-        "fill 3391 68 -4173 3391 68 -4164 oak_fence",
-        "fill 3400 68 -4173 3400 68 -4164 oak_fence",
-        "setblock 3396 68 -4164 oak_fence_gate[facing=south]",
-        "setblock 3391 68 -4173 oak_log",
-        "setblock 3400 68 -4173 oak_log",
-        "setblock 3396 68 -4172 oak_log",
-        "fill 3397 68 -4172 3398 68 -4172 hay_block",
-        "setblock 3399 68 -4172 oak_log",
-        "setblock 3396 68 -4170 oak_fence",
-        "setblock 3399 68 -4170 oak_fence",
-        "setblock 3391 68 -4164 oak_log",
-        "setblock 3395 68 -4164 oak_log",
-        "setblock 3397 68 -4164 oak_log",
-        "setblock 3400 68 -4164 oak_log",
-        "setblock 3391 69 -4173 oak_log",
-        "setblock 3400 69 -4173 oak_log",
-        "setblock 3396 69 -4172 oak_log",
-        "setblock 3399 69 -4172 oak_log",
-        "setblock 3396 69 -4170 oak_fence",
-        "setblock 3399 69 -4170 oak_fence",
-        "setblock 3391 69 -4164 oak_log",
-        "setblock 3395 69 -4164 oak_log",
-        "setblock 3397 69 -4164 oak_log",
-        "setblock 3400 69 -4164 oak_log",
-        "fill 3395 70 -4170 3399 70 -4170 spruce_planks",
-        "fill 3395 70 -4169 3399 70 -4169 spruce_stairs[facing=north]",
-        "fill 3395 71 -4172 3399 71 -4171 brick_slab",
-        "fill 3395 71 -4170 3399 71 -4170 brick_stairs[facing=north]",
-        "setblock 3391 70 -4173 lantern",
-        "setblock 3400 70 -4173 lantern",
-        "setblock 3391 70 -4164 lantern",
-        "setblock 3395 70 -4164 lantern",
-        "setblock 3397 70 -4164 lantern",
-        "setblock 3400 70 -4164 lantern",
-        "summon minecraft:chicken 3394.5 68 -4168.5 {PersistenceRequired:1b}",
-        "summon minecraft:chicken 3396.5 68 -4167.5 {PersistenceRequired:1b}",
-        "summon minecraft:chicken 3393.5 68 -4169.5 {PersistenceRequired:1b}",
-        "summon minecraft:chicken 3395.5 68 -4166.5 {PersistenceRequired:1b}"
-      ]
-    },
-    {
-      "name": "cow pen",
-      "check": [
-        3406,
-        67,
-        -4155,
-        "minecraft:oak_log"
-      ],
-      "commands": [
-        "fill 3406 67 -4164 3415 74 -4155 air",
-        "fill 3406 66 -4164 3415 66 -4155 grass_block",
-        "fill 3406 67 -4164 3415 67 -4164 oak_fence",
-        "fill 3406 67 -4155 3415 67 -4155 oak_fence",
-        "fill 3406 67 -4164 3406 67 -4155 oak_fence",
-        "fill 3415 67 -4164 3415 67 -4155 oak_fence",
-        "setblock 3411 67 -4155 oak_fence_gate[facing=south]",
-        "setblock 3406 67 -4164 oak_log",
-        "setblock 3415 67 -4164 oak_log",
-        "setblock 3411 67 -4163 oak_log",
-        "fill 3412 67 -4163 3413 67 -4163 hay_block",
-        "setblock 3414 67 -4163 oak_log",
-        "setblock 3411 67 -4161 oak_fence",
-        "setblock 3414 67 -4161 oak_fence",
-        "setblock 3406 67 -4155 oak_log",
-        "setblock 3410 67 -4155 oak_log",
-        "setblock 3412 67 -4155 oak_log",
-        "setblock 3415 67 -4155 oak_log",
-        "setblock 3406 68 -4164 oak_log",
-        "setblock 3415 68 -4164 oak_log",
-        "setblock 3411 68 -4163 oak_log",
-        "setblock 3414 68 -4163 oak_log",
-        "setblock 3411 68 -4161 oak_fence",
-        "setblock 3414 68 -4161 oak_fence",
-        "setblock 3406 68 -4155 oak_log",
-        "setblock 3410 68 -4155 oak_log",
-        "setblock 3412 68 -4155 oak_log",
-        "setblock 3415 68 -4155 oak_log",
-        "fill 3410 69 -4161 3414 69 -4161 spruce_planks",
-        "fill 3410 69 -4160 3414 69 -4160 spruce_stairs[facing=north]",
-        "fill 3410 70 -4163 3414 70 -4162 brick_slab",
-        "fill 3410 70 -4161 3414 70 -4161 brick_stairs[facing=north]",
-        "setblock 3406 69 -4164 lantern",
-        "setblock 3415 69 -4164 lantern",
-        "setblock 3406 69 -4155 lantern",
-        "setblock 3410 69 -4155 lantern",
-        "setblock 3412 69 -4155 lantern",
-        "setblock 3415 69 -4155 lantern",
-        "summon minecraft:cow 3409.5 67 -4159.5 {PersistenceRequired:1b}",
-        "summon minecraft:cow 3411.5 67 -4158.5 {PersistenceRequired:1b}",
-        "summon minecraft:cow 3408.5 67 -4160.5 {PersistenceRequired:1b}",
-        "summon minecraft:cow 3410.5 67 -4157.5 {PersistenceRequired:1b}"
-      ]
-    },
-    {
-      "name": "street lamps",
-      "check": [
-        3374,
-        67,
-        -4146,
-        "minecraft:stone_brick_wall"
-      ],
-      "commands": [
-        "setblock 3392 63 -4126 mossy_stone_bricks",
-        "setblock 3378 63 -4125 mossy_stone_bricks",
-        "setblock 3392 64 -4126 stone_brick_wall",
-        "setblock 3378 64 -4125 stone_brick_wall",
-        "setblock 3392 65 -4126 oak_fence",
-        "setblock 3378 65 -4125 oak_fence",
-        "setblock 3385 66 -4148 mossy_stone_bricks",
-        "setblock 3374 66 -4146 mossy_stone_bricks",
-        "setblock 3392 66 -4126 oak_fence",
-        "setblock 3378 66 -4125 oak_fence",
-        "setblock 3385 67 -4148 stone_brick_wall",
-        "setblock 3374 67 -4146 stone_brick_wall",
-        "fill 3392 67 -4127 3392 67 -4125 oak_fence",
-        "fill 3378 67 -4126 3378 67 -4124 oak_fence",
-        "setblock 3391 67 -4126 oak_fence",
-        "setblock 3393 67 -4126 oak_fence",
-        "setblock 3377 67 -4125 oak_fence",
-        "setblock 3379 67 -4125 oak_fence",
-        "setblock 3385 68 -4148 oak_fence",
-        "setblock 3374 68 -4146 oak_fence",
-        "setblock 3385 69 -4148 oak_fence",
-        "setblock 3374 69 -4146 oak_fence",
-        "fill 3385 70 -4149 3385 70 -4147 oak_fence",
-        "setblock 3384 70 -4148 oak_fence",
-        "setblock 3386 70 -4148 oak_fence",
-        "fill 3374 70 -4147 3374 70 -4145 oak_fence",
-        "setblock 3373 70 -4146 oak_fence",
-        "setblock 3375 70 -4146 oak_fence",
-        "setblock 3392 66 -4127 lantern[hanging=true]",
-        "setblock 3378 66 -4126 lantern[hanging=true]",
-        "setblock 3391 66 -4126 lantern[hanging=true]",
-        "setblock 3393 66 -4126 lantern[hanging=true]",
-        "setblock 3377 66 -4125 lantern[hanging=true]",
-        "setblock 3379 66 -4125 lantern[hanging=true]",
-        "setblock 3392 66 -4125 lantern[hanging=true]",
-        "setblock 3378 66 -4124 lantern[hanging=true]",
-        "setblock 3392 68 -4127 spruce_trapdoor[facing=north]",
-        "setblock 3378 68 -4126 spruce_trapdoor[facing=north]",
-        "setblock 3391 68 -4126 spruce_trapdoor[facing=west]",
-        "fill 3392 68 -4126 3393 68 -4126 spruce_trapdoor[facing=east]",
-        "setblock 3377 68 -4125 spruce_trapdoor[facing=west]",
-        "fill 3378 68 -4125 3379 68 -4125 spruce_trapdoor[facing=east]",
-        "setblock 3392 68 -4125 spruce_trapdoor[facing=south]",
-        "setblock 3378 68 -4124 spruce_trapdoor[facing=south]",
-        "setblock 3385 69 -4149 lantern[hanging=true]",
-        "setblock 3384 69 -4148 lantern[hanging=true]",
-        "setblock 3386 69 -4148 lantern[hanging=true]",
-        "setblock 3374 69 -4147 lantern[hanging=true]",
-        "setblock 3385 69 -4147 lantern[hanging=true]",
-        "setblock 3373 69 -4146 lantern[hanging=true]",
-        "setblock 3375 69 -4146 lantern[hanging=true]",
-        "setblock 3374 69 -4145 lantern[hanging=true]",
-        "setblock 3385 71 -4149 spruce_trapdoor[facing=north]",
-        "setblock 3384 71 -4148 spruce_trapdoor[facing=west]",
-        "fill 3385 71 -4148 3386 71 -4148 spruce_trapdoor[facing=east]",
-        "setblock 3374 71 -4147 spruce_trapdoor[facing=north]",
-        "setblock 3385 71 -4147 spruce_trapdoor[facing=south]",
-        "setblock 3373 71 -4146 spruce_trapdoor[facing=west]",
-        "fill 3374 71 -4146 3375 71 -4146 spruce_trapdoor[facing=east]",
-        "setblock 3374 71 -4145 spruce_trapdoor[facing=south]"
-      ]
-    },
-    {
-      "name": "paths",
-      "check": [
-        3365,
-        65,
-        -4146,
-        "minecraft:dirt_path"
-      ],
-      "commands": [
-        "fill 3365 66 -4146 3365 66 -4142 air",
-        "fill 3365 66 -4140 3365 66 -4139 air",
-        "setblock 3365 66 -4136 air",
-        "fill 3365 67 -4133 3365 67 -4132 air",
-        "fill 3366 66 -4146 3366 66 -4145 air",
-        "fill 3366 67 -4135 3366 67 -4134 air",
-        "fill 3366 67 -4132 3366 68 -4132 air",
-        "fill 3366 67 -4131 3366 68 -4131 air",
-        "fill 3366 67 -4122 3366 67 -4120 air",
-        "setblock 3366 67 -4118 air",
-        "fill 3367 66 -4146 3368 66 -4146 air",
-        "setblock 3367 67 -4136 air",
-        "setblock 3367 67 -4130 air",
-        "fill 3367 67 -4124 3367 67 -4122 air",
-        "fill 3368 66 -4145 3369 66 -4145 air",
-        "setblock 3370 66 -4147 air",
-        "setblock 3370 67 -4136 air",
-        "fill 3375 67 -4147 3376 67 -4147 air",
-        "setblock 3376 67 -4146 air",
-        "fill 3378 67 -4147 3382 67 -4147 air",
-        "setblock 3382 67 -4148 air",
-        "setblock 3390 67 -4150 air",
-        "setblock 3395 67 -4158 air",
-        "setblock 3396 67 -4160 air",
-        "setblock 3397 67 -4161 air",
-        "fill 3398 67 -4159 3398 67 -4158 air",
-        "fill 3399 67 -4157 3401 67 -4157 air",
-        "setblock 3400 67 -4158 air",
-        "fill 3401 67 -4156 3401 68 -4156 air",
-        "fill 3402 64 -4135 3402 64 -4134 air",
-        "fill 3402 67 -4156 3402 67 -4153 air",
-        "fill 3402 68 -4155 3402 68 -4154 air",
-        "fill 3403 64 -4136 3403 64 -4135 air",
-        "fill 3403 67 -4154 3403 67 -4152 air",
-        "setblock 3405 64 -4137 air",
-        "setblock 3406 66 -4153 air",
-        "setblock 3409 65 -4152 air",
-        "setblock 3411 65 -4153 air",
-        "fill 3365 65 -4146 3365 65 -4135 dirt_path",
-        "fill 3365 66 -4134 3365 66 -4132 dirt_path",
-        "fill 3366 65 -4146 3366 65 -4145 dirt_path",
-        "fill 3366 66 -4135 3366 66 -4127 dirt_path",
-        "fill 3366 66 -4122 3366 66 -4117 dirt_path",
-        "setblock 3366 66 -4115 dirt_path",
-        "fill 3367 65 -4146 3371 65 -4146 dirt_path",
-        "fill 3367 66 -4136 3370 66 -4136 dirt_path",
-        "fill 3367 66 -4132 3367 66 -4116 dirt_path",
-        "fill 3368 65 -4145 3369 65 -4145 dirt_path",
-        "fill 3368 66 -4128 3368 66 -4125 dirt_path",
-        "fill 3369 66 -4128 3369 66 -4127 dirt_path",
-        "fill 3370 65 -4147 3372 65 -4147 dirt_path",
-        "fill 3370 66 -4128 3370 66 -4127 dirt_path",
-        "fill 3371 66 -4128 3371 66 -4127 dirt_path",
-        "fill 3372 66 -4128 3372 66 -4127 dirt_path",
-        "fill 3373 66 -4128 3373 66 -4127 dirt_path",
-        "fill 3374 66 -4128 3374 66 -4127 dirt_path",
-        "fill 3375 66 -4147 3376 66 -4147 dirt_path",
-        "fill 3375 66 -4128 3375 66 -4127 dirt_path",
-        "setblock 3376 66 -4146 dirt_path",
-        "fill 3376 66 -4128 3376 66 -4126 dirt_path",
-        "fill 3377 66 -4148 3383 66 -4148 dirt_path",
-        "fill 3377 66 -4127 3377 66 -4126 dirt_path",
-        "setblock 3378 65 -4127 dirt_path",
-        "fill 3378 66 -4147 3384 66 -4147 dirt_path",
-        "setblock 3379 64 -4126 dirt_path",
-        "fill 3380 64 -4124 3381 64 -4124 dirt_path",
-        "fill 3382 63 -4124 3382 63 -4123 dirt_path",
-        "fill 3383 63 -4124 3383 63 -4123 dirt_path",
-        "setblock 3386 63 -4117 dirt_path",
-        "fill 3387 63 -4126 3387 63 -4125 dirt_path",
-        "setblock 3387 63 -4118 dirt_path",
-        "fill 3387 64 -4148 3388 64 -4148 dirt_path",
-        "fill 3387 66 -4149 3389 66 -4149 dirt_path",
-        "fill 3388 63 -4127 3388 63 -4126 dirt_path",
-        "fill 3389 63 -4127 3389 63 -4126 dirt_path",
-        "fill 3389 66 -4150 3390 66 -4150 dirt_path",
-        "fill 3390 63 -4128 3390 63 -4127 dirt_path",
-        "fill 3391 63 -4129 3391 63 -4128 dirt_path",
-        "fill 3392 63 -4129 3394 63 -4129 dirt_path",
-        "fill 3393 63 -4130 3395 63 -4130 dirt_path",
-        "fill 3395 66 -4161 3395 66 -4158 dirt_path",
-        "fill 3396 63 -4132 3399 63 -4132 dirt_path",
-        "fill 3396 66 -4162 3396 66 -4160 dirt_path",
-        "setblock 3397 63 -4131 dirt_path",
-        "fill 3397 66 -4161 3397 66 -4160 dirt_path",
-        "fill 3398 63 -4133 3400 63 -4133 dirt_path",
-        "fill 3398 66 -4161 3398 66 -4158 dirt_path",
-        "fill 3399 66 -4159 3399 66 -4157 dirt_path",
-        "fill 3400 63 -4134 3402 63 -4134 dirt_path",
-        "fill 3400 66 -4158 3400 66 -4157 dirt_path",
-        "fill 3401 63 -4135 3404 63 -4135 dirt_path",
-        "fill 3401 66 -4157 3401 66 -4156 dirt_path",
-        "fill 3402 66 -4156 3402 66 -4153 dirt_path",
-        "fill 3403 63 -4136 3405 63 -4136 dirt_path",
-        "fill 3403 66 -4154 3403 66 -4152 dirt_path",
-        "fill 3404 66 -4153 3404 66 -4152 dirt_path",
-        "fill 3405 63 -4137 3406 63 -4137 dirt_path",
-        "fill 3405 66 -4153 3405 66 -4152 dirt_path",
-        "fill 3406 65 -4153 3406 65 -4152 dirt_path",
-        "fill 3407 65 -4153 3407 65 -4152 dirt_path",
-        "fill 3408 64 -4152 3409 64 -4152 dirt_path",
-        "setblock 3408 65 -4153 dirt_path",
-        "fill 3409 64 -4153 3411 64 -4153 dirt_path",
-        "fill 3410 63 -4152 3411 63 -4152 dirt_path",
-        "setblock 3412 63 -4153 dirt_path"
-      ]
-    }
+  [
+   [3456, -4240],
+   [3535, -4145]
+  ],
+  [
+   [3584, -4240],
+   [3599, -4161]
+  ],
+  [
+   [3360, -4224],
+   [3391, -4177]
+  ],
+  [
+   [3408, -4224],
+   [3423, -4193]
+  ],
+  [
+   [3440, -4224],
+   [3455, -4209]
+  ],
+  [
+   [3568, -4224],
+   [3583, -4161]
+  ],
+  [
+   [3600, -4224],
+   [3663, -4145]
+  ],
+  [
+   [3344, -4208],
+   [3359, -4161]
+  ],
+  [
+   [3392, -4208],
+   [3407, -4129]
+  ],
+  [
+   [3424, -4208],
+   [3439, -4129]
+  ],
+  [
+   [3552, -4208],
+   [3567, -4145]
+  ],
+  [
+   [3280, -4192],
+   [3311, -4161]
+  ],
+  [
+   [3328, -4192],
+   [3343, -4161]
+  ],
+  [
+   [3440, -4192],
+   [3455, -4129]
+  ],
+  [
+   [3312, -4176],
+   [3327, -4145]
+  ],
+  [
+   [3360, -4176],
+   [3375, -4129]
+  ],
+  [
+   [3408, -4176],
+   [3423, -4129]
+  ],
+  [
+   [3264, -4160],
+   [3295, -4145]
+  ],
+  [
+   [3376, -4160],
+   [3391, -4129]
+  ],
+  [
+   [3280, -4144],
+   [3311, -4129]
+  ],
+  [
+   [3472, -4144],
+   [3535, -4113]
+  ],
+  [
+   [3600, -4144],
+   [3631, -4129]
+  ],
+  [
+   [3264, -4128],
+   [3279, -4113]
+  ],
+  [
+   [3296, -4112],
+   [3311, -4097]
+  ],
+  [
+   [3488, -4112],
+   [3535, -4081]
+  ],
+  [
+   [3248, -4096],
+   [3279, -4065]
+  ],
+  [
+   [3232, -4080],
+   [3247, -4049]
+  ],
+  [
+   [3408, -4080],
+   [3439, -4065]
+  ],
+  [
+   [3248, -4064],
+   [3263, -4049]
+  ],
+  [
+   [3344, -4064],
+   [3359, -4049]
+  ],
+  [
+   [3408, -4064],
+   [3423, -4017]
+  ],
+  [
+   [3392, -4048],
+   [3407, -4017]
   ]
+ ],
+ "villager_target": 6,
+ "fq_npc_positions": {
+  "agathe": [3372, 61, -4101],
+  "bess": [3356, 68, -4116],
+  "bram": [3396, 64, -4103],
+  "brannock": [3362, 73, -4082],
+  "corvin": [3345, 67, -4133],
+  "dagna": [3346, 68, -4073],
+  "edda": [3385, 64, -4101],
+  "fern": [3417, 63, -4120],
+  "gil": [3434, 65, -4070],
+  "hale": [3370, 63, -4089],
+  "halloway": [3409, 65, -4039],
+  "ilse": [3373, 77, -4094],
+  "juniper": [3375, 64, -4077],
+  "maren": [3350, 67, -4124],
+  "marta": [3404, 63, -4090],
+  "nell": [3322, 69, -4093],
+  "odile": [3392, 64, -4081],
+  "olsen": [3354, 67, -4145],
+  "orrin": [3339, 71, -4061],
+  "pip": [3293, 52, -4059],
+  "rue": [3316, 68, -4130],
+  "vesna": [3335, 68, -4102],
+  "vworp": [3375, 69, -4075],
+  "wren": [3377, 65, -4101],
+  "orla": [3158, 117, -4075],
+  "tobiah": [3161, 117, -4073]
+ },
+ "npc_moves": {
+  "gil": {
+   "pos": [3434.5, 65.0, -4069.5],
+   "yaw": 90.0
+  },
+  "halloway": {
+   "pos": [3409.5, 65.0, -4038.5],
+   "yaw": 135.0
+  }
+ },
+ "noble": {
+  "pos": [3164, 117, -4077],
+  "centre": [3161, 117, -4073],
+  "forceload": [
+   [3152, -4080],
+   [3167, -4065]
+  ],
+  "spots": [
+   [3161, 117, -4076],
+   [3163, 117, -4074],
+   [3162, 117, -4071],
+   [3164, 117, -4070],
+   [3158, 117, -4070],
+   [3161, 117, -4070]
+  ]
+ },
+ "stores": [
+  {
+   "id": "market",
+   "name": "Market store",
+   "pos": [3397, 68, -4163],
+   "size": [5, 2, 5],
+   "containers": [
+    [3393, 68, -4159],
+    [3394, 68, -4159],
+    [3396, 68, -4159],
+    [3397, 68, -4159],
+    [3393, 68, -4161],
+    [3393, 68, -4160],
+    [3397, 68, -4161],
+    [3397, 68, -4160]
+   ],
+   "floors": {
+    "minecraft:coal": 8,
+    "minecraft:bucket": 4
+   },
+   "door": [3395, 67, -4166]
+  },
+  {
+   "id": "wood",
+   "name": "Wood store",
+   "pos": [3324, 72, -4174],
+   "size": [5, 2, 5],
+   "containers": [
+    [3320, 72, -4174],
+    [3321, 72, -4174],
+    [3323, 72, -4174],
+    [3324, 72, -4174],
+    [3320, 72, -4172],
+    [3320, 72, -4171],
+    [3324, 72, -4172],
+    [3324, 72, -4171]
+   ],
+   "floors": {
+    "minecraft:iron_axe": 2,
+    "minecraft:oak_sapling": 16,
+    "minecraft:bone_meal": 16
+   },
+   "door": [3322, 71, -4167]
+  },
+  {
+   "id": "mine",
+   "name": "Mine store",
+   "pos": [3300, 73, -4112],
+   "size": [5, 2, 5],
+   "containers": [
+    [3296, 73, -4112],
+    [3297, 73, -4112],
+    [3299, 73, -4112],
+    [3300, 73, -4112],
+    [3296, 73, -4110],
+    [3296, 73, -4109],
+    [3300, 73, -4110],
+    [3300, 73, -4109]
+   ],
+   "floors": {
+    "minecraft:iron_pickaxe": 2,
+    "minecraft:iron_shovel": 2,
+    "minecraft:torch": 32
+   },
+   "door": [3298, 72, -4105]
+  },
+  {
+   "id": "north",
+   "name": "North store",
+   "pos": [3378, 72, -4195],
+   "size": [5, 2, 5],
+   "containers": [
+    [3374, 72, -4191],
+    [3375, 72, -4191],
+    [3377, 72, -4191],
+    [3378, 72, -4191],
+    [3374, 72, -4193],
+    [3374, 72, -4192],
+    [3378, 72, -4193],
+    [3378, 72, -4192]
+   ],
+   "floors": {
+    "minecraft:iron_axe": 2,
+    "minecraft:oak_sapling": 16,
+    "minecraft:bone_meal": 16,
+    "minecraft:iron_pickaxe": 2,
+    "minecraft:iron_shovel": 2,
+    "minecraft:torch": 32
+   },
+   "door": [3376, 71, -4198]
+  },
+  {
+   "id": "farm",
+   "name": "Farm store",
+   "pos": [3488, 69, -4178],
+   "size": [5, 2, 5],
+   "containers": [
+    [3484, 69, -4178],
+    [3485, 69, -4178],
+    [3487, 69, -4178],
+    [3488, 69, -4178],
+    [3484, 69, -4176],
+    [3484, 69, -4175],
+    [3488, 69, -4176],
+    [3488, 69, -4175]
+   ],
+   "floors": {
+    "minecraft:stone_hoe": 2,
+    "minecraft:stone_axe": 1,
+    "minecraft:shears": 1,
+    "minecraft:bucket": 4,
+    "minecraft:wheat": 16,
+    "minecraft:wheat_seeds": 32,
+    "minecraft:carrot": 32,
+    "minecraft:potato": 32,
+    "minecraft:beetroot_seeds": 32,
+    "farm_and_charm:kernels": 32,
+    "farm_and_charm:barley_seeds": 32,
+    "farm_and_charm:oat_seeds": 32,
+    "farm_and_charm:lettuce_seeds": 32,
+    "farm_and_charm:strawberry_seeds": 32,
+    "farmersdelight:onion": 32,
+    "farmersdelight:cabbage_seeds": 32,
+    "supplementaries:flax_seeds": 32,
+    "herbalbrews:tea_blossom": 32,
+    "herbalbrews:coffee_beans": 32,
+    "snowyspirit:ginger_flower": 32
+   },
+   "door": [3486, 68, -4171]
+  },
+  {
+   "id": "east",
+   "name": "East barn",
+   "pos": [3595, 73, -4210],
+   "size": [5, 2, 5],
+   "containers": [
+    [3591, 73, -4210],
+    [3592, 73, -4210],
+    [3594, 73, -4210],
+    [3595, 73, -4210],
+    [3591, 73, -4206],
+    [3592, 73, -4206],
+    [3594, 73, -4206],
+    [3595, 73, -4206],
+    [3591, 73, -4208],
+    [3591, 73, -4207]
+   ],
+   "floors": {
+    "minecraft:stone_hoe": 2,
+    "minecraft:stone_axe": 1,
+    "minecraft:shears": 1,
+    "minecraft:bucket": 4,
+    "minecraft:wheat": 16,
+    "minecraft:wheat_seeds": 32,
+    "minecraft:carrot": 32,
+    "minecraft:potato": 32,
+    "minecraft:beetroot_seeds": 32,
+    "farm_and_charm:kernels": 32,
+    "farm_and_charm:barley_seeds": 32,
+    "farm_and_charm:oat_seeds": 32,
+    "farm_and_charm:lettuce_seeds": 32,
+    "farm_and_charm:strawberry_seeds": 32,
+    "farmersdelight:onion": 32,
+    "farmersdelight:cabbage_seeds": 32,
+    "supplementaries:flax_seeds": 32,
+    "herbalbrews:tea_blossom": 32,
+    "herbalbrews:coffee_beans": 32,
+    "snowyspirit:ginger_flower": 32,
+    "minecraft:iron_pickaxe": 2,
+    "minecraft:iron_shovel": 2,
+    "minecraft:torch": 32
+   },
+   "door": [3598, 72, -4208]
+  },
+  {
+   "id": "shore",
+   "name": "Shore barn",
+   "pos": [3510, 65, -4116],
+   "size": [5, 2, 5],
+   "containers": [
+    [3506, 65, -4112],
+    [3507, 65, -4112],
+    [3509, 65, -4112],
+    [3510, 65, -4112],
+    [3506, 65, -4114],
+    [3506, 65, -4113],
+    [3510, 65, -4114],
+    [3510, 65, -4113]
+   ],
+   "floors": {
+    "minecraft:stone_hoe": 2,
+    "minecraft:stone_axe": 1,
+    "minecraft:shears": 1,
+    "minecraft:bucket": 4,
+    "minecraft:wheat": 16,
+    "minecraft:wheat_seeds": 32,
+    "minecraft:carrot": 32,
+    "minecraft:potato": 32,
+    "minecraft:beetroot_seeds": 32,
+    "farm_and_charm:kernels": 32,
+    "farm_and_charm:barley_seeds": 32,
+    "farm_and_charm:oat_seeds": 32,
+    "farm_and_charm:lettuce_seeds": 32,
+    "farm_and_charm:strawberry_seeds": 32,
+    "farmersdelight:onion": 32,
+    "farmersdelight:cabbage_seeds": 32,
+    "supplementaries:flax_seeds": 32,
+    "herbalbrews:tea_blossom": 32,
+    "herbalbrews:coffee_beans": 32,
+    "snowyspirit:ginger_flower": 32
+   },
+   "door": [3508, 64, -4119]
+  },
+  {
+   "id": "dock",
+   "name": "Dock store",
+   "pos": [3401, 65, -4042],
+   "size": [3, 2, 4],
+   "containers": [
+    [3399, 65, -4042],
+    [3399, 65, -4041],
+    [3399, 65, -4040],
+    [3399, 65, -4039]
+   ],
+   "floors": {
+    "minecraft:fishing_rod": 2
+   },
+   "door": [3405, 65, -4039]
+  },
+  {
+   "id": "hill_west",
+   "name": "Mine 1 store",
+   "pos": [3263, 80, -4074],
+   "size": [3, 3, 6],
+   "containers": [
+    [3261, 80, -4074],
+    [3261, 80, -4073],
+    [3261, 80, -4072],
+    [3261, 80, -4071],
+    [3261, 80, -4070],
+    [3261, 80, -4069]
+   ],
+   "floors": {
+    "minecraft:iron_pickaxe": 2,
+    "minecraft:iron_shovel": 1,
+    "minecraft:torch": 64,
+    "minecraft:cobblestone": 32
+   },
+   "door": [3265, 80, -4072],
+   "hoist": "mine"
+  },
+  {
+   "id": "hill_north",
+   "name": "Mine 3 store",
+   "pos": [3360, 76, -4247],
+   "size": [3, 3, 6],
+   "containers": [
+    [3360, 76, -4247],
+    [3360, 76, -4246],
+    [3360, 76, -4245],
+    [3360, 76, -4244],
+    [3360, 76, -4243],
+    [3360, 76, -4242]
+   ],
+   "floors": {
+    "minecraft:iron_pickaxe": 2,
+    "minecraft:iron_shovel": 1,
+    "minecraft:torch": 64,
+    "minecraft:cobblestone": 32
+   },
+   "door": [3356, 76, -4245],
+   "hoist": "north"
+  },
+  {
+   "id": "hill_east",
+   "name": "Mine 5 store",
+   "pos": [3551, 72, -4248],
+   "size": [2, 3, 3],
+   "containers": [
+    [3550, 72, -4248],
+    [3550, 72, -4247],
+    [3550, 72, -4246]
+   ],
+   "floors": {
+    "minecraft:iron_pickaxe": 2,
+    "minecraft:iron_shovel": 1,
+    "minecraft:torch": 64,
+    "minecraft:cobblestone": 32
+   },
+   "door": [3552, 72, -4247],
+   "hoist": "east"
+  },
+  {
+   "id": "deep_west",
+   "name": "Mine 2 store",
+   "pos": [3267, -56, -4074],
+   "size": [6, 3, 7],
+   "containers": [
+    [3262, -56, -4068],
+    [3263, -56, -4068],
+    [3264, -56, -4068],
+    [3265, -56, -4068],
+    [3266, -56, -4068],
+    [3267, -56, -4068]
+   ],
+   "floors": {
+    "minecraft:iron_pickaxe": 2,
+    "minecraft:iron_shovel": 1,
+    "minecraft:torch": 64,
+    "minecraft:cobblestone": 32
+   },
+   "door": [3265, -56, -4072],
+   "hoist": "mine"
+  },
+  {
+   "id": "deep_north",
+   "name": "Mine 4 store",
+   "pos": [3358, -56, -4247],
+   "size": [6, 3, 7],
+   "containers": [
+    [3353, -56, -4241],
+    [3354, -56, -4241],
+    [3355, -56, -4241],
+    [3356, -56, -4241],
+    [3357, -56, -4241],
+    [3358, -56, -4241]
+   ],
+   "floors": {
+    "minecraft:iron_pickaxe": 2,
+    "minecraft:iron_shovel": 1,
+    "minecraft:torch": 64,
+    "minecraft:cobblestone": 32
+   },
+   "door": [3356, -56, -4245],
+   "hoist": "north"
+  },
+  {
+   "id": "deep_east",
+   "name": "Mine 6 store",
+   "pos": [3610, -56, -4247],
+   "size": [6, 3, 7],
+   "containers": [
+    [3605, -56, -4241],
+    [3606, -56, -4241],
+    [3607, -56, -4241],
+    [3608, -56, -4241],
+    [3609, -56, -4241],
+    [3610, -56, -4241]
+   ],
+   "floors": {
+    "minecraft:iron_pickaxe": 2,
+    "minecraft:iron_shovel": 1,
+    "minecraft:torch": 64,
+    "minecraft:cobblestone": 32
+   },
+   "door": [3608, -56, -4245],
+   "hoist": "east"
+  }
+ ],
+ "caps": {
+  "minecraft:diamond": 64,
+  "minecraft:raw_gold": 128
+ },
+ "containers": [
+  [3393, 68, -4159],
+  [3394, 68, -4159],
+  [3396, 68, -4159],
+  [3397, 68, -4159],
+  [3393, 68, -4161],
+  [3393, 68, -4160],
+  [3397, 68, -4161],
+  [3397, 68, -4160],
+  [3320, 72, -4174],
+  [3321, 72, -4174],
+  [3323, 72, -4174],
+  [3324, 72, -4174],
+  [3320, 72, -4172],
+  [3320, 72, -4171],
+  [3324, 72, -4172],
+  [3324, 72, -4171],
+  [3296, 73, -4112],
+  [3297, 73, -4112],
+  [3299, 73, -4112],
+  [3300, 73, -4112],
+  [3296, 73, -4110],
+  [3296, 73, -4109],
+  [3300, 73, -4110],
+  [3300, 73, -4109],
+  [3374, 72, -4191],
+  [3375, 72, -4191],
+  [3377, 72, -4191],
+  [3378, 72, -4191],
+  [3374, 72, -4193],
+  [3374, 72, -4192],
+  [3378, 72, -4193],
+  [3378, 72, -4192],
+  [3484, 69, -4178],
+  [3485, 69, -4178],
+  [3487, 69, -4178],
+  [3488, 69, -4178],
+  [3484, 69, -4176],
+  [3484, 69, -4175],
+  [3488, 69, -4176],
+  [3488, 69, -4175],
+  [3591, 73, -4210],
+  [3592, 73, -4210],
+  [3594, 73, -4210],
+  [3595, 73, -4210],
+  [3591, 73, -4206],
+  [3592, 73, -4206],
+  [3594, 73, -4206],
+  [3595, 73, -4206],
+  [3591, 73, -4208],
+  [3591, 73, -4207],
+  [3506, 65, -4112],
+  [3507, 65, -4112],
+  [3509, 65, -4112],
+  [3510, 65, -4112],
+  [3506, 65, -4114],
+  [3506, 65, -4113],
+  [3510, 65, -4114],
+  [3510, 65, -4113],
+  [3399, 65, -4042],
+  [3399, 65, -4041],
+  [3399, 65, -4040],
+  [3399, 65, -4039],
+  [3261, 80, -4074],
+  [3261, 80, -4073],
+  [3261, 80, -4072],
+  [3261, 80, -4071],
+  [3261, 80, -4070],
+  [3261, 80, -4069],
+  [3360, 76, -4247],
+  [3360, 76, -4246],
+  [3360, 76, -4245],
+  [3360, 76, -4244],
+  [3360, 76, -4243],
+  [3360, 76, -4242],
+  [3550, 72, -4248],
+  [3550, 72, -4247],
+  [3550, 72, -4246],
+  [3262, -56, -4068],
+  [3263, -56, -4068],
+  [3264, -56, -4068],
+  [3265, -56, -4068],
+  [3266, -56, -4068],
+  [3267, -56, -4068],
+  [3353, -56, -4241],
+  [3354, -56, -4241],
+  [3355, -56, -4241],
+  [3356, -56, -4241],
+  [3357, -56, -4241],
+  [3358, -56, -4241],
+  [3605, -56, -4241],
+  [3606, -56, -4241],
+  [3607, -56, -4241],
+  [3608, -56, -4241],
+  [3609, -56, -4241],
+  [3610, -56, -4241],
+  [3426, 65, -4147],
+  [3427, 65, -4147],
+  [3367, 66, -4152],
+  [3368, 66, -4152],
+  [3366, 66, -4149],
+  [3368, 66, -4149],
+  [3375, 67, -4152],
+  [3376, 67, -4152],
+  [3374, 67, -4149],
+  [3376, 67, -4149],
+  [3388, 67, -4152],
+  [3389, 67, -4152],
+  [3387, 67, -4149],
+  [3389, 67, -4149],
+  [3397, 67, -4152],
+  [3398, 67, -4152],
+  [3396, 67, -4149],
+  [3398, 67, -4149],
+  [3367, 66, -4140],
+  [3368, 66, -4140],
+  [3366, 66, -4143],
+  [3368, 66, -4143],
+  [3375, 67, -4140],
+  [3376, 67, -4140],
+  [3374, 67, -4143],
+  [3376, 67, -4143],
+  [3388, 67, -4140],
+  [3389, 67, -4140],
+  [3387, 67, -4143],
+  [3389, 67, -4143],
+  [3397, 66, -4140],
+  [3398, 66, -4140],
+  [3396, 66, -4143],
+  [3398, 66, -4143]
+ ],
+ "opening": [
+  ["minecraft:wheat", 32],
+  ["minecraft:carrot", 32],
+  ["minecraft:potato", 32],
+  ["minecraft:beetroot", 16],
+  ["minecraft:bread", 18],
+  ["minecraft:baked_potato", 16],
+  ["minecraft:beef", 12],
+  ["minecraft:porkchop", 12],
+  ["minecraft:mutton", 12],
+  ["minecraft:chicken", 12],
+  ["minecraft:leather", 8],
+  ["minecraft:egg", 16],
+  ["minecraft:milk_bucket", 2],
+  ["minecraft:cod", 16],
+  ["minecraft:salmon", 12],
+  ["minecraft:white_wool", 16],
+  ["minecraft:feather", 16],
+  ["minecraft:oak_log", 64],
+  ["minecraft:spruce_log", 32],
+  ["minecraft:oak_sapling", 8],
+  ["minecraft:cobblestone", 64],
+  ["minecraft:coal", 24],
+  ["minecraft:raw_copper", 16],
+  ["minecraft:raw_iron", 6],
+  ["minecraft:wheat_seeds", 32],
+  ["minecraft:apple", 8],
+  ["farm_and_charm:corn", 32],
+  ["farm_and_charm:lettuce", 16],
+  ["farm_and_charm:strawberry", 16],
+  ["farm_and_charm:barley", 32],
+  ["farm_and_charm:oat", 32],
+  ["farmersdelight:onion", 32],
+  ["farmersdelight:cabbage", 16],
+  ["supplementaries:flax", 16],
+  ["herbalbrews:green_tea_leaf", 16],
+  ["herbalbrews:coffee_beans", 16],
+  ["snowyspirit:ginger", 16],
+  ["wildernature:turkey_meat", 8],
+  ["meadow:raw_buffalo_meat", 8]
+ ],
+ "residents": [
+  [3282, 72, -4140],
+  [3482, 67, -4129],
+  [3475, 65, -4116],
+  [3488, 70, -4149],
+  [3493, 70, -4134],
+  [3511, 70, -4147],
+  [3522, 70, -4152]
+ ],
+ "workers": [
+  {
+   "id": "miner_1",
+   "entity": "workers:miner",
+   "home": [3300, 75, -4132],
+   "store": "hill_west",
+   "area": {
+    "type": "workers:miningarea",
+    "pos": [3269, 79, -4081],
+    "size": [16, 8, 16],
+    "facing": "west",
+    "room": [3254, 80, -4096, 3269, 87, -4081],
+    "door": [3267, -4083, 3271, -4081]
+   },
+   "vein": "hill",
+   "rooms": [
+    {
+     "type": "workers:miningarea",
+     "pos": [3269, 79, -4081],
+     "size": [16, 8, 16],
+     "facing": "west",
+     "room": [3254, 80, -4096, 3269, 87, -4081],
+     "door": [3267, -4083, 3271, -4081]
+    },
+    {
+     "type": "workers:miningarea",
+     "pos": [3249, 79, -4096],
+     "size": [16, 8, 16],
+     "facing": "south",
+     "room": [3234, 80, -4096, 3249, 87, -4081],
+     "door": [3248, -4096, 3253, -4094]
+    },
+    {
+     "type": "workers:miningarea",
+     "pos": [3234, 79, -4101],
+     "size": [16, 8, 16],
+     "facing": "north",
+     "room": [3234, 80, -4116, 3249, 87, -4101],
+     "door": [3234, -4102, 3236, -4097]
+    },
+    {
+     "type": "workers:miningarea",
+     "pos": [3234, 79, -4076],
+     "size": [16, 8, 16],
+     "facing": "east",
+     "room": [3234, 80, -4076, 3249, 87, -4061],
+     "door": [3234, -4080, 3236, -4075]
+    },
+    {
+     "type": "workers:miningarea",
+     "pos": [3229, 79, -4096],
+     "size": [16, 8, 16],
+     "facing": "south",
+     "room": [3214, 80, -4096, 3229, 87, -4081],
+     "door": [3228, -4096, 3233, -4094]
+    },
+    {
+     "type": "workers:miningarea",
+     "pos": [3229, 79, -4116],
+     "size": [16, 8, 16],
+     "facing": "south",
+     "room": [3214, 80, -4116, 3229, 87, -4101],
+     "door": [3228, -4116, 3233, -4114]
+    },
+    {
+     "type": "workers:miningarea",
+     "pos": [3234, 79, -4056],
+     "size": [16, 8, 16],
+     "facing": "east",
+     "room": [3234, 80, -4056, 3249, 87, -4041],
+     "door": [3234, -4060, 3236, -4055]
+    },
+    {
+     "type": "workers:miningarea",
+     "pos": [3254, 79, -4056],
+     "size": [16, 8, 16],
+     "facing": "east",
+     "room": [3254, 80, -4056, 3269, 87, -4041],
+     "door": [3250, -4056, 3255, -4054]
+    },
+    {
+     "type": "workers:miningarea",
+     "pos": [3229, 79, -4076],
+     "size": [16, 8, 16],
+     "facing": "south",
+     "room": [3214, 80, -4076, 3229, 87, -4061],
+     "door": [3228, -4076, 3233, -4074]
+    },
+    {
+     "type": "workers:miningarea",
+     "pos": [3274, 79, -4056],
+     "size": [16, 8, 16],
+     "facing": "east",
+     "room": [3274, 80, -4056, 3289, 87, -4041],
+     "door": [3270, -4056, 3275, -4054]
+    },
+    {
+     "type": "workers:miningarea",
+     "pos": [3254, 79, -4036],
+     "size": [16, 8, 16],
+     "facing": "east",
+     "room": [3254, 80, -4036, 3269, 87, -4021],
+     "door": [3254, -4040, 3256, -4035]
+    },
+    {
+     "type": "workers:miningarea",
+     "pos": [3234, 79, -4036],
+     "size": [16, 8, 16],
+     "facing": "east",
+     "room": [3234, 80, -4036, 3249, 87, -4021],
+     "door": [3234, -4040, 3236, -4035]
+    }
+   ]
+  },
+  {
+   "id": "miner_2",
+   "entity": "workers:miner",
+   "home": [3277, 72, -4127],
+   "store": "deep_west",
+   "area": {
+    "type": "workers:miningarea",
+    "pos": [3256, -57, -4074],
+    "size": [16, 8, 16],
+    "facing": "south",
+    "room": [3241, -56, -4074, 3256, -49, -4059],
+    "door": [3255, -4074, 3261, -4072]
+   },
+   "vein": "deep",
+   "rooms": [
+    {
+     "type": "workers:miningarea",
+     "pos": [3256, -57, -4074],
+     "size": [16, 8, 16],
+     "facing": "south",
+     "room": [3241, -56, -4074, 3256, -49, -4059],
+     "door": [3255, -4074, 3261, -4072]
+    },
+    {
+     "type": "workers:miningarea",
+     "pos": [3241, -57, -4054],
+     "size": [16, 8, 16],
+     "facing": "east",
+     "room": [3241, -56, -4054, 3256, -49, -4039],
+     "door": [3241, -4058, 3243, -4053]
+    },
+    {
+     "type": "workers:miningarea",
+     "pos": [3236, -57, -4074],
+     "size": [16, 8, 16],
+     "facing": "south",
+     "room": [3221, -56, -4074, 3236, -49, -4059],
+     "door": [3235, -4074, 3240, -4072]
+    },
+    {
+     "type": "workers:miningarea",
+     "pos": [3261, -57, -4054],
+     "size": [16, 8, 16],
+     "facing": "east",
+     "room": [3261, -56, -4054, 3276, -49, -4039],
+     "door": [3257, -4054, 3262, -4052]
+    },
+    {
+     "type": "workers:miningarea",
+     "pos": [3241, -57, -4034],
+     "size": [16, 8, 16],
+     "facing": "east",
+     "room": [3241, -56, -4034, 3256, -49, -4019],
+     "door": [3241, -4038, 3243, -4033]
+    },
+    {
+     "type": "workers:miningarea",
+     "pos": [3236, -57, -4054],
+     "size": [16, 8, 16],
+     "facing": "south",
+     "room": [3221, -56, -4054, 3236, -49, -4039],
+     "door": [3235, -4054, 3240, -4052]
+    },
+    {
+     "type": "workers:miningarea",
+     "pos": [3221, -57, -4079],
+     "size": [16, 8, 16],
+     "facing": "north",
+     "room": [3221, -56, -4094, 3236, -49, -4079],
+     "door": [3221, -4080, 3223, -4075]
+    },
+    {
+     "type": "workers:miningarea",
+     "pos": [3281, -57, -4054],
+     "size": [16, 8, 16],
+     "facing": "east",
+     "room": [3281, -56, -4054, 3296, -49, -4039],
+     "door": [3277, -4054, 3282, -4052]
+    },
+    {
+     "type": "workers:miningarea",
+     "pos": [3281, -57, -4059],
+     "size": [16, 8, 16],
+     "facing": "north",
+     "room": [3281, -56, -4074, 3296, -49, -4059],
+     "door": [3281, -4060, 3283, -4055]
+    },
+    {
+     "type": "workers:miningarea",
+     "pos": [3261, -57, -4034],
+     "size": [16, 8, 16],
+     "facing": "east",
+     "room": [3261, -56, -4034, 3276, -49, -4019],
+     "door": [3261, -4038, 3263, -4033]
+    },
+    {
+     "type": "workers:miningarea",
+     "pos": [3236, -57, -4034],
+     "size": [16, 8, 16],
+     "facing": "south",
+     "room": [3221, -56, -4034, 3236, -49, -4019],
+     "door": [3235, -4034, 3240, -4032]
+    },
+    {
+     "type": "workers:miningarea",
+     "pos": [3221, -57, -4099],
+     "size": [16, 8, 16],
+     "facing": "north",
+     "room": [3221, -56, -4114, 3236, -49, -4099],
+     "door": [3221, -4100, 3223, -4095]
+    },
+    {
+     "type": "workers:miningarea",
+     "pos": [3281, -57, -4079],
+     "size": [16, 8, 16],
+     "facing": "north",
+     "room": [3281, -56, -4094, 3296, -49, -4079],
+     "door": [3281, -4080, 3283, -4075]
+    },
+    {
+     "type": "workers:miningarea",
+     "pos": [3301, -57, -4074],
+     "size": [16, 8, 16],
+     "facing": "east",
+     "room": [3301, -56, -4074, 3316, -49, -4059],
+     "door": [3297, -4074, 3302, -4072]
+    },
+    {
+     "type": "workers:miningarea",
+     "pos": [3301, -57, -4054],
+     "size": [16, 8, 16],
+     "facing": "east",
+     "room": [3301, -56, -4054, 3316, -49, -4039],
+     "door": [3297, -4054, 3302, -4052]
+    },
+    {
+     "type": "workers:miningarea",
+     "pos": [3281, -57, -4034],
+     "size": [16, 8, 16],
+     "facing": "east",
+     "room": [3281, -56, -4034, 3296, -49, -4019],
+     "door": [3281, -4038, 3283, -4033]
+    }
+   ],
+   "lift": {
+    "top": [3265, 80, -4072],
+    "foot": [3265, -56, -4072],
+    "way": [
+     [3286, 71, -4125],
+     [3287, 70, -4118],
+     [3288, 70, -4111],
+     [3288, 74, -4103],
+     [3296, 74, -4103],
+     [3298, 76, -4097],
+     [3297, 79, -4090],
+     [3292, 80, -4087],
+     [3284, 80, -4087],
+     [3276, 80, -4087],
+     [3272, 80, -4083],
+     [3271, 80, -4076],
+     [3265, 80, -4072]
+    ]
+   }
+  },
+  {
+   "id": "miner_3",
+   "entity": "workers:miner",
+   "home": [3398, 72, -4206],
+   "store": "hill_north",
+   "area": {
+    "type": "workers:miningarea",
+    "pos": [3347, 75, -4241],
+    "size": [16, 8, 16],
+    "facing": "west",
+    "room": [3332, 76, -4256, 3347, 83, -4241],
+    "door": [3345, -4243, 3348, -4241]
+   },
+   "vein": "hill",
+   "rooms": [
+    {
+     "type": "workers:miningarea",
+     "pos": [3347, 75, -4241],
+     "size": [16, 8, 16],
+     "facing": "west",
+     "room": [3332, 76, -4256, 3347, 83, -4241],
+     "door": [3345, -4243, 3348, -4241]
+    },
+    {
+     "type": "workers:miningarea",
+     "pos": [3332, 75, -4261],
+     "size": [16, 8, 16],
+     "facing": "north",
+     "room": [3332, 76, -4276, 3347, 83, -4261],
+     "door": [3332, -4262, 3334, -4257]
+    },
+    {
+     "type": "workers:miningarea",
+     "pos": [3327, 75, -4256],
+     "size": [16, 8, 16],
+     "facing": "south",
+     "room": [3312, 76, -4256, 3327, 83, -4241],
+     "door": [3326, -4256, 3331, -4254]
+    },
+    {
+     "type": "workers:miningarea",
+     "pos": [3352, 75, -4276],
+     "size": [16, 8, 16],
+     "facing": "east",
+     "room": [3352, 76, -4276, 3367, 83, -4261],
+     "door": [3348, -4276, 3353, -4274]
+    },
+    {
+     "type": "workers:miningarea",
+     "pos": [3327, 75, -4276],
+     "size": [16, 8, 16],
+     "facing": "south",
+     "room": [3312, 76, -4276, 3327, 83, -4261],
+     "door": [3326, -4276, 3331, -4274]
+    },
+    {
+     "type": "workers:miningarea",
+     "pos": [3312, 75, -4236],
+     "size": [16, 8, 16],
+     "facing": "east",
+     "room": [3312, 76, -4236, 3327, 83, -4221],
+     "door": [3312, -4240, 3314, -4235]
+    },
+    {
+     "type": "workers:miningarea",
+     "pos": [3372, 75, -4276],
+     "size": [16, 8, 16],
+     "facing": "east",
+     "room": [3372, 76, -4276, 3387, 83, -4261],
+     "door": [3368, -4276, 3373, -4274]
+    },
+    {
+     "type": "workers:miningarea",
+     "pos": [3372, 75, -4256],
+     "size": [16, 8, 16],
+     "facing": "east",
+     "room": [3372, 76, -4256, 3387, 83, -4241],
+     "door": [3372, -4260, 3374, -4255]
+    },
+    {
+     "type": "workers:miningarea",
+     "pos": [3392, 75, -4256],
+     "size": [16, 8, 16],
+     "facing": "east",
+     "room": [3392, 76, -4256, 3407, 83, -4241],
+     "door": [3388, -4256, 3393, -4254]
+    },
+    {
+     "type": "workers:miningarea",
+     "pos": [3392, 75, -4276],
+     "size": [16, 8, 16],
+     "facing": "east",
+     "room": [3392, 76, -4276, 3407, 83, -4261],
+     "door": [3388, -4276, 3393, -4274]
+    }
+   ]
+  },
+  {
+   "id": "miner_4",
+   "entity": "workers:miner",
+   "home": [3397, 75, -4191],
+   "store": "deep_north",
+   "area": {
+    "type": "workers:miningarea",
+    "pos": [3354, -57, -4254],
+    "size": [16, 8, 16],
+    "facing": "north",
+    "room": [3354, -56, -4269, 3369, -49, -4254],
+    "door": [3354, -4255, 3356, -4249]
+   },
+   "vein": "deep",
+   "rooms": [
+    {
+     "type": "workers:miningarea",
+     "pos": [3354, -57, -4254],
+     "size": [16, 8, 16],
+     "facing": "north",
+     "room": [3354, -56, -4269, 3369, -49, -4254],
+     "door": [3354, -4255, 3356, -4249]
+    },
+    {
+     "type": "workers:miningarea",
+     "pos": [3354, -57, -4274],
+     "size": [16, 8, 16],
+     "facing": "north",
+     "room": [3354, -56, -4289, 3369, -49, -4274],
+     "door": [3354, -4275, 3356, -4270]
+    },
+    {
+     "type": "workers:miningarea",
+     "pos": [3374, -57, -4269],
+     "size": [16, 8, 16],
+     "facing": "east",
+     "room": [3374, -56, -4269, 3389, -49, -4254],
+     "door": [3370, -4269, 3375, -4267]
+    },
+    {
+     "type": "workers:miningarea",
+     "pos": [3374, -57, -4289],
+     "size": [16, 8, 16],
+     "facing": "east",
+     "room": [3374, -56, -4289, 3389, -49, -4274],
+     "door": [3370, -4289, 3375, -4287]
+    },
+    {
+     "type": "workers:miningarea",
+     "pos": [3349, -57, -4289],
+     "size": [16, 8, 16],
+     "facing": "south",
+     "room": [3334, -56, -4289, 3349, -49, -4274],
+     "door": [3348, -4289, 3353, -4287]
+    },
+    {
+     "type": "workers:miningarea",
+     "pos": [3394, -57, -4269],
+     "size": [16, 8, 16],
+     "facing": "east",
+     "room": [3394, -56, -4269, 3409, -49, -4254],
+     "door": [3390, -4269, 3395, -4267]
+    },
+    {
+     "type": "workers:miningarea",
+     "pos": [3374, -57, -4249],
+     "size": [16, 8, 16],
+     "facing": "east",
+     "room": [3374, -56, -4249, 3389, -49, -4234],
+     "door": [3374, -4253, 3376, -4248]
+    },
+    {
+     "type": "workers:miningarea",
+     "pos": [3394, -57, -4289],
+     "size": [16, 8, 16],
+     "facing": "east",
+     "room": [3394, -56, -4289, 3409, -49, -4274],
+     "door": [3390, -4289, 3395, -4287]
+    },
+    {
+     "type": "workers:miningarea",
+     "pos": [3329, -57, -4289],
+     "size": [16, 8, 16],
+     "facing": "south",
+     "room": [3314, -56, -4289, 3329, -49, -4274],
+     "door": [3328, -4289, 3333, -4287]
+    },
+    {
+     "type": "workers:miningarea",
+     "pos": [3314, -57, -4269],
+     "size": [16, 8, 16],
+     "facing": "east",
+     "room": [3314, -56, -4269, 3329, -49, -4254],
+     "door": [3314, -4273, 3316, -4268]
+    },
+    {
+     "type": "workers:miningarea",
+     "pos": [3394, -57, -4249],
+     "size": [16, 8, 16],
+     "facing": "east",
+     "room": [3394, -56, -4249, 3409, -49, -4234],
+     "door": [3394, -4253, 3396, -4248]
+    },
+    {
+     "type": "workers:miningarea",
+     "pos": [3374, -57, -4229],
+     "size": [16, 8, 16],
+     "facing": "east",
+     "room": [3374, -56, -4229, 3389, -49, -4214],
+     "door": [3374, -4233, 3376, -4228]
+    },
+    {
+     "type": "workers:miningarea",
+     "pos": [3394, -57, -4229],
+     "size": [16, 8, 16],
+     "facing": "east",
+     "room": [3394, -56, -4229, 3409, -49, -4214],
+     "door": [3394, -4233, 3396, -4228]
+    },
+    {
+     "type": "workers:miningarea",
+     "pos": [3374, -57, -4209],
+     "size": [16, 8, 16],
+     "facing": "east",
+     "room": [3374, -56, -4209, 3389, -49, -4194],
+     "door": [3374, -4213, 3376, -4208]
+    },
+    {
+     "type": "workers:miningarea",
+     "pos": [3394, -57, -4209],
+     "size": [16, 8, 16],
+     "facing": "east",
+     "room": [3394, -56, -4209, 3409, -49, -4194],
+     "door": [3394, -4213, 3396, -4208]
+    }
+   ],
+   "lift": {
+    "top": [3356, 76, -4245],
+    "foot": [3356, -56, -4245],
+    "way": [
+     [3394, 70, -4195],
+     [3388, 71, -4197],
+     [3383, 71, -4200],
+     [3375, 72, -4200],
+     [3370, 72, -4203],
+     [3362, 72, -4203],
+     [3355, 74, -4204],
+     [3349, 79, -4206],
+     [3349, 81, -4214],
+     [3349, 76, -4222],
+     [3349, 76, -4230],
+     [3349, 76, -4238],
+     [3352, 76, -4243],
+     [3356, 76, -4245]
+    ]
+   }
+  },
+  {
+   "id": "miner_5",
+   "entity": "workers:miner",
+   "home": [3559, 78, -4208],
+   "store": "hill_east",
+   "area": {
+    "type": "workers:miningarea",
+    "pos": [3564, 71, -4247],
+    "size": [16, 8, 16],
+    "facing": "north",
+    "room": [3564, 72, -4262, 3579, 79, -4247],
+    "door": [3562, -4249, 3566, -4247]
+   },
+   "vein": "hill",
+   "rooms": [
+    {
+     "type": "workers:miningarea",
+     "pos": [3564, 71, -4247],
+     "size": [16, 8, 16],
+     "facing": "north",
+     "room": [3564, 72, -4262, 3579, 79, -4247],
+     "door": [3562, -4249, 3566, -4247]
+    },
+    {
+     "type": "workers:miningarea",
+     "pos": [3564, 71, -4267],
+     "size": [16, 8, 16],
+     "facing": "north",
+     "room": [3564, 72, -4282, 3579, 79, -4267],
+     "door": [3564, -4268, 3566, -4263]
+    },
+    {
+     "type": "workers:miningarea",
+     "pos": [3564, 71, -4287],
+     "size": [16, 8, 16],
+     "facing": "north",
+     "room": [3564, 72, -4302, 3579, 79, -4287],
+     "door": [3564, -4288, 3566, -4283]
+    },
+    {
+     "type": "workers:miningarea",
+     "pos": [3584, 71, -4282],
+     "size": [16, 8, 16],
+     "facing": "east",
+     "room": [3584, 72, -4282, 3599, 79, -4267],
+     "door": [3580, -4282, 3585, -4280]
+    },
+    {
+     "type": "workers:miningarea",
+     "pos": [3559, 71, -4282],
+     "size": [16, 8, 16],
+     "facing": "south",
+     "room": [3544, 72, -4282, 3559, 79, -4267],
+     "door": [3558, -4282, 3563, -4280]
+    },
+    {
+     "type": "workers:miningarea",
+     "pos": [3584, 71, -4302],
+     "size": [16, 8, 16],
+     "facing": "east",
+     "room": [3584, 72, -4302, 3599, 79, -4287],
+     "door": [3580, -4302, 3585, -4300]
+    },
+    {
+     "type": "workers:miningarea",
+     "pos": [3559, 71, -4302],
+     "size": [16, 8, 16],
+     "facing": "south",
+     "room": [3544, 72, -4302, 3559, 79, -4287],
+     "door": [3558, -4302, 3563, -4300]
+    },
+    {
+     "type": "workers:miningarea",
+     "pos": [3539, 71, -4282],
+     "size": [16, 8, 16],
+     "facing": "south",
+     "room": [3524, 72, -4282, 3539, 79, -4267],
+     "door": [3538, -4282, 3543, -4280]
+    },
+    {
+     "type": "workers:miningarea",
+     "pos": [3539, 71, -4302],
+     "size": [16, 8, 16],
+     "facing": "south",
+     "room": [3524, 72, -4302, 3539, 79, -4287],
+     "door": [3538, -4302, 3543, -4300]
+    }
+   ]
+  },
+  {
+   "id": "miner_6",
+   "entity": "workers:miner",
+   "home": [3610, 72, -4214],
+   "store": "deep_east",
+   "area": {
+    "type": "workers:miningarea",
+    "pos": [3599, -57, -4247],
+    "size": [16, 8, 16],
+    "facing": "south",
+    "room": [3584, -56, -4247, 3599, -49, -4232],
+    "door": [3598, -4247, 3604, -4245]
+   },
+   "vein": "deep",
+   "rooms": [
+    {
+     "type": "workers:miningarea",
+     "pos": [3599, -57, -4247],
+     "size": [16, 8, 16],
+     "facing": "south",
+     "room": [3584, -56, -4247, 3599, -49, -4232],
+     "door": [3598, -4247, 3604, -4245]
+    },
+    {
+     "type": "workers:miningarea",
+     "pos": [3584, -57, -4227],
+     "size": [16, 8, 16],
+     "facing": "east",
+     "room": [3584, -56, -4227, 3599, -49, -4212],
+     "door": [3584, -4231, 3586, -4226]
+    },
+    {
+     "type": "workers:miningarea",
+     "pos": [3579, -57, -4247],
+     "size": [16, 8, 16],
+     "facing": "south",
+     "room": [3564, -56, -4247, 3579, -49, -4232],
+     "door": [3578, -4247, 3583, -4245]
+    },
+    {
+     "type": "workers:miningarea",
+     "pos": [3604, -57, -4227],
+     "size": [16, 8, 16],
+     "facing": "east",
+     "room": [3604, -56, -4227, 3619, -49, -4212],
+     "door": [3600, -4227, 3605, -4225]
+    },
+    {
+     "type": "workers:miningarea",
+     "pos": [3584, -57, -4207],
+     "size": [16, 8, 16],
+     "facing": "east",
+     "room": [3584, -56, -4207, 3599, -49, -4192],
+     "door": [3584, -4211, 3586, -4206]
+    },
+    {
+     "type": "workers:miningarea",
+     "pos": [3579, -57, -4227],
+     "size": [16, 8, 16],
+     "facing": "south",
+     "room": [3564, -56, -4227, 3579, -49, -4212],
+     "door": [3578, -4227, 3583, -4225]
+    },
+    {
+     "type": "workers:miningarea",
+     "pos": [3564, -57, -4252],
+     "size": [16, 8, 16],
+     "facing": "north",
+     "room": [3564, -56, -4267, 3579, -49, -4252],
+     "door": [3564, -4253, 3566, -4248]
+    },
+    {
+     "type": "workers:miningarea",
+     "pos": [3624, -57, -4227],
+     "size": [16, 8, 16],
+     "facing": "east",
+     "room": [3624, -56, -4227, 3639, -49, -4212],
+     "door": [3620, -4227, 3625, -4225]
+    },
+    {
+     "type": "workers:miningarea",
+     "pos": [3624, -57, -4232],
+     "size": [16, 8, 16],
+     "facing": "north",
+     "room": [3624, -56, -4247, 3639, -49, -4232],
+     "door": [3624, -4233, 3626, -4228]
+    },
+    {
+     "type": "workers:miningarea",
+     "pos": [3604, -57, -4207],
+     "size": [16, 8, 16],
+     "facing": "east",
+     "room": [3604, -56, -4207, 3619, -49, -4192],
+     "door": [3604, -4211, 3606, -4206]
+    },
+    {
+     "type": "workers:miningarea",
+     "pos": [3579, -57, -4207],
+     "size": [16, 8, 16],
+     "facing": "south",
+     "room": [3564, -56, -4207, 3579, -49, -4192],
+     "door": [3578, -4207, 3583, -4205]
+    },
+    {
+     "type": "workers:miningarea",
+     "pos": [3644, -57, -4247],
+     "size": [16, 8, 16],
+     "facing": "east",
+     "room": [3644, -56, -4247, 3659, -49, -4232],
+     "door": [3640, -4247, 3645, -4245]
+    },
+    {
+     "type": "workers:miningarea",
+     "pos": [3644, -57, -4227],
+     "size": [16, 8, 16],
+     "facing": "east",
+     "room": [3644, -56, -4227, 3659, -49, -4212],
+     "door": [3640, -4227, 3645, -4225]
+    },
+    {
+     "type": "workers:miningarea",
+     "pos": [3624, -57, -4207],
+     "size": [16, 8, 16],
+     "facing": "east",
+     "room": [3624, -56, -4207, 3639, -49, -4192],
+     "door": [3624, -4211, 3626, -4206]
+    },
+    {
+     "type": "workers:miningarea",
+     "pos": [3644, -57, -4252],
+     "size": [16, 8, 16],
+     "facing": "north",
+     "room": [3644, -56, -4267, 3659, -49, -4252],
+     "door": [3644, -4253, 3646, -4248]
+    }
+   ],
+   "lift": {
+    "top": [3608, 72, -4245],
+    "foot": [3608, -56, -4245],
+    "way": [
+     [3611, 72, -4222],
+     [3611, 76, -4228],
+     [3611, 72, -4236],
+     [3606, 72, -4239],
+     [3604, 72, -4245],
+     [3608, 72, -4245]
+    ]
+   }
+  },
+  {
+   "id": "woodcutter_1",
+   "entity": "workers:lumberjack",
+   "home": [3315, 74, -4154],
+   "store": "wood",
+   "area": {
+    "type": "workers:lumberarea",
+    "pos": [3310, 69, -4179],
+    "size": [16, 22, 16],
+    "sapling": "minecraft:oak_sapling"
+   },
+   "extra_areas": [
+    {
+     "type": "workers:lumberarea",
+     "pos": [3291, 70, -4160],
+     "size": [16, 27, 16],
+     "sapling": "minecraft:oak_sapling"
+    }
+   ]
+  },
+  {
+   "id": "woodcutter_2",
+   "entity": "workers:lumberjack",
+   "home": [3367, 68, -4166],
+   "store": "wood",
+   "area": {
+    "type": "workers:lumberarea",
+    "pos": [3349, 66, -4179],
+    "size": [16, 17, 16],
+    "sapling": "minecraft:oak_sapling"
+   },
+   "extra_areas": [
+    {
+     "type": "workers:lumberarea",
+     "pos": [3367, 68, -4200],
+     "size": [16, 16, 16],
+     "sapling": "minecraft:oak_sapling"
+    }
+   ]
+  },
+  {
+   "id": "woodcutter_3",
+   "entity": "workers:lumberjack",
+   "home": [3397, 69, -4178],
+   "store": "north",
+   "area": {
+    "type": "workers:lumberarea",
+    "pos": [3387, 70, -4222],
+    "size": [16, 22, 16],
+    "sapling": "minecraft:oak_sapling"
+   },
+   "extra_areas": [
+    {
+     "type": "workers:lumberarea",
+     "pos": [3423, 67, -4214],
+     "size": [16, 15, 16],
+     "sapling": "minecraft:oak_sapling"
+    }
+   ]
+  },
+  {
+   "id": "farmer_1",
+   "entity": "workers:farmer",
+   "home": [3489, 70, -4159],
+   "store": "farm",
+   "area": {
+    "type": "workers:croparea",
+    "pos": [3509, 69, -4211],
+    "size": [9, 2, 9],
+    "seed": "farm_and_charm:oat_seeds"
+   },
+   "extra_areas": [
+    {
+     "type": "workers:croparea",
+     "pos": [3518, 68, -4211],
+     "size": [9, 2, 9],
+     "seed": "farm_and_charm:oat_seeds"
+    },
+    {
+     "type": "workers:croparea",
+     "pos": [3527, 67, -4202],
+     "size": [9, 2, 9],
+     "seed": "farm_and_charm:barley_seeds"
+    },
+    {
+     "type": "workers:croparea",
+     "pos": [3465, 69, -4206],
+     "size": [9, 2, 9],
+     "seed": "herbalbrews:tea_blossom"
+    },
+    {
+     "type": "workers:croparea",
+     "pos": [3465, 68, -4197],
+     "size": [9, 2, 9],
+     "seed": "herbalbrews:coffee_beans"
+    },
+    {
+     "type": "workers:croparea",
+     "pos": [3474, 70, -4206],
+     "size": [9, 2, 9],
+     "seed": "herbalbrews:tea_blossom"
+    },
+    {
+     "type": "workers:croparea",
+     "pos": [3474, 69, -4197],
+     "size": [9, 2, 9],
+     "seed": "herbalbrews:coffee_beans"
+    },
+    {
+     "type": "workers:croparea",
+     "pos": [3498, 71, -4219],
+     "size": [9, 2, 9],
+     "seed": "minecraft:wheat_seeds"
+    },
+    {
+     "type": "workers:croparea",
+     "pos": [3456, 69, -4217],
+     "size": [9, 2, 9],
+     "seed": "minecraft:carrot"
+    },
+    {
+     "type": "workers:croparea",
+     "pos": [3465, 70, -4217],
+     "size": [9, 2, 9],
+     "seed": "farm_and_charm:strawberry_seeds"
+    },
+    {
+     "type": "workers:croparea",
+     "pos": [3478, 72, -4228],
+     "size": [9, 2, 9],
+     "seed": "supplementaries:flax_seeds"
+    }
+   ]
+  },
+  {
+   "id": "farmer_2",
+   "entity": "workers:farmer",
+   "home": [3508, 75, -4160],
+   "store": "farm",
+   "area": {
+    "type": "workers:croparea",
+    "pos": [3542, 70, -4175],
+    "size": [9, 2, 9],
+    "seed": "minecraft:wheat_seeds"
+   },
+   "extra_areas": [
+    {
+     "type": "workers:croparea",
+     "pos": [3509, 68, -4202],
+     "size": [9, 2, 9],
+     "seed": "farm_and_charm:barley_seeds"
+    },
+    {
+     "type": "workers:croparea",
+     "pos": [3518, 67, -4202],
+     "size": [9, 2, 9],
+     "seed": "farm_and_charm:barley_seeds"
+    },
+    {
+     "type": "workers:croparea",
+     "pos": [3527, 68, -4211],
+     "size": [9, 2, 9],
+     "seed": "farm_and_charm:oat_seeds"
+    },
+    {
+     "type": "workers:croparea",
+     "pos": [3489, 71, -4228],
+     "size": [9, 2, 9],
+     "seed": "minecraft:wheat_seeds"
+    },
+    {
+     "type": "workers:croparea",
+     "pos": [3489, 71, -4219],
+     "size": [9, 2, 9],
+     "seed": "minecraft:wheat_seeds"
+    },
+    {
+     "type": "workers:croparea",
+     "pos": [3498, 71, -4228],
+     "size": [9, 2, 9],
+     "seed": "minecraft:wheat_seeds"
+    },
+    {
+     "type": "workers:croparea",
+     "pos": [3474, 70, -4217],
+     "size": [9, 2, 9],
+     "seed": "farmersdelight:cabbage_seeds"
+    },
+    {
+     "type": "workers:croparea",
+     "pos": [3469, 72, -4228],
+     "size": [9, 2, 9],
+     "seed": "supplementaries:flax_seeds"
+    },
+    {
+     "type": "workers:croparea",
+     "pos": [3531, 70, -4222],
+     "size": [9, 2, 9],
+     "seed": "snowyspirit:ginger_flower"
+    }
+   ]
+  },
+  {
+   "id": "farmer_3",
+   "entity": "workers:farmer",
+   "home": [3518, 71, -4132],
+   "store": "shore",
+   "area": {
+    "type": "workers:croparea",
+    "pos": [3527, 71, -4119],
+    "size": [9, 2, 9],
+    "seed": "farm_and_charm:kernels"
+   },
+   "extra_areas": [
+    {
+     "type": "workers:croparea",
+     "pos": [3542, 71, -4166],
+     "size": [9, 2, 9],
+     "seed": "minecraft:wheat_seeds"
+    },
+    {
+     "type": "workers:croparea",
+     "pos": [3551, 72, -4166],
+     "size": [9, 2, 9],
+     "seed": "minecraft:wheat_seeds"
+    }
+   ]
+  },
+  {
+   "id": "farmer_4",
+   "entity": "workers:farmer",
+   "home": [3580, 78, -4197],
+   "store": "east",
+   "area": {
+    "type": "workers:croparea",
+    "pos": [3613, 70, -4186],
+    "size": [9, 2, 9],
+    "seed": "minecraft:potato"
+   },
+   "extra_areas": [
+    {
+     "type": "workers:croparea",
+     "pos": [3585, 75, -4178],
+     "size": [9, 2, 9],
+     "seed": "farm_and_charm:kernels"
+    },
+    {
+     "type": "workers:croparea",
+     "pos": [3594, 76, -4178],
+     "size": [9, 2, 9],
+     "seed": "farm_and_charm:kernels"
+    },
+    {
+     "type": "workers:croparea",
+     "pos": [3581, 72, -4223],
+     "size": [9, 2, 9],
+     "seed": "farm_and_charm:barley_seeds"
+    },
+    {
+     "type": "workers:croparea",
+     "pos": [3590, 72, -4223],
+     "size": [9, 2, 9],
+     "seed": "farm_and_charm:barley_seeds"
+    },
+    {
+     "type": "workers:croparea",
+     "pos": [3599, 72, -4223],
+     "size": [9, 2, 9],
+     "seed": "farm_and_charm:barley_seeds"
+    },
+    {
+     "type": "workers:croparea",
+     "pos": [3542, 72, -4218],
+     "size": [9, 2, 9],
+     "seed": "minecraft:beetroot_seeds"
+    },
+    {
+     "type": "workers:croparea",
+     "pos": [3577, 73, -4212],
+     "size": [9, 2, 9],
+     "seed": "farm_and_charm:oat_seeds"
+    },
+    {
+     "type": "workers:croparea",
+     "pos": [3586, 72, -4212],
+     "size": [9, 2, 9],
+     "seed": "farm_and_charm:oat_seeds"
+    },
+    {
+     "type": "workers:croparea",
+     "pos": [3599, 71, -4200],
+     "size": [9, 2, 9],
+     "seed": "supplementaries:flax_seeds"
+    },
+    {
+     "type": "workers:croparea",
+     "pos": [3613, 70, -4200],
+     "size": [9, 2, 9],
+     "seed": "farm_and_charm:strawberry_seeds"
+    }
+   ]
+  },
+  {
+   "id": "farmer_5",
+   "entity": "workers:farmer",
+   "home": [3636, 74, -4181],
+   "store": "east",
+   "area": {
+    "type": "workers:croparea",
+    "pos": [3613, 73, -4148],
+    "size": [9, 2, 9],
+    "seed": "farm_and_charm:lettuce_seeds"
+   },
+   "extra_areas": [
+    {
+     "type": "workers:croparea",
+     "pos": [3622, 73, -4148],
+     "size": [9, 2, 9],
+     "seed": "farm_and_charm:lettuce_seeds"
+    },
+    {
+     "type": "workers:croparea",
+     "pos": [3613, 71, -4177],
+     "size": [9, 2, 9],
+     "seed": "farmersdelight:onion"
+    },
+    {
+     "type": "workers:croparea",
+     "pos": [3613, 72, -4168],
+     "size": [9, 2, 9],
+     "seed": "farmersdelight:cabbage_seeds"
+    },
+    {
+     "type": "workers:croparea",
+     "pos": [3622, 69, -4186],
+     "size": [9, 2, 9],
+     "seed": "minecraft:potato"
+    },
+    {
+     "type": "workers:croparea",
+     "pos": [3622, 70, -4177],
+     "size": [9, 2, 9],
+     "seed": "farmersdelight:onion"
+    },
+    {
+     "type": "workers:croparea",
+     "pos": [3622, 71, -4168],
+     "size": [9, 2, 9],
+     "seed": "farmersdelight:cabbage_seeds"
+    },
+    {
+     "type": "workers:croparea",
+     "pos": [3622, 72, -4157],
+     "size": [9, 2, 9],
+     "seed": "minecraft:carrot"
+    },
+    {
+     "type": "workers:croparea",
+     "pos": [3657, 72, -4212],
+     "size": [9, 2, 9],
+     "seed": "minecraft:potato"
+    },
+    {
+     "type": "workers:croparea",
+     "pos": [3657, 71, -4203],
+     "size": [9, 2, 9],
+     "seed": "minecraft:potato"
+    }
+   ]
+  },
+  {
+   "id": "farmer_6",
+   "entity": "workers:farmer",
+   "home": [3567, 77, -4162],
+   "store": "east",
+   "area": {
+    "type": "workers:croparea",
+    "pos": [3560, 72, -4175],
+    "size": [9, 2, 9],
+    "seed": "minecraft:wheat_seeds"
+   },
+   "extra_areas": [
+    {
+     "type": "workers:croparea",
+     "pos": [3560, 73, -4166],
+     "size": [9, 2, 9],
+     "seed": "minecraft:wheat_seeds"
+    },
+    {
+     "type": "workers:croparea",
+     "pos": [3585, 76, -4169],
+     "size": [9, 2, 9],
+     "seed": "farm_and_charm:kernels"
+    },
+    {
+     "type": "workers:croparea",
+     "pos": [3594, 77, -4169],
+     "size": [9, 2, 9],
+     "seed": "farm_and_charm:kernels"
+    },
+    {
+     "type": "workers:croparea",
+     "pos": [3613, 72, -4157],
+     "size": [9, 2, 9],
+     "seed": "minecraft:carrot"
+    },
+    {
+     "type": "workers:croparea",
+     "pos": [3571, 73, -4175],
+     "size": [9, 2, 9],
+     "seed": "herbalbrews:tea_blossom"
+    },
+    {
+     "type": "workers:croparea",
+     "pos": [3551, 71, -4175],
+     "size": [9, 2, 9],
+     "seed": "minecraft:wheat_seeds"
+    },
+    {
+     "type": "workers:croparea",
+     "pos": [3542, 71, -4209],
+     "size": [9, 2, 9],
+     "seed": "snowyspirit:ginger_flower"
+    },
+    {
+     "type": "workers:croparea",
+     "pos": [3542, 70, -4200],
+     "size": [9, 2, 9],
+     "seed": "minecraft:beetroot_seeds"
+    },
+    {
+     "type": "workers:croparea",
+     "pos": [3542, 70, -4186],
+     "size": [9, 2, 9],
+     "seed": "minecraft:wheat_seeds"
+    }
+   ]
+  },
+  {
+   "id": "herder_1",
+   "entity": "workers:animal_farmer",
+   "home": [3468, 74, -4174],
+   "store": "farm",
+   "area": {
+    "type": "workers:animalpenarea",
+    "pos": [3527, 65, -4191],
+    "size": [24, 11, 18],
+    "animal": "chicken",
+    "entity": "wildernature:turkey",
+    "spots": [
+     [3518, 66, -4187],
+     [3524, 68, -4181],
+     [3524, 67, -4187],
+     [3522, 66, -4189],
+     [3512, 67, -4179],
+     [3524, 68, -4185]
+    ],
+    "gate": [3516, 68, -4174]
+   },
+   "extra_areas": [
+    {
+     "type": "workers:animalpenarea",
+     "pos": [3498, 68, -4208],
+     "size": [22, 9, 20],
+     "animal": "sheep",
+     "entity": "twilightforest:bighorn_sheep",
+     "spots": [
+      [3485, 71, -4200],
+      [3487, 71, -4196],
+      [3491, 70, -4194],
+      [3493, 72, -4204],
+      [3481, 70, -4198],
+      [3495, 70, -4192]
+     ],
+     "gate": [3488, 69, -4189]
+    },
+    {
+     "type": "workers:animalpenarea",
+     "pos": [3520, 65, -4229],
+     "size": [20, 13, 16],
+     "animal": "cow",
+     "entity": "friendsandfoes:moobloom",
+     "spots": [
+      [3517, 71, -4221],
+      [3507, 71, -4225],
+      [3507, 71, -4227],
+      [3503, 71, -4227],
+      [3515, 71, -4227],
+      [3509, 70, -4217]
+     ],
+     "gate": [3520, 66, -4221]
+    },
+    {
+     "type": "workers:animalpenarea",
+     "pos": [3461, 67, -4183],
+     "size": [14, 7, 14],
+     "animal": "chicken",
+     "entity": "minecraft:chicken",
+     "spots": [
+      [3452, 68, -4175],
+      [3452, 68, -4173],
+      [3452, 68, -4181],
+      [3450, 68, -4177],
+      [3452, 68, -4179],
+      [3458, 68, -4177]
+     ],
+     "gate": [3455, 68, -4170]
+    }
+   ]
+  },
+  {
+   "id": "herder_2",
+   "entity": "workers:animal_farmer",
+   "home": [3559, 73, -4182],
+   "store": "east",
+   "area": {
+    "type": "workers:animalpenarea",
+    "pos": [3646, 66, -4215],
+    "size": [30, 12, 24],
+    "animal": "sheep",
+    "entity": "minecraft:sheep",
+    "spots": [
+     [3631, 70, -4197],
+     [3623, 71, -4209],
+     [3621, 70, -4195],
+     [3643, 71, -4211],
+     [3633, 70, -4199],
+     [3633, 72, -4213]
+    ],
+    "gate": [3632, 69, -4192]
+   },
+   "extra_areas": [
+    {
+     "type": "workers:animalpenarea",
+     "pos": [3654, 69, -4172],
+     "size": [24, 15, 20],
+     "animal": "cow",
+     "entity": "minecraft:cow",
+     "spots": [
+      [3645, 72, -4166],
+      [3649, 76, -4158],
+      [3641, 72, -4168],
+      [3647, 77, -4156],
+      [3647, 72, -4170],
+      [3633, 72, -4168]
+     ],
+     "gate": [3631, 72, -4162]
+    },
+    {
+     "type": "workers:animalpenarea",
+     "pos": [3549, 70, -4234],
+     "size": [14, 13, 14],
+     "animal": "pig",
+     "entity": "minecraft:pig",
+     "spots": [
+      [3538, 72, -4224],
+      [3540, 72, -4226],
+      [3538, 72, -4232],
+      [3546, 77, -4224],
+      [3538, 72, -4230],
+      [3544, 74, -4226]
+     ],
+     "gate": [3549, 75, -4227]
+    },
+    {
+     "type": "workers:animalpenarea",
+     "pos": [3658, 67, -4188],
+     "size": [14, 12, 14],
+     "animal": "cow",
+     "entity": "meadow:water_buffalo",
+     "spots": [
+      [3651, 68, -4180],
+      [3651, 68, -4184],
+      [3653, 69, -4182],
+      [3653, 69, -4186],
+      [3653, 70, -4178],
+      [3649, 69, -4178]
+     ],
+     "gate": [3645, 68, -4181]
+    }
+   ]
+  },
+  {
+   "id": "herder_3",
+   "entity": "workers:animal_farmer",
+   "home": [3493, 67, -4123],
+   "store": "shore",
+   "area": {
+    "type": "workers:animalpenarea",
+    "pos": [3551, 65, -4140],
+    "size": [18, 19, 24],
+    "animal": "sheep",
+    "entity": "minecraft:sheep",
+    "spots": [
+     [3542, 73, -4138],
+     [3536, 72, -4138],
+     [3548, 74, -4132],
+     [3546, 75, -4120],
+     [3536, 72, -4136],
+     [3538, 71, -4132]
+    ],
+    "gate": [3534, 71, -4128]
+   },
+   "extra_areas": [
+    {
+     "type": "workers:animalpenarea",
+     "pos": [3517, 62, -4107],
+     "size": [18, 14, 16],
+     "animal": "sheep",
+     "entity": "minecraft:sheep",
+     "spots": [
+      [3514, 66, -4105],
+      [3508, 65, -4101],
+      [3504, 64, -4101],
+      [3508, 66, -4095],
+      [3514, 68, -4097],
+      [3510, 64, -4105]
+     ],
+     "gate": [3509, 64, -4107]
+    },
+    {
+     "type": "workers:animalpenarea",
+     "pos": [3533, 66, -4102],
+     "size": [14, 18, 18],
+     "animal": "cow",
+     "entity": "minecraft:cow",
+     "spots": [
+      [3528, 71, -4088],
+      [3528, 72, -4096],
+      [3528, 72, -4092],
+      [3526, 71, -4090],
+      [3526, 70, -4088],
+      [3526, 72, -4096]
+     ],
+     "gate": [3527, 73, -4102]
+    }
+   ]
+  },
+  {
+   "id": "fisherman_1",
+   "entity": "workers:fisherman",
+   "home": [3356, 65, -4060],
+   "store": "dock",
+   "area": {
+    "type": "workers:fishingarea",
+    "pos": [3410, 63, -4031],
+    "size": [7, 2, 14]
+   },
+   "spot": [3406, 63, -4031]
+  },
+  {
+   "id": "fisherman_2",
+   "entity": "workers:fisherman",
+   "home": [3436, 64, -4131],
+   "store": "dock",
+   "area": {
+    "type": "workers:fishingarea",
+    "pos": [3410, 63, -4031],
+    "size": [7, 2, 14]
+   },
+   "spot": [3408, 63, -4031]
+  },
+  {
+   "id": "cook",
+   "entity": "workers:cook",
+   "home": [3430, 68, -4159],
+   "store": "market",
+   "area": {
+    "type": "workers:kitchenarea",
+    "pos": [3428, 65, -4147],
+    "size": [5, 3, 5],
+    "containers": [
+     [3426, 65, -4147],
+     [3427, 65, -4147]
+    ]
+   }
+  },
+  {
+   "id": "storekeeper",
+   "entity": "workers:storekeeper",
+   "home": [3412, 68, -4175],
+   "store": "market",
+   "area": {
+    "type": "workers:storagearea",
+    "pos": [3397, 68, -4163],
+    "size": [5, 2, 5]
+   }
+  },
+  {
+   "id": "merchant_1",
+   "entity": "workers:merchant",
+   "home": [3424, 69, -4133],
+   "store": "market",
+   "area": {
+    "type": "workers:marketarea",
+    "pos": [3369, 66, -4153],
+    "size": [5, 3, 5],
+    "name": "Reece Produce",
+    "containers": [
+     [3367, 66, -4152],
+     [3368, 66, -4152],
+     [3366, 66, -4149],
+     [3368, 66, -4149]
+    ],
+    "stand": [3366, 66, -4151]
+   },
+   "trades": [
+    {
+     "give": {
+      "item": "minecraft:wheat",
+      "count": 16
+     },
+     "cost": {
+      "item": "minecraft:emerald",
+      "count": 1
+     },
+     "limit": -1
+    },
+    {
+     "give": {
+      "item": "minecraft:carrot",
+      "count": 16
+     },
+     "cost": {
+      "item": "minecraft:emerald",
+      "count": 1
+     },
+     "limit": -1
+    },
+    {
+     "give": {
+      "item": "minecraft:potato",
+      "count": 16
+     },
+     "cost": {
+      "item": "minecraft:emerald",
+      "count": 1
+     },
+     "limit": -1
+    },
+    {
+     "give": {
+      "item": "minecraft:beetroot",
+      "count": 12
+     },
+     "cost": {
+      "item": "minecraft:emerald",
+      "count": 1
+     },
+     "limit": -1
+    },
+    {
+     "give": {
+      "item": "farm_and_charm:corn",
+      "count": 12
+     },
+     "cost": {
+      "item": "minecraft:emerald",
+      "count": 1
+     },
+     "limit": -1
+    },
+    {
+     "give": {
+      "item": "farmersdelight:onion",
+      "count": 16
+     },
+     "cost": {
+      "item": "minecraft:emerald",
+      "count": 1
+     },
+     "limit": -1
+    },
+    {
+     "give": {
+      "item": "farmersdelight:cabbage",
+      "count": 8
+     },
+     "cost": {
+      "item": "minecraft:emerald",
+      "count": 1
+     },
+     "limit": -1
+    },
+    {
+     "give": {
+      "item": "farm_and_charm:lettuce",
+      "count": 8
+     },
+     "cost": {
+      "item": "minecraft:emerald",
+      "count": 1
+     },
+     "limit": -1
+    },
+    {
+     "give": {
+      "item": "farm_and_charm:strawberry",
+      "count": 12
+     },
+     "cost": {
+      "item": "minecraft:emerald",
+      "count": 1
+     },
+     "limit": -1
+    },
+    {
+     "give": {
+      "item": "minecraft:wheat_seeds",
+      "count": 32
+     },
+     "cost": {
+      "item": "minecraft:emerald",
+      "count": 1
+     },
+     "limit": -1
+    },
+    {
+     "give": {
+      "item": "minecraft:beetroot_seeds",
+      "count": 16
+     },
+     "cost": {
+      "item": "minecraft:emerald",
+      "count": 1
+     },
+     "limit": -1
+    },
+    {
+     "give": {
+      "item": "minecraft:apple",
+      "count": 4
+     },
+     "cost": {
+      "item": "minecraft:emerald",
+      "count": 1
+     },
+     "limit": -1
+    }
+   ]
+  },
+  {
+   "id": "merchant_2",
+   "entity": "workers:merchant",
+   "home": [3379, 70, -4182],
+   "store": "market",
+   "area": {
+    "type": "workers:marketarea",
+    "pos": [3377, 67, -4153],
+    "size": [5, 3, 5],
+    "name": "Reece Bakery",
+    "containers": [
+     [3375, 67, -4152],
+     [3376, 67, -4152],
+     [3374, 67, -4149],
+     [3376, 67, -4149]
+    ],
+    "stand": [3374, 67, -4151]
+   },
+   "trades": [
+    {
+     "give": {
+      "item": "minecraft:bread",
+      "count": 6
+     },
+     "cost": {
+      "item": "minecraft:emerald",
+      "count": 1
+     },
+     "limit": -1
+    },
+    {
+     "give": {
+      "item": "minecraft:baked_potato",
+      "count": 8
+     },
+     "cost": {
+      "item": "minecraft:emerald",
+      "count": 1
+     },
+     "limit": -1
+    },
+    {
+     "give": {
+      "item": "farm_and_charm:barley",
+      "count": 16
+     },
+     "cost": {
+      "item": "minecraft:emerald",
+      "count": 1
+     },
+     "limit": -1
+    },
+    {
+     "give": {
+      "item": "farm_and_charm:oat",
+      "count": 16
+     },
+     "cost": {
+      "item": "minecraft:emerald",
+      "count": 1
+     },
+     "limit": -1
+    },
+    {
+     "give": {
+      "item": "herbalbrews:green_tea_leaf",
+      "count": 8
+     },
+     "cost": {
+      "item": "minecraft:emerald",
+      "count": 1
+     },
+     "limit": -1
+    },
+    {
+     "give": {
+      "item": "herbalbrews:coffee_beans",
+      "count": 8
+     },
+     "cost": {
+      "item": "minecraft:emerald",
+      "count": 1
+     },
+     "limit": -1
+    },
+    {
+     "give": {
+      "item": "snowyspirit:ginger",
+      "count": 8
+     },
+     "cost": {
+      "item": "minecraft:emerald",
+      "count": 1
+     },
+     "limit": -1
+    },
+    {
+     "give": {
+      "item": "farm_and_charm:kernels",
+      "count": 16
+     },
+     "cost": {
+      "item": "minecraft:emerald",
+      "count": 1
+     },
+     "limit": -1
+    },
+    {
+     "give": {
+      "item": "farm_and_charm:barley_seeds",
+      "count": 16
+     },
+     "cost": {
+      "item": "minecraft:emerald",
+      "count": 1
+     },
+     "limit": -1
+    },
+    {
+     "give": {
+      "item": "farm_and_charm:oat_seeds",
+      "count": 16
+     },
+     "cost": {
+      "item": "minecraft:emerald",
+      "count": 1
+     },
+     "limit": -1
+    },
+    {
+     "give": {
+      "item": "farm_and_charm:strawberry_seeds",
+      "count": 16
+     },
+     "cost": {
+      "item": "minecraft:emerald",
+      "count": 1
+     },
+     "limit": -1
+    },
+    {
+     "give": {
+      "item": "herbalbrews:tea_blossom",
+      "count": 8
+     },
+     "cost": {
+      "item": "minecraft:emerald",
+      "count": 1
+     },
+     "limit": -1
+    }
+   ]
+  },
+  {
+   "id": "merchant_3",
+   "entity": "workers:merchant",
+   "home": [3429, 68, -4176],
+   "store": "market",
+   "area": {
+    "type": "workers:marketarea",
+    "pos": [3390, 67, -4153],
+    "size": [5, 3, 5],
+    "name": "Reece Butcher",
+    "containers": [
+     [3388, 67, -4152],
+     [3389, 67, -4152],
+     [3387, 67, -4149],
+     [3389, 67, -4149]
+    ],
+    "stand": [3387, 67, -4151]
+   },
+   "trades": [
+    {
+     "give": {
+      "item": "minecraft:beef",
+      "count": 6
+     },
+     "cost": {
+      "item": "minecraft:emerald",
+      "count": 1
+     },
+     "limit": -1
+    },
+    {
+     "give": {
+      "item": "minecraft:porkchop",
+      "count": 6
+     },
+     "cost": {
+      "item": "minecraft:emerald",
+      "count": 1
+     },
+     "limit": -1
+    },
+    {
+     "give": {
+      "item": "minecraft:mutton",
+      "count": 6
+     },
+     "cost": {
+      "item": "minecraft:emerald",
+      "count": 1
+     },
+     "limit": -1
+    },
+    {
+     "give": {
+      "item": "minecraft:chicken",
+      "count": 6
+     },
+     "cost": {
+      "item": "minecraft:emerald",
+      "count": 1
+     },
+     "limit": -1
+    },
+    {
+     "give": {
+      "item": "minecraft:cooked_beef",
+      "count": 4
+     },
+     "cost": {
+      "item": "minecraft:emerald",
+      "count": 1
+     },
+     "limit": -1
+    },
+    {
+     "give": {
+      "item": "minecraft:cooked_porkchop",
+      "count": 4
+     },
+     "cost": {
+      "item": "minecraft:emerald",
+      "count": 1
+     },
+     "limit": -1
+    },
+    {
+     "give": {
+      "item": "minecraft:cooked_mutton",
+      "count": 4
+     },
+     "cost": {
+      "item": "minecraft:emerald",
+      "count": 1
+     },
+     "limit": -1
+    },
+    {
+     "give": {
+      "item": "minecraft:cooked_chicken",
+      "count": 5
+     },
+     "cost": {
+      "item": "minecraft:emerald",
+      "count": 1
+     },
+     "limit": -1
+    },
+    {
+     "give": {
+      "item": "minecraft:leather",
+      "count": 4
+     },
+     "cost": {
+      "item": "minecraft:emerald",
+      "count": 1
+     },
+     "limit": -1
+    },
+    {
+     "give": {
+      "item": "wildernature:turkey_meat",
+      "count": 4
+     },
+     "cost": {
+      "item": "minecraft:emerald",
+      "count": 1
+     },
+     "limit": -1
+    },
+    {
+     "give": {
+      "item": "meadow:raw_buffalo_meat",
+      "count": 4
+     },
+     "cost": {
+      "item": "minecraft:emerald",
+      "count": 1
+     },
+     "limit": -1
+    }
+   ]
+  },
+  {
+   "id": "merchant_4",
+   "entity": "workers:merchant",
+   "home": [3431, 67, -4189],
+   "store": "market",
+   "area": {
+    "type": "workers:marketarea",
+    "pos": [3399, 67, -4153],
+    "size": [5, 3, 5],
+    "name": "Reece Dairy & eggs",
+    "containers": [
+     [3397, 67, -4152],
+     [3398, 67, -4152],
+     [3396, 67, -4149],
+     [3398, 67, -4149]
+    ],
+    "stand": [3396, 67, -4151]
+   },
+   "trades": [
+    {
+     "give": {
+      "item": "minecraft:milk_bucket",
+      "count": 1
+     },
+     "cost": {
+      "item": "minecraft:emerald",
+      "count": 2
+     },
+     "limit": -1
+    },
+    {
+     "give": {
+      "item": "minecraft:egg",
+      "count": 8
+     },
+     "cost": {
+      "item": "minecraft:emerald",
+      "count": 1
+     },
+     "limit": -1
+    }
+   ]
+  },
+  {
+   "id": "merchant_5",
+   "entity": "workers:merchant",
+   "home": [3447, 67, -4147],
+   "store": "market",
+   "area": {
+    "type": "workers:marketarea",
+    "pos": [3369, 66, -4143],
+    "size": [5, 3, 5],
+    "name": "Reece Fish",
+    "containers": [
+     [3367, 66, -4140],
+     [3368, 66, -4140],
+     [3366, 66, -4143],
+     [3368, 66, -4143]
+    ],
+    "stand": [3366, 66, -4141]
+   },
+   "trades": [
+    {
+     "give": {
+      "item": "minecraft:cod",
+      "count": 8
+     },
+     "cost": {
+      "item": "minecraft:emerald",
+      "count": 1
+     },
+     "limit": -1
+    },
+    {
+     "give": {
+      "item": "minecraft:salmon",
+      "count": 6
+     },
+     "cost": {
+      "item": "minecraft:emerald",
+      "count": 1
+     },
+     "limit": -1
+    },
+    {
+     "give": {
+      "item": "minecraft:cooked_cod",
+      "count": 5
+     },
+     "cost": {
+      "item": "minecraft:emerald",
+      "count": 1
+     },
+     "limit": -1
+    },
+    {
+     "give": {
+      "item": "minecraft:cooked_salmon",
+      "count": 4
+     },
+     "cost": {
+      "item": "minecraft:emerald",
+      "count": 1
+     },
+     "limit": -1
+    },
+    {
+     "give": {
+      "item": "minecraft:tropical_fish",
+      "count": 2
+     },
+     "cost": {
+      "item": "minecraft:emerald",
+      "count": 1
+     },
+     "limit": -1
+    },
+    {
+     "give": {
+      "item": "minecraft:pufferfish",
+      "count": 2
+     },
+     "cost": {
+      "item": "minecraft:emerald",
+      "count": 1
+     },
+     "limit": -1
+    }
+   ]
+  },
+  {
+   "id": "merchant_6",
+   "entity": "workers:merchant",
+   "home": [3446, 65, -4131],
+   "store": "market",
+   "area": {
+    "type": "workers:marketarea",
+    "pos": [3377, 67, -4143],
+    "size": [5, 3, 5],
+    "name": "Reece Wool",
+    "containers": [
+     [3375, 67, -4140],
+     [3376, 67, -4140],
+     [3374, 67, -4143],
+     [3376, 67, -4143]
+    ],
+    "stand": [3374, 67, -4141]
+   },
+   "trades": [
+    {
+     "give": {
+      "item": "minecraft:white_wool",
+      "count": 4
+     },
+     "cost": {
+      "item": "minecraft:emerald",
+      "count": 1
+     },
+     "limit": -1
+    },
+    {
+     "give": {
+      "item": "minecraft:black_wool",
+      "count": 4
+     },
+     "cost": {
+      "item": "minecraft:emerald",
+      "count": 1
+     },
+     "limit": -1
+    },
+    {
+     "give": {
+      "item": "minecraft:gray_wool",
+      "count": 4
+     },
+     "cost": {
+      "item": "minecraft:emerald",
+      "count": 1
+     },
+     "limit": -1
+    },
+    {
+     "give": {
+      "item": "minecraft:light_gray_wool",
+      "count": 4
+     },
+     "cost": {
+      "item": "minecraft:emerald",
+      "count": 1
+     },
+     "limit": -1
+    },
+    {
+     "give": {
+      "item": "minecraft:brown_wool",
+      "count": 4
+     },
+     "cost": {
+      "item": "minecraft:emerald",
+      "count": 1
+     },
+     "limit": -1
+    },
+    {
+     "give": {
+      "item": "minecraft:feather",
+      "count": 12
+     },
+     "cost": {
+      "item": "minecraft:emerald",
+      "count": 1
+     },
+     "limit": -1
+    },
+    {
+     "give": {
+      "item": "minecraft:leather",
+      "count": 4
+     },
+     "cost": {
+      "item": "minecraft:emerald",
+      "count": 1
+     },
+     "limit": -1
+    },
+    {
+     "give": {
+      "item": "supplementaries:flax",
+      "count": 8
+     },
+     "cost": {
+      "item": "minecraft:emerald",
+      "count": 1
+     },
+     "limit": -1
+    },
+    {
+     "give": {
+      "item": "supplementaries:flax_seeds",
+      "count": 16
+     },
+     "cost": {
+      "item": "minecraft:emerald",
+      "count": 1
+     },
+     "limit": -1
+    }
+   ]
+  },
+  {
+   "id": "merchant_7",
+   "entity": "workers:merchant",
+   "home": [3447, 69, -4159],
+   "store": "market",
+   "area": {
+    "type": "workers:marketarea",
+    "pos": [3390, 67, -4143],
+    "size": [5, 3, 5],
+    "name": "Reece Timber",
+    "containers": [
+     [3388, 67, -4140],
+     [3389, 67, -4140],
+     [3387, 67, -4143],
+     [3389, 67, -4143]
+    ],
+    "stand": [3387, 67, -4141]
+   },
+   "trades": [
+    {
+     "give": {
+      "item": "minecraft:oak_log",
+      "count": 16
+     },
+     "cost": {
+      "item": "minecraft:emerald",
+      "count": 1
+     },
+     "limit": -1
+    },
+    {
+     "give": {
+      "item": "minecraft:spruce_log",
+      "count": 16
+     },
+     "cost": {
+      "item": "minecraft:emerald",
+      "count": 1
+     },
+     "limit": -1
+    },
+    {
+     "give": {
+      "item": "minecraft:dark_oak_log",
+      "count": 16
+     },
+     "cost": {
+      "item": "minecraft:emerald",
+      "count": 1
+     },
+     "limit": -1
+    },
+    {
+     "give": {
+      "item": "minecraft:oak_sapling",
+      "count": 4
+     },
+     "cost": {
+      "item": "minecraft:emerald",
+      "count": 1
+     },
+     "limit": -1
+    },
+    {
+     "give": {
+      "item": "minecraft:stick",
+      "count": 32
+     },
+     "cost": {
+      "item": "minecraft:emerald",
+      "count": 1
+     },
+     "limit": -1
+    }
+   ]
+  },
+  {
+   "id": "merchant_8",
+   "entity": "workers:merchant",
+   "home": [3469, 68, -4147],
+   "store": "market",
+   "area": {
+    "type": "workers:marketarea",
+    "pos": [3399, 66, -4143],
+    "size": [5, 3, 5],
+    "name": "Reece Stone & coal",
+    "containers": [
+     [3397, 66, -4140],
+     [3398, 66, -4140],
+     [3396, 66, -4143],
+     [3398, 66, -4143]
+    ],
+    "stand": [3396, 66, -4141]
+   },
+   "trades": [
+    {
+     "give": {
+      "item": "minecraft:cobblestone",
+      "count": 32
+     },
+     "cost": {
+      "item": "minecraft:emerald",
+      "count": 1
+     },
+     "limit": -1
+    },
+    {
+     "give": {
+      "item": "minecraft:coal",
+      "count": 8
+     },
+     "cost": {
+      "item": "minecraft:emerald",
+      "count": 1
+     },
+     "limit": -1
+    },
+    {
+     "give": {
+      "item": "minecraft:raw_copper",
+      "count": 12
+     },
+     "cost": {
+      "item": "minecraft:emerald",
+      "count": 1
+     },
+     "limit": -1
+    },
+    {
+     "give": {
+      "item": "minecraft:raw_iron",
+      "count": 3
+     },
+     "cost": {
+      "item": "minecraft:emerald",
+      "count": 1
+     },
+     "limit": -1
+    },
+    {
+     "give": {
+      "item": "minecraft:raw_gold",
+      "count": 2
+     },
+     "cost": {
+      "item": "minecraft:emerald",
+      "count": 1
+     },
+     "limit": -1
+    },
+    {
+     "give": {
+      "item": "minecraft:redstone",
+      "count": 8
+     },
+     "cost": {
+      "item": "minecraft:emerald",
+      "count": 1
+     },
+     "limit": -1
+    },
+    {
+     "give": {
+      "item": "minecraft:lapis_lazuli",
+      "count": 6
+     },
+     "cost": {
+      "item": "minecraft:emerald",
+      "count": 1
+     },
+     "limit": -1
+    },
+    {
+     "give": {
+      "item": "minecraft:diamond",
+      "count": 1
+     },
+     "cost": {
+      "item": "minecraft:emerald",
+      "count": 16
+     },
+     "limit": -1
+    },
+    {
+     "give": {
+      "item": "minecraft:cobbled_deepslate",
+      "count": 32
+     },
+     "cost": {
+      "item": "minecraft:emerald",
+      "count": 1
+     },
+     "limit": -1
+    },
+    {
+     "give": {
+      "item": "minecraft:gravel",
+      "count": 16
+     },
+     "cost": {
+      "item": "minecraft:emerald",
+      "count": 1
+     },
+     "limit": -1
+    },
+    {
+     "give": {
+      "item": "minecraft:flint",
+      "count": 8
+     },
+     "cost": {
+      "item": "minecraft:emerald",
+      "count": 1
+     },
+     "limit": -1
+    },
+    {
+     "give": {
+      "item": "minecraft:dirt",
+      "count": 32
+     },
+     "cost": {
+      "item": "minecraft:emerald",
+      "count": 1
+     },
+     "limit": -1
+    }
+   ]
+  },
+  {
+   "id": "courier_1",
+   "entity": "workers:courier",
+   "home": [3413, 71, -4159],
+   "store": "market",
+   "route": [
+    {
+     "pos": [3395, 67, -4166],
+     "store": "market",
+     "put": true
+    },
+    {
+     "pos": [3382, 68, -4167]
+    },
+    {
+     "pos": [3373, 67, -4162]
+    },
+    {
+     "pos": [3364, 67, -4157]
+    },
+    {
+     "pos": [3350, 66, -4157]
+    },
+    {
+     "pos": [3336, 69, -4157]
+    },
+    {
+     "pos": [3325, 71, -4160]
+    },
+    {
+     "pos": [3322, 71, -4167],
+     "store": "wood",
+     "take": [
+      ["minecraft:oak_log", 64],
+      ["minecraft:spruce_log", 64],
+      ["minecraft:dark_oak_log", 64],
+      ["minecraft:oak_sapling", 8],
+      ["minecraft:stick", 32]
+     ]
+    },
+    {
+     "pos": [3327, 71, -4158]
+    },
+    {
+     "pos": [3340, 69, -4157]
+    },
+    {
+     "pos": [3354, 66, -4157]
+    },
+    {
+     "pos": [3368, 67, -4157]
+    },
+    {
+     "pos": [3374, 67, -4165]
+    },
+    {
+     "pos": [3386, 68, -4167]
+    },
+    {
+     "pos": [3395, 67, -4166],
+     "store": "market",
+     "put": true
+    },
+    {
+     "pos": [3382, 68, -4167]
+    },
+    {
+     "pos": [3373, 67, -4162]
+    },
+    {
+     "pos": [3364, 67, -4157]
+    },
+    {
+     "pos": [3350, 66, -4157]
+    },
+    {
+     "pos": [3336, 69, -4157]
+    },
+    {
+     "pos": [3326, 70, -4153]
+    },
+    {
+     "pos": [3322, 68, -4143]
+    },
+    {
+     "pos": [3309, 69, -4142]
+    },
+    {
+     "pos": [3305, 69, -4132]
+    },
+    {
+     "pos": [3302, 68, -4121]
+    },
+    {
+     "pos": [3290, 69, -4119]
+    },
+    {
+     "pos": [3289, 72, -4106]
+    },
+    {
+     "pos": [3298, 72, -4105],
+     "store": "mine",
+     "take": [
+      ["minecraft:cobblestone", 64],
+      ["minecraft:coal", 32],
+      ["minecraft:raw_copper", 32],
+      ["minecraft:raw_iron", 32],
+      ["minecraft:raw_gold", 16],
+      ["minecraft:redstone", 32],
+      ["minecraft:lapis_lazuli", 32],
+      ["minecraft:diamond", 8]
+     ]
+    },
+    {
+     "pos": [3289, 72, -4106]
+    },
+    {
+     "pos": [3289, 69, -4120]
+    },
+    {
+     "pos": [3302, 68, -4121]
+    },
+    {
+     "pos": [3305, 69, -4132]
+    },
+    {
+     "pos": [3309, 69, -4142]
+    },
+    {
+     "pos": [3322, 68, -4143]
+    },
+    {
+     "pos": [3326, 70, -4153]
+    },
+    {
+     "pos": [3336, 69, -4157]
+    },
+    {
+     "pos": [3350, 66, -4157]
+    },
+    {
+     "pos": [3364, 67, -4157]
+    },
+    {
+     "pos": [3373, 67, -4162]
+    },
+    {
+     "pos": [3382, 68, -4167]
+    },
+    {
+     "pos": [3395, 67, -4166],
+     "store": "market",
+     "put": true
+    },
+    {
+     "pos": [3388, 68, -4173]
+    },
+    {
+     "pos": [3388, 69, -4187]
+    },
+    {
+     "pos": [3386, 71, -4199]
+    },
+    {
+     "pos": [3376, 71, -4198],
+     "store": "north",
+     "take": [
+      ["minecraft:oak_log", 64],
+      ["minecraft:spruce_log", 64],
+      ["minecraft:dark_oak_log", 64],
+      ["minecraft:oak_sapling", 8],
+      ["minecraft:stick", 32]
+     ]
+    },
+    {
+     "pos": [3387, 71, -4199]
+    },
+    {
+     "pos": [3388, 69, -4186]
+    },
+    {
+     "pos": [3388, 68, -4172]
+    },
+    {
+     "pos": [3395, 67, -4166],
+     "store": "market",
+     "put": true
+    },
+    {
+     "pos": [3388, 68, -4173]
+    },
+    {
+     "pos": [3388, 69, -4187]
+    },
+    {
+     "pos": [3386, 71, -4199]
+    },
+    {
+     "pos": [3376, 71, -4198],
+     "store": "north",
+     "take": [
+      ["minecraft:cobblestone", 64],
+      ["minecraft:coal", 32],
+      ["minecraft:raw_copper", 32],
+      ["minecraft:raw_iron", 32],
+      ["minecraft:raw_gold", 16],
+      ["minecraft:redstone", 32],
+      ["minecraft:lapis_lazuli", 32],
+      ["minecraft:diamond", 8]
+     ]
+    },
+    {
+     "pos": [3387, 71, -4199]
+    },
+    {
+     "pos": [3388, 69, -4186]
+    },
+    {
+     "pos": [3388, 68, -4172]
+    }
+   ]
+  },
+  {
+   "id": "courier_2",
+   "entity": "workers:courier",
+   "home": [3413, 65, -4145],
+   "store": "market",
+   "route": [
+    {
+     "pos": [3395, 67, -4166],
+     "store": "market",
+     "put": true
+    },
+    {
+     "pos": [3408, 67, -4167]
+    },
+    {
+     "pos": [3422, 67, -4167]
+    },
+    {
+     "pos": [3436, 67, -4167]
+    },
+    {
+     "pos": [3450, 68, -4167]
+    },
+    {
+     "pos": [3464, 68, -4167]
+    },
+    {
+     "pos": [3478, 68, -4167]
+    },
+    {
+     "pos": [3486, 68, -4171],
+     "store": "farm",
+     "take": [
+      ["minecraft:wheat", 64],
+      ["minecraft:carrot", 64],
+      ["minecraft:potato", 64],
+      ["minecraft:beetroot", 64],
+      ["farm_and_charm:corn", 64],
+      ["farmersdelight:onion", 64],
+      ["farmersdelight:cabbage", 64],
+      ["farm_and_charm:lettuce", 64]
+     ]
+    },
+    {
+     "pos": [3476, 68, -4167]
+    },
+    {
+     "pos": [3462, 68, -4167]
+    },
+    {
+     "pos": [3448, 68, -4167]
+    },
+    {
+     "pos": [3434, 67, -4167]
+    },
+    {
+     "pos": [3420, 67, -4167]
+    },
+    {
+     "pos": [3406, 67, -4167]
+    },
+    {
+     "pos": [3395, 67, -4166],
+     "store": "market",
+     "put": true
+    },
+    {
+     "pos": [3408, 67, -4167]
+    },
+    {
+     "pos": [3422, 67, -4167]
+    },
+    {
+     "pos": [3436, 67, -4167]
+    },
+    {
+     "pos": [3450, 68, -4167]
+    },
+    {
+     "pos": [3464, 68, -4167]
+    },
+    {
+     "pos": [3478, 68, -4167]
+    },
+    {
+     "pos": [3486, 68, -4171],
+     "store": "farm",
+     "take": [
+      ["farm_and_charm:barley", 64],
+      ["farm_and_charm:oat", 64],
+      ["farm_and_charm:strawberry", 64],
+      ["supplementaries:flax", 64],
+      ["herbalbrews:green_tea_leaf", 32],
+      ["herbalbrews:coffee_beans", 32],
+      ["snowyspirit:ginger", 32],
+      ["minecraft:wheat_seeds", 32]
+     ]
+    },
+    {
+     "pos": [3476, 68, -4167]
+    },
+    {
+     "pos": [3462, 68, -4167]
+    },
+    {
+     "pos": [3448, 68, -4167]
+    },
+    {
+     "pos": [3434, 67, -4167]
+    },
+    {
+     "pos": [3420, 67, -4167]
+    },
+    {
+     "pos": [3406, 67, -4167]
+    },
+    {
+     "pos": [3395, 67, -4166],
+     "store": "market",
+     "put": true
+    },
+    {
+     "pos": [3408, 67, -4167]
+    },
+    {
+     "pos": [3422, 67, -4167]
+    },
+    {
+     "pos": [3436, 67, -4167]
+    },
+    {
+     "pos": [3450, 68, -4167]
+    },
+    {
+     "pos": [3464, 68, -4167]
+    },
+    {
+     "pos": [3478, 68, -4167]
+    },
+    {
+     "pos": [3486, 68, -4171],
+     "store": "farm",
+     "take": [
+      ["minecraft:beef", 32],
+      ["minecraft:porkchop", 32],
+      ["minecraft:mutton", 32],
+      ["minecraft:chicken", 32],
+      ["wildernature:turkey_meat", 32],
+      ["meadow:raw_buffalo_meat", 32],
+      ["minecraft:leather", 16],
+      ["minecraft:feather", 16]
+     ]
+    },
+    {
+     "pos": [3476, 68, -4167]
+    },
+    {
+     "pos": [3462, 68, -4167]
+    },
+    {
+     "pos": [3448, 68, -4167]
+    },
+    {
+     "pos": [3434, 67, -4167]
+    },
+    {
+     "pos": [3420, 67, -4167]
+    },
+    {
+     "pos": [3406, 67, -4167]
+    },
+    {
+     "pos": [3395, 67, -4166],
+     "store": "market",
+     "put": true
+    },
+    {
+     "pos": [3408, 67, -4167]
+    },
+    {
+     "pos": [3422, 67, -4167]
+    },
+    {
+     "pos": [3436, 67, -4167]
+    },
+    {
+     "pos": [3450, 68, -4167]
+    },
+    {
+     "pos": [3464, 68, -4167]
+    },
+    {
+     "pos": [3478, 68, -4167]
+    },
+    {
+     "pos": [3486, 68, -4171],
+     "store": "farm",
+     "take": [
+      ["minecraft:white_wool", 32],
+      ["minecraft:black_wool", 16],
+      ["minecraft:gray_wool", 16],
+      ["minecraft:light_gray_wool", 16],
+      ["minecraft:brown_wool", 16],
+      ["minecraft:egg", 32],
+      ["minecraft:milk_bucket", 4]
+     ]
+    },
+    {
+     "pos": [3476, 68, -4167]
+    },
+    {
+     "pos": [3462, 68, -4167]
+    },
+    {
+     "pos": [3448, 68, -4167]
+    },
+    {
+     "pos": [3434, 67, -4167]
+    },
+    {
+     "pos": [3420, 67, -4167]
+    },
+    {
+     "pos": [3406, 67, -4167]
+    }
+   ]
+  },
+  {
+   "id": "courier_3",
+   "entity": "workers:courier",
+   "home": [3433, 70, -4207],
+   "store": "market",
+   "route": [
+    {
+     "pos": [3395, 67, -4166],
+     "store": "market",
+     "put": true
+    },
+    {
+     "pos": [3408, 67, -4167]
+    },
+    {
+     "pos": [3422, 67, -4167]
+    },
+    {
+     "pos": [3436, 67, -4167]
+    },
+    {
+     "pos": [3450, 68, -4167]
+    },
+    {
+     "pos": [3464, 68, -4167]
+    },
+    {
+     "pos": [3478, 68, -4167]
+    },
+    {
+     "pos": [3492, 69, -4167]
+    },
+    {
+     "pos": [3506, 68, -4167]
+    },
+    {
+     "pos": [3516, 68, -4171]
+    },
+    {
+     "pos": [3529, 69, -4172]
+    },
+    {
+     "pos": [3529, 69, -4186]
+    },
+    {
+     "pos": [3540, 70, -4189]
+    },
+    {
+     "pos": [3554, 71, -4189]
+    },
+    {
+     "pos": [3568, 72, -4189]
+    },
+    {
+     "pos": [3582, 72, -4189]
+    },
+    {
+     "pos": [3596, 71, -4189]
+    },
+    {
+     "pos": [3602, 70, -4197]
+    },
+    {
+     "pos": [3598, 72, -4208],
+     "store": "east",
+     "take": [
+      ["minecraft:wheat", 64],
+      ["minecraft:carrot", 64],
+      ["minecraft:potato", 64],
+      ["minecraft:beetroot", 64],
+      ["farm_and_charm:corn", 64],
+      ["farmersdelight:onion", 64],
+      ["farmersdelight:cabbage", 64],
+      ["farm_and_charm:lettuce", 64]
+     ]
+    },
+    {
+     "pos": [3602, 70, -4198]
+    },
+    {
+     "pos": [3597, 71, -4189]
+    },
+    {
+     "pos": [3583, 72, -4189]
+    },
+    {
+     "pos": [3569, 72, -4189]
+    },
+    {
+     "pos": [3555, 71, -4189]
+    },
+    {
+     "pos": [3541, 70, -4189]
+    },
+    {
+     "pos": [3529, 69, -4187]
+    },
+    {
+     "pos": [3529, 69, -4173]
+    },
+    {
+     "pos": [3517, 68, -4171]
+    },
+    {
+     "pos": [3507, 68, -4167]
+    },
+    {
+     "pos": [3493, 69, -4167]
+    },
+    {
+     "pos": [3479, 68, -4167]
+    },
+    {
+     "pos": [3465, 68, -4167]
+    },
+    {
+     "pos": [3451, 68, -4167]
+    },
+    {
+     "pos": [3437, 68, -4167]
+    },
+    {
+     "pos": [3423, 67, -4167]
+    },
+    {
+     "pos": [3409, 67, -4167]
+    },
+    {
+     "pos": [3395, 67, -4166],
+     "store": "market",
+     "put": true
+    },
+    {
+     "pos": [3408, 67, -4167]
+    },
+    {
+     "pos": [3422, 67, -4167]
+    },
+    {
+     "pos": [3436, 67, -4167]
+    },
+    {
+     "pos": [3450, 68, -4167]
+    },
+    {
+     "pos": [3464, 68, -4167]
+    },
+    {
+     "pos": [3478, 68, -4167]
+    },
+    {
+     "pos": [3492, 69, -4167]
+    },
+    {
+     "pos": [3506, 68, -4167]
+    },
+    {
+     "pos": [3516, 68, -4171]
+    },
+    {
+     "pos": [3529, 69, -4172]
+    },
+    {
+     "pos": [3529, 69, -4186]
+    },
+    {
+     "pos": [3540, 70, -4189]
+    },
+    {
+     "pos": [3554, 71, -4189]
+    },
+    {
+     "pos": [3568, 72, -4189]
+    },
+    {
+     "pos": [3582, 72, -4189]
+    },
+    {
+     "pos": [3596, 71, -4189]
+    },
+    {
+     "pos": [3602, 70, -4197]
+    },
+    {
+     "pos": [3598, 72, -4208],
+     "store": "east",
+     "take": [
+      ["farm_and_charm:barley", 64],
+      ["farm_and_charm:oat", 64],
+      ["farm_and_charm:strawberry", 64],
+      ["supplementaries:flax", 64],
+      ["herbalbrews:green_tea_leaf", 32],
+      ["herbalbrews:coffee_beans", 32],
+      ["snowyspirit:ginger", 32],
+      ["minecraft:wheat_seeds", 32]
+     ]
+    },
+    {
+     "pos": [3602, 70, -4198]
+    },
+    {
+     "pos": [3597, 71, -4189]
+    },
+    {
+     "pos": [3583, 72, -4189]
+    },
+    {
+     "pos": [3569, 72, -4189]
+    },
+    {
+     "pos": [3555, 71, -4189]
+    },
+    {
+     "pos": [3541, 70, -4189]
+    },
+    {
+     "pos": [3529, 69, -4187]
+    },
+    {
+     "pos": [3529, 69, -4173]
+    },
+    {
+     "pos": [3517, 68, -4171]
+    },
+    {
+     "pos": [3507, 68, -4167]
+    },
+    {
+     "pos": [3493, 69, -4167]
+    },
+    {
+     "pos": [3479, 68, -4167]
+    },
+    {
+     "pos": [3465, 68, -4167]
+    },
+    {
+     "pos": [3451, 68, -4167]
+    },
+    {
+     "pos": [3437, 68, -4167]
+    },
+    {
+     "pos": [3423, 67, -4167]
+    },
+    {
+     "pos": [3409, 67, -4167]
+    },
+    {
+     "pos": [3395, 67, -4166],
+     "store": "market",
+     "put": true
+    },
+    {
+     "pos": [3408, 67, -4167]
+    },
+    {
+     "pos": [3422, 67, -4167]
+    },
+    {
+     "pos": [3436, 67, -4167]
+    },
+    {
+     "pos": [3450, 68, -4167]
+    },
+    {
+     "pos": [3464, 68, -4167]
+    },
+    {
+     "pos": [3478, 68, -4167]
+    },
+    {
+     "pos": [3492, 69, -4167]
+    },
+    {
+     "pos": [3506, 68, -4167]
+    },
+    {
+     "pos": [3516, 68, -4171]
+    },
+    {
+     "pos": [3529, 69, -4172]
+    },
+    {
+     "pos": [3529, 69, -4186]
+    },
+    {
+     "pos": [3540, 70, -4189]
+    },
+    {
+     "pos": [3554, 71, -4189]
+    },
+    {
+     "pos": [3568, 72, -4189]
+    },
+    {
+     "pos": [3582, 72, -4189]
+    },
+    {
+     "pos": [3596, 71, -4189]
+    },
+    {
+     "pos": [3602, 70, -4197]
+    },
+    {
+     "pos": [3598, 72, -4208],
+     "store": "east",
+     "take": [
+      ["minecraft:beef", 32],
+      ["minecraft:porkchop", 32],
+      ["minecraft:mutton", 32],
+      ["minecraft:chicken", 32],
+      ["wildernature:turkey_meat", 32],
+      ["meadow:raw_buffalo_meat", 32],
+      ["minecraft:leather", 16],
+      ["minecraft:feather", 16]
+     ]
+    },
+    {
+     "pos": [3602, 70, -4198]
+    },
+    {
+     "pos": [3597, 71, -4189]
+    },
+    {
+     "pos": [3583, 72, -4189]
+    },
+    {
+     "pos": [3569, 72, -4189]
+    },
+    {
+     "pos": [3555, 71, -4189]
+    },
+    {
+     "pos": [3541, 70, -4189]
+    },
+    {
+     "pos": [3529, 69, -4187]
+    },
+    {
+     "pos": [3529, 69, -4173]
+    },
+    {
+     "pos": [3517, 68, -4171]
+    },
+    {
+     "pos": [3507, 68, -4167]
+    },
+    {
+     "pos": [3493, 69, -4167]
+    },
+    {
+     "pos": [3479, 68, -4167]
+    },
+    {
+     "pos": [3465, 68, -4167]
+    },
+    {
+     "pos": [3451, 68, -4167]
+    },
+    {
+     "pos": [3437, 68, -4167]
+    },
+    {
+     "pos": [3423, 67, -4167]
+    },
+    {
+     "pos": [3409, 67, -4167]
+    },
+    {
+     "pos": [3395, 67, -4166],
+     "store": "market",
+     "put": true
+    },
+    {
+     "pos": [3408, 67, -4167]
+    },
+    {
+     "pos": [3422, 67, -4167]
+    },
+    {
+     "pos": [3436, 67, -4167]
+    },
+    {
+     "pos": [3450, 68, -4167]
+    },
+    {
+     "pos": [3464, 68, -4167]
+    },
+    {
+     "pos": [3478, 68, -4167]
+    },
+    {
+     "pos": [3492, 69, -4167]
+    },
+    {
+     "pos": [3506, 68, -4167]
+    },
+    {
+     "pos": [3516, 68, -4171]
+    },
+    {
+     "pos": [3529, 69, -4172]
+    },
+    {
+     "pos": [3529, 69, -4186]
+    },
+    {
+     "pos": [3540, 70, -4189]
+    },
+    {
+     "pos": [3554, 71, -4189]
+    },
+    {
+     "pos": [3568, 72, -4189]
+    },
+    {
+     "pos": [3582, 72, -4189]
+    },
+    {
+     "pos": [3596, 71, -4189]
+    },
+    {
+     "pos": [3602, 70, -4197]
+    },
+    {
+     "pos": [3598, 72, -4208],
+     "store": "east",
+     "take": [
+      ["minecraft:white_wool", 32],
+      ["minecraft:black_wool", 16],
+      ["minecraft:gray_wool", 16],
+      ["minecraft:light_gray_wool", 16],
+      ["minecraft:brown_wool", 16],
+      ["minecraft:egg", 32],
+      ["minecraft:milk_bucket", 4]
+     ]
+    },
+    {
+     "pos": [3602, 70, -4198]
+    },
+    {
+     "pos": [3597, 71, -4189]
+    },
+    {
+     "pos": [3583, 72, -4189]
+    },
+    {
+     "pos": [3569, 72, -4189]
+    },
+    {
+     "pos": [3555, 71, -4189]
+    },
+    {
+     "pos": [3541, 70, -4189]
+    },
+    {
+     "pos": [3529, 69, -4187]
+    },
+    {
+     "pos": [3529, 69, -4173]
+    },
+    {
+     "pos": [3517, 68, -4171]
+    },
+    {
+     "pos": [3507, 68, -4167]
+    },
+    {
+     "pos": [3493, 69, -4167]
+    },
+    {
+     "pos": [3479, 68, -4167]
+    },
+    {
+     "pos": [3465, 68, -4167]
+    },
+    {
+     "pos": [3451, 68, -4167]
+    },
+    {
+     "pos": [3437, 68, -4167]
+    },
+    {
+     "pos": [3423, 67, -4167]
+    },
+    {
+     "pos": [3409, 67, -4167]
+    },
+    {
+     "pos": [3395, 67, -4166],
+     "store": "market",
+     "put": true
+    },
+    {
+     "pos": [3408, 67, -4167]
+    },
+    {
+     "pos": [3422, 67, -4167]
+    },
+    {
+     "pos": [3436, 67, -4167]
+    },
+    {
+     "pos": [3450, 68, -4167]
+    },
+    {
+     "pos": [3464, 68, -4167]
+    },
+    {
+     "pos": [3478, 68, -4167]
+    },
+    {
+     "pos": [3492, 69, -4167]
+    },
+    {
+     "pos": [3506, 68, -4167]
+    },
+    {
+     "pos": [3516, 68, -4171]
+    },
+    {
+     "pos": [3529, 69, -4172]
+    },
+    {
+     "pos": [3529, 69, -4186]
+    },
+    {
+     "pos": [3540, 70, -4189]
+    },
+    {
+     "pos": [3554, 71, -4189]
+    },
+    {
+     "pos": [3568, 72, -4189]
+    },
+    {
+     "pos": [3582, 72, -4189]
+    },
+    {
+     "pos": [3596, 71, -4189]
+    },
+    {
+     "pos": [3602, 70, -4197]
+    },
+    {
+     "pos": [3598, 72, -4208],
+     "store": "east",
+     "take": [
+      ["minecraft:cobblestone", 64],
+      ["minecraft:coal", 32],
+      ["minecraft:raw_copper", 32],
+      ["minecraft:raw_iron", 32],
+      ["minecraft:raw_gold", 16],
+      ["minecraft:redstone", 32],
+      ["minecraft:lapis_lazuli", 32],
+      ["minecraft:diamond", 8]
+     ]
+    },
+    {
+     "pos": [3602, 70, -4198]
+    },
+    {
+     "pos": [3597, 71, -4189]
+    },
+    {
+     "pos": [3583, 72, -4189]
+    },
+    {
+     "pos": [3569, 72, -4189]
+    },
+    {
+     "pos": [3555, 71, -4189]
+    },
+    {
+     "pos": [3541, 70, -4189]
+    },
+    {
+     "pos": [3529, 69, -4187]
+    },
+    {
+     "pos": [3529, 69, -4173]
+    },
+    {
+     "pos": [3517, 68, -4171]
+    },
+    {
+     "pos": [3507, 68, -4167]
+    },
+    {
+     "pos": [3493, 69, -4167]
+    },
+    {
+     "pos": [3479, 68, -4167]
+    },
+    {
+     "pos": [3465, 68, -4167]
+    },
+    {
+     "pos": [3451, 68, -4167]
+    },
+    {
+     "pos": [3437, 68, -4167]
+    },
+    {
+     "pos": [3423, 67, -4167]
+    },
+    {
+     "pos": [3409, 67, -4167]
+    }
+   ]
+  },
+  {
+   "id": "courier_4",
+   "entity": "workers:courier",
+   "home": [3472, 69, -4161],
+   "store": "market",
+   "route": [
+    {
+     "pos": [3395, 67, -4166],
+     "store": "market",
+     "put": true
+    },
+    {
+     "pos": [3404, 67, -4163]
+    },
+    {
+     "pos": [3407, 66, -4152]
+    },
+    {
+     "pos": [3421, 64, -4152]
+    },
+    {
+     "pos": [3435, 66, -4152]
+    },
+    {
+     "pos": [3448, 68, -4151]
+    },
+    {
+     "pos": [3459, 67, -4148]
+    },
+    {
+     "pos": [3465, 65, -4140]
+    },
+    {
+     "pos": [3479, 67, -4140]
+    },
+    {
+     "pos": [3492, 69, -4139]
+    },
+    {
+     "pos": [3500, 69, -4133]
+    },
+    {
+     "pos": [3503, 66, -4122]
+    },
+    {
+     "pos": [3508, 64, -4119],
+     "store": "shore",
+     "take": [
+      ["minecraft:wheat", 64],
+      ["minecraft:carrot", 64],
+      ["minecraft:potato", 64],
+      ["minecraft:beetroot", 64],
+      ["farm_and_charm:corn", 64],
+      ["farmersdelight:onion", 64],
+      ["farmersdelight:cabbage", 64],
+      ["farm_and_charm:lettuce", 64]
+     ]
+    },
+    {
+     "pos": [3500, 67, -4125]
+    },
+    {
+     "pos": [3500, 69, -4139]
+    },
+    {
+     "pos": [3487, 69, -4140]
+    },
+    {
+     "pos": [3473, 66, -4140]
+    },
+    {
+     "pos": [3459, 64, -4140]
+    },
+    {
+     "pos": [3456, 67, -4151]
+    },
+    {
+     "pos": [3443, 67, -4152]
+    },
+    {
+     "pos": [3429, 66, -4152]
+    },
+    {
+     "pos": [3415, 64, -4152]
+    },
+    {
+     "pos": [3404, 67, -4155]
+    },
+    {
+     "pos": [3402, 67, -4167]
+    },
+    {
+     "pos": [3395, 67, -4166],
+     "store": "market",
+     "put": true
+    },
+    {
+     "pos": [3404, 67, -4163]
+    },
+    {
+     "pos": [3407, 66, -4152]
+    },
+    {
+     "pos": [3421, 64, -4152]
+    },
+    {
+     "pos": [3435, 66, -4152]
+    },
+    {
+     "pos": [3448, 68, -4151]
+    },
+    {
+     "pos": [3459, 67, -4148]
+    },
+    {
+     "pos": [3465, 65, -4140]
+    },
+    {
+     "pos": [3479, 67, -4140]
+    },
+    {
+     "pos": [3492, 69, -4139]
+    },
+    {
+     "pos": [3500, 69, -4133]
+    },
+    {
+     "pos": [3503, 66, -4122]
+    },
+    {
+     "pos": [3508, 64, -4119],
+     "store": "shore",
+     "take": [
+      ["farm_and_charm:barley", 64],
+      ["farm_and_charm:oat", 64],
+      ["farm_and_charm:strawberry", 64],
+      ["supplementaries:flax", 64],
+      ["herbalbrews:green_tea_leaf", 32],
+      ["herbalbrews:coffee_beans", 32],
+      ["snowyspirit:ginger", 32],
+      ["minecraft:wheat_seeds", 32]
+     ]
+    },
+    {
+     "pos": [3500, 67, -4125]
+    },
+    {
+     "pos": [3500, 69, -4139]
+    },
+    {
+     "pos": [3487, 69, -4140]
+    },
+    {
+     "pos": [3473, 66, -4140]
+    },
+    {
+     "pos": [3459, 64, -4140]
+    },
+    {
+     "pos": [3456, 67, -4151]
+    },
+    {
+     "pos": [3443, 67, -4152]
+    },
+    {
+     "pos": [3429, 66, -4152]
+    },
+    {
+     "pos": [3415, 64, -4152]
+    },
+    {
+     "pos": [3404, 67, -4155]
+    },
+    {
+     "pos": [3402, 67, -4167]
+    },
+    {
+     "pos": [3395, 67, -4166],
+     "store": "market",
+     "put": true
+    },
+    {
+     "pos": [3404, 67, -4163]
+    },
+    {
+     "pos": [3407, 66, -4152]
+    },
+    {
+     "pos": [3421, 64, -4152]
+    },
+    {
+     "pos": [3435, 66, -4152]
+    },
+    {
+     "pos": [3448, 68, -4151]
+    },
+    {
+     "pos": [3459, 67, -4148]
+    },
+    {
+     "pos": [3465, 65, -4140]
+    },
+    {
+     "pos": [3479, 67, -4140]
+    },
+    {
+     "pos": [3492, 69, -4139]
+    },
+    {
+     "pos": [3500, 69, -4133]
+    },
+    {
+     "pos": [3503, 66, -4122]
+    },
+    {
+     "pos": [3508, 64, -4119],
+     "store": "shore",
+     "take": [
+      ["minecraft:beef", 32],
+      ["minecraft:porkchop", 32],
+      ["minecraft:mutton", 32],
+      ["minecraft:chicken", 32],
+      ["wildernature:turkey_meat", 32],
+      ["meadow:raw_buffalo_meat", 32],
+      ["minecraft:leather", 16],
+      ["minecraft:feather", 16]
+     ]
+    },
+    {
+     "pos": [3500, 67, -4125]
+    },
+    {
+     "pos": [3500, 69, -4139]
+    },
+    {
+     "pos": [3487, 69, -4140]
+    },
+    {
+     "pos": [3473, 66, -4140]
+    },
+    {
+     "pos": [3459, 64, -4140]
+    },
+    {
+     "pos": [3456, 67, -4151]
+    },
+    {
+     "pos": [3443, 67, -4152]
+    },
+    {
+     "pos": [3429, 66, -4152]
+    },
+    {
+     "pos": [3415, 64, -4152]
+    },
+    {
+     "pos": [3404, 67, -4155]
+    },
+    {
+     "pos": [3402, 67, -4167]
+    },
+    {
+     "pos": [3395, 67, -4166],
+     "store": "market",
+     "put": true
+    },
+    {
+     "pos": [3404, 67, -4163]
+    },
+    {
+     "pos": [3407, 66, -4152]
+    },
+    {
+     "pos": [3421, 64, -4152]
+    },
+    {
+     "pos": [3435, 66, -4152]
+    },
+    {
+     "pos": [3448, 68, -4151]
+    },
+    {
+     "pos": [3459, 67, -4148]
+    },
+    {
+     "pos": [3465, 65, -4140]
+    },
+    {
+     "pos": [3479, 67, -4140]
+    },
+    {
+     "pos": [3492, 69, -4139]
+    },
+    {
+     "pos": [3500, 69, -4133]
+    },
+    {
+     "pos": [3503, 66, -4122]
+    },
+    {
+     "pos": [3508, 64, -4119],
+     "store": "shore",
+     "take": [
+      ["minecraft:white_wool", 32],
+      ["minecraft:black_wool", 16],
+      ["minecraft:gray_wool", 16],
+      ["minecraft:light_gray_wool", 16],
+      ["minecraft:brown_wool", 16],
+      ["minecraft:egg", 32],
+      ["minecraft:milk_bucket", 4]
+     ]
+    },
+    {
+     "pos": [3500, 67, -4125]
+    },
+    {
+     "pos": [3500, 69, -4139]
+    },
+    {
+     "pos": [3487, 69, -4140]
+    },
+    {
+     "pos": [3473, 66, -4140]
+    },
+    {
+     "pos": [3459, 64, -4140]
+    },
+    {
+     "pos": [3456, 67, -4151]
+    },
+    {
+     "pos": [3443, 67, -4152]
+    },
+    {
+     "pos": [3429, 66, -4152]
+    },
+    {
+     "pos": [3415, 64, -4152]
+    },
+    {
+     "pos": [3404, 67, -4155]
+    },
+    {
+     "pos": [3402, 67, -4167]
+    },
+    {
+     "pos": [3395, 67, -4166],
+     "store": "market",
+     "put": true
+    },
+    {
+     "pos": [3404, 67, -4163]
+    },
+    {
+     "pos": [3404, 66, -4149]
+    },
+    {
+     "pos": [3407, 64, -4138]
+    },
+    {
+     "pos": [3411, 63, -4128]
+    },
+    {
+     "pos": [3417, 63, -4120]
+    },
+    {
+     "pos": [3417, 63, -4106]
+    },
+    {
+     "pos": [3417, 63, -4092]
+    },
+    {
+     "pos": [3407, 63, -4088]
+    },
+    {
+     "pos": [3397, 63, -4084]
+    },
+    {
+     "pos": [3397, 63, -4070]
+    },
+    {
+     "pos": [3407, 63, -4066]
+    },
+    {
+     "pos": [3406, 65, -4053]
+    },
+    {
+     "pos": [3405, 65, -4039],
+     "store": "dock",
+     "take": [
+      ["minecraft:cod", 64],
+      ["minecraft:salmon", 64],
+      ["minecraft:tropical_fish", 16],
+      ["minecraft:pufferfish", 16]
+     ]
+    },
+    {
+     "pos": [3406, 65, -4052]
+    },
+    {
+     "pos": [3407, 63, -4065]
+    },
+    {
+     "pos": [3397, 63, -4069]
+    },
+    {
+     "pos": [3397, 63, -4083]
+    },
+    {
+     "pos": [3406, 63, -4088]
+    },
+    {
+     "pos": [3417, 63, -4091]
+    },
+    {
+     "pos": [3417, 63, -4105]
+    },
+    {
+     "pos": [3417, 63, -4119]
+    },
+    {
+     "pos": [3411, 63, -4127]
+    },
+    {
+     "pos": [3407, 64, -4137]
+    },
+    {
+     "pos": [3404, 66, -4148]
+    },
+    {
+     "pos": [3404, 67, -4162]
+    }
+   ]
+  }
+ ],
+ "build": {
+  "parts": [
+   {
+    "n": 1,
+    "crops": false,
+    "load": [
+     [3244, -4093],
+     [3279, -4051]
+    ]
+   },
+   {
+    "n": 2,
+    "crops": false,
+    "load": [
+     [3257, -4178],
+     [3327, -4113]
+    ]
+   },
+   {
+    "n": 3,
+    "crops": false,
+    "load": [
+     [3251, -4144],
+     [3327, -4065]
+    ]
+   },
+   {
+    "n": 4,
+    "crops": false,
+    "load": [
+     [3244, -4096],
+     [3327, -4051]
+    ]
+   },
+   {
+    "n": 5,
+    "crops": false,
+    "load": [
+     [3329, -4266],
+     [3377, -4209]
+    ]
+   },
+   {
+    "n": 6,
+    "crops": false,
+    "load": [
+     [3331, -4240],
+     [3375, -4186]
+    ]
+   },
+   {
+    "n": 7,
+    "crops": false,
+    "load": [
+     [3296, -4192],
+     [3375, -4113]
+    ]
+   },
+   {
+    "n": 8,
+    "crops": false,
+    "load": [
+     [3296, -4136],
+     [3345, -4065]
+    ]
+   },
+   {
+    "n": 9,
+    "crops": false,
+    "load": [
+     [3296, -4096],
+     [3375, -4040]
+    ]
+   },
+   {
+    "n": 10,
+    "crops": false,
+    "load": [
+     [3344, -4266],
+     [3377, -4224]
+    ]
+   },
+   {
+    "n": 11,
+    "crops": false,
+    "load": [
+     [3344, -4227],
+     [3423, -4161]
+    ]
+   },
+   {
+    "n": 12,
+    "crops": false,
+    "load": [
+     [3344, -4192],
+     [3423, -4113]
+    ]
+   },
+   {
+    "n": 13,
+    "crops": false,
+    "load": [
+     [3346, -4144],
+     [3423, -4084]
+    ]
+   },
+   {
+    "n": 14,
+    "crops": false,
+    "load": [
+     [3344, -4094],
+     [3423, -4017]
+    ]
+   },
+   {
+    "n": 15,
+    "crops": false,
+    "load": [
+     [3387, -4048],
+     [3423, -4013]
+    ]
+   },
+   {
+    "n": 16,
+    "crops": true,
+    "load": [
+     [3392, -4234],
+     [3471, -4161]
+    ]
+   },
+   {
+    "n": 17,
+    "crops": false,
+    "load": [
+     [3392, -4192],
+     [3471, -4113]
+    ]
+   },
+   {
+    "n": 18,
+    "crops": false,
+    "load": [
+     [3392, -4144],
+     [3471, -4084]
+    ]
+   },
+   {
+    "n": 19,
+    "crops": false,
+    "load": [
+     [3392, -4088],
+     [3454, -4017]
+    ]
+   },
+   {
+    "n": 20,
+    "crops": false,
+    "load": [
+     [3392, -4048],
+     [3427, -4013]
+    ]
+   },
+   {
+    "n": 21,
+    "crops": true,
+    "load": [
+     [3444, -4247],
+     [3519, -4209]
+    ]
+   },
+   {
+    "n": 22,
+    "crops": true,
+    "load": [
+     [3440, -4240],
+     [3519, -4161]
+    ]
+   },
+   {
+    "n": 23,
+    "crops": false,
+    "load": [
+     [3440, -4192],
+     [3519, -4113]
+    ]
+   },
+   {
+    "n": 24,
+    "crops": false,
+    "load": [
+     [3440, -4144],
+     [3519, -4076]
+    ]
+   },
+   {
+    "n": 25,
+    "crops": false,
+    "load": [
+     [3488, -4264],
+     [3567, -4209]
+    ]
+   },
+   {
+    "n": 26,
+    "crops": true,
+    "load": [
+     [3488, -4240],
+     [3567, -4161]
+    ]
+   },
+   {
+    "n": 27,
+    "crops": true,
+    "load": [
+     [3488, -4192],
+     [3567, -4113]
+    ]
+   },
+   {
+    "n": 28,
+    "crops": true,
+    "load": [
+     [3488, -4144],
+     [3567, -4069]
+    ]
+   },
+   {
+    "n": 29,
+    "crops": false,
+    "load": [
+     [3536, -4265],
+     [3596, -4209]
+    ]
+   },
+   {
+    "n": 30,
+    "crops": true,
+    "load": [
+     [3536, -4240],
+     [3615, -4161]
+    ]
+   },
+   {
+    "n": 31,
+    "crops": true,
+    "load": [
+     [3536, -4192],
+     [3611, -4135]
+    ]
+   },
+   {
+    "n": 32,
+    "crops": false,
+    "load": [
+     [3587, -4266],
+     [3630, -4209]
+    ]
+   },
+   {
+    "n": 33,
+    "crops": true,
+    "load": [
+     [3584, -4240],
+     [3663, -4161]
+    ]
+   },
+   {
+    "n": 34,
+    "crops": true,
+    "load": [
+     [3584, -4192],
+     [3663, -4121]
+    ]
+   },
+   {
+    "n": 35,
+    "crops": true,
+    "load": [
+     [3632, -4229],
+     [3676, -4161]
+    ]
+   },
+   {
+    "n": 36,
+    "crops": false,
+    "load": [
+     [3632, -4192],
+     [3674, -4137]
+    ]
+   }
+  ],
+  "check": [3407, 64, -4048, "minecraft:stripped_oak_log"]
+ }
 }
