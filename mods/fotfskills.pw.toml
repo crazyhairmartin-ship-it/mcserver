@@ -3,6 +3,6 @@ filename = "fotfskills-1.0.0.jar"
 side = "both"
 
 [download]
-url = "https://raw.githubusercontent.com/crazyhairmartin-ship-it/mcserver/f7fa2d727c38b65d8bd5d5af02859d9b316ef129/extras/fotfskills/fotfskills-1.0.0.jar"
+url = "https://raw.githubusercontent.com/crazyhairmartin-ship-it/mcserver/ae0920d8a11fcd6e4d25abde3bda1ce30439d268/extras/fotfskills/fotfskills-1.0.0.jar"
 hash-format = "sha512"
-hash = "4c6231c8424d3a100694cf0f6bc36959d64d4b57b0bcd18ee1e36339e2300d24fa3cb53f25dacd0312fa94eac26b02db1faa8d7d7851da3a033f313970cf7cd8"
+hash = "3e349f7c2d8a28abc47f72fdbb1b1c3b78241ea9bce84eb3707f8b141ac7f7588482fd4b1c4963fa74f9db7145315ee959cf315f50dbe180f8edb7f64dbb9a3c"
