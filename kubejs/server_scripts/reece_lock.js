@@ -67,10 +67,38 @@ function reeceLockOpenForOp(event) {
   event.cancel()
 }
 
+// a worker's home area (3 wide, 4 high, 3 deep, from its position west, up and south), with a block to spare
+function reeceLockInHome(x, y, z) {
+  return global.REECE_ROSTER().workers.some(w => x <= w.home[0] + 1 && x >= w.home[0] - 3 &&
+    y >= w.home[1] - 1 && y <= w.home[1] + 4 && z >= w.home[2] - 1 && z <= w.home[2] + 3)
+}
+
+// The workers live in the village's own houses, and Workers keeps everyone out of any container in a home. Only the
+// roster containers are the crew's, so the houses' other chests and furnaces stay usable: use the block for the
+// player, the way the game would have (a loot chest still gives each player their own loot).
+function reeceLockUseInHome(event) {
+  let player = event.player
+  if (!player || player.level.clientSide || String(event.hand) !== 'MAIN_HAND') return
+  if (player.isSpectator() || player.isCrouching() || (player.isCreative() && player.hasPermissions(2))) return
+  let block = event.block
+  if (String(player.level.dimension) !== 'minecraft:overworld' || !reeceLockInHome(block.x, block.y, block.z)) return
+  if (global.REECE_LOCKED(player.level.dimension, block.x, block.y, block.z)) return
+  let $Container = Java.loadClass('net.minecraft.world.Container')
+  if (!(player.level.getBlockEntity(block.pos) instanceof $Container)) return
+  let $BlockHitResult = Java.loadClass('net.minecraft.world.phys.BlockHitResult')
+  let $Direction = Java.loadClass('net.minecraft.core.Direction')
+  let $Vec3 = Java.loadClass('net.minecraft.world.phys.Vec3')
+  let $InteractionHand = Java.loadClass('net.minecraft.world.InteractionHand')
+  let hit = new $BlockHitResult(new $Vec3(block.x + 0.5, block.y + 0.5, block.z + 0.5), $Direction.UP, block.pos, false)
+  block.blockState.use(player.level, player, $InteractionHand.MAIN_HAND, hit)
+  event.cancel()
+}
+
 // both hands are refused; one message
 BlockEvents.rightClicked(event => {
   reeceLockRefuse(event, 'open', String(event.hand) === 'MAIN_HAND')
   reeceLockOpenForOp(event)
+  reeceLockUseInHome(event)
 })
 BlockEvents.broken(event => reeceLockRefuse(event, 'break', true))
 

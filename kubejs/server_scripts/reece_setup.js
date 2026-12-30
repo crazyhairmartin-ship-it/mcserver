@@ -97,6 +97,7 @@ function reeceFindArea(server, type, pos) {
 function reecePlaceArea(server, roster, area) {
   let there = reeceFindArea(server, area.type, area.pos)
   if (there) {
+    if (!there.hasCustomName()) there.setCustomName(Text.of('')) // see below
     // the cook would otherwise walk town food out to villagers, quest characters included
     if (area.type === 'workers:kitchenarea') there.setFeedVillagers(false)
     return
@@ -115,6 +116,8 @@ function reecePlaceArea(server, roster, area) {
   if (area.type === 'workers:kitchenarea') nbt.push('feedVillagers:0b')
 
   let entity = reeceLevel(server).createEntity(area.type)
+  // Workers names every area, even if with nothing: its menu crashes the game of anyone who opens an unnamed one
+  entity.setCustomName(Text.of(''))
   // the mod can't save an area without an owner, so set that before touching its NBT
   entity.setPlayerUUID($ReeceUUID.fromString(roster.owner))
   reeceMerge(entity, `{${nbt.join(',')}}`)

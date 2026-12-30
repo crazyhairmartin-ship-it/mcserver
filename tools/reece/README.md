@@ -83,3 +83,10 @@ stop the server and copy it into `world/serverconfig/` yourself. Forge rewrites 
 Recruits has no on/off switch for sieges. A siege needs a claim and claiming is off, so none can start.
 
 Workers' allay replacement (`WorkersReplaceAllay`) is off, so allays stay vanilla.
+
+## Changing the buildings
+
+`python -I tools/reece/buildings.py` writes the buildings into the roster; then
+`python -I tools/reece/groundwork.py WORLD_FOLDER` adds the trees to cut and the paths, measured from a world that doesn't
+have Reece's new buildings yet (the live one, only read). `/reece setup` never rebuilds what stands, so test a change on
+fresh land. Workers live in the village's own houses: `reece_lock.js` keeps those houses' chests usable by players.

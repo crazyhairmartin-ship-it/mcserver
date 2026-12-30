@@ -2265,7 +2265,7 @@ hash = "7ba24e1a11f678a1dc981e68a3fbbe08386d07eace56cc0c735de873334e2a30"
 
 [[files]]
 file = "kubejs/data/fotf/reece/roster.json"
-hash = "97a1e38106dda96b44829b29f8f8506e173982703a23ac66242813c61cb12dfb"
+hash = "eb6687341755d197f2a98973f62e39fb2a5aecaaeec8d01f183dc3f55f464ea6"
 
 [[files]]
 file = "kubejs/data/fotf/tags/items/lantern_backpacks.json"
@@ -2985,7 +2985,7 @@ hash = "4b14cfe0565dc464d7e86a437ae95576ba9036a8048489625b45e411dd00a4fa"
 
 [[files]]
 file = "kubejs/server_scripts/reece_lock.js"
-hash = "fef231afd0a9303032006810e2938f673733d138b3e060924b8c7b057b62ab79"
+hash = "159662abb0ee85eb13c57243337651fea06643a373a12d20b3f18a94919a6a5a"
 
 [[files]]
 file = "kubejs/server_scripts/reece_safety.js"
@@ -2993,7 +2993,7 @@ hash = "dfa8ad789e732ce0f669a3c3f6e97761f3d6c1070d04053eddb077bdcffdfc45"
 
 [[files]]
 file = "kubejs/server_scripts/reece_setup.js"
-hash = "82021687fbfaf7b30ea11081449c5d6f3f924b46f370038ecc61b291ec81f50c"
+hash = "7a4acad8ea86233c3f7735afd373a13af1e2bdeaebb1db941aefdad6fbee3255"
 
 [[files]]
 file = "kubejs/server_scripts/saddle_recipe.js"

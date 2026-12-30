@@ -221,6 +221,16 @@ def npc_boxes(positions: dict) -> list[dict]:
              "max": [x + NPC_SIDE, y + NPC_ABOVE, z + NPC_SIDE]} for name, (x, y, z) in positions.items()]
 
 
+# Homes are the village's own houses and the new buildings stand among them, so those only keep this many blocks
+# clear of a character; work areas and stores stay out of the whole box.
+NPC_ROOM = 2
+
+
+def npc_room(positions: dict) -> list[dict]:
+    return [{"id": name, "min": [x - NPC_ROOM, y - 1, z - NPC_ROOM], "max": [x + NPC_ROOM, y + 3, z + NPC_ROOM]}
+            for name, (x, y, z) in positions.items()]
+
+
 def command_box(command: str) -> tuple[tuple, tuple]:
     """Inclusive (min, max) blocks a build command touches: fill, setblock or summon."""
     words = command.split()
@@ -266,8 +276,6 @@ def roster(report: Report) -> None:
     bad = {name: hits for name, (kind, box) in areas.items()
            if kind != "workers:croparea" and (hits := boxes_hit(box, protected))}
     report.check("work areas stay out of protected boxes (crop farms may overlap)", not bad, str(bad or ""))
-    bad = {name: hits for name, (_, box) in homes.items() if (hits := boxes_hit(box, protected))}
-    report.check("no home is inside a protected box", not bad, str(bad or ""))
     containers = data["containers"]
     bad = {str(c): hits for c in containers if (hits := boxes_hit((c, c), protected))}
     report.check("no town container is inside a protected box", bool(containers) and not bad,
@@ -276,16 +284,22 @@ def roster(report: Report) -> None:
     # npc_positions.json (behind the generated boxes) can be out of date, so also check where they really stand.
     real = npc_boxes(data["fq_npc_positions"])
     report.check("surveyed quest character positions loaded", bool(real), f"{len(real)} characters")
-    volumes = {name: box for name, (kind, box) in {**areas, **homes}.items() if kind != "workers:croparea"}
+    def near(volumes: dict, boxes: list[dict]) -> str:
+        bad = {}
+        for name, box in volumes.items():
+            if hits := boxes_hit(box, boxes):
+                bad.setdefault(name.split(" #")[0], set()).update(hits)
+        return "; ".join(f"{name}: {','.join(sorted(hits))}" for name, hits in bad.items())
+
+    volumes = {name: box for name, (kind, box) in areas.items() if kind != "workers:croparea"}
     volumes |= {f"container {c}": (c, c) for c in containers}
+    bad = near(volumes, real)
+    report.check("no work area or store but crop farms is near a quest character's real position", not bad, bad)
+    volumes = {name: box for name, (_, box) in homes.items()}
     volumes |= {f"build '{s['name']}' #{n}": command_box(command)
                 for s in data["build"] for n, command in enumerate(s["commands"])}
-    bad = {}
-    for name, box in volumes.items():
-        if hits := boxes_hit(box, real):
-            bad.setdefault(name.split(" #")[0], set()).update(hits)
-    report.check("nothing but crop farms is near a quest character's real position", not bad,
-                 "; ".join(f"{name}: {','.join(sorted(hits))}" for name, hits in bad.items()))
+    bad = near(volumes, npc_room(data["fq_npc_positions"]))
+    report.check(f"homes and buildings leave quest characters {NPC_ROOM} blocks of room", not bad, bad)
 
     # The mod refuses overlapping areas when a player places them, so the roster must not overlap either.
     # The storekeeper's area is the town storage itself, so it appears once.
@@ -379,6 +393,8 @@ def setup(report: Report) -> None:
     report.check("exactly one noble at the hiring hall", first["nobles"] == 1, str(first["nobles"]))
     wrong = {k: n for k, n in first.items() if k not in ("workers", "nobles", "villagers") and n != 1}
     report.check("every work area and home exists at its pos", not wrong, str(wrong or len(area_entities(data))))
+    unnamed = count("@e[tag=reece_area]") - count("@e[tag=reece_area,nbt={CustomName:'{\"text\":\"\"}'}]")
+    report.check("every area has a name (its menu crashes the client otherwise)", unnamed == 0, f"{unnamed} without")
     report.check("setup did not add or remove villagers", first["villagers"] == villagers,
                  f"{villagers} -> {first['villagers']}")
 
@@ -623,6 +639,13 @@ def placing(report: Report, containers: list, op: str, guest: str) -> None:
                  f"{len(refused)} refusals logged")
 
 
+def home_chests(home: list[int]) -> list[list[int]]:
+    """Loot chests, chests and furnaces on the floor or first shelf of a home area."""
+    (x1, y1, z1), (x2, _, z2) = area_box("workers:homearea", home, HOME_SIZE)
+    spots = [[x, y, z] for x in range(x1, x2 + 1) for y in (y1, y1 + 1) for z in range(z1, z2 + 1)]
+    return [spot for spot in spots if any(block_is(spot, b) for b in ("lootr:lootr_chest", "chest", "furnace"))]
+
+
 def lock(report: Report) -> None:
     """Town containers open and break for ops only. Needs /reece setup to have run."""
     data = json.loads(ROSTER.read_text(encoding="utf-8"))
@@ -645,6 +668,12 @@ def lock(report: Report) -> None:
     refused = [line for line in log_since(start) if "[reece] refused " in line]
     report.check("refusals carry the message", bool(refused) and all(LOCK_MESSAGE in line for line in refused),
                  f"{len(refused)} refusals logged")
+
+    # The workers live in the village's houses: Workers blocks every container there, but only the stores are theirs.
+    house = [spot for w in data["workers"] for spot in home_chests(w["home"]) if spot not in containers]
+    wrong = {str(c): got for c in house if not (got := lockprobe(c, guest)).startswith("open=menu ")}
+    report.check("a non-op can use the chests in the workers' houses", bool(house) and not wrong,
+                 str(wrong or f"{len(house)} chests"))
 
     # A chest of one's own nearby: two blocks above a town chest, out of double-chest reach.
     x, y, z = containers[0]
