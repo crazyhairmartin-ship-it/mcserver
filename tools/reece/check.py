@@ -1131,7 +1131,7 @@ def hiring(report: Report) -> None:
     finally:
         rcon("kill @e[tag=fq_npc.testdummy]")
         rcon("kill @e[tag=reece_hiretest]")
-        near = "x={},y={},z={},distance=..8".format(*noble)
+        near = "x={},y={},z={},distance=..64".format(*noble)  # hires walk off
         rcon(f"kill @e[type=workers:farmer,tag=!reece_worker,{near}]")
         rcon(f"kill @e[type=recruits:bowman,{near}]")
         rcon(f"kill @e[type=recruits:recruit,{near}]")
