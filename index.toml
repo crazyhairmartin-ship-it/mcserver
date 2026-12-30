@@ -2980,6 +2980,10 @@ file = "kubejs/server_scripts/quest_shops.js"
 hash = "8e217cd37f136f07e0229950605abcaef240ffcbaf197baa837bfa3d36327929"
 
 [[files]]
+file = "kubejs/server_scripts/reece_lock.js"
+hash = "cf719c5bb462e8214273d2870186c12ca6976b93a0f8fbaac67ba54783fa8f78"
+
+[[files]]
 file = "kubejs/server_scripts/reece_setup.js"
 hash = "1f41798649f2f80e522dbe1a6a3ac5b2025cc4d0b2f76768455c63f92ba8f598"
 

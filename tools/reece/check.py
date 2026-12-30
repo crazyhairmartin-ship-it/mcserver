@@ -471,6 +471,121 @@ def teardown(report: Report) -> None:
     report.check("setup restores the crew", count("@e[tag=reece_worker]") == len(data["workers"]))
 
 
+LOCK_MESSAGE = "Reece's stores. Buy from the merchant."
+
+
+def block_is(pos: list[int], block: str) -> bool:
+    return "Test passed" in rcon("execute if block {} {} {} {}".format(*pos, block))
+
+
+def lockcheck(pos: list[int], dimension: str = "minecraft:overworld") -> str:
+    """global.REECE_LOCKED for a block, asked through /reece lockcheck."""
+    out = rcon("execute in {} run reece lockcheck {} {} {}".format(dimension, *pos))
+    match = re.search(r"lockcheck: (locked|open)", out)
+    if not match:
+        raise CheckError(f"lockcheck {pos}: {out}")
+    return match.group(1)
+
+
+def lockprobe(pos: list[int], player: str, mode: str = "survival") -> str:
+    """Fire the real right-click and break events at a block as a stand-in player with that UUID.
+
+    Nothing is broken and no menu stays open. open=menu means the lock opened the container itself.
+    """
+    out = rcon("reece lockprobe {} {} {} {} {}".format(*pos, player, mode))
+    match = re.search(r"lockprobe: (open=\w+ break=\w+)", out)
+    if not match:
+        raise CheckError(f"lockprobe {pos}: {out}")
+    return match.group(1)
+
+
+BLOCKED, ALLOWED = "open=blocked break=blocked", "open=allowed break=allowed"
+# Workers stops a survival op's click, so the lock opens the menu for them instead.
+OP_SURVIVAL = "open=menu break=allowed"
+
+
+def lock(report: Report) -> None:
+    """Town containers open and break for ops only. Needs /reece setup to have run."""
+    data = json.loads(ROSTER.read_text(encoding="utf-8"))
+    containers = data["containers"]
+    op = json.loads((DATA / "ops.json").read_text(encoding="utf-8"))[0]["uuid"]
+    guest = str(uuid.uuid4())
+    start = mark()
+
+    wrong = [str(c) for c in containers if lockcheck(c) != "locked"]
+    report.check("every roster container is locked", not wrong, ", ".join(wrong) or f"{len(containers)} containers")
+    wrong = [str(c) for c in containers if lockcheck(c, "minecraft:the_nether") != "open"]
+    report.check("the same positions in another dimension are not", not wrong, ", ".join(wrong))
+    for mode, expected in (("survival", OP_SURVIVAL), ("creative", ALLOWED)):
+        wrong = {str(c): got for c in containers if (got := lockprobe(c, guest, mode)) != BLOCKED}
+        report.check(f"a non-op in {mode} can't open or break any town container", not wrong, str(wrong or ""))
+        wrong = {str(c): got for c in containers if (got := lockprobe(c, op, mode)) != expected}
+        report.check(f"an op in {mode} can open and break them", not wrong, str(wrong or ""))
+    refused = [line for line in log_since(start) if "[reece] refused " in line]
+    report.check("refusals carry the message", bool(refused) and all(LOCK_MESSAGE in line for line in refused),
+                 f"{len(refused)} refusals logged")
+
+    # A chest of one's own nearby: two blocks above a town chest, out of double-chest reach.
+    x, y, z = containers[0]
+    own = next(([x, y + up, z] for up in range(2, 12) if block_is([x, y + up, z], "air")), None)
+    if own is None:
+        raise CheckError(f"no free block above {containers[0]}")
+    rcon("setblock {} {} {} chest".format(*own))
+    try:
+        report.check("a chest outside the roster is not locked", lockcheck(own) == "open", str(own))
+        got = lockprobe(own, guest)
+        report.check("a non-op can open and break it", got == ALLOWED, got)
+    finally:
+        rcon("setblock {} {} {} air".format(*own))
+
+    # A chest put against a single town chest joins it, so the new half shows the town's goods: it locks too.
+    # Every single town chest has something beside it, so borrow a plain block and put it back with `clone`.
+    paired = None
+    clockwise = {"north": (1, 0), "east": (0, 1), "south": (-1, 0), "west": (0, -1)}
+    for pos in containers:
+        if not block_is(pos, "chest[type=single]"):
+            continue
+        facing = next(f for f in clockwise if block_is(pos, f"chest[facing={f}]"))
+        dx, dz = clockwise[facing]
+        for kind, sign in (("right", 1), ("left", -1)):
+            # a right half connects counter-clockwise, so it goes clockwise of the chest it joins
+            other = [pos[0] + sign * dx, pos[1], pos[2] + sign * dz]
+            if not rcon("data get block {} {} {}".format(*other)).startswith("The target block is not"):
+                continue  # a container or other block entity: leave it alone
+            if other not in containers:
+                paired = (pos, other, facing, kind)
+                break
+        if paired:
+            break
+    if not paired:
+        report.check("double chest half", False, "no single town chest with room beside it")
+        return
+    pos, other, facing, kind = paired
+    before = data_get("block {} {} {}".format(*pos), "Items")
+    spare = [other[0], other[1] + 40, other[2]]
+    if not block_is(spare, "air"):
+        raise CheckError(f"no free block at {spare}")
+    saved = rcon("clone {0} {1} {2} {0} {1} {2} {3} {4} {5}".format(*other, *spare))
+    if "Successfully cloned" not in saved:
+        raise CheckError(f"could not save the block at {other}: {saved}")
+    rcon("setblock {} {} {} chest[facing={},type={}]".format(*other, facing, kind))
+    try:
+        report.check("the added chest joined the town chest", not block_is(pos, "chest[type=single]"), f"{other} to {pos}")
+        report.check("the other half of a double chest is locked", lockcheck(other) == "locked", str(other))
+        got = lockprobe(other, guest)
+        report.check("a non-op can't open or break the other half", got == BLOCKED, got)
+    finally:
+        rcon("clone {0} {1} {2} {0} {1} {2} {3} {4} {5}".format(*spare, *other))
+        restored = "Test passed" in rcon(
+            "execute if blocks {0} {1} {2} {0} {1} {2} {3} {4} {5} all".format(*spare, *other))
+        report.check("the borrowed block is back", restored, str(other))
+        if restored:  # otherwise the saved copy stays up there to be put back by hand
+            rcon("setblock {} {} {} air".format(*spare))
+    after = data_get("block {} {} {}".format(*pos), "Items")
+    report.check("the town chest is single again with the same contents",
+                 block_is(pos, "chest[type=single]") and before == after)
+
+
 # Later tasks add their subcommands here: name -> function(report).
 COMMANDS = {
     "boot": boot,
@@ -478,6 +593,7 @@ COMMANDS = {
     "setup": setup,
     "guards": guards,
     "teardown": teardown,
+    "lock": lock,
 }
 
 

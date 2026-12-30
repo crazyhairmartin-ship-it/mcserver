@@ -39,12 +39,17 @@ Exit code 0 means every check passed.
 | `setup` | Runs `/reece setup` twice: one owned worker per roster entry, the noble, every area and home, the trades, and no change the second time |
 | `teardown` | Runs `/reece teardown`, checks builds and chest contents survive, then runs setup again |
 | `guards` | Takes 20 minutes, which is less than a full in-game day here (`golden_hours.js` slows the clock). Guard Villagers among the workers: no guard attacks, everyone at full health |
+| `lock` | Town containers (both halves of a double chest) open and break for ops only; a chest outside the roster is untouched. Uses a stand-in player, so no login is needed |
 
 In game, ops have `/reece setup`, `/reece status` and `/reece teardown` (`kubejs/server_scripts/reece_setup.js`). Setup
 and teardown load the town first and log `[reece] setup done` / `[reece] teardown done` when finished.
 
 **Warning:** setup rebuilds any structure whose `build` check block is missing. Break a check block and run setup
 again, and it builds over that structure's chests, wiping what's in them.
+
+The town's containers are locked (`kubejs/server_scripts/reece_lock.js`): only ops get in, and a survival op can open
+them but must switch to creative to break one (Villager Workers' own rule). Ops can ask `/reece lockcheck x y z`, or
+`/reece lockprobe x y z <player uuid> <survival|creative>` for what that player's click and break would do.
 
 ## Survey
 
