@@ -3,18 +3,18 @@
 //   - replaces a worker missing for 2 checks in a row
 //   - sends home a worker that has been away from its work and home for 10 minutes
 //   - moves market earnings into town storage
-//   - brings the villagers the hiring noble can use back up to the roster's villager_target
+//   - keeps villager_target hirelings (tagged reece_hireling, no AI) at the hiring hall for the noble to hire
 //   - tops storage up to a floor of food, emeralds and empty buckets
 // Every action is a "[reece]" log line. State is in server.persistentData.reece. Ops only:
 //   /reece debug        checks run, misses and away timers
 //   /reece debug fast   send workers home after 1 minute instead of 10 (ends by itself; never saved)
 //   /reece debug off    back to 10 minutes
 //
-// The only entities it moves or removes are tagged reece_worker, and never a quest character (fq_npc.*).
+// The only entities it moves or removes are tagged reece_worker or reece_hireling, never a quest character (fq_npc.*).
 //
 // Globals:
 //   REECE_TICK(server)       one check, now
-//   REECE_VILLAGERS(server)  how many villagers a hire at Reece's noble could use
+//   REECE_VILLAGERS(server)  how many hirelings a hire at Reece's noble could use
 
 const REECE_CHECK_TICKS = 1200
 const REECE_MISSES = 2
@@ -31,14 +31,15 @@ const REECE_EMERALD_FLOOR = 8
 const REECE_BUCKET_FLOOR = 4 // milk sales take buckets out of town
 // A hire uses up an unemployed, grown villager within 32 blocks of the player, who stands by the noble.
 const REECE_HIRE_REACH = 30
-const REECE_VILLAGER_CAP = 3 // times villager_target: no more are added once the town has this many, jobs or not
 const REECE_SHORT_REPEAT = 10 // checks before an unchanged "no room" warning is logged again
 // the workers' own list of food they won't eat (FoodBlackList in recruits-server.toml)
 let $ReeceRecruitsConfig = Java.loadClass('com.talhanation.recruits.config.RecruitsServerConfig')
+let $ReeceHirelingParser = Java.loadClass('net.minecraft.nbt.TagParser')
 
 let reeceTicks = 0
 let reeceShort = '' // the last "no room" warning, and the check it was logged at
 let reeceShortAt = 0
+let reeceNoRoomAt = 0 // the check the last "no room for a hireling" warning was logged at
 let reeceFastLeft = 0 // checks left in debug fast mode; in memory only, so a restart clears it
 
 // {id: [workers tagged reece.<id>]}, quest characters excluded
@@ -224,41 +225,67 @@ function reeceTopUp(server, roster, state) {
   console.info(`[reece] topup food=${added[0]} emeralds=${added[1]} buckets=${added[2]}`)
 }
 
-// The town's ordinary villagers (not quest characters or anyone of Reece's crew): how many there are within the
-// radius, and how many of those a hire could use.
-function reeceVillagers(server, roster) {
-  let [cx, , cz] = roster.centre
-  let [nx, , nz] = roster.noble.pos
-  let total = 0, hireable = 0
-  server.overworld().getEntities().forEach(e => {
-    if (!e.isAlive() || String(e.type) !== 'minecraft:villager' || reeceFlat(e, cx, cz) > roster.radius) return
-    if (e.tags.contains('reece_worker') || e.tags.contains('reece_noble')) return
-    let quest = false
-    e.tags.forEach(tag => { if (String(tag).startsWith('fq_npc.')) quest = true })
-    if (quest) return
-    total++
-    let nbt = e.nbt
-    if (nbt.getInt('Age') >= 0 && String(nbt.getCompound('VillagerData').getString('profession')) === 'minecraft:none' &&
-      Math.abs(e.x - nx - 0.5) <= REECE_HIRE_REACH && Math.abs(e.z - nz - 0.5) <= REECE_HIRE_REACH) hireable++
-  })
-  return { total: total, hireable: hireable }
+function reeceQuest(entity) {
+  let quest = false
+  entity.tags.forEach(tag => { if (String(tag).startsWith('fq_npc.')) quest = true })
+  return quest
 }
 
-global.REECE_VILLAGERS = server => reeceVillagers(server, global.REECE_ROSTER()).hireable
+// The loaded villagers this feature spawned for hiring. A hire replaces one with a new entity, without the tag.
+function reeceHirelings(server) {
+  let found = []
+  server.overworld().getEntities().forEach(e => {
+    if (e.isAlive() && String(e.type) === 'minecraft:villager' && e.tags.contains('reece_hireling') && !reeceQuest(e)) {
+      found.push(e)
+    }
+  })
+  return found
+}
 
-// Recruits uses up a villager for every hire, so hiring at Reece would slowly empty it (and the hire button needs
-// more than two around). New ones arrive at the hiring hall.
-function reeceRefill(server, roster) {
+// hirelings the hire screen would count for a player at the noble: grown, without a job, within reach
+global.REECE_VILLAGERS = server => {
+  let [x, , z] = global.REECE_ROSTER().noble.pos
+  return reeceHirelings(server).filter(e => {
+    let nbt = e.nbt
+    return nbt.getInt('Age') >= 0 &&
+      String(nbt.getCompound('VillagerData').getString('profession')) === 'minecraft:none' &&
+      Math.abs(e.x - x - 0.5) <= REECE_HIRE_REACH && Math.abs(e.z - z - 0.5) <= REECE_HIRE_REACH
+  }).length
+}
+
+// Recruits uses up a villager for every hire, and the hire button needs more than two unemployed ones around. The
+// hirelings stand still on the roster's spots, so they can't take jobs, breed or wander off; one that was moved
+// anyway is put back, which keeps their number at the target.
+function reeceRefill(server, roster, state) {
   let level = server.overworld()
-  let [x, y, z] = roster.noble.pos
-  if (!level.isLoaded(new BlockPos(x, y, z))) return
-  let villagers = reeceVillagers(server, roster)
-  let room = roster.villager_target * REECE_VILLAGER_CAP - villagers.total
-  for (let n = Math.min(roster.villager_target - villagers.hireable, room); n > 0; n--) {
+  let on = (e, spot) => Math.abs(e.y - spot[1]) < 1 && reeceFlat(e, spot[0] + 0.5, spot[2] + 0.5) < 0.6
+  let hirelings = reeceHirelings(server)
+  let free = roster.noble.spots.filter(([x, y, z]) =>
+    level.getBlock(x, y - 1, z).id !== 'minecraft:air' && level.getBlock(x, y, z).id === 'minecraft:air' &&
+    level.getBlock(x, y + 1, z).id === 'minecraft:air' && !hirelings.some(e => on(e, [x, y, z])))
+
+  hirelings.filter(e => !roster.noble.spots.some(spot => on(e, spot))).forEach(stray => {
+    if (!free.length) return
+    let [x, y, z] = free.shift()
+    stray.stopRiding()
+    stray.teleportTo(x + 0.5, y, z + 0.5)
+    console.info('[reece] villager back')
+  })
+
+  let missing = roster.villager_target - hirelings.length
+  while (missing > 0 && free.length) {
+    let [x, y, z] = free.shift()
     let villager = level.createEntity('minecraft:villager')
+    villager.mergeNbt($ReeceHirelingParser.parseTag('{NoAI:1b,PersistenceRequired:1b,Tags:["reece_hireling"]}'))
     villager.setPosition(x + 0.5, y, z + 0.5)
     villager.spawn()
     console.info('[reece] villager +1')
+    missing--
+  }
+  let check = state.getInt('checks')
+  if (missing > 0 && (!reeceNoRoomAt || check - reeceNoRoomAt >= REECE_SHORT_REPEAT)) {
+    console.warn(`[reece] villager short: no free spot at the hiring hall for ${missing}`)
+    reeceNoRoomAt = check
   }
 }
 
@@ -284,7 +311,7 @@ global.REECE_TICK = server => {
       reeceWorkers(server, roster, state)
       reeceMarketToStorage(server, roster)
       reeceTopUp(server, roster, state)
-      reeceRefill(server, roster)
+      reeceRefill(server, roster, state)
     }
   }
 

@@ -335,7 +335,7 @@ def at(pos: list[int], distance: float) -> str:
 def census(data: dict) -> dict:
     counts = {"workers": count("@e[tag=reece_worker]"),
               "nobles": count(f"@e[type=recruits:villager_noble,{at(data['noble']['pos'], 2)}]"),
-              "villagers": count("@e[type=minecraft:villager]")}
+              "villagers": count("@e[type=minecraft:villager,tag=!reece_hireling]")}
     for label, kind, pos in area_entities(data):
         counts[f"{label} {kind} {pos}"] = count(f"@e[type={kind},{at(pos, 0.6)}]")
     return counts
@@ -356,7 +356,7 @@ def setup(report: Report) -> None:
     data = json.loads(ROSTER.read_text(encoding="utf-8"))
     workers = data["workers"]
     start = mark()
-    villagers = count("@e[type=minecraft:villager]")
+    villagers = count("@e[type=minecraft:villager,tag=!reece_hireling]")
     run_reece("setup")
     time.sleep(3)
     first = census(data)
@@ -444,10 +444,13 @@ def teardown(report: Report) -> None:
     data = json.loads(ROSTER.read_text(encoding="utf-8"))
     run_reece("setup")
     chests = {tuple(c): data_get("block {} {} {}".format(*c), "Items") for c in data["containers"]}
+    wait_checks(1)
+    report.check("there are hirelings to remove", count("@e[tag=reece_hireling]") > 0)
     run_reece("teardown")
     time.sleep(3)
     after = census(data)
     left = {k: n for k, n in after.items() if k != "villagers" and n}
+    left.update({"hirelings": n} if (n := count("@e[tag=reece_hireling]")) else {})
     report.check("teardown removes workers, areas and noble", not left and not count("@e[tag=reece_worker]"), str(left))
     out = rcon("forceload query")
     report.check("teardown removes the force-load", "No force loaded chunks" in out, out)
@@ -986,7 +989,7 @@ def safety_after_teardown(report: Report, data: dict) -> None:
         ran = wait_checks(3)
         n = count("@e[tag=reece_worker]")
         report.check("(g) after teardown nothing is replaced or topped up",
-                     ran and n == 0 and not logged(start, r"\[reece\] (replaced|topup|spawn)"), f"{n} workers")
+                     ran and n == 0 and not logged(start, r"\[reece\] (replaced|topup|spawn|villager)"), f"{n} workers")
     finally:
         run_reece("setup")
 
@@ -1042,11 +1045,6 @@ def summon_villager(pos: list[float], tags: list[str], profession: str = "minecr
     return vid
 
 
-def alive(vid: str, kind: str = "minecraft:villager") -> bool:
-    return "Test failed" not in (out := rcon(f"execute if entity {vid}")) and "No entity" not in out \
-        and entity_type(vid) == kind
-
-
 def entity_type(vid: str) -> str:
     for kind in ("minecraft:villager", "recruits:villager_noble"):
         if count(f"@e[type={kind},nbt={{UUID:{uuid_ints(vid).replace(' ', '')}}}]"):
@@ -1054,13 +1052,34 @@ def entity_type(vid: str) -> str:
     return ""
 
 
+HIRELINGS = "@e[type=minecraft:villager,tag=reece_hireling]"
+
+
+def hireling_ids() -> list[str]:
+    """UUIDs of the loaded hirelings."""
+    ids = []
+    for _ in range(count(HIRELINGS)):
+        ids.append(entity_uuid(f"@e[type=minecraft:villager,tag=reece_hireling,tag=!reece_seen,limit=1]"))
+        rcon(f"tag {ids[-1]} add reece_seen")
+    rcon("tag @e[tag=reece_seen] remove reece_seen")
+    return ids
+
+
+def one_hireling() -> str:
+    """Any hireling's UUID; a made-up one (which no probe will find) when there are none."""
+    return (hireling_ids() or [str(uuid.uuid4())])[0]
+
+
 def hiring(report: Report) -> None:
-    """The noble's offers, the villager refill, and that no quest character is ever hired or made a noble."""
+    """The noble's offers, the hirelings, and that no quest character is ever hired or made a noble."""
     data = json.loads(ROSTER.read_text(encoding="utf-8"))
     npcs = sorted(data["fq_npc_positions"])
     noble = data["noble"]["pos"]
     cx, cy, cz = data["centre"]
-    ordinary = f"@e[type=minecraft:villager,tag=!fq_npc,tag=!fq_npc.testdummy,x={cx},y={cy},z={cz},distance=..96]"
+    want = data["villager_target"]
+    ordinary = (f"@e[type=minecraft:villager,tag=!fq_npc,tag=!reece_hireling,x={cx},y={cy},z={cz},distance=..96]")
+    near = "x={},y={},z={}".format(noble[0] + 0.5, noble[1], noble[2] + 0.5)
+    hired_kinds = ("workers:farmer", "recruits:bowman")
     run_reece("setup")
     time.sleep(3)
     before = {n: entity_uuid(f"@e[tag=fq_npc.{n},limit=1]") for n in npcs}
@@ -1075,34 +1094,83 @@ def hiring(report: Report) -> None:
         report.check("setup again leaves the same offers, no duplicates",
                      sorted(second) == sorted(set(first)) and len(first) == len(set(first)),
                      f"{len(first)} then {len(second)}")
+        kitchen = next(w["area"] for w in data["workers"] if w["id"] == "cook")
+        feed = data_get(f"entity @e[type=workers:kitchenarea,{at(kitchen['pos'], 0.6)},limit=1]", "feedVillagers")
+        report.check("the cook doesn't feed villagers", feed == "0b", feed)
 
-        rcon(f"kill {ordinary}")
+        # a town full of villagers with jobs must not stop the refill
+        for n in range(10):
+            summon_villager([noble[0] - 6.5, noble[1] + 8, noble[2] + n - 4.5], ["reece_testcrowd"],
+                            "minecraft:farmer")
+        rcon(f"kill {HIRELINGS}")
         wait_checks(2)
         time.sleep(2)
         have, target = villager_counts()
-        report.check("the villagers are refilled to the target", have == target >= HIRE_BUTTON_NEEDS
-                     and count(ordinary) == target, f"{have}/{target}, {count(ordinary)} in town")
+        report.check("hirelings refill to the target with 10 employed villagers in town",
+                     have == target == want and count(HIRELINGS) == want and target >= 6,
+                     f"{have}/{target}, {count(HIRELINGS)} hirelings")
         report.check("log has '[reece] villager +1'", bool(logged(start, r"\[reece\] villager \+1")))
-        wait_checks(1)
-        time.sleep(2)
-        report.check("never above the target", count(ordinary) == target, f"{count(ordinary)}/{target}")
+        rcon("kill @e[tag=reece_testcrowd]")
 
-        # a quest character with no job, 2 blocks from the noble: the nearest thing a client could pick
-        dummy = summon_villager([noble[0] + 2.5, noble[1], noble[2] + 0.5], ["fq_npc", "fq_npc.testdummy"])
-        for n, kind in enumerate(("workers:farmer", "recruits:bowman"), 1):
-            hired = f"@e[type={kind},tag=!reece_worker]"
-            was, villagers = count(hired), count(ordinary)
-            out = rcon(f"reece hiretest {dummy} {kind}")
+        ids = hireling_ids()
+        spots = [position(v) for v in ids]
+        columns = {(math.floor(p[0]), math.floor(p[2])) for p in spots}
+        report.check("hirelings stand on distinct spots, none on the noble's",
+                     len(columns) == want and (noble[0], noble[2]) not in columns, str(sorted(columns)))
+        report.check("hirelings are within 8 blocks of the noble",
+                     count(f"@e[tag=reece_hireling,{near},distance=..8]") == want)
+        for key in ("NoAI", "PersistenceRequired"):
+            n = count(f"@e[type=minecraft:villager,tag=reece_hireling,nbt={{{key}:1b}}]")
+            report.check(f"every hireling has {key}", n == want, f"{n}/{want}")
+
+        over = []
+        for _ in range(3):
+            wait_checks(1)
             time.sleep(2)
-            report.check(f"hire {n} ({kind}) succeeds with another villager",
-                         count(hired) == was + 1 and count(ordinary) == villagers - 1 and "paid=0" not in out,
-                         f"{out}; hired {count(hired) - was}, villagers {villagers} -> {count(ordinary)}")
-            report.check(f"hire {n} left the quest character alone", entity_type(dummy) == "minecraft:villager")
+            over.append(count(HIRELINGS))
+        report.check("over 3 checks the hirelings never exceed the target", over == [want] * 3, str(over))
+
+        # one that was carried off comes back instead of being replaced
+        stray = one_hireling()
+        rcon(f"tp {stray} {noble[0] - 10} {noble[1] + 8} {noble[2]}")
         wait_checks(1)
         time.sleep(2)
-        report.check("the hired villagers are replaced", count(ordinary) == villager_counts()[1],
-                     f"{count(ordinary)}")
+        report.check("a moved hireling is put back, not replaced",
+                     count(HIRELINGS) == want and count(f"@e[tag=reece_hireling,{near},distance=..8]") == want)
 
+        plain = summon_villager([noble[0] + 0.5, noble[1], noble[2] + 4.5], ["reece_testcrowd"])
+        outs = [rcon(f"reece hiretest {plain} workers:farmer"), rcon(f"reece nobletest {plain}"),
+                rcon(f"reece nobletest {one_hireling()}")]
+        time.sleep(1)
+        report.check("the probes refuse villagers without a test tag",
+                     all("refused" in o for o in outs) and entity_type(plain) == "minecraft:villager", str(outs))
+        rcon("kill @e[tag=reece_testcrowd]")
+
+        # a quest character with no job, 2 blocks from the noble
+        dummy = summon_villager([noble[0] + 0.5, noble[1], noble[2] + 2.5],
+                                ["fq_npc", "fq_npc.testdummy", "reece_hiretest"])
+        wait_checks(1)
+        for n, (kind, picked) in enumerate(zip(hired_kinds, (dummy, None)), 1):
+            hired = f"@e[type={kind},tag=!reece_worker]"
+            was, hirelings = count(hired), count(HIRELINGS)
+            out = rcon(f"reece hiretest {picked or one_hireling()} {kind}")
+            time.sleep(2)
+            report.check(f"hire {n} ({kind}) succeeds",
+                         count(hired) == was + 1 and count(HIRELINGS) == hirelings - 1 and "paid=0" not in out,
+                         f"{out}; hired {count(hired) - was}, hirelings {hirelings} -> {count(HIRELINGS)}")
+            report.check(f"hire {n} left the quest character alone", entity_type(dummy) == "minecraft:villager")
+            left = count(f"@e[type=minecraft:villager,tag=reece_hireling,{near},distance=..32]")
+            report.check(f"after hire {n}, before any refill, the hire button stays lit",
+                         left >= HIRE_BUTTON_NEEDS, f"{left} within 32 blocks")
+            tagged = count(f"@e[type={kind},tag=reece_hireling]")
+            frozen = count(f"@e[type={kind},tag=!reece_worker,nbt={{NoAI:1b}}]")
+            report.check(f"hire {n}'s recruit has no reece_hireling tag and no NoAI",
+                         not tagged and not frozen, f"tagged {tagged}, NoAI {frozen}")
+        wait_checks(1)
+        time.sleep(2)
+        report.check("the hired hirelings are replaced", count(HIRELINGS) == want, f"{count(HIRELINGS)}/{want}")
+
+        rcon(f"kill {HIRELINGS}")
         rcon(f"kill {ordinary}")
         was = count("@e[type=workers:farmer,tag=!reece_worker]")
         out = rcon(f"reece hiretest {dummy} workers:farmer")
@@ -1131,11 +1199,12 @@ def hiring(report: Report) -> None:
     finally:
         rcon("kill @e[tag=fq_npc.testdummy]")
         rcon("kill @e[tag=reece_hiretest]")
-        near = "x={},y={},z={},distance=..64".format(*noble)  # hires walk off
-        rcon(f"kill @e[type=workers:farmer,tag=!reece_worker,{near}]")
-        rcon(f"kill @e[type=recruits:bowman,{near}]")
-        rcon(f"kill @e[type=recruits:recruit,{near}]")
-        rcon(f"kill @e[type=recruits:villager_noble,tag=!reece_noble,{near}]")
+        rcon("kill @e[tag=reece_testcrowd]")
+        wide = "{},distance=..64".format(near)  # hires walk off
+        rcon(f"kill @e[type=workers:farmer,tag=!reece_worker,{wide}]")
+        rcon(f"kill @e[type=recruits:bowman,{wide}]")
+        rcon(f"kill @e[type=recruits:recruit,{wide}]")
+        rcon(f"kill @e[type=recruits:villager_noble,tag=!reece_noble,{wide}]")
     after = {n: entity_uuid(f"@e[tag=fq_npc.{n},limit=1]") for n in npcs}
     counts = {n: count(f"@e[tag=fq_npc.{n}]") for n in npcs}
     report.check("every quest character is still there with its own UUID",

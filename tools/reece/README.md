@@ -40,7 +40,7 @@ Exit code 0 means every check passed.
 | `teardown` | Runs `/reece teardown`, checks builds and chest contents survive, then runs setup again |
 | `guards` | Takes 20 minutes, which is less than a full in-game day here (`golden_hours.js` slows the clock). Guard Villagers among the workers: no guard attacks, everyone at full health |
 | `safety` | About 20 minutes. The safety net: replacing a killed worker, no replacement when the force-load is removed, sending one home (`/reece debug fast`), the food, emerald and bucket floor, market earnings to storage, removing a duplicate, and silence after teardown. `safety <case>...` runs some: `replace`, `unloaded`, `send_home`, `topup`, `blacklist`, `market`, `dedupe`, `after_teardown` |
-| `hiring` | About 5 minutes. The noble offers every worker and soldier, the villager refill, and no quest character (a stand-in `fq_npc.testdummy`) hired, converted or made a noble, while other villagers still can be |
+| `hiring` | About 5 minutes. The noble offers every worker and soldier, the villager refill, the hirelings, and no quest character (a stand-in `fq_npc.testdummy`) hired, converted or made a noble, while other villagers still can be |
 | `lock` | Town containers (both halves of a double chest) open and break for ops only; a chest outside the roster is untouched. Uses a stand-in player, so no login is needed |
 
 In game, ops have `/reece setup`, `/reece status` and `/reece teardown` (`kubejs/server_scripts/reece_setup.js`). Setup
@@ -58,9 +58,9 @@ Every action is a `[reece]` log line. Ops can see its counters with `/reece debu
 
 The hiring noble (`kubejs/server_scripts/reece_hiring.js`) offers every Recruits soldier and Workers profession. Each
 hire uses up an unemployed villager nearby, and the hire button needs at least 3, so the safety net keeps
-`villager_target` of them around the hall. Quest characters are excluded by fotfskills mixins, everywhere in the world.
+`villager_target` hirelings (tagged `reece_hireling`, no AI) on the roster's `noble.spots`; teardown removes them. Quest characters are excluded by fotfskills mixins, everywhere in the world.
 Ops' `/reece hiretest <villager uuid> <type>` and `/reece nobletest <villager uuid>` are for this check; they really do
-use up the villager.
+use up the villager, and only accept one tagged `reece_hiretest` (`hiretest` also takes a hireling).
 
 The town's containers are locked (`kubejs/server_scripts/reece_lock.js`): only ops get in, and a survival op can open
 them but must switch to creative to break one (Villager Workers' own rule). Ops can ask `/reece lockcheck x y z`, or

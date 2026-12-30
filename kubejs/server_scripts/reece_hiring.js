@@ -2,6 +2,7 @@
 // (a client can't be scripted to press Hire):
 //   /reece hiretest <villager uuid> <recruit type>   the noble hires, with a client having picked that villager
 //   /reece nobletest <villager uuid>                 the mod tries to make that villager a noble
+// Both use the villager up, so they refuse any that isn't tagged reece_hiretest (hiretest: or reece_hireling).
 // Quest characters are kept out of both by fotfskills (MessageHireFromNobleVillagerMixin, VillagerEventsMixin).
 
 const REECE_HIRE_USES = 5 // of each offer; the mod restores one every 10 minutes
@@ -69,10 +70,11 @@ ServerEvents.commandRegistry(event => {
   let { commands: Commands, arguments: Arguments } = event
   let say = (ctx, text) => ctx.source.sendSuccess(Text.of(text), false)
   let word = name => Commands.argument(name, Arguments.STRING.create(event))
-  let probe = action => ctx => {
+  let probe = (tags, action) => ctx => {
     let server = ctx.source.server
     let villager = reeceVillager(server, String(Arguments.STRING.getResult(ctx, 'villager')))
     if (!villager) say(ctx, 'no such villager')
+    else if (!tags.some(tag => villager.tags.contains(tag))) say(ctx, `refused: not tagged ${tags.join(' or ')}`)
     else {
       try {
         say(ctx, action(ctx, server, villager))
@@ -86,7 +88,7 @@ ServerEvents.commandRegistry(event => {
   // Brigadier merges this with the /reece in reece_setup.js
   event.register(Commands.literal('reece').requires(src => src.hasPermission(2))
     .then(Commands.literal('hiretest').then(word('villager').then(
-      Commands.argument('type', Arguments.GREEDY_STRING.create(event)).executes(probe((ctx, server, villager) => {
+      Commands.argument('type', Arguments.GREEDY_STRING.create(event)).executes(probe(['reece_hiretest', 'reece_hireling'], (ctx, server, villager) => {
         let noble = null
         server.overworld().getEntities().forEach(e => {
           if (e.tags.contains('reece_noble')) noble = e
@@ -95,7 +97,7 @@ ServerEvents.commandRegistry(event => {
         return 'hiretest: ' + reeceHireProbe(server, noble, villager,
           String(Arguments.GREEDY_STRING.getResult(ctx, 'type')))
       })))))
-    .then(Commands.literal('nobletest').then(word('villager').executes(probe((ctx, server, villager) => {
+    .then(Commands.literal('nobletest').then(word('villager').executes(probe(['reece_hiretest'], (ctx, server, villager) => {
       Java.loadClass('com.talhanation.recruits.VillagerEvents').createNobleVillager(villager)
       return 'nobletest done'
     })))))

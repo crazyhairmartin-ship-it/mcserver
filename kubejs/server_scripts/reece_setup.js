@@ -2,7 +2,7 @@
 // kubejs/data/fotf/reece/roster.json. Ops only:
 //   /reece setup     spawns whatever is missing and places whatever is absent (safe to run again)
 //   /reece status    who is where, and what the storage and market hold
-//   /reece teardown  removes workers, areas, noble and force-loads; builds and chest contents stay
+//   /reece teardown  removes workers, areas, noble, hirelings and force-loads; builds and chest contents stay
 // Worker and area NBT keys are Villager Workers' / Recruits' own (AbstractWorkAreaEntity, AbstractWorkerEntity,
 // AbstractRecruitEntity, WorkersMerchantTrade).
 //
@@ -95,7 +95,12 @@ function reeceFindArea(server, type, pos) {
 }
 
 function reecePlaceArea(server, roster, area) {
-  if (reeceFindArea(server, area.type, area.pos)) return
+  let there = reeceFindArea(server, area.type, area.pos)
+  if (there) {
+    // the cook would otherwise walk town food out to villagers, quest characters included
+    if (area.type === 'workers:kitchenarea') there.setFeedVillagers(false)
+    return
+  }
   let [width, height, depth] = area.size
   let nbt = ['playerName:"Reece"', `width:${width}`,
     `height:${height}`, `depth:${depth}`, `facing:${REECE_FACING_SOUTH}`, 'teamAccess:0b', 'Tags:["reece_area"]']
@@ -107,6 +112,7 @@ function reecePlaceArea(server, roster, area) {
   }
   if (area.type === 'workers:marketarea') nbt.push('isOpen:1b', 'useStorage:1b', 'marketName:"Reece Market"')
   if (area.type === 'workers:homearea') nbt.push('aboveFloor:1b')
+  if (area.type === 'workers:kitchenarea') nbt.push('feedVillagers:0b')
 
   let entity = reeceLevel(server).createEntity(area.type)
   // the mod can't save an area without an owner, so set that before touching its NBT
@@ -361,6 +367,11 @@ function reeceTeardown(server) {
     area.discard()
   })
   reeceTagged(server, 'reece_noble').forEach(noble => noble.discard())
+  reeceTagged(server, 'reece_hireling').forEach(villager => {
+    let quest = false
+    villager.tags.forEach(tag => { if (String(tag).startsWith('fq_npc.')) quest = true })
+    if (!quest) villager.discard()
+  })
   let [low, high] = roster.forceload
   server.runCommandSilent(`forceload remove ${low[0]} ${low[1]} ${high[0]} ${high[1]}`)
 }
