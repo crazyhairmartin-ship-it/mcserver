@@ -18,6 +18,19 @@ PACK = HERE.parents[1]
 ROSTER = PACK / "kubejs/data/fotf/reece/roster.json"
 FUNCTIONS = PACK / "kubejs/data/fotf/functions/reece"
 STREETS = ("dirt_path", "cobblestone", "mossy_cobblestone", "gravel", "planks", "spruce_slab", "stripped_oak_log", "stripped_spruce_log")
+# what everyone is called; none of the quest characters' names
+NAMES = {
+    "miner": ["Miner Garrick", "Miner Tilda", "Miner Osric", "Miner Brunna", "Miner Dunstan", "Miner Helga"],
+    "woodcutter": ["Forester Rowan", "Forester Ansel", "Forester Birgit"],
+    "farmer": ["Farmer Alder", "Farmer Maisie", "Farmer Tobin", "Farmer Clover", "Farmer Barnaby", "Farmer Willa"],
+    "herder": ["Shepherd Linnea", "Shepherd Jory", "Shepherd Poppy"],
+    "fisherman": ["Fisher Finnick", "Fisher Coral"],
+    "cook": ["Baker Hattie"], "storekeeper": ["Quartermaster Edmund"],
+    "merchant": ["Greengrocer Pearl", "Baker Oswin", "Butcher Hamish", "Dairymaid Elsie", "Fishmonger Marlow", "Weaver Isolde", "Joiner Linden", "Collier Bertram"],
+    "courier": ["Carter Wilf", "Carter Nettie", "Carter Hugo", "Carter Sorrel"],
+}
+RESIDENTS = ["Ada", "Benedict", "Cecily", "Dorian", "Eloise", "Florian", "Greta", "Horace", "Ivy", "Jasper", "Katrin", "Leopold", "Mabel", "Nigel", "Ottilie",
+             "Percy", "Quilla", "Rupert", "Saffron", "Thaddeus", "Una", "Victor", "Winifred", "Yorick", "Zelda"]
 SEEDS = {"Wheat": "minecraft:wheat_seeds", "Carrots": "minecraft:carrot", "Potatoes": "minecraft:potato", "Beetroot": "minecraft:beetroot_seeds",
          "Corn": "farm_and_charm:kernels", "Barley": "farm_and_charm:barley_seeds", "Oats": "farm_and_charm:oat_seeds",
          "Lettuce": "farm_and_charm:lettuce_seeds", "Strawberries": "farm_and_charm:strawberry_seeds", "Onions": "farmersdelight:onion",
@@ -192,7 +205,7 @@ def main():
 
     def hire(wid, kind, home, where, areas, **more):
         first, *rest = areas or [None]
-        w = {"id": wid, "entity": f"workers:{kind}", "home": home, "store": store[where], **({"area": first} if first else {}), **more}
+        w = {"id": wid, "entity": f"workers:{kind}", "name": NAMES[wid.split("_")[0]][int(wid.split("_")[1]) - 1 if "_" in wid else 0], "home": home, "store": store[where], **({"area": first} if first else {}), **more}
         if rest:
             w["extra_areas"] = rest
         workers.append(w)
@@ -335,7 +348,7 @@ def main():
         "npc_moves": moved, "noble": old["noble"], "stores": stores,
         "caps": {mc(i): n for i, n in CAPS.items()},
         "containers": [c for s in stores for c in s["containers"]] + [c for w in workers if "area" in w for c in w["area"].get("containers", [])],
-        "opening": [[mc(i), n] for i, n in OPENING], "residents": residents, "workers": workers,
+        "opening": [[mc(i), n] for i, n in OPENING], "residents": residents, "resident_names": RESIDENTS, "workers": workers,
         "build": {"parts": parts, "check": [3407, 64, -4048, "minecraft:stripped_oak_log"]},
     }
     text = json.dumps(roster, indent=1, ensure_ascii=False)

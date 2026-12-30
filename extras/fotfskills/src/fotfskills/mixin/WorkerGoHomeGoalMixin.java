@@ -3,7 +3,12 @@ package fotfskills.mixin;
 import com.talhanation.workers.entities.AbstractWorkerEntity;
 import com.talhanation.workers.entities.ai.WorkerGoHomeGoal;
 import com.talhanation.workers.entities.workarea.HomeArea;
+import net.minecraft.core.BlockPos;
 import net.minecraft.server.level.ServerLevel;
+import net.minecraft.world.level.block.BedBlock;
+import net.minecraft.world.level.block.state.BlockState;
+import net.minecraft.world.level.block.state.properties.BedPart;
+import net.minecraft.world.phys.AABB;
 import org.spongepowered.asm.mixin.Final;
 import org.spongepowered.asm.mixin.Mixin;
 import org.spongepowered.asm.mixin.Shadow;
@@ -44,6 +49,23 @@ public abstract class WorkerGoHomeGoalMixin {
         HomeArea home = resolveCurrentHome((ServerLevel) worker.m_9236_());
         if (home != null && home.assignedBedPos == null) {
             home.scanAndClaimBed(worker);
+            if (home.assignedBedPos == null) {
+                fotfskills$lastRow(home);
+            }
+        }
+    }
+
+    /** The mod's own search leaves out the last row and column of the room. The home itself marks the bed as taken. */
+    @Unique
+    private void fotfskills$lastRow(HomeArea home) {
+        AABB room = home.area;
+        for (BlockPos pos : BlockPos.m_121940_(BlockPos.m_274561_(room.f_82288_, room.f_82289_, room.f_82290_),
+                BlockPos.m_274561_(room.f_82291_, room.f_82292_, room.f_82293_))) {
+            BlockState state = worker.m_9236_().m_8055_(pos);
+            if (state.m_60734_() instanceof BedBlock && state.m_61143_(BedBlock.f_49440_) == BedPart.HEAD) {
+                home.assignedBedPos = pos.m_7949_();
+                return;
+            }
         }
     }
 

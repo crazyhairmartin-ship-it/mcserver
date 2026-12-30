@@ -5,7 +5,7 @@
 // Globals:
 //   REECE_BUILD(server, then)   builds what isn't built yet, then calls then()
 //   REECE_POPULATE(server)      pen animals and residents, and the two characters' places (safe to call again)
-//   REECE_UPKEEP(server)        one round of looking after the pens (reece_safety.js calls it every minute)
+//   REECE_UPKEEP(server)        one round of looking after the pens and everyone's names (reece_safety.js calls it every minute)
 //
 // server.persistentData: reeceTown (built), reeceTownPart (how many steps are done, so a restart half way carries on).
 
@@ -266,8 +266,31 @@ ServerEvents.tick(event => {
   }
 })
 
+// everyone in town has a name; residents get theirs in order of arrival
+function reeceNames(server, roster) {
+  let names = {}
+  roster.workers.forEach(w => { names[`reece.${w.id}`] = w.name })
+  let taken = {}
+  let nameless = []
+  server.overworld().getEntities().forEach(e => {
+    if (!e.isAlive() || !e.isLiving()) return
+    if (e.tags.contains('reece_worker')) {
+      e.tags.forEach(tag => {
+        let name = names[String(tag)]
+        if (name && e.getName().getString() !== name) e.setCustomName(Text.of(name))
+      })
+    } else if (e.tags.contains('reece_resident')) {
+      if (e.hasCustomName()) taken[e.getName().getString()] = true
+      else nameless.push(e)
+    }
+  })
+  let free = roster.resident_names.filter(name => !taken[name])
+  nameless.forEach((e, n) => { if (n < free.length) e.setCustomName(Text.of(free[n])) })
+}
+
 global.REECE_UPKEEP = server => {
   let roster = global.REECE_ROSTER()
+  reeceNames(server, roster)
   let brought = 0
   reeceStrays(server, reecePens(roster))
   reecePens(roster).forEach(pen => { brought += reeceStockPen(server, pen, REECE_PEN_LOW) })

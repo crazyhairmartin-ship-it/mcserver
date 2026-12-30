@@ -2,6 +2,7 @@
 //   - removes extra copies of a worker (their belongings go to storage)
 //   - replaces a worker missing for 2 checks in a row
 //   - sends home a worker that has been away from its work and home for 10 minutes, or a courier that got stuck
+//   - gives a meal from their store to a worker who can't get to one
 //   - moves the stalls' earnings into the market store
 //   - keeps villager_target hirelings (tagged reece_hireling) in the Hunters' Lodge for the noble to hire
 //   - tops every store up to its floor: food and emeralds for wages, and the tools, seeds and saplings used there
@@ -33,6 +34,8 @@ const REECE_FOOD_FLOOR = 16 // in bread
 const REECE_BREAD_NUTRITION = 5
 // Feeds like bread, but isn't a trade good: the merchant would carry bread off to the market and sell it.
 const REECE_TOPUP_FOOD = 'minecraft:baked_potato'
+const REECE_HUNGRY = 40 // below 50 the mod sends them for a meal; this low they aren't getting one
+const REECE_FULL = 90
 const REECE_EMERALD_FLOOR = 8
 const REECE_STORE_CAP = 256 // of any one item; the rest of a glut goes
 // A hire uses up an unemployed, grown villager within 32 blocks of the player, who stands by the noble.
@@ -136,6 +139,30 @@ function reeceSendHome(server, entry, worker) {
   console.info(`[reece] sent home ${entry.id}`)
 }
 
+// Couriers with their bags full of goods, and anyone whose store is out of their reach, can't fetch a meal themselves.
+function reeceFeed(server, roster, entry, worker) {
+  if (worker.getHunger() > REECE_HUNGRY) return
+  let refused = []
+  $ReeceRecruitsConfig.FoodBlackList.get().forEach(id => refused.push(String(id)))
+  let store = roster.stores.filter(s => s.id === entry.store)[0]
+  let hunger = worker.getHunger()
+  let eaten = 0
+  global.REECE_CONTAINERS(server, store).forEach(chest => {
+    for (let slot = 0; slot < chest.getContainerSize() && hunger < REECE_FULL; slot++) {
+      let stack = chest.getItem(slot)
+      while (!stack.isEmpty() && stack.isEdible() && refused.indexOf(String(stack.id)) < 0 && hunger < REECE_FULL) {
+        hunger += stack.getItem().getFoodProperties().getNutrition() * 3
+        stack.shrink(1)
+        eaten++
+        chest.setChanged()
+      }
+    }
+  })
+  if (!eaten) return
+  worker.setHunger(Math.min(hunger, 100))
+  console.info(`[reece] fed ${entry.id} ${eaten}`)
+}
+
 function reeceWorkers(server, roster, state) {
   let level = server.overworld()
   let found = reeceSafetyWorkers(server, roster)
@@ -166,6 +193,7 @@ function reeceWorkers(server, roster, state) {
       missing.remove(id)
       let worker = copies.length > 1 ? reeceDedupe(server, entry, copies) : copies[0]
       uuids.putString(id, String(worker.uuid))
+      reeceFeed(server, roster, entry, worker)
 
       if (!reeceAway(worker, entry)) {
         away.remove(id)

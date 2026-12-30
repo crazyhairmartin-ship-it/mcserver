@@ -39,7 +39,9 @@
     "AsyncPathNavigationMixin",
     "WorkerGoHomeGoalMixin",
     "GetNeededItemsFromStorageMixin",
-    "FarmerWorkGoalMixin"
+    "FarmerWorkGoalMixin",
+    "LumberjackWorkGoalMixin",
+    "AbstractWorkerEntityMixin"
   ],
   "client": [
     "WeaponLayoutMixin",

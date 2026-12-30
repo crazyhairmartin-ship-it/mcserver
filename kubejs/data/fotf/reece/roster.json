@@ -752,10 +752,12 @@
   [3511, 70, -4147],
   [3522, 70, -4152]
  ],
+ "resident_names": ["Ada", "Benedict", "Cecily", "Dorian", "Eloise", "Florian", "Greta", "Horace", "Ivy", "Jasper", "Katrin", "Leopold", "Mabel", "Nigel", "Ottilie", "Percy", "Quilla", "Rupert", "Saffron", "Thaddeus", "Una", "Victor", "Winifred", "Yorick", "Zelda"],
  "workers": [
   {
    "id": "miner_1",
    "entity": "workers:miner",
+   "name": "Miner Garrick",
    "home": [3300, 75, -4132],
    "store": "hill_west",
    "area": {
@@ -869,6 +871,7 @@
   {
    "id": "miner_2",
    "entity": "workers:miner",
+   "name": "Miner Tilda",
    "home": [3277, 72, -4127],
    "store": "deep_west",
    "area": {
@@ -1033,6 +1036,7 @@
   {
    "id": "miner_3",
    "entity": "workers:miner",
+   "name": "Miner Osric",
    "home": [3398, 72, -4206],
    "store": "hill_north",
    "area": {
@@ -1130,6 +1134,7 @@
   {
    "id": "miner_4",
    "entity": "workers:miner",
+   "name": "Miner Brunna",
    "home": [3397, 75, -4191],
    "store": "deep_north",
    "area": {
@@ -1287,6 +1292,7 @@
   {
    "id": "miner_5",
    "entity": "workers:miner",
+   "name": "Miner Dunstan",
    "home": [3559, 78, -4208],
    "store": "hill_east",
    "area": {
@@ -1376,6 +1382,7 @@
   {
    "id": "miner_6",
    "entity": "workers:miner",
+   "name": "Miner Helga",
    "home": [3610, 72, -4214],
    "store": "deep_east",
    "area": {
@@ -1525,6 +1532,7 @@
   {
    "id": "woodcutter_1",
    "entity": "workers:lumberjack",
+   "name": "Forester Rowan",
    "home": [3315, 74, -4154],
    "store": "wood",
    "area": {
@@ -1545,6 +1553,7 @@
   {
    "id": "woodcutter_2",
    "entity": "workers:lumberjack",
+   "name": "Forester Ansel",
    "home": [3367, 68, -4166],
    "store": "wood",
    "area": {
@@ -1565,6 +1574,7 @@
   {
    "id": "woodcutter_3",
    "entity": "workers:lumberjack",
+   "name": "Forester Birgit",
    "home": [3397, 69, -4178],
    "store": "north",
    "area": {
@@ -1585,6 +1595,7 @@
   {
    "id": "farmer_1",
    "entity": "workers:farmer",
+   "name": "Farmer Alder",
    "home": [3489, 70, -4159],
    "store": "farm",
    "area": {
@@ -1659,6 +1670,7 @@
   {
    "id": "farmer_2",
    "entity": "workers:farmer",
+   "name": "Farmer Maisie",
    "home": [3508, 75, -4160],
    "store": "farm",
    "area": {
@@ -1727,6 +1739,7 @@
   {
    "id": "farmer_3",
    "entity": "workers:farmer",
+   "name": "Farmer Tobin",
    "home": [3518, 71, -4132],
    "store": "shore",
    "area": {
@@ -1753,6 +1766,7 @@
   {
    "id": "farmer_4",
    "entity": "workers:farmer",
+   "name": "Farmer Clover",
    "home": [3580, 78, -4197],
    "store": "east",
    "area": {
@@ -1827,6 +1841,7 @@
   {
    "id": "farmer_5",
    "entity": "workers:farmer",
+   "name": "Farmer Barnaby",
    "home": [3636, 74, -4181],
    "store": "east",
    "area": {
@@ -1895,6 +1910,7 @@
   {
    "id": "farmer_6",
    "entity": "workers:farmer",
+   "name": "Farmer Willa",
    "home": [3567, 77, -4162],
    "store": "east",
    "area": {
@@ -1963,6 +1979,7 @@
   {
    "id": "herder_1",
    "entity": "workers:animal_farmer",
+   "name": "Shepherd Linnea",
    "home": [3468, 74, -4174],
    "store": "farm",
    "area": {
@@ -2035,6 +2052,7 @@
   {
    "id": "herder_2",
    "entity": "workers:animal_farmer",
+   "name": "Shepherd Jory",
    "home": [3559, 73, -4182],
    "store": "east",
    "area": {
@@ -2107,6 +2125,7 @@
   {
    "id": "herder_3",
    "entity": "workers:animal_farmer",
+   "name": "Shepherd Poppy",
    "home": [3493, 67, -4123],
    "store": "shore",
    "area": {
@@ -2163,6 +2182,7 @@
   {
    "id": "fisherman_1",
    "entity": "workers:fisherman",
+   "name": "Fisher Finnick",
    "home": [3356, 65, -4060],
    "store": "dock",
    "area": {
@@ -2175,6 +2195,7 @@
   {
    "id": "fisherman_2",
    "entity": "workers:fisherman",
+   "name": "Fisher Coral",
    "home": [3436, 64, -4131],
    "store": "dock",
    "area": {
@@ -2187,6 +2208,7 @@
   {
    "id": "cook",
    "entity": "workers:cook",
+   "name": "Baker Hattie",
    "home": [3430, 68, -4159],
    "store": "market",
    "area": {
@@ -2202,6 +2224,7 @@
   {
    "id": "storekeeper",
    "entity": "workers:storekeeper",
+   "name": "Quartermaster Edmund",
    "home": [3412, 68, -4175],
    "store": "market",
    "area": {
@@ -2213,6 +2236,7 @@
   {
    "id": "merchant_1",
    "entity": "workers:merchant",
+   "name": "Greengrocer Pearl",
    "home": [3424, 69, -4133],
    "store": "market",
    "area": {
@@ -2366,6 +2390,7 @@
   {
    "id": "merchant_2",
    "entity": "workers:merchant",
+   "name": "Baker Oswin",
    "home": [3379, 70, -4182],
    "store": "market",
    "area": {
@@ -2519,6 +2544,7 @@
   {
    "id": "merchant_3",
    "entity": "workers:merchant",
+   "name": "Butcher Hamish",
    "home": [3429, 68, -4176],
    "store": "market",
    "area": {
@@ -2661,6 +2687,7 @@
   {
    "id": "merchant_4",
    "entity": "workers:merchant",
+   "name": "Dairymaid Elsie",
    "home": [3431, 67, -4189],
    "store": "market",
    "area": {
@@ -2704,6 +2731,7 @@
   {
    "id": "merchant_5",
    "entity": "workers:merchant",
+   "name": "Fishmonger Marlow",
    "home": [3447, 67, -4147],
    "store": "market",
    "area": {
@@ -2791,6 +2819,7 @@
   {
    "id": "merchant_6",
    "entity": "workers:merchant",
+   "name": "Weaver Isolde",
    "home": [3446, 65, -4131],
    "store": "market",
    "area": {
@@ -2911,6 +2940,7 @@
   {
    "id": "merchant_7",
    "entity": "workers:merchant",
+   "name": "Joiner Linden",
    "home": [3447, 69, -4159],
    "store": "market",
    "area": {
@@ -2987,6 +3017,7 @@
   {
    "id": "merchant_8",
    "entity": "workers:merchant",
+   "name": "Collier Bertram",
    "home": [3469, 68, -4147],
    "store": "market",
    "area": {
@@ -3140,6 +3171,7 @@
   {
    "id": "courier_1",
    "entity": "workers:courier",
+   "name": "Carter Wilf",
    "home": [3413, 71, -4159],
    "store": "market",
    "route": [
@@ -3362,6 +3394,7 @@
   {
    "id": "courier_2",
    "entity": "workers:courier",
+   "name": "Carter Nettie",
    "home": [3413, 65, -4145],
    "store": "market",
    "route": [
@@ -3589,6 +3622,7 @@
   {
    "id": "courier_3",
    "entity": "workers:courier",
+   "name": "Carter Hugo",
    "home": [3433, 70, -4207],
    "store": "market",
    "route": [
@@ -4201,6 +4235,7 @@
   {
    "id": "courier_4",
    "entity": "workers:courier",
+   "name": "Carter Sorrel",
    "home": [3472, 69, -4161],
    "store": "market",
    "route": [

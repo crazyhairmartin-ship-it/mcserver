@@ -195,12 +195,55 @@ global.REECE_MINES_START = server => {
   reeceMiners(roster).filter(entry => !reeceMineCount(server, entry.id)).forEach(entry => reeceNextRoom(server, roster, entry))
 }
 
+// The mod also gives a room up when nothing in it could be got at for a while, however much is left; the way on to the
+// next room leads through it. Hand it back a few times, then clear what's left.
+const REECE_ROOM_LEFT = 0.12 // of the room may still stand
+const REECE_ROOM_TRIES = 3
+function reeceRoomDone(server, entry) {
+  let area = global.REECE_MINE_AREA(entry)
+  let level = server.overworld()
+  let [x1, y1, z1, x2, y2, z2] = area.room
+  if (!level.isLoaded(new BlockPos(x1, y1, z1)) || !level.isLoaded(new BlockPos(x2, y2, z2))) return true
+  let left = 0
+  for (let x = x1; x <= x2; x++) {
+    for (let z = z1; z <= z2; z++) {
+      for (let y = y1; y <= y2; y++) {
+        let pos = new BlockPos(x, y, z)
+        if (level.getBlockState(pos).isSolidRender(level, pos)) left++
+      }
+    }
+  }
+  let share = left / ((x2 - x1 + 1) * (y2 - y1 + 1) * (z2 - z1 + 1))
+  let tries = server.persistentData.getCompound('reeceMineTries')
+  if (share <= REECE_ROOM_LEFT) {
+    tries.remove(entry.id)
+    server.persistentData.put('reeceMineTries', tries)
+    return true
+  }
+  let tried = tries.getInt(entry.id)
+  tries.putInt(entry.id, tried + 1)
+  server.persistentData.put('reeceMineTries', tries)
+  if (tried >= REECE_ROOM_TRIES) {
+    server.runCommandSilent(`fill ${x1} ${y1} ${z1} ${x2} ${y2} ${z2} air`)
+    tries.remove(entry.id)
+    server.persistentData.put('reeceMineTries', tries)
+    console.info(`[reece] mine ${entry.id}: cleared the last ${left} blocks of its room`)
+    return true
+  }
+  let again = global.REECE_PLACE_AREA(server, area)
+  let miner = global.REECE_FIND(server, entry.id)
+  if (miner) miner.setAssignedWorkArea(again.uuid)
+  console.info(`[reece] mine ${entry.id}: ${Math.round(share * 100)}% of its room is left, back to it`)
+  return false
+}
+
 global.REECE_MINES = server => {
   let roster = global.REECE_ROSTER()
   reeceMiners(roster).forEach(entry => {
     if (reeceOpening[entry.id]) return
     // the mod removes a mining area once everything in it is dug
     if (reeceMineCount(server, entry.id) && global.REECE_FIND_AREA(server, 'workers:miningarea', global.REECE_MINE_AREA(entry).pos)) return
+    if (reeceMineCount(server, entry.id) && !reeceRoomDone(server, entry)) return
     reeceNextRoom(server, roster, entry)
   })
   roster.stores.filter(s => s.hoist).forEach(store => reeceHoist(server, store))
