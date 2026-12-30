@@ -918,14 +918,14 @@ fill 3435 67 -4203 3438 67 -4200 dirt
 fill 3441 67 -4203 3441 67 -4199 dirt
 fill 3431 67 -4202 3434 67 -4200 dirt
 fill 3442 67 -4202 3442 67 -4197 dirt
-fill 3443 67 -4202 3453 67 -4202 grass_block[snowy=false]
+fill 3443 67 -4202 3453 67 -4202 grass_block
 fill 3428 67 -4201 3430 67 -4200 dirt
-fill 3443 67 -4201 3443 67 -4199 grass_block[snowy=false]
+fill 3443 67 -4201 3443 67 -4199 grass_block
 setblock 3448 67 -4201 oak_log[axis=y]
 setblock 3449 67 -4201 mossy_stone_bricks
 fill 3450 67 -4201 3451 67 -4201 stone_bricks
 setblock 3452 67 -4201 oak_log[axis=y]
-fill 3453 67 -4201 3453 67 -4192 grass_block[snowy=false]
+fill 3453 67 -4201 3453 67 -4194 grass_block
 fill 3425 67 -4200 3427 67 -4200 dirt
 fill 3448 67 -4200 3448 67 -4199 stone_bricks
 fill 3449 67 -4200 3451 67 -4194 stripped_spruce_log[axis=z]
@@ -967,7 +967,7 @@ fill 3452 67 -4196 3452 67 -4195 cracked_stone_bricks
 setblock 3409 67 -4195 dirt_path
 setblock 3411 67 -4195 podzol
 fill 3412 67 -4195 3412 67 -4194 dirt_path
-fill 3443 67 -4195 3443 67 -4192 grass_block[snowy=false]
+fill 3443 67 -4195 3443 67 -4192 podzol
 fill 3408 67 -4194 3410 67 -4193 podzol
 setblock 3411 67 -4194 dirt_path
 setblock 3414 67 -4194 mossy_cobblestone
@@ -999,6 +999,7 @@ setblock 3448 67 -4193 oak_log[axis=y]
 fill 3449 67 -4193 3450 67 -4193 cracked_stone_bricks
 setblock 3451 67 -4193 stone_bricks
 setblock 3452 67 -4193 oak_log[axis=y]
+fill 3453 67 -4193 3453 67 -4192 podzol
 setblock 3408 67 -4192 stone_bricks
 setblock 3409 67 -4192 mossy_stone_bricks
 setblock 3410 67 -4192 cracked_stone_bricks
@@ -1013,7 +1014,9 @@ setblock 3419 67 -4192 stone_bricks
 fill 3420 67 -4192 3420 67 -4191 cracked_stone_bricks
 setblock 3428 67 -4192 mossy_stone_bricks
 setblock 3436 67 -4192 cobblestone
-fill 3444 67 -4192 3452 67 -4192 grass_block[snowy=false]
+fill 3444 67 -4192 3445 67 -4192 podzol
+fill 3446 67 -4192 3448 67 -4192 grass_block
+fill 3449 67 -4192 3452 67 -4192 podzol
 fill 3408 67 -4191 3419 67 -4183 dirt
 setblock 3428 67 -4191 cracked_stone_bricks
 setblock 3436 67 -4191 mossy_stone_bricks

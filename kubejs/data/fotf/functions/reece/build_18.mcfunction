@@ -1,3 +1,25 @@
+setblock 3408 66 -4111 air
+setblock 3408 66 -4107 air
+setblock 3408 66 -4090 air
+setblock 3409 66 -4112 air
+setblock 3411 66 -4111 air
+setblock 3411 66 -4107 air
+setblock 3412 66 -4112 air
+setblock 3413 66 -4106 air
+setblock 3414 66 -4111 air
+setblock 3414 66 -4107 air
+setblock 3414 66 -4105 air
+setblock 3415 66 -4106 air
+setblock 3415 66 -4100 air
+setblock 3419 66 -4115 air
+setblock 3419 66 -4112 air
+setblock 3419 66 -4109 air
+setblock 3419 66 -4106 air
+setblock 3419 66 -4100 air
+setblock 3420 66 -4114 air
+fill 3420 66 -4111 3420 66 -4110 air
+setblock 3420 66 -4108 air
+setblock 3420 66 -4099 air
 fill 3419 68 -4115 3420 68 -4115 air
 setblock 3420 68 -4114 air
 fill 3408 68 -4112 3409 68 -4112 air
@@ -40,26 +62,19 @@ fill 3419 67 -4100 3420 67 -4100 air
 setblock 3420 67 -4099 air
 fill 3408 67 -4091 3408 67 -4090 air
 setblock 3435 66 -4127 air
-fill 3419 66 -4115 3420 66 -4115 air
-setblock 3420 66 -4114 air
-fill 3408 66 -4112 3409 66 -4112 air
-fill 3411 66 -4112 3412 66 -4112 air
-fill 3414 66 -4112 3414 66 -4111 air
-fill 3419 66 -4112 3420 66 -4112 air
-setblock 3408 66 -4111 air
-setblock 3411 66 -4111 air
-fill 3420 66 -4111 3420 66 -4108 air
-setblock 3419 66 -4109 air
-fill 3408 66 -4107 3408 66 -4106 air
-fill 3411 66 -4107 3411 66 -4106 air
-fill 3414 66 -4107 3414 66 -4105 air
-setblock 3413 66 -4106 air
-setblock 3415 66 -4106 air
-fill 3419 66 -4106 3420 66 -4106 air
-fill 3414 66 -4100 3415 66 -4100 air
-fill 3419 66 -4100 3420 66 -4100 air
-setblock 3420 66 -4099 air
-fill 3408 66 -4091 3408 66 -4090 air
+setblock 3420 66 -4115 air
+setblock 3408 66 -4112 air
+setblock 3411 66 -4112 air
+setblock 3414 66 -4112 air
+setblock 3420 66 -4112 air
+setblock 3420 66 -4109 air
+setblock 3408 66 -4106 air
+setblock 3411 66 -4106 air
+setblock 3414 66 -4106 air
+setblock 3420 66 -4106 air
+setblock 3414 66 -4100 air
+setblock 3420 66 -4100 air
+setblock 3408 66 -4091 air
 setblock 3435 65 -4127 air
 setblock 3420 65 -4115 air
 setblock 3408 65 -4112 air
@@ -133,19 +148,19 @@ fill 3409 62 -4106 3410 62 -4106 dirt_path
 setblock 3408 62 -4105 dirt_path
 setblock 3409 62 -4105 cobblestone
 setblock 3410 62 -4105 dirt_path
-setblock 3408 62 -4104 grass_block[snowy=false]
+setblock 3408 62 -4104 podzol
 setblock 3409 62 -4104 oak_stairs[facing=south,half=bottom,shape=straight,waterlogged=false]
-fill 3410 62 -4104 3411 62 -4104 grass_block[snowy=false]
+fill 3410 62 -4104 3411 62 -4104 podzol
 setblock 3408 62 -4103 oak_log[axis=y]
 setblock 3409 62 -4103 mossy_stone_bricks
 setblock 3410 62 -4103 oak_log[axis=y]
-fill 3411 62 -4103 3411 62 -4100 grass_block[snowy=false]
+fill 3411 62 -4103 3411 62 -4100 podzol
 fill 3408 62 -4102 3409 62 -4102 stone_bricks
 setblock 3410 62 -4102 cracked_stone_bricks
 setblock 3408 62 -4101 oak_log[axis=y]
 setblock 3409 62 -4101 cracked_stone_bricks
 setblock 3410 62 -4101 oak_log[axis=y]
-fill 3408 62 -4100 3410 62 -4100 grass_block[snowy=false]
+fill 3408 62 -4100 3410 62 -4100 podzol
 setblock 3408 63 -4128 cobblestone
 setblock 3409 63 -4128 stone_bricks
 setblock 3421 63 -4128 oak_log[axis=y]

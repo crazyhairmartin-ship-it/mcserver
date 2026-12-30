@@ -1,3 +1,14 @@
+setblock 3328 72 -4080 air
+setblock 3331 74 -4065 air
+setblock 3337 72 -4069 air
+setblock 3347 71 -4079 air
+setblock 3351 68 -4067 air
+setblock 3351 69 -4073 air
+setblock 3351 69 -4070 air
+setblock 3352 68 -4068 air
+setblock 3352 68 -4066 air
+setblock 3352 69 -4069 air
+setblock 3353 68 -4067 air
 setblock 3315 82 -4078 air
 setblock 3312 82 -4074 air
 setblock 3312 81 -4077 air
@@ -8,7 +19,7 @@ fill 3355 75 -4063 3357 75 -4063 air
 setblock 3356 75 -4062 air
 setblock 3328 74 -4080 air
 fill 3337 74 -4070 3337 74 -4069 air
-fill 3331 74 -4065 3331 74 -4064 air
+setblock 3331 74 -4064 air
 fill 3358 74 -4063 3358 74 -4062 air
 fill 3354 74 -4062 3357 74 -4062 air
 fill 3355 74 -4061 3357 74 -4061 air
@@ -20,15 +31,14 @@ fill 3358 73 -4063 3358 73 -4061 air
 fill 3354 73 -4062 3357 73 -4062 air
 fill 3355 73 -4061 3357 73 -4061 air
 fill 3356 73 -4060 3357 73 -4060 air
-setblock 3328 72 -4080 air
 fill 3346 72 -4079 3347 72 -4079 air
-fill 3337 72 -4070 3337 72 -4069 air
+setblock 3337 72 -4070 air
 setblock 3331 72 -4064 air
 setblock 3354 72 -4062 air
 fill 3356 72 -4062 3358 72 -4061 air
 setblock 3355 72 -4061 air
 fill 3356 72 -4060 3357 72 -4060 air
-fill 3346 71 -4079 3347 71 -4079 air
+setblock 3346 71 -4079 air
 fill 3351 71 -4073 3352 71 -4073 air
 setblock 3337 71 -4070 air
 fill 3351 71 -4070 3352 71 -4070 air
@@ -46,17 +56,15 @@ setblock 3353 70 -4067 air
 setblock 3356 70 -4063 air
 setblock 3355 70 -4062 air
 setblock 3346 69 -4079 air
-fill 3351 69 -4073 3352 69 -4073 air
-fill 3351 69 -4070 3352 69 -4070 air
-fill 3352 69 -4069 3352 69 -4066 air
+setblock 3352 69 -4073 air
+setblock 3352 69 -4070 air
+fill 3352 69 -4068 3352 69 -4066 air
 setblock 3351 69 -4067 air
 setblock 3353 69 -4067 air
 setblock 3356 69 -4063 air
 setblock 3352 68 -4073 air
 setblock 3352 68 -4070 air
-fill 3352 68 -4068 3352 68 -4066 air
-setblock 3351 68 -4067 air
-setblock 3353 68 -4067 air
+setblock 3352 68 -4067 air
 setblock 3356 68 -4063 air
 fill 3358 68 -4057 3358 68 -4056 air
 setblock 3357 68 -4056 air

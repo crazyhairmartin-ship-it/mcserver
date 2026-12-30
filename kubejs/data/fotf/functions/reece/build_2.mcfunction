@@ -749,20 +749,23 @@ setblock 3300 69 -4158 dirt
 fill 3298 69 -4156 3298 69 -4155 dirt
 fill 3297 69 -4155 3297 69 -4154 dirt
 fill 3296 69 -4154 3296 69 -4149 dirt
-fill 3298 69 -4154 3300 69 -4146 grass_block[snowy=false]
+fill 3298 69 -4154 3300 69 -4146 podzol
 setblock 3301 69 -4154 dirt
-fill 3302 69 -4154 3304 69 -4146 grass_block[snowy=false]
+fill 3302 69 -4154 3304 69 -4148 podzol
 setblock 3305 69 -4154 dirt
-fill 3297 69 -4153 3297 69 -4151 grass_block[snowy=false]
-fill 3301 69 -4153 3301 69 -4151 grass_block[snowy=false]
-fill 3305 69 -4153 3305 69 -4151 grass_block[snowy=false]
+fill 3297 69 -4153 3297 69 -4151 podzol
+fill 3301 69 -4153 3301 69 -4151 podzol
+fill 3305 69 -4153 3305 69 -4151 podzol
 setblock 3297 69 -4150 dirt
 setblock 3301 69 -4150 spruce_slab[type=bottom,waterlogged=true]
 setblock 3305 69 -4150 dirt
-fill 3297 69 -4149 3297 69 -4147 grass_block[snowy=false]
-fill 3301 69 -4149 3301 69 -4147 grass_block[snowy=false]
-fill 3305 69 -4149 3305 69 -4147 grass_block[snowy=false]
+fill 3297 69 -4149 3297 69 -4147 podzol
+fill 3301 69 -4149 3301 69 -4147 podzol
+fill 3305 69 -4149 3305 69 -4148 podzol
+fill 3302 69 -4147 3303 69 -4147 podzol
+fill 3304 69 -4147 3305 69 -4147 grass_block
 setblock 3301 69 -4146 dirt
+fill 3302 69 -4146 3304 69 -4146 grass_block
 setblock 3305 69 -4146 dirt
 fill 3300 69 -4145 3302 69 -4145 dirt_path
 fill 3300 69 -4144 3301 69 -4144 dirt_path

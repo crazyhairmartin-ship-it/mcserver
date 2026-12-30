@@ -10,6 +10,7 @@
 // server.persistentData: reeceTown (built), reeceTownPart (how many steps are done, so a restart half way carries on).
 
 const REECE_PEN_START = 4 // animals a new pen gets, or two under its roster number
+const REECE_PEN_OVER = 3 // herders cull a pen, but breeding can outrun them: this many over its number and the rest go
 const REECE_CROWD = 3 // this many of a kind within two blocks of each other spread out
 const REECE_GUARD_REACH = 40 // a guard further than this from their tower is put back
 const REECE_PEN_LOW = 2 // fewer grown ones than this can't breed: bring in another
@@ -356,6 +357,15 @@ global.REECE_UPKEEP = server => {
   let brought = 0
   reeceStrays(server, reecePens(roster))
   reecePens(roster).forEach(pen => {
+    // young born in a pen belong to it, and are fetched back like the rest
+    reecePenned(server, pen).forEach(e => { if (e.isBaby() && !e.tags.contains('reece_animal')) e.addTag('reece_animal') })
+    // only the town's own, never a named or leashed one
+    let own = reecePenned(server, pen).filter(e => e.tags.contains('reece_animal') && !e.hasCustomName() && !e.isLeashed())
+    let over = own.length - (pen.most || REECE_PEN_START) - REECE_PEN_OVER
+    if (over > 0) {
+      own.sort((a, b) => Number(a.isBaby()) - Number(b.isBaby())).slice(-over).forEach(e => e.discard())
+      console.info(`[reece] ${pen.entity} ${over} too many`)
+    }
     brought += reeceStockPen(server, pen, REECE_PEN_LOW)
     reeceSpread(server, pen)
   })
@@ -363,8 +373,8 @@ global.REECE_UPKEEP = server => {
   if (brought) console.info(`[reece] animals +${brought}`)
 }
 
-// The crew keeps Reece loaded day and night, so in every thunderstorm lightning would set some of its wood alight. Over
-// the town it only flashes.
+// Reece is mostly wood, and big enough now for lightning to find it in most storms with someone around. Over the town it
+// only flashes.
 EntityEvents.spawned('minecraft:lightning_bolt', event => {
   let bolt = event.entity
   if (bolt.level.clientSide || String(bolt.level.dimension) !== 'minecraft:overworld') return

@@ -1,3 +1,37 @@
+setblock 3360 64 -4090 air
+setblock 3360 64 -4086 air
+setblock 3362 69 -4094 air
+setblock 3362 69 -4082 air
+setblock 3362 70 -4109 air
+setblock 3363 70 -4108 air
+setblock 3365 69 -4108 air
+setblock 3366 69 -4107 air
+setblock 3368 64 -4092 air
+setblock 3372 69 -4082 air
+setblock 3373 69 -4093 air
+setblock 3374 65 -4093 air
+setblock 3376 68 -4113 air
+setblock 3377 68 -4114 air
+setblock 3377 68 -4112 air
+setblock 3378 66 -4090 air
+setblock 3378 68 -4113 air
+setblock 3385 67 -4113 air
+setblock 3386 67 -4114 air
+setblock 3390 66 -4090 air
+setblock 3391 66 -4091 air
+setblock 3392 66 -4118 air
+setblock 3392 66 -4114 air
+setblock 3393 66 -4090 air
+setblock 3395 66 -4114 air
+fill 3395 66 -4112 3395 66 -4111 air
+setblock 3396 66 -4113 air
+setblock 3396 66 -4110 air
+setblock 3398 66 -4118 air
+setblock 3399 66 -4119 air
+setblock 3399 66 -4086 air
+setblock 3402 66 -4086 air
+setblock 3405 66 -4086 air
+setblock 3407 66 -4106 air
 setblock 3373 88 -4093 air
 setblock 3373 87 -4093 air
 setblock 3373 86 -4093 air
@@ -109,8 +143,7 @@ setblock 3363 71 -4083 air
 fill 3377 70 -4114 3377 70 -4112 air
 setblock 3376 70 -4113 air
 setblock 3378 70 -4113 air
-fill 3363 70 -4110 3363 70 -4108 air
-setblock 3362 70 -4109 air
+fill 3363 70 -4110 3363 70 -4109 air
 fill 3365 70 -4108 3365 70 -4107 air
 setblock 3366 70 -4107 air
 fill 3367 70 -4093 3370 70 -4093 air
@@ -131,9 +164,7 @@ setblock 3376 69 -4113 air
 setblock 3378 69 -4113 air
 setblock 3385 69 -4113 air
 fill 3363 69 -4110 3363 69 -4109 air
-fill 3365 69 -4108 3365 69 -4107 air
-setblock 3366 69 -4107 air
-setblock 3362 69 -4094 air
+setblock 3365 69 -4107 air
 fill 3367 69 -4093 3371 69 -4093 air
 fill 3367 69 -4092 3367 69 -4090 air
 setblock 3374 69 -4092 air
@@ -150,17 +181,13 @@ setblock 3375 69 -4087 air
 setblock 3361 69 -4086 air
 setblock 3364 69 -4085 air
 setblock 3365 69 -4084 air
-setblock 3362 69 -4082 air
-setblock 3372 69 -4082 air
 fill 3392 68 -4119 3392 68 -4118 air
 fill 3398 68 -4119 3399 68 -4119 air
 setblock 3398 68 -4118 air
-fill 3377 68 -4114 3377 68 -4112 air
 fill 3386 68 -4114 3386 68 -4113 air
 fill 3392 68 -4114 3392 68 -4113 air
 fill 3395 68 -4114 3395 68 -4110 air
-setblock 3376 68 -4113 air
-setblock 3378 68 -4113 air
+setblock 3377 68 -4113 air
 setblock 3385 68 -4113 air
 setblock 3396 68 -4113 air
 fill 3363 68 -4110 3363 68 -4109 air
@@ -198,11 +225,10 @@ setblock 3372 68 -4082 air
 fill 3392 67 -4119 3392 67 -4118 air
 fill 3398 67 -4119 3399 67 -4119 air
 setblock 3398 67 -4118 air
-fill 3386 67 -4114 3386 67 -4113 air
 fill 3392 67 -4114 3392 67 -4113 air
 fill 3395 67 -4114 3395 67 -4110 air
 setblock 3377 67 -4113 air
-setblock 3385 67 -4113 air
+setblock 3386 67 -4113 air
 setblock 3396 67 -4113 air
 fill 3363 67 -4110 3364 67 -4110 air
 setblock 3396 67 -4110 air
@@ -230,27 +256,23 @@ fill 3405 67 -4086 3405 67 -4085 air
 setblock 3370 67 -4084 air
 fill 3362 67 -4083 3362 67 -4082 air
 fill 3363 67 -4082 3364 67 -4082 air
-fill 3392 66 -4119 3392 66 -4118 air
-fill 3398 66 -4119 3399 66 -4119 air
-setblock 3398 66 -4118 air
-fill 3392 66 -4114 3392 66 -4113 air
-fill 3395 66 -4114 3395 66 -4110 air
+setblock 3392 66 -4119 air
+setblock 3398 66 -4119 air
 setblock 3377 66 -4113 air
 setblock 3386 66 -4113 air
-setblock 3396 66 -4113 air
-setblock 3396 66 -4110 air
-setblock 3407 66 -4106 air
+setblock 3392 66 -4113 air
+setblock 3395 66 -4113 air
+setblock 3395 66 -4110 air
 fill 3362 66 -4096 3364 66 -4096 air
 fill 3372 66 -4096 3374 66 -4096 air
 fill 3360 66 -4094 3360 66 -4092 air
 setblock 3363 66 -4093 air
 fill 3374 66 -4093 3374 66 -4092 air
 fill 3367 66 -4092 3367 66 -4090 air
-fill 3378 66 -4091 3378 66 -4090 air
-fill 3390 66 -4091 3391 66 -4091 air
-fill 3393 66 -4091 3393 66 -4090 air
+setblock 3378 66 -4091 air
+setblock 3390 66 -4091 air
+setblock 3393 66 -4091 air
 fill 3363 66 -4090 3364 66 -4089 air
-setblock 3390 66 -4090 air
 fill 3363 66 -4088 3363 66 -4085 air
 fill 3367 66 -4088 3367 66 -4087 air
 setblock 3374 66 -4088 air
@@ -259,10 +281,10 @@ setblock 3368 66 -4087 air
 fill 3370 66 -4087 3371 66 -4087 air
 setblock 3375 66 -4087 air
 setblock 3371 66 -4086 air
-fill 3399 66 -4086 3399 66 -4085 air
-fill 3402 66 -4086 3402 66 -4085 air
-fill 3405 66 -4086 3405 66 -4085 air
 fill 3365 66 -4085 3365 66 -4083 air
+setblock 3399 66 -4085 air
+setblock 3402 66 -4085 air
+setblock 3405 66 -4085 air
 setblock 3363 66 -4083 air
 fill 3366 66 -4083 3368 66 -4083 air
 setblock 3375 66 -4083 air
@@ -275,7 +297,7 @@ setblock 3395 65 -4113 air
 setblock 3395 65 -4110 air
 fill 3373 65 -4094 3374 65 -4094 air
 setblock 3363 65 -4093 air
-fill 3374 65 -4093 3375 65 -4093 air
+setblock 3375 65 -4093 air
 fill 3367 65 -4092 3367 65 -4090 air
 setblock 3378 65 -4091 air
 setblock 3390 65 -4091 air
@@ -309,12 +331,11 @@ fill 3372 64 -4094 3372 64 -4093 air
 fill 3374 64 -4094 3374 64 -4092 air
 setblock 3363 64 -4093 air
 setblock 3375 64 -4093 air
-fill 3367 64 -4092 3368 64 -4092 air
-fill 3367 64 -4091 3367 64 -4090 air
+fill 3367 64 -4092 3367 64 -4090 air
 setblock 3378 64 -4091 air
 setblock 3390 64 -4091 air
 setblock 3393 64 -4091 air
-fill 3360 64 -4090 3361 64 -4090 air
+setblock 3361 64 -4090 air
 fill 3363 64 -4090 3364 64 -4090 air
 setblock 3369 64 -4090 air
 fill 3374 64 -4089 3374 64 -4087 air
@@ -322,7 +343,7 @@ fill 3367 64 -4088 3367 64 -4087 air
 setblock 3368 64 -4087 air
 fill 3370 64 -4087 3371 64 -4087 air
 setblock 3375 64 -4087 air
-fill 3360 64 -4086 3361 64 -4086 air
+setblock 3361 64 -4086 air
 fill 3363 64 -4086 3364 64 -4085 air
 setblock 3371 64 -4086 air
 fill 3365 64 -4085 3365 64 -4083 air
@@ -455,7 +476,7 @@ fill 3406 62 -4108 3406 62 -4106 dirt_path
 setblock 3407 62 -4107 dirt_path
 fill 3406 62 -4105 3406 62 -4104 cobblestone
 setblock 3407 62 -4105 mossy_cobblestone
-fill 3407 62 -4104 3407 62 -4100 grass_block[snowy=false]
+fill 3407 62 -4104 3407 62 -4100 podzol
 setblock 3368 62 -4097 dirt_path
 setblock 3360 62 -4096 cobblestone
 setblock 3361 62 -4096 dirt_path

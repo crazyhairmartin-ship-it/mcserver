@@ -1674,7 +1674,7 @@ setblock 3376 66 -4166 cobblestone
 fill 3377 66 -4166 3378 66 -4166 dirt_path
 fill 3395 66 -4166 3396 66 -4166 cobblestone
 setblock 3397 66 -4166 dirt_path
-setblock 3398 66 -4166 grass_block
+fill 3398 66 -4166 3398 66 -4165 grass_block
 setblock 3399 66 -4166 mossy_cobblestone
 setblock 3400 66 -4166 grass_block
 setblock 3401 66 -4166 dirt_path
@@ -1686,19 +1686,19 @@ fill 3365 66 -4165 3365 66 -4160 grass_block
 fill 3373 66 -4165 3373 66 -4164 dirt_path
 setblock 3374 66 -4165 mossy_cobblestone
 setblock 3376 66 -4165 stone_bricks
-fill 3391 66 -4165 3394 66 -4165 grass_block[snowy=false]
+fill 3391 66 -4165 3394 66 -4165 grass_block
 fill 3395 66 -4165 3396 66 -4158 dirt
-fill 3397 66 -4165 3399 66 -4165 grass_block[snowy=false]
+setblock 3397 66 -4165 grass_block
+fill 3399 66 -4165 3399 66 -4157 grass_block
 setblock 3403 66 -4165 mossy_cobblestone
 fill 3404 66 -4165 3404 66 -4164 dirt_path
 fill 3405 66 -4165 3405 66 -4164 mossy_cobblestone
 fill 3374 66 -4164 3374 66 -4163 cobblestone
 fill 3375 66 -4164 3375 66 -4162 dirt_path
 setblock 3389 66 -4164 dirt
-fill 3391 66 -4164 3391 66 -4157 grass_block[snowy=false]
+fill 3391 66 -4164 3391 66 -4157 grass_block
 fill 3392 66 -4164 3394 66 -4158 dirt
 fill 3397 66 -4164 3398 66 -4158 dirt
-fill 3399 66 -4164 3399 66 -4157 grass_block[snowy=false]
 setblock 3403 66 -4164 cobblestone
 setblock 3373 66 -4163 grass_block
 fill 3403 66 -4163 3403 66 -4161 dirt_path
@@ -1747,7 +1747,7 @@ fill 3367 66 -4157 3370 66 -4157 cobblestone
 fill 3371 66 -4157 3374 66 -4157 dirt_path
 setblock 3381 66 -4157 grass_block
 fill 3383 66 -4157 3383 66 -4156 mossy_cobblestone
-fill 3392 66 -4157 3398 66 -4157 grass_block[snowy=false]
+fill 3392 66 -4157 3398 66 -4157 grass_block
 setblock 3403 66 -4157 mossy_cobblestone
 setblock 3404 66 -4157 dirt_path
 setblock 3405 66 -4157 cobblestone

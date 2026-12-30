@@ -1,3 +1,13 @@
+setblock 3409 66 -4063 air
+setblock 3410 66 -4071 air
+setblock 3410 66 -4064 air
+setblock 3410 66 -4062 air
+setblock 3411 66 -4063 air
+setblock 3412 66 -4066 air
+setblock 3413 66 -4067 air
+setblock 3413 66 -4065 air
+setblock 3414 66 -4066 air
+setblock 3416 66 -4071 air
 fill 3410 68 -4072 3410 68 -4071 air
 fill 3416 68 -4072 3416 68 -4071 air
 fill 3413 68 -4067 3413 68 -4065 air
@@ -14,14 +24,10 @@ setblock 3414 67 -4066 air
 fill 3410 67 -4064 3410 67 -4062 air
 setblock 3409 67 -4063 air
 setblock 3411 67 -4063 air
-fill 3410 66 -4072 3410 66 -4071 air
-fill 3416 66 -4072 3416 66 -4071 air
-fill 3413 66 -4067 3413 66 -4065 air
-setblock 3412 66 -4066 air
-setblock 3414 66 -4066 air
-fill 3410 66 -4064 3410 66 -4062 air
-setblock 3409 66 -4063 air
-setblock 3411 66 -4063 air
+setblock 3410 66 -4072 air
+setblock 3416 66 -4072 air
+setblock 3413 66 -4066 air
+setblock 3410 66 -4063 air
 setblock 3410 65 -4072 air
 setblock 3416 65 -4072 air
 setblock 3413 65 -4066 air

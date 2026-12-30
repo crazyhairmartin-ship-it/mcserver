@@ -978,10 +978,8 @@ setblock 3424 63 -4151 cobblestone
 setblock 3413 63 -4150 dirt_path
 fill 3424 63 -4150 3426 63 -4150 dirt
 fill 3409 63 -4149 3410 63 -4148 podzol
-fill 3422 63 -4149 3430 63 -4149 grass_block[snowy=false]
-fill 3422 63 -4148 3422 63 -4141 grass_block[snowy=false]
+fill 3429 63 -4149 3430 63 -4149 coarse_dirt
 fill 3423 63 -4148 3429 63 -4142 dirt
-fill 3430 63 -4148 3430 63 -4141 grass_block[snowy=false]
 fill 3434 63 -4148 3435 63 -4148 mossy_stone_bricks
 setblock 3436 63 -4148 stone_bricks
 fill 3409 63 -4147 3409 63 -4143 podzol
@@ -990,6 +988,7 @@ fill 3434 63 -4147 3436 63 -4145 water[level=0]
 setblock 3437 63 -4147 stone_bricks
 setblock 3433 63 -4146 stone_bricks
 setblock 3437 63 -4146 cracked_stone_bricks
+fill 3430 63 -4145 3430 63 -4141 podzol
 setblock 3433 63 -4145 cracked_stone_bricks
 setblock 3437 63 -4145 stone_bricks
 setblock 3438 63 -4145 dirt
@@ -1001,13 +1000,14 @@ setblock 3436 63 -4144 mossy_stone_bricks
 setblock 3437 63 -4144 dirt
 setblock 3439 63 -4144 podzol
 setblock 3440 63 -4144 mossy_cobblestone
+fill 3422 63 -4143 3422 63 -4141 podzol
 setblock 3439 63 -4143 mossy_cobblestone
 fill 3440 63 -4143 3441 63 -4143 dirt_path
 setblock 3439 63 -4142 cobblestone
 fill 3440 63 -4142 3441 63 -4141 mossy_cobblestone
-fill 3423 63 -4141 3424 63 -4141 grass_block[snowy=false]
+fill 3423 63 -4141 3424 63 -4141 podzol
 fill 3425 63 -4141 3426 63 -4141 dirt
-fill 3427 63 -4141 3429 63 -4141 grass_block[snowy=false]
+fill 3427 63 -4141 3429 63 -4141 podzol
 fill 3435 63 -4141 3437 63 -4140 mossy_stone_bricks
 fill 3439 63 -4141 3439 63 -4140 dirt_path
 fill 3454 63 -4141 3455 63 -4140 podzol

@@ -472,6 +472,8 @@ class Town:
                 if name == "goddess_statue" or name.startswith(("red_picnic", "picnic")):
                     land.put(x, base + y, z, "minecraft:lantern" if name == "goddess_statue" else "minecraft:hay_block")
                 continue
+            if name in ("grass_block", "podzol"):  # the village mod's pieces bring their own: here it is what grows on the spot
+                state = land.turf(x, z)
             land.put(x, base + y, z, recolour(state, colour, x, base + y, z))
         self.doorstep(way, ground)
         door = way[0] if way else front
@@ -1324,7 +1326,10 @@ def write(land, lifts):
         gone = {p: s for p, s in blocks.items() if s == AIR}
         late = {p: s for p, s in blocks.items() if any(k in s for k in LATE)}
         rest = {p: s for p, s in blocks.items() if p not in gone and p not in late}
-        lines = commands(gone, lambda p: (-p[1], p[2], p[0])) + commands(rest, lambda p: (p[1], p[2], p[0])) + \
+        # old lanterns go before anything else: one that loses its support falls and starts a fire (Amendments)
+        lamps = {p: AIR for p in blocks if "lantern" in land.world.name(*p)}
+        gone = {p: s for p, s in gone.items() if p not in lamps}
+        lines = commands(lamps, lambda p: p) + commands(gone, lambda p: (-p[1], p[2], p[0])) + commands(rest, lambda p: (p[1], p[2], p[0])) + \
             commands(late, lambda p: (p[1], p[2], p[0]))
         (FUNCTIONS / f"build_{n}.mcfunction").write_text("\n".join(lines) + "\n", encoding="utf-8", newline="\n")
         total += len(lines)

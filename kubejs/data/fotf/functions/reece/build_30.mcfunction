@@ -609,10 +609,10 @@ setblock 3587 71 -4213 oak_log[axis=y]
 fill 3588 71 -4213 3595 71 -4213 oak_log[axis=x]
 setblock 3596 71 -4213 oak_log[axis=y]
 fill 3587 71 -4212 3587 71 -4205 oak_log[axis=z]
-fill 3589 71 -4212 3597 71 -4212 grass_block[snowy=false]
-fill 3589 71 -4211 3589 71 -4204 grass_block[snowy=false]
+fill 3589 71 -4212 3597 71 -4212 grass_block
+fill 3589 71 -4211 3589 71 -4204 grass_block
 fill 3590 71 -4211 3596 71 -4205 dirt
-fill 3597 71 -4211 3597 71 -4209 grass_block[snowy=false]
+fill 3597 71 -4211 3597 71 -4209 grass_block
 fill 3555 71 -4210 3563 71 -4202 grass_block
 setblock 3573 71 -4209 spruce_slab[type=bottom,waterlogged=true]
 setblock 3582 71 -4209 spruce_slab[type=bottom,waterlogged=true]
@@ -628,7 +628,7 @@ fill 3553 71 -4207 3553 71 -4206 cobblestone
 setblock 3554 71 -4207 dirt_path
 setblock 3598 71 -4207 cobblestone
 setblock 3554 71 -4206 cobblestone
-fill 3597 71 -4206 3597 71 -4204 grass_block[snowy=false]
+fill 3597 71 -4206 3597 71 -4204 grass_block
 fill 3553 71 -4205 3553 71 -4204 dirt_path
 setblock 3554 71 -4205 grass_block
 setblock 3573 71 -4204 cobblestone
@@ -636,7 +636,7 @@ fill 3574 71 -4204 3576 71 -4204 dirt_path
 setblock 3577 71 -4204 cobblestone
 fill 3579 71 -4204 3586 71 -4204 oak_log[axis=x]
 setblock 3587 71 -4204 oak_log[axis=y]
-fill 3590 71 -4204 3596 71 -4204 grass_block[snowy=false]
+fill 3590 71 -4204 3596 71 -4204 grass_block
 setblock 3553 71 -4203 mossy_cobblestone
 fill 3574 71 -4203 3574 71 -4202 cobblestone
 setblock 3575 71 -4203 dirt_path

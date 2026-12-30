@@ -35,6 +35,7 @@ const REECE_BREAD_NUTRITION = 5
 // Feeds like bread, but isn't a trade good: the merchant would carry bread off to the market and sell it.
 const REECE_TOPUP_FOOD = 'minecraft:baked_potato'
 const REECE_HUNGRY = 40 // below 50 the mod sends them for a meal; this low they aren't getting one
+const REECE_PECKISH = 52
 const REECE_FULL = 90
 const REECE_EMERALD_FLOOR = 8
 const REECE_STORE_CAP = 256 // of any one item; the rest of a glut goes
@@ -141,7 +142,8 @@ function reeceSendHome(server, entry, worker) {
 
 // Couriers with their bags full of goods, and anyone whose store is out of their reach, can't fetch a meal themselves.
 function reeceFeed(server, roster, entry, worker) {
-  if (worker.getHunger() > REECE_HUNGRY) return
+  // at bedtime sooner: hungry, they would walk to and fro between the store and their bed all night
+  if (worker.getHunger() > (worker.needsToSleep() ? REECE_PECKISH : REECE_HUNGRY)) return
   let refused = []
   $ReeceRecruitsConfig.FoodBlackList.get().forEach(id => refused.push(String(id)))
   let store = roster.stores.filter(s => s.id === entry.store)[0]

@@ -1,3 +1,25 @@
+setblock 3318 71 -4133 air
+setblock 3319 71 -4134 air
+setblock 3319 71 -4132 air
+setblock 3320 71 -4133 air
+setblock 3322 71 -4132 air
+setblock 3325 71 -4140 air
+setblock 3325 71 -4137 air
+fill 3325 71 -4135 3325 71 -4134 air
+setblock 3326 71 -4139 air
+setblock 3326 71 -4136 air
+setblock 3326 71 -4133 air
+setblock 3330 71 -4139 air
+setblock 3331 71 -4132 air
+setblock 3332 71 -4133 air
+setblock 3337 70 -4132 air
+setblock 3338 70 -4133 air
+setblock 3340 70 -4132 air
+setblock 3343 70 -4132 air
+setblock 3346 69 -4140 air
+setblock 3347 69 -4145 air
+setblock 3347 69 -4139 air
+setblock 3351 70 -4130 air
 fill 3319 87 -4146 3319 87 -4144 air
 setblock 3318 87 -4145 air
 setblock 3320 87 -4145 air
@@ -776,22 +798,19 @@ fill 3338 71 -4149 3338 71 -4147 air
 setblock 3336 71 -4146 air
 fill 3346 71 -4145 3347 71 -4145 air
 setblock 3314 71 -4142 air
-fill 3325 71 -4140 3325 71 -4139 air
 fill 3346 71 -4140 3346 71 -4139 air
-setblock 3326 71 -4139 air
-fill 3330 71 -4139 3331 71 -4139 air
+setblock 3325 71 -4139 air
+setblock 3331 71 -4139 air
 setblock 3347 71 -4139 air
-fill 3325 71 -4137 3325 71 -4133 air
 setblock 3320 71 -4136 air
-setblock 3326 71 -4136 air
-fill 3322 71 -4133 3322 71 -4132 air
-setblock 3326 71 -4133 air
-fill 3331 71 -4133 3332 71 -4133 air
+setblock 3325 71 -4136 air
+setblock 3322 71 -4133 air
+setblock 3325 71 -4133 air
+setblock 3331 71 -4133 air
 fill 3337 71 -4133 3338 71 -4133 air
 fill 3340 71 -4133 3340 71 -4132 air
 fill 3343 71 -4133 3343 71 -4132 air
 setblock 3314 71 -4132 air
-setblock 3331 71 -4132 air
 setblock 3337 71 -4132 air
 fill 3351 71 -4130 3352 71 -4130 air
 fill 3338 70 -4173 3339 70 -4172 air
@@ -854,12 +873,11 @@ setblock 3319 70 -4133 air
 setblock 3322 70 -4133 air
 setblock 3325 70 -4133 air
 setblock 3331 70 -4133 air
-fill 3337 70 -4133 3338 70 -4133 air
-fill 3340 70 -4133 3340 70 -4132 air
-fill 3343 70 -4133 3343 70 -4132 air
+setblock 3337 70 -4133 air
+setblock 3340 70 -4133 air
+setblock 3343 70 -4133 air
 setblock 3314 70 -4132 air
-setblock 3337 70 -4132 air
-fill 3351 70 -4130 3352 70 -4130 air
+setblock 3352 70 -4130 air
 fill 3339 69 -4172 3345 69 -4172 air
 setblock 3348 69 -4172 air
 setblock 3353 69 -4172 air
@@ -912,16 +930,15 @@ setblock 3318 69 -4148 air
 setblock 3326 69 -4147 air
 setblock 3334 69 -4146 air
 setblock 3336 69 -4146 air
-fill 3346 69 -4145 3347 69 -4145 air
+setblock 3346 69 -4145 air
 fill 3316 69 -4143 3317 69 -4143 air
 setblock 3319 69 -4143 air
 fill 3313 69 -4141 3316 69 -4141 air
-fill 3346 69 -4140 3346 69 -4139 air
 fill 3312 69 -4139 3312 69 -4137 air
 fill 3314 69 -4139 3316 69 -4139 air
 setblock 3325 69 -4139 air
 setblock 3331 69 -4139 air
-setblock 3347 69 -4139 air
+setblock 3346 69 -4139 air
 fill 3313 69 -4138 3313 69 -4137 air
 setblock 3316 69 -4138 air
 setblock 3314 69 -4137 air
@@ -1576,9 +1593,9 @@ setblock 3317 69 -4134 stripped_spruce_log[axis=y]
 fill 3318 69 -4134 3319 69 -4133 spruce_log[axis=y]
 fill 3319 69 -4132 3319 69 -4131 spruce_log[axis=y]
 fill 3318 69 -4129 3319 69 -4129 spruce_log[axis=y]
-fill 3318 70 -4176 3326 70 -4176 grass_block[snowy=false]
-fill 3318 70 -4175 3318 70 -4168 grass_block[snowy=false]
-fill 3326 70 -4175 3326 70 -4168 grass_block[snowy=false]
+fill 3318 70 -4176 3326 70 -4176 coarse_dirt
+setblock 3318 70 -4175 coarse_dirt
+setblock 3326 70 -4175 coarse_dirt
 fill 3319 70 -4174 3320 70 -4169 dirt
 fill 3321 70 -4173 3322 70 -4168 dirt
 fill 3323 70 -4172 3323 70 -4169 dirt
@@ -1590,10 +1607,11 @@ setblock 3343 70 -4170 oak_log[axis=y]
 fill 3344 70 -4170 3345 70 -4170 glass_pane
 fill 3346 70 -4170 3347 70 -4170 oak_log[axis=y]
 setblock 3353 70 -4170 oak_log[axis=y]
+fill 3318 70 -4169 3318 70 -4168 coarse_dirt
 fill 3340 70 -4169 3340 70 -4168 glass_pane
 fill 3346 70 -4169 3346 70 -4168 glass_pane
-fill 3319 70 -4168 3320 70 -4168 grass_block[snowy=false]
-fill 3323 70 -4168 3325 70 -4168 grass_block[snowy=false]
+fill 3319 70 -4168 3320 70 -4168 coarse_dirt
+setblock 3323 70 -4168 coarse_dirt
 fill 3321 70 -4167 3322 70 -4167 dirt_path
 setblock 3323 70 -4167 mossy_cobblestone
 setblock 3340 70 -4167 oak_log[axis=y]

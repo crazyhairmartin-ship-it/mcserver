@@ -41,7 +41,8 @@
     "GetNeededItemsFromStorageMixin",
     "FarmerWorkGoalMixin",
     "LumberjackWorkGoalMixin",
-    "AbstractWorkerEntityMixin"
+    "AbstractWorkerEntityMixin",
+    "RecruitStorageUpkeepGoalMixin"
   ],
   "client": [
     "WeaponLayoutMixin",

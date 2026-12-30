@@ -1,3 +1,22 @@
+setblock 3391 66 -4072 air
+setblock 3392 66 -4073 air
+setblock 3392 66 -4071 air
+setblock 3393 66 -4072 air
+setblock 3395 66 -4074 air
+setblock 3395 66 -4067 air
+setblock 3396 66 -4075 air
+setblock 3397 66 -4074 air
+setblock 3398 66 -4079 air
+setblock 3400 66 -4066 air
+setblock 3401 66 -4071 air
+setblock 3401 66 -4067 air
+setblock 3401 66 -4065 air
+setblock 3402 66 -4072 air
+setblock 3402 66 -4066 air
+setblock 3404 66 -4071 air
+setblock 3405 66 -4072 air
+setblock 3405 66 -4063 air
+setblock 3407 66 -4071 air
 fill 3398 68 -4079 3399 68 -4079 air
 fill 3396 68 -4075 3396 68 -4074 air
 setblock 3395 68 -4074 air
@@ -32,23 +51,15 @@ fill 3401 67 -4067 3401 67 -4065 air
 setblock 3400 67 -4066 air
 setblock 3402 67 -4066 air
 fill 3404 67 -4063 3405 67 -4063 air
-fill 3398 66 -4079 3399 66 -4079 air
-fill 3396 66 -4075 3396 66 -4074 air
-setblock 3395 66 -4074 air
-setblock 3397 66 -4074 air
-fill 3392 66 -4073 3392 66 -4071 air
-setblock 3391 66 -4072 air
-setblock 3393 66 -4072 air
-fill 3401 66 -4072 3402 66 -4072 air
-fill 3404 66 -4072 3405 66 -4072 air
-fill 3407 66 -4072 3407 66 -4071 air
-setblock 3401 66 -4071 air
-setblock 3404 66 -4071 air
-fill 3395 66 -4067 3395 66 -4066 air
-fill 3401 66 -4067 3401 66 -4065 air
-setblock 3400 66 -4066 air
-setblock 3402 66 -4066 air
-fill 3404 66 -4063 3405 66 -4063 air
+setblock 3399 66 -4079 air
+setblock 3396 66 -4074 air
+setblock 3392 66 -4072 air
+setblock 3401 66 -4072 air
+setblock 3404 66 -4072 air
+setblock 3407 66 -4072 air
+setblock 3395 66 -4066 air
+setblock 3401 66 -4066 air
+setblock 3404 66 -4063 air
 setblock 3399 65 -4079 air
 setblock 3396 65 -4074 air
 setblock 3392 65 -4072 air
@@ -173,11 +184,12 @@ setblock 3362 62 -4079 cobblestone
 fill 3363 62 -4079 3364 62 -4079 dirt_path
 setblock 3366 62 -4079 cobblestone
 setblock 3368 62 -4079 dirt_path
-fill 3401 62 -4078 3402 62 -4074 grass_block[snowy=false]
+fill 3401 62 -4078 3402 62 -4074 podzol
 setblock 3403 62 -4078 dirt
-fill 3404 62 -4078 3405 62 -4074 grass_block[snowy=false]
-fill 3403 62 -4077 3403 62 -4075 grass_block[snowy=false]
+fill 3404 62 -4078 3405 62 -4075 podzol
+fill 3403 62 -4077 3403 62 -4075 podzol
 setblock 3403 62 -4074 dirt
+fill 3404 62 -4074 3405 62 -4074 grass_block
 setblock 3363 62 -4067 stone_bricks
 setblock 3364 62 -4067 cobblestone
 fill 3365 62 -4067 3366 62 -4067 dirt_path

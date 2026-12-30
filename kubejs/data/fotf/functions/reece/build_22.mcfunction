@@ -290,11 +290,11 @@ setblock 3473 67 -4184 dirt_path
 setblock 3474 67 -4184 podzol
 setblock 3457 67 -4183 coarse_dirt
 setblock 3456 67 -4181 coarse_dirt
-fill 3482 67 -4180 3490 67 -4180 grass_block[snowy=false]
+fill 3482 67 -4180 3490 67 -4180 podzol
 fill 3456 67 -4179 3459 67 -4179 coarse_dirt
-fill 3482 67 -4179 3482 67 -4177 grass_block[snowy=false]
+fill 3482 67 -4179 3482 67 -4177 podzol
 fill 3483 67 -4179 3489 67 -4177 dirt
-fill 3490 67 -4179 3490 67 -4177 grass_block[snowy=false]
+fill 3490 67 -4179 3490 67 -4177 podzol
 setblock 3456 67 -4178 dirt_path
 setblock 3457 67 -4178 coarse_dirt
 setblock 3458 67 -4178 grass_block

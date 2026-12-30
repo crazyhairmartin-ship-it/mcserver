@@ -427,18 +427,20 @@ fill 3525 63 -4120 3525 63 -4118 dirt
 fill 3535 63 -4120 3535 63 -4117 stone
 setblock 3508 63 -4119 dirt_path
 fill 3526 63 -4119 3527 63 -4119 dirt
-fill 3504 63 -4118 3507 63 -4118 grass_block[snowy=false]
-fill 3510 63 -4118 3512 63 -4118 grass_block[snowy=false]
-fill 3504 63 -4117 3504 63 -4110 grass_block[snowy=false]
+fill 3504 63 -4118 3505 63 -4118 podzol
+fill 3506 63 -4118 3507 63 -4118 grass_block
+fill 3510 63 -4118 3512 63 -4118 grass_block
+fill 3504 63 -4117 3504 63 -4116 podzol
 fill 3505 63 -4117 3509 63 -4111 dirt
-fill 3512 63 -4117 3512 63 -4110 grass_block[snowy=false]
+fill 3512 63 -4117 3512 63 -4110 grass_block
 setblock 3534 63 -4117 stone
 fill 3510 63 -4116 3510 63 -4111 dirt
+fill 3504 63 -4115 3504 63 -4110 grass_block
 fill 3511 63 -4115 3511 63 -4111 dirt
 setblock 3534 63 -4115 stone
 fill 3513 63 -4113 3513 63 -4111 dirt
 setblock 3514 63 -4112 dirt
-fill 3505 63 -4110 3511 63 -4110 grass_block[snowy=false]
+fill 3505 63 -4110 3511 63 -4110 grass_block
 fill 3511 63 -4109 3511 63 -4107 dirt
 fill 3504 63 -4108 3506 63 -4108 oak_fence
 fill 3521 63 -4108 3525 63 -4104 stone

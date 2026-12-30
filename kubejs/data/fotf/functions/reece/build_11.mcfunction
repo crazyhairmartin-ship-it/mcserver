@@ -1160,14 +1160,14 @@ setblock 3387 70 -4198 cobblestone
 setblock 3395 70 -4198 cobblestone
 setblock 3401 70 -4198 mossy_cobblestone
 setblock 3402 70 -4198 dirt
-fill 3372 70 -4197 3375 70 -4197 grass_block[snowy=false]
+fill 3372 70 -4197 3375 70 -4197 grass_block
 fill 3376 70 -4197 3377 70 -4190 dirt
-fill 3378 70 -4197 3380 70 -4197 grass_block[snowy=false]
+fill 3378 70 -4197 3380 70 -4197 grass_block
 setblock 3387 70 -4197 dirt_path
-fill 3372 70 -4196 3372 70 -4189 grass_block[snowy=false]
+fill 3372 70 -4196 3372 70 -4189 grass_block
 fill 3373 70 -4196 3374 70 -4190 dirt
 fill 3378 70 -4196 3379 70 -4190 dirt
-fill 3380 70 -4196 3380 70 -4189 grass_block[snowy=false]
+fill 3380 70 -4196 3380 70 -4189 grass_block
 fill 3375 70 -4195 3375 70 -4190 dirt
 setblock 3385 70 -4195 composter
 setblock 3385 70 -4194 barrel[facing=east]
@@ -1187,7 +1187,7 @@ setblock 3399 70 -4191 chest[facing=south,type=left,waterlogged=false]
 fill 3400 70 -4191 3400 70 -4187 white_terracotta
 setblock 3406 70 -4191 cobblestone
 fill 3406 70 -4190 3406 70 -4189 glass_pane
-fill 3373 70 -4189 3379 70 -4189 grass_block[snowy=false]
+fill 3373 70 -4189 3379 70 -4189 grass_block
 setblock 3395 70 -4189 oak_stairs[facing=south,half=bottom,shape=straight,waterlogged=false]
 setblock 3395 70 -4188 oak_stairs[facing=north,half=top,shape=straight,waterlogged=false]
 fill 3397 70 -4188 3399 70 -4188 oak_stairs[facing=north,half=bottom,shape=straight,waterlogged=false]

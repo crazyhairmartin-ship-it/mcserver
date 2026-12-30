@@ -698,12 +698,12 @@ setblock 3530 68 -4167 mossy_cobblestone
 setblock 3506 68 -4166 mossy_cobblestone
 setblock 3511 68 -4166 dirt_path
 setblock 3512 68 -4166 cobblestone
-fill 3519 68 -4166 3527 68 -4166 grass_block[snowy=false]
+fill 3519 68 -4166 3527 68 -4166 grass_block
 setblock 3529 68 -4166 cobblestone
 setblock 3530 68 -4166 dirt_path
-fill 3519 68 -4165 3519 68 -4158 grass_block[snowy=false]
+fill 3519 68 -4165 3519 68 -4158 grass_block
 fill 3520 68 -4165 3526 68 -4159 dirt
-fill 3527 68 -4165 3527 68 -4163 grass_block[snowy=false]
+fill 3527 68 -4165 3527 68 -4163 grass_block
 setblock 3529 68 -4165 dirt_path
 setblock 3529 68 -4164 cobblestone
 setblock 3528 68 -4163 grass_block
@@ -711,10 +711,10 @@ fill 3504 68 -4162 3512 68 -4154 grass_block
 fill 3527 68 -4162 3527 68 -4161 dirt
 setblock 3528 68 -4162 dirt_path
 setblock 3528 68 -4161 grass_block
-fill 3527 68 -4160 3527 68 -4158 grass_block[snowy=false]
-setblock 3520 68 -4158 grass_block[snowy=false]
+fill 3527 68 -4160 3527 68 -4158 grass_block
+setblock 3520 68 -4158 grass_block
 fill 3521 68 -4158 3523 68 -4158 dirt
-fill 3524 68 -4158 3526 68 -4158 grass_block[snowy=false]
+fill 3524 68 -4158 3526 68 -4158 grass_block
 fill 3518 68 -4154 3526 68 -4146 grass_block
 fill 3527 68 -4151 3528 68 -4151 mossy_cobblestone
 setblock 3527 68 -4150 cobblestone

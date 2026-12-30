@@ -1,3 +1,72 @@
+setblock 3313 74 -4090 air
+setblock 3314 74 -4091 air
+setblock 3315 73 -4091 air
+setblock 3315 73 -4085 air
+setblock 3316 73 -4092 air
+setblock 3316 73 -4090 air
+setblock 3316 73 -4086 air
+setblock 3316 73 -4084 air
+setblock 3317 73 -4091 air
+setblock 3317 73 -4085 air
+setblock 3319 71 -4128 air
+setblock 3321 69 -4106 air
+setblock 3322 69 -4107 air
+setblock 3325 69 -4111 air
+setblock 3326 70 -4124 air
+setblock 3328 70 -4086 air
+setblock 3329 72 -4081 air
+setblock 3330 70 -4124 air
+setblock 3330 70 -4121 air
+setblock 3330 71 -4127 air
+setblock 3331 70 -4125 air
+fill 3331 70 -4123 3331 70 -4122 air
+setblock 3331 70 -4120 air
+setblock 3331 71 -4128 air
+setblock 3332 70 -4124 air
+setblock 3333 70 -4127 air
+setblock 3334 70 -4128 air
+setblock 3334 70 -4126 air
+fill 3335 70 -4127 3336 70 -4127 air
+setblock 3337 70 -4128 air
+fill 3338 70 -4127 3339 70 -4127 air
+setblock 3339 71 -4091 air
+setblock 3339 72 -4085 air
+setblock 3340 70 -4128 air
+setblock 3340 71 -4090 air
+setblock 3340 72 -4086 air
+setblock 3341 71 -4091 air
+setblock 3343 71 -4086 air
+setblock 3345 70 -4094 air
+setblock 3345 71 -4085 air
+setblock 3346 70 -4098 air
+fill 3346 70 -4096 3346 70 -4095 air
+setblock 3346 70 -4093 air
+setblock 3346 71 -4090 air
+setblock 3346 71 -4086 air
+setblock 3347 70 -4097 air
+setblock 3347 70 -4094 air
+setblock 3347 71 -4091 air
+setblock 3347 71 -4085 air
+setblock 3351 69 -4085 air
+setblock 3351 70 -4121 air
+setblock 3351 70 -4106 air
+setblock 3351 70 -4103 air
+setblock 3351 70 -4097 air
+setblock 3351 70 -4082 air
+setblock 3352 69 -4086 air
+setblock 3352 70 -4120 air
+setblock 3352 70 -4107 air
+setblock 3352 70 -4105 air
+setblock 3352 70 -4102 air
+setblock 3352 70 -4083 air
+setblock 3352 70 -4081 air
+setblock 3353 70 -4106 air
+setblock 3353 70 -4082 air
+setblock 3357 67 -4085 air
+setblock 3357 70 -4106 air
+setblock 3358 67 -4086 air
+setblock 3358 70 -4107 air
+setblock 3359 70 -4106 air
 fill 3317 81 -4108 3317 81 -4106 air
 setblock 3316 81 -4107 air
 setblock 3318 81 -4107 air
@@ -71,9 +140,9 @@ fill 3316 74 -4107 3318 74 -4100 air
 fill 3315 74 -4106 3315 74 -4101 air
 fill 3319 74 -4106 3319 74 -4101 air
 fill 3316 74 -4092 3316 74 -4090 air
-fill 3313 74 -4091 3315 74 -4091 air
+setblock 3313 74 -4091 air
+setblock 3315 74 -4091 air
 setblock 3317 74 -4091 air
-setblock 3313 74 -4090 air
 fill 3316 74 -4086 3316 74 -4084 air
 fill 3340 74 -4086 3340 74 -4085 air
 setblock 3315 74 -4085 air
@@ -100,20 +169,16 @@ fill 3318 73 -4105 3318 73 -4100 air
 setblock 3312 73 -4103 air
 fill 3315 73 -4103 3315 73 -4101 air
 fill 3319 73 -4103 3319 73 -4101 air
-fill 3316 73 -4092 3316 73 -4090 air
 setblock 3313 73 -4091 air
-setblock 3315 73 -4091 air
-setblock 3317 73 -4091 air
+setblock 3316 73 -4091 air
 fill 3339 73 -4091 3341 73 -4091 air
 fill 3346 73 -4091 3347 73 -4091 air
 setblock 3340 73 -4090 air
 setblock 3346 73 -4090 air
-fill 3316 73 -4086 3316 73 -4084 air
 fill 3340 73 -4086 3340 73 -4085 air
 fill 3343 73 -4086 3343 73 -4085 air
 fill 3346 73 -4086 3346 73 -4085 air
-setblock 3315 73 -4085 air
-setblock 3317 73 -4085 air
+setblock 3316 73 -4085 air
 setblock 3339 73 -4085 air
 setblock 3345 73 -4085 air
 setblock 3347 73 -4085 air
@@ -168,23 +233,21 @@ fill 3346 72 -4091 3347 72 -4091 air
 setblock 3340 72 -4090 air
 setblock 3346 72 -4090 air
 fill 3328 72 -4086 3328 72 -4085 air
-fill 3340 72 -4086 3340 72 -4085 air
 fill 3343 72 -4086 3343 72 -4085 air
 fill 3346 72 -4086 3346 72 -4085 air
 setblock 3316 72 -4085 air
-setblock 3339 72 -4085 air
+setblock 3340 72 -4085 air
 setblock 3345 72 -4085 air
 setblock 3347 72 -4085 air
 fill 3352 72 -4083 3352 72 -4081 air
 setblock 3351 72 -4082 air
 setblock 3353 72 -4082 air
-fill 3328 72 -4081 3329 72 -4081 air
-fill 3319 71 -4128 3319 71 -4127 air
-fill 3331 71 -4128 3331 71 -4127 air
+setblock 3328 72 -4081 air
 fill 3334 71 -4128 3334 71 -4126 air
 fill 3337 71 -4128 3337 71 -4127 air
 fill 3340 71 -4128 3340 71 -4127 air
-setblock 3330 71 -4127 air
+setblock 3319 71 -4127 air
+setblock 3331 71 -4127 air
 setblock 3333 71 -4127 air
 fill 3335 71 -4127 3336 71 -4127 air
 fill 3338 71 -4127 3339 71 -4127 air
@@ -218,70 +281,51 @@ fill 3351 71 -4097 3352 71 -4097 air
 setblock 3345 71 -4094 air
 setblock 3347 71 -4094 air
 setblock 3316 71 -4091 air
-fill 3339 71 -4091 3341 71 -4091 air
-fill 3346 71 -4091 3347 71 -4091 air
-setblock 3340 71 -4090 air
-setblock 3346 71 -4090 air
+setblock 3340 71 -4091 air
+setblock 3346 71 -4091 air
 fill 3328 71 -4086 3328 71 -4085 air
-fill 3343 71 -4086 3343 71 -4085 air
-fill 3346 71 -4086 3346 71 -4085 air
 fill 3352 71 -4086 3352 71 -4085 air
 setblock 3316 71 -4085 air
 setblock 3340 71 -4085 air
-setblock 3345 71 -4085 air
-setblock 3347 71 -4085 air
+setblock 3343 71 -4085 air
+setblock 3346 71 -4085 air
 setblock 3351 71 -4085 air
 fill 3352 71 -4083 3352 71 -4081 air
 setblock 3351 71 -4082 air
 setblock 3353 71 -4082 air
 setblock 3328 71 -4081 air
-fill 3334 70 -4128 3334 70 -4126 air
-fill 3337 70 -4128 3337 70 -4127 air
-fill 3340 70 -4128 3340 70 -4127 air
 setblock 3331 70 -4127 air
-setblock 3333 70 -4127 air
-fill 3335 70 -4127 3336 70 -4127 air
-fill 3338 70 -4127 3339 70 -4127 air
+setblock 3334 70 -4127 air
+setblock 3337 70 -4127 air
+setblock 3340 70 -4127 air
 setblock 3316 70 -4125 air
-fill 3331 70 -4125 3331 70 -4120 air
-fill 3325 70 -4124 3326 70 -4124 air
-setblock 3330 70 -4124 air
-setblock 3332 70 -4124 air
+setblock 3325 70 -4124 air
+setblock 3331 70 -4124 air
 setblock 3318 70 -4123 air
 setblock 3321 70 -4123 air
-setblock 3330 70 -4121 air
-fill 3351 70 -4121 3352 70 -4121 air
-setblock 3352 70 -4120 air
+setblock 3331 70 -4121 air
+setblock 3352 70 -4121 air
 fill 3319 70 -4112 3319 70 -4111 air
 fill 3325 70 -4112 3325 70 -4111 air
 fill 3317 70 -4107 3317 70 -4106 air
 fill 3322 70 -4107 3322 70 -4106 air
-fill 3352 70 -4107 3352 70 -4105 air
-fill 3358 70 -4107 3358 70 -4106 air
 setblock 3321 70 -4106 air
-setblock 3351 70 -4106 air
-setblock 3353 70 -4106 air
-setblock 3357 70 -4106 air
-setblock 3359 70 -4106 air
+setblock 3352 70 -4106 air
+setblock 3358 70 -4106 air
 fill 3312 70 -4104 3312 70 -4103 air
-fill 3351 70 -4103 3352 70 -4103 air
-setblock 3352 70 -4102 air
-fill 3346 70 -4098 3346 70 -4093 air
-setblock 3347 70 -4097 air
-fill 3351 70 -4097 3352 70 -4097 air
-setblock 3345 70 -4094 air
-setblock 3347 70 -4094 air
+setblock 3352 70 -4103 air
+setblock 3346 70 -4097 air
+setblock 3352 70 -4097 air
+setblock 3346 70 -4094 air
 setblock 3340 70 -4091 air
 setblock 3346 70 -4091 air
-fill 3328 70 -4086 3328 70 -4085 air
 fill 3352 70 -4086 3352 70 -4085 air
+setblock 3328 70 -4085 air
 setblock 3340 70 -4085 air
 setblock 3343 70 -4085 air
 setblock 3346 70 -4085 air
 setblock 3351 70 -4085 air
-fill 3352 70 -4083 3352 70 -4081 air
-setblock 3351 70 -4082 air
-setblock 3353 70 -4082 air
+setblock 3352 70 -4082 air
 setblock 3328 70 -4081 air
 setblock 3319 69 -4128 air
 setblock 3331 69 -4127 air
@@ -297,10 +341,9 @@ setblock 3319 69 -4123 air
 setblock 3321 69 -4123 air
 setblock 3331 69 -4121 air
 setblock 3352 69 -4121 air
-fill 3325 69 -4112 3325 69 -4111 air
+setblock 3325 69 -4112 air
 setblock 3317 69 -4107 air
-fill 3322 69 -4107 3322 69 -4106 air
-setblock 3321 69 -4106 air
+setblock 3322 69 -4106 air
 setblock 3352 69 -4106 air
 setblock 3358 69 -4106 air
 setblock 3312 69 -4104 air
@@ -310,12 +353,11 @@ setblock 3352 69 -4097 air
 setblock 3346 69 -4094 air
 setblock 3340 69 -4091 air
 setblock 3346 69 -4091 air
-fill 3352 69 -4086 3352 69 -4085 air
 fill 3358 69 -4086 3358 69 -4085 air
 setblock 3328 69 -4085 air
 setblock 3343 69 -4085 air
 setblock 3346 69 -4085 air
-setblock 3351 69 -4085 air
+setblock 3352 69 -4085 air
 setblock 3357 69 -4085 air
 setblock 3352 69 -4082 air
 setblock 3319 68 -4128 air
@@ -363,9 +405,8 @@ setblock 3312 67 -4106 air
 fill 3314 67 -4106 3314 67 -4105 air
 setblock 3322 67 -4106 air
 setblock 3312 67 -4104 air
-fill 3358 67 -4086 3358 67 -4085 air
 setblock 3352 67 -4085 air
-setblock 3357 67 -4085 air
+setblock 3358 67 -4085 air
 fill 3312 66 -4120 3319 66 -4120 air
 fill 3313 66 -4114 3314 66 -4114 air
 setblock 3313 66 -4110 air
