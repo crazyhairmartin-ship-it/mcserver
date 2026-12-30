@@ -13,6 +13,7 @@ import time
 import tomllib
 import uuid
 from collections import Counter
+from contextlib import contextmanager
 from pathlib import Path
 
 CONTAINER = "fotf-updtest"
@@ -504,6 +505,120 @@ BLOCKED, ALLOWED = "open=blocked break=blocked", "open=allowed break=allowed"
 OP_SURVIVAL = "open=menu break=allowed"
 
 
+FACES = {"below": (0, -1, 0), "above": (0, 1, 0), "north": (0, 0, -1), "south": (0, 0, 1),
+         "west": (-1, 0, 0), "east": (1, 0, 0)}
+
+
+def step(pos: list[int], face: str, distance: int = 1) -> list[int]:
+    return [p + distance * d for p, d in zip(pos, FACES[face])]
+
+
+def has_block_entity(pos: list[int]) -> bool:
+    return not rcon("data get block {} {} {}".format(*pos)).startswith("The target block is not")
+
+
+@contextmanager
+def cleared(report: Report, pos: list[int]):
+    """Empty a block for the length of the test: saved 40 blocks up with `clone`, then put back."""
+    if block_is(pos, "air"):
+        yield
+        return
+    spare = [pos[0], pos[1] + 40, pos[2]]
+    if has_block_entity(pos) or not block_is(spare, "air"):
+        raise CheckError(f"can't borrow the block at {pos}")
+    saved = rcon("clone {0} {1} {2} {0} {1} {2} {3} {4} {5}".format(*pos, *spare))
+    if "Successfully cloned" not in saved:
+        raise CheckError(f"could not save the block at {pos}: {saved}")
+    rcon("setblock {} {} {} air".format(*pos))
+    try:
+        yield
+    finally:
+        rcon("clone {0} {1} {2} {0} {1} {2} {3} {4} {5}".format(*spare, *pos))
+        same = "execute if blocks {0} {1} {2} {0} {1} {2} {3} {4} {5} all".format(*spare, *pos)
+        if "Test passed" in rcon(same):
+            rcon("setblock {} {} {} air".format(*spare))  # otherwise the saved copy stays to be put back by hand
+        else:
+            report.check("the borrowed block is back", False, str(pos))
+
+
+def lockplace(pos: list[int], player: str, mode: str = "survival", item: str = "string",
+              facing: str = "north") -> str:
+    """Whether a stand-in player can really place an item into the empty block at pos (it is removed again).
+
+    String is the default: it has no collision, so a worker standing there can't be mistaken for a refusal.
+    """
+    out = rcon("reece lockplace {} {} {} {} {} {} {}".format(*pos, player, mode, facing, item))
+    match = re.search(r"lockplace: (placed|refused|occupied)", out)
+    if not match:
+        raise CheckError(f"lockplace {pos}: {out}")
+    return match.group(1)
+
+
+def chest_join(report: Report, containers: list, op: str, guest: str) -> None:
+    """A non-op can't put a chest where it would join a single town chest.
+
+    A chest can't be placed into a worker, so the spot used is one where the op's chest goes in.
+    """
+    for chest in containers:
+        if not block_is(chest, "chest[type=single]"):
+            continue
+        facing = next(f for f in ("north", "south", "east", "west") if block_is(chest, f"chest[facing={f}]"))
+        for side in ("west", "east") if facing in ("north", "south") else ("north", "south"):
+            other = step(chest, side)
+            if other in containers or has_block_entity(other):
+                continue
+            before = data_get("block {} {} {}".format(*chest), "Items")
+            with cleared(report, other):
+                if lockplace(other, op, item="chest", facing=facing) != "placed":
+                    continue
+                got = lockplace(other, guest, item="chest", facing=facing)
+                report.check("a non-op can't join a chest to a town chest (an op can)", got == "refused",
+                             f"{other} to {chest}: {got}")
+                single = block_is(chest, "chest[type=single]")
+            after = data_get("block {} {} {}".format(*chest), "Items")
+            report.check("the town chest stays single with the same contents", single and before == after)
+            return
+    report.check("a non-op can't join a chest to a town chest (an op can)", False, "no spot an op could use")
+
+
+def placing(report: Report, containers: list, op: str, guest: str) -> None:
+    """Non-ops can't put anything against a town container; ops can, and further off anyone can."""
+    start = mark()
+    beside = {tuple(spot): spot for c in containers for face in FACES
+              if (spot := step(c, face)) not in containers}
+    free = [spot for spot in beside.values() if block_is(spot, "air")]
+    wrong = [str(spot) for spot in free if lockplace(spot, guest) != "refused"]
+    report.check("a non-op can't place against any town container", bool(free) and not wrong,
+                 ", ".join(wrong) or f"{len(free)} empty spots")
+
+    # One single chest, tried from all six sides; blocks in the way (floor included) are borrowed.
+    chest = next((c for c in containers if block_is(c, "chest[type=single]")
+                  and not any(step(c, f) in containers or has_block_entity(step(c, f)) for f in FACES)), None)
+    if chest is None:
+        report.check("a town chest with six open sides", False, "none")
+        return
+    before = data_get("block {} {} {}".format(*chest), "Items")
+    for face in FACES:
+        spot = step(chest, face)
+        with cleared(report, spot):
+            got = {who: lockplace(spot, player, mode) for who, player, mode in
+                   (("non-op", guest, "survival"), ("creative non-op", guest, "creative"), ("op", op, "survival"))}
+        report.check(f"placing {face} of a town chest: refused unless op",
+                     got == {"non-op": "refused", "creative non-op": "refused", "op": "placed"}, f"{spot} {got}")
+
+    chest_join(report, containers, op, guest)
+
+    adjacent = [step(c, face) for c in containers for face in FACES]
+    two_off = [spot for c in containers for face in FACES if (spot := step(c, face, 2)) not in adjacent
+               and spot not in containers and block_is(spot, "air")]
+    wrong = [str(spot) for spot in two_off[:6] if lockplace(spot, guest) != "placed"]
+    report.check("a non-op can place two blocks from a town container", bool(two_off) and not wrong,
+                 ", ".join(wrong) or f"{len(two_off[:6])} spots")
+    refused = [line for line in log_since(start) if "[reece] refused place " in line]
+    report.check("placing refusals carry the message", bool(refused) and all(LOCK_MESSAGE in line for line in refused),
+                 f"{len(refused)} refusals logged")
+
+
 def lock(report: Report) -> None:
     """Town containers open and break for ops only. Needs /reece setup to have run."""
     data = json.loads(ROSTER.read_text(encoding="utf-8"))
@@ -520,7 +635,9 @@ def lock(report: Report) -> None:
         wrong = {str(c): got for c in containers if (got := lockprobe(c, guest, mode)) != BLOCKED}
         report.check(f"a non-op in {mode} can't open or break any town container", not wrong, str(wrong or ""))
         wrong = {str(c): got for c in containers if (got := lockprobe(c, op, mode)) != expected}
-        report.check(f"an op in {mode} can open and break them", not wrong, str(wrong or ""))
+        shows = ("gets the menu and the break event isn't cancelled" if mode == "survival"
+                 else "has neither the click nor the break event cancelled")
+        report.check(f"an op in {mode} {shows}", not wrong, str(wrong or ""))
     refused = [line for line in log_since(start) if "[reece] refused " in line]
     report.check("refusals carry the message", bool(refused) and all(LOCK_MESSAGE in line for line in refused),
                  f"{len(refused)} refusals logged")
@@ -584,6 +701,8 @@ def lock(report: Report) -> None:
     after = data_get("block {} {} {}".format(*pos), "Items")
     report.check("the town chest is single again with the same contents",
                  block_is(pos, "chest[type=single]") and before == after)
+
+    placing(report, containers, op, guest)
 
 
 # Later tasks add their subcommands here: name -> function(report).

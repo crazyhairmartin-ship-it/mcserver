@@ -50,6 +50,8 @@ again, and it builds over that structure's chests, wiping what's in them.
 The town's containers are locked (`kubejs/server_scripts/reece_lock.js`): only ops get in, and a survival op can open
 them but must switch to creative to break one (Villager Workers' own rule). Ops can ask `/reece lockcheck x y z`, or
 `/reece lockprobe x y z <player uuid> <survival|creative>` for what that player's click and break would do.
+Non-ops also can't place anything against a town container.
+Known limits: long-range devices, and hoppers, connectors or entities already in place, can still move goods.
 
 ## Survey
 
