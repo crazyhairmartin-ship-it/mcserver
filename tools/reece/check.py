@@ -705,6 +705,265 @@ def lock(report: Report) -> None:
     placing(report, containers, op, guest)
 
 
+# ---- the safety net (reece_safety.js) ----
+
+CHECK_SECONDS = 60
+FOOD = {"minecraft:bread": 5, "minecraft:carrot": 3, "minecraft:apple": 4, "minecraft:potato": 1,
+        "minecraft:baked_potato": 5, "minecraft:beetroot": 1, "minecraft:cod": 2, "minecraft:cooked_cod": 5,
+        "minecraft:salmon": 2, "minecraft:cooked_salmon": 6, "minecraft:mutton": 2, "minecraft:cooked_mutton": 6,
+        "minecraft:beef": 3, "minecraft:cooked_beef": 8, "minecraft:chicken": 2, "minecraft:cooked_chicken": 6}
+
+
+def area_containers(data: dict, area: dict) -> list[list[int]]:
+    low, high = area_box(area.get("type", "workers:storagearea"), area["pos"], area["size"])
+    return [c for c in data["containers"] if low[0] <= c[0] <= high[0] and low[2] <= c[2] <= high[2]]
+
+
+def chest_items(pos: list[int]) -> list[tuple[int, str, int]]:
+    """(slot, item id, count) of every stack in a container."""
+    text = data_get("block {} {} {}".format(*pos), "Items")
+    stacks, depth, start = [], 0, 0
+    for i, ch in enumerate(text):
+        if ch == "{":
+            start = i if depth == 0 else start
+            depth += 1
+        elif ch == "}":
+            depth -= 1
+            if depth == 0:
+                stacks.append(text[start:i + 1])
+    return [(int(re.search(r"Slot: (\d+)b", s)[1]), re.search(r'\bid: "([^"]+)"', s)[1],
+             int(re.search(r"Count: (\d+)b", s)[1])) for s in stacks]
+
+
+def totals(containers: list) -> Counter:
+    total = Counter()
+    for pos in containers:
+        for _, item, n in chest_items(pos):
+            total[item] += n
+    return total
+
+
+def bread_equivalent(items: Counter) -> float:
+    return sum(FOOD.get(item, 0) * n for item, n in items.items()) / 5
+
+
+def remove_items(containers: list, wanted) -> None:
+    for pos in containers:
+        for slot, item, _ in chest_items(pos):
+            if wanted(item):
+                rcon("item replace block {} {} {} container.{} with air".format(*pos, slot))
+
+
+def add_item(containers: list, item: str, n: int) -> None:
+    for pos in containers:
+        used = {slot for slot, _, _ in chest_items(pos)}
+        for slot in range(27):
+            if slot not in used:
+                rcon("item replace block {} {} {} container.{} with {} {}".format(*pos, slot, item, n))
+                return
+    raise CheckError("no empty slot")
+
+
+def safety_state() -> str | None:
+    """`/reece debug`, or None when there is no safety net to ask."""
+    out = rcon("reece debug")
+    return out if "safety:" in out else None
+
+
+def checks_done() -> int | None:
+    state = safety_state()
+    return int(re.search(r"checks=(\d+)", state)[1]) if state else None
+
+
+def wait_checks(n: int = 1) -> bool:
+    """Wait for n more safety checks. Without a safety net, waits as long as they would take and returns False."""
+    start = checks_done()
+    if start is None:
+        time.sleep(n * CHECK_SECONDS + 5)
+        return False
+    deadline = time.monotonic() + n * CHECK_SECONDS + 30
+    while checks_done() < start + n:
+        if time.monotonic() > deadline:
+            return False
+        time.sleep(2)
+    return True
+
+
+def logged(marker: str, pattern: str) -> list[str]:
+    return [line for line in log_since(marker) if re.search(pattern, line)]
+
+
+def position(selector: str) -> list[float]:
+    return [float(v) for v in re.findall(r"(-?[\d.]+)d", data_get(f"entity {selector}", "Pos"))]
+
+
+def worker_uuid(wid: str) -> str:
+    return data_get(f"entity @e[tag=reece.{wid},tag=reece_worker,limit=1]", "UUID")
+
+
+def safety_replace(report: Report, data: dict) -> None:
+    start = mark()
+    wait_checks(1)  # start just after a check, so the miss below is counted by exactly the next two
+    rcon("kill @e[tag=reece.farmer_1]")
+    time.sleep(2)
+    wait_checks(1)
+    report.check("(a) no replacement after only one miss", count("@e[tag=reece.farmer_1]") == 0
+                 and "farmer_1:1" in (safety_state() or ""), safety_state() or "no safety net")
+    wait_checks(1)
+    time.sleep(10)
+    n = count("@e[tag=reece.farmer_1]")
+    report.check("(a) exactly one farmer_1 after 2 checks plus 10 s", n == 1, str(n))
+    lines = logged(start, r"\[reece\] replaced farmer_1")
+    report.check("(a) log has '[reece] replaced farmer_1', once", len(lines) == 1, str(len(lines)))
+
+
+def safety_unloaded(report: Report, data: dict) -> None:
+    """Living workers force-load their own chunks, so the town stays loaded here; the status line shows which."""
+    low, high = data["forceload"]
+    start = mark()
+    rcon(f"forceload remove {low[0]} {low[1]} {high[0]} {high[1]}")
+    try:
+        ran = wait_checks(2)
+        seen = rcon("reece status").split("noble:")[0]
+        print(f"      (b) status with the force-load removed: {' | '.join(seen.split(chr(10)))}")
+    finally:
+        rcon(f"forceload add {low[0]} {low[1]} {high[0]} {high[1]}")
+    time.sleep(5)
+    ran = wait_checks(1) and ran
+    report.check("(b) the safety net kept running", ran)
+    report.check("(b) nobody was replaced or deduped", not logged(start, r"\[reece\] (replaced|dedupe)"))
+    counts = {w["id"]: count(f"@e[tag=reece.{w['id']}]") for w in data["workers"]}
+    report.check("(b) exactly one of each worker after reloading", set(counts.values()) == {1}, str(counts))
+
+
+def safety_send_home(report: Report, data: dict) -> None:
+    home = next(w["home"] for w in data["workers"] if w["id"] == "fisherman")
+    x, z = home[0] + 200, home[2]
+    rcon(f"forceload add {x} {z}")
+    start = mark()
+    try:
+        time.sleep(3)
+        away = (f"execute positioned {x} 0 {z} positioned over motion_blocking_no_leaves run "
+                "tp @e[tag=reece.fisherman,limit=1] ~ ~ ~")
+        rcon(away)
+        there = position("@e[tag=reece.fisherman,limit=1]")
+        report.check("(c) the fisherman starts 200 blocks away", bool(there) and there[0] > x - 5, str(there))
+        out = rcon("reece debug fast")
+        report.check("(c) /reece debug fast is accepted", "fast=on" in out, out)
+        deadline = time.monotonic() + 2 * CHECK_SECONDS + 15
+        while not logged(start, r"\[reece\] sent home fisherman") and time.monotonic() < deadline:
+            rcon(away)
+            time.sleep(3)
+        at_home = position("@e[tag=reece.fisherman,limit=1]")
+        report.check("(c) log has '[reece] sent home fisherman'", bool(logged(start, r"\[reece\] sent home fisherman")))
+        distance = math.dist((at_home[0], at_home[2]), (home[0], home[2])) if at_home else -1
+        report.check("(c) the fisherman is back home", 0 <= distance <= 8, f"{distance:.1f} blocks from home")
+    finally:
+        rcon("reece debug off")
+        rcon(f"forceload remove {x} {z}")
+    report.check("(c) fast mode is off again", "fast=off" in (safety_state() or ""), safety_state() or "no safety net")
+
+
+def safety_topup(report: Report, data: dict) -> None:
+    storage = area_containers(data, data["storage"])
+    market = area_containers(data, next(w["area"] for w in data["workers"] if w["id"] == "merchant"))
+    wait_checks(1)
+    start = mark()
+    remove_items(market, lambda item: item == "minecraft:emerald")
+    remove_items(storage, lambda item: item in FOOD or item in ("minecraft:emerald", "minecraft:bucket"))
+    wait_checks(1)
+    now = totals(storage)
+    food, emeralds, buckets = bread_equivalent(now), now["minecraft:emerald"], now["minecraft:bucket"]
+    report.check("(d) storage is back at the floor", food >= 16 and emeralds >= 8 and buckets >= 4,
+                 f"food={food} emeralds={emeralds} buckets={buckets}")
+    lines = logged(start, r"\[reece\] topup food=\d+ emeralds=\d+ buckets=\d+")
+    report.check("(d) log has '[reece] topup food=… emeralds=… buckets=…'", len(lines) == 1,
+                 lines[0].split("[reece] ")[1] if lines else "no line")
+    again = mark()
+    ran = wait_checks(1)
+    report.check("(d) no top-up while at or above the floor", ran and not logged(again, r"\[reece\] topup"))
+
+
+def safety_market(report: Report, data: dict) -> None:
+    storage = area_containers(data, data["storage"])
+    market = area_containers(data, next(w["area"] for w in data["workers"] if w["id"] == "merchant"))
+    print("      (e) note: there is no courier in town and the storekeeper's goals never touch a market, "
+          "so the safety net moves the earnings itself")
+    wait_checks(1)
+    before = totals(storage)["minecraft:emerald"]
+    start = mark()
+    add_item(market, "minecraft:emerald", 20)
+    wait_checks(1)
+    left, after = totals(market)["minecraft:emerald"], totals(storage)["minecraft:emerald"]
+    report.check("(e) the market emeralds are in storage", left == 0 and after >= before + 20,
+                 f"market {left}, storage {before} -> {after}")
+    report.check("(e) log has '[reece] market→storage 20'", bool(logged(start, r"\[reece\] market→storage 20\b")))
+
+
+def safety_dedupe(report: Report, data: dict) -> None:
+    storage = area_containers(data, data["storage"])
+    wait_checks(1)
+    original = worker_uuid("farmer_1")
+    diamonds = totals(storage)["minecraft:diamond"]
+    start = mark()
+    x, z = data["forceload"][0][0] + 4, data["forceload"][1][1] - 4
+    far = f"execute positioned {x} 0 {z} positioned over motion_blocking_no_leaves run summon "
+    rcon(far + 'workers:farmer ~ ~ ~ {Tags:["reece_worker","reece.farmer_1"],PersistenceRequired:1b,'
+         'Items:[{Slot:8b,id:"minecraft:diamond",Count:3b}]}')
+    # a quest character must be left alone even if it somehow carried a worker's tags
+    rcon(far + 'minecraft:armor_stand ~ ~ ~ {Tags:["reece_worker","reece.farmer_1","fq_npc.reece_check"]}')
+    try:
+        wait_checks(1)
+        time.sleep(2)
+        n = count("@e[tag=reece.farmer_1,type=workers:farmer]")
+        report.check("(f) the duplicate is removed", n == 1, str(n))
+        report.check("(f) the one nearest home is kept", n == 1 and worker_uuid("farmer_1") == original)
+        report.check("(f) log has '[reece] dedupe farmer_1 1'", bool(logged(start, r"\[reece\] dedupe farmer_1 1\b")))
+        got = totals(storage)["minecraft:diamond"] - diamonds
+        report.check("(f) the duplicate's inventory is in storage", got == 3, f"{got} diamonds")
+        report.check("(f) an fq_npc.* entity is left alone", count("@e[tag=fq_npc.reece_check]") == 1)
+    finally:
+        rcon("kill @e[tag=fq_npc.reece_check]")
+        remove_items(storage, lambda item: item == "minecraft:diamond")
+
+
+def safety_after_teardown(report: Report, data: dict) -> None:
+    run_reece("teardown")
+    try:
+        # force-loaded again by hand, so only the missing setup keeps the safety net quiet
+        low, high = data["forceload"]
+        rcon(f"forceload add {low[0]} {low[1]} {high[0]} {high[1]}")
+        start = mark()
+        ran = wait_checks(3)
+        n = count("@e[tag=reece_worker]")
+        report.check("(g) after teardown nothing is replaced or topped up",
+                     ran and n == 0 and not logged(start, r"\[reece\] (replaced|topup|spawn)"), f"{n} workers")
+    finally:
+        run_reece("setup")
+
+
+SAFETY_CASES = [safety_replace, safety_unloaded, safety_send_home, safety_topup, safety_market, safety_dedupe,
+                safety_after_teardown]
+
+
+def safety(report: Report) -> None:
+    """The 60-second safety net. Takes about 15 minutes. `safety <case>...` runs only those cases."""
+    data = json.loads(ROSTER.read_text(encoding="utf-8"))
+    run_reece("setup")
+    time.sleep(3)
+    start = mark()
+    for case in SAFETY_CASES:
+        name = case.__name__.removeprefix("safety_")
+        if sys.argv[2:] and name not in sys.argv[2:]:
+            continue
+        try:
+            case(report, data)
+        except (CheckError, KeyError) as e:
+            report.check(name, False, repr(e))
+    errors = logged(start, r"reece_safety.*(ERROR|Error)|\[reece\] safety.*failed")
+    report.check("no script errors", not errors, "; ".join(errors[:3]))
+
+
 # Later tasks add their subcommands here: name -> function(report).
 COMMANDS = {
     "boot": boot,
@@ -713,12 +972,14 @@ COMMANDS = {
     "guards": guards,
     "teardown": teardown,
     "lock": lock,
+    "safety": safety,
 }
 
 
 def main(argv: list[str]) -> int:
     sys.stdout.reconfigure(encoding="utf-8")
-    if len(argv) != 1 or argv[0] not in COMMANDS:
+    # only safety takes arguments: the names of the cases to run
+    if not argv or argv[0] not in COMMANDS or (len(argv) > 1 and argv[0] != "safety"):
         print(f"usage: check.py {{{'|'.join(COMMANDS)}}}")
         return 2
     report = Report()

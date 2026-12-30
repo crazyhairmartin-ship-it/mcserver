@@ -39,6 +39,7 @@ Exit code 0 means every check passed.
 | `setup` | Runs `/reece setup` twice: one owned worker per roster entry, the noble, every area and home, the trades, and no change the second time |
 | `teardown` | Runs `/reece teardown`, checks builds and chest contents survive, then runs setup again |
 | `guards` | Takes 20 minutes, which is less than a full in-game day here (`golden_hours.js` slows the clock). Guard Villagers among the workers: no guard attacks, everyone at full health |
+| `safety` | About 20 minutes. The safety net: replacing a killed worker, no replacement when the force-load is removed, sending one home (`/reece debug fast`), the food, emerald and bucket floor, market earnings to storage, removing a duplicate, and silence after teardown. `safety <case>...` runs some: `replace`, `unloaded`, `send_home`, `topup`, `market`, `dedupe`, `after_teardown` |
 | `lock` | Town containers (both halves of a double chest) open and break for ops only; a chest outside the roster is untouched. Uses a stand-in player, so no login is needed |
 
 In game, ops have `/reece setup`, `/reece status` and `/reece teardown` (`kubejs/server_scripts/reece_setup.js`). Setup
@@ -46,6 +47,12 @@ and teardown load the town first and log `[reece] setup done` / `[reece] teardow
 
 **Warning:** setup rebuilds any structure whose `build` check block is missing. Break a check block and run setup
 again, and it builds over that structure's chests, wiping what's in them.
+
+Every 60 s, while the town is set up, the safety net (`kubejs/server_scripts/reece_safety.js`) removes duplicate
+workers, replaces a worker missing for two checks, sends home one that has been away from both its work and its home for
+10 minutes, moves market emeralds into storage, and tops storage up to 16 bread of food, 8 emeralds and 4 empty buckets.
+Every action is a `[reece]` log line. Ops can see its counters with `/reece debug`; `/reece debug fast` shortens the
+10 minutes to 1 for testing and switches itself off after 10 checks.
 
 The town's containers are locked (`kubejs/server_scripts/reece_lock.js`): only ops get in, and a survival op can open
 them but must switch to creative to break one (Villager Workers' own rule). Ops can ask `/reece lockcheck x y z`, or

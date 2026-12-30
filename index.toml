@@ -2984,8 +2984,12 @@ file = "kubejs/server_scripts/reece_lock.js"
 hash = "fef231afd0a9303032006810e2938f673733d138b3e060924b8c7b057b62ab79"
 
 [[files]]
+file = "kubejs/server_scripts/reece_safety.js"
+hash = "6f9944f329b1d8d3d83f3de04039135789429ee7fd6679e3a4620daf09a4ffd9"
+
+[[files]]
 file = "kubejs/server_scripts/reece_setup.js"
-hash = "1f41798649f2f80e522dbe1a6a3ac5b2025cc4d0b2f76768455c63f92ba8f598"
+hash = "b09178e53c07c146c6e57b6fa3c43a1322b3571b045dd46752b9063c75a5b548"
 
 [[files]]
 file = "kubejs/server_scripts/saddle_recipe.js"

@@ -12,6 +12,9 @@
 //   REECE_FIND(server, id)              the loaded entity tagged reece.<id>, or null
 //   REECE_SPAWN_WORKER(server, entry)   spawns a roster worker at its home and returns its UUID string
 //   REECE_SUPPLIES                      what setup put into town storage, once
+//   REECE_CONTAINERS(server, area)      the loaded chests of a roster work area
+//   REECE_STORE(server, stack)          puts a stack into town storage; returns what didn't fit
+//   REECE_HOME_SPOT(server, home)       [x, y, z] to stand at inside a home
 
 let $ReeceTagParser = Java.loadClass('net.minecraft.nbt.TagParser')
 let $ReeceUUID = Java.loadClass('java.util.UUID')
@@ -211,22 +214,37 @@ function reeceChest(server, pos) {
   return reeceLevel(server).getBlock(pos[0], pos[1], pos[2]).entity
 }
 
-// puts a stack into the first empty town storage slot; false if there is none
+// puts a stack into town storage, topping up matching stacks first; returns what didn't fit
 function reeceStore(server, roster, stack) {
-  let spots = reeceContainers(roster, roster.storage)
-  for (let i = 0; i < spots.length; i++) {
-    let chest = reeceChest(server, spots[i])
-    if (!chest) continue
-    for (let slot = 0; slot < chest.getContainerSize(); slot++) {
-      if (chest.getItem(slot).isEmpty()) {
-        chest.setItem(slot, stack)
-        chest.setChanged()
-        return true
+  let chests = reeceContainers(roster, roster.storage).map(pos => reeceChest(server, pos)).filter(chest => chest)
+  let left = stack.copy()
+  let matches = slot => String(slot.id) === String(left.id) && !slot.hasNBT() && !left.hasNBT()
+  for (let pass = 0; pass < 2; pass++) {
+    for (let i = 0; i < chests.length; i++) {
+      let chest = chests[i]
+      for (let slot = 0; slot < chest.getContainerSize() && !left.isEmpty(); slot++) {
+        let there = chest.getItem(slot)
+        if (pass === 0 && !there.isEmpty() && matches(there)) {
+          let moved = Math.min(left.count, there.getMaxStackSize() - there.count)
+          if (moved <= 0) continue
+          there.grow(moved)
+          left.shrink(moved)
+          chest.setChanged()
+        } else if (pass === 1 && there.isEmpty()) {
+          chest.setItem(slot, left.copy())
+          left.setCount(0)
+          chest.setChanged()
+        }
       }
     }
   }
-  return false
+  return left
 }
+
+global.REECE_STORE = (server, stack) => reeceStore(server, global.REECE_ROSTER(), stack)
+global.REECE_CONTAINERS = (server, area) => reeceContainers(global.REECE_ROSTER(), area)
+  .map(pos => reeceChest(server, pos)).filter(chest => chest)
+global.REECE_HOME_SPOT = (server, home) => reeceStandingSpot(reeceLevel(server), home)
 
 // "12 wheat, 3 bread" for the containers of a work area
 function reeceTotals(server, roster, area) {
@@ -282,7 +300,7 @@ function reeceSetup(server) {
   if (!server.persistentData.getBoolean('reeceSeeded')) {
     let stored = 0
     global.REECE_SUPPLIES.forEach(([id, count]) => {
-      if (reeceStore(server, roster, Item.of(id, count))) {
+      if (reeceStore(server, roster, Item.of(id, count)).isEmpty()) {
         stored++
         console.info(`[reece] seed ${count} ${id}`)
       } else console.warn(`[reece] seed failed, no room for ${id}`)
@@ -304,7 +322,9 @@ function reeceTeardown(server) {
     let carried = worker.getInventory()
     for (let slot = 0; slot < carried.getContainerSize(); slot++) {
       let stack = carried.getItem(slot)
-      if (!stack.isEmpty() && reeceStore(server, roster, stack.copy())) carried.setItem(slot, Item.empty)
+      if (stack.isEmpty()) continue
+      let left = reeceStore(server, roster, stack)
+      carried.setItem(slot, left.isEmpty() ? Item.empty : left)
     }
     console.info(`[reece] remove ${worker.uuid} ${worker.getName().getString()}`)
     worker.discard()
