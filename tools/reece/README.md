@@ -38,10 +38,13 @@ Exit code 0 means every check passed.
 | `roster` | `kubejs/data/fotf/reece/roster.json`: the crew, and nothing but crop farms inside a protected box or near where a quest character really stands (`fq_npc_positions`). Needs no server |
 | `setup` | Runs `/reece setup` twice: one owned worker per roster entry, the noble, every area and home, the trades, and no change the second time |
 | `teardown` | Runs `/reece teardown`, checks builds and chest contents survive, then runs setup again |
-| `guards` | Takes 20 minutes (one in-game day). Guard Villagers among the workers: no guard attacks, everyone at full health |
+| `guards` | Takes 20 minutes, which is less than a full in-game day here (`golden_hours.js` slows the clock). Guard Villagers among the workers: no guard attacks, everyone at full health |
 
 In game, ops have `/reece setup`, `/reece status` and `/reece teardown` (`kubejs/server_scripts/reece_setup.js`). Setup
 and teardown load the town first and log `[reece] setup done` / `[reece] teardown done` when finished.
+
+**Warning:** setup rebuilds any structure whose `build` check block is missing. Break a check block and run setup
+again, and it builds over that structure's chests, wiping what's in them.
 
 ## Survey
 

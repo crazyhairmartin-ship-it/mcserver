@@ -339,6 +339,17 @@ def census(data: dict) -> dict:
     return counts
 
 
+def supply_count() -> int:
+    """Entries in reece_setup.js's REECE_SUPPLIES; setup logs one `seed` line for each."""
+    text = (PACK / "kubejs" / "server_scripts" / "reece_setup.js").read_text(encoding="utf-8")
+    start = text.index("global.REECE_SUPPLIES = [")
+    return text[start:text.index("global.REECE_ROSTER =", start)].count("['minecraft:")
+
+
+def seed_lines(marker: str) -> int:
+    return sum(bool(re.search(r"\[reece\] seed \d+ ", line)) for line in log_since(marker))
+
+
 def setup(report: Report) -> None:
     data = json.loads(ROSTER.read_text(encoding="utf-8"))
     workers = data["workers"]
@@ -357,6 +368,12 @@ def setup(report: Report) -> None:
         for key in ("homeAreaUUID", "UpkeepUUID"):
             got = data_get(target, key)
             report.check(f"{worker['id']} has {key}", got.startswith("[I;"), got)
+    for worker in workers:
+        # A hold position saved before the worker was placed is 0,0,0, and they set off walking to it.
+        target = f"entity @e[tag=reece.{worker['id']},limit=1]"
+        hold, x = data_get(target, "ShouldHoldPos"), data_get(target, "HoldPosX")
+        report.check(f"{worker['id']} is not ordered to hold the world origin",
+                     hold != "1b" and x != "0.0d", f"ShouldHoldPos={hold} HoldPosX={x}")
     report.check("exactly one noble at the hiring hall", first["nobles"] == 1, str(first["nobles"]))
     wrong = {k: n for k, n in first.items() if k not in ("workers", "nobles", "villagers") and n != 1}
     report.check("every work area and home exists at its pos", not wrong, str(wrong or len(area_entities(data))))
@@ -367,13 +384,18 @@ def setup(report: Report) -> None:
     report.check("merchant has the roster trades", trades.count("tradeItem:") == len(data["trades"]),
                  f"{trades.count('tradeItem:')}/{len(data['trades'])}")
 
+    first_seeds = seed_lines(start)
+    again = mark()
     run_reece("setup")
     time.sleep(3)
     second = census(data)
+    second_seeds = seed_lines(again)
     report.check("running setup again changes no counts", first == second,
                  str({k: (first[k], second[k]) for k in first if first[k] != second[k]}))
-    seeds = [line for line in log_since(start) if "[reece] seed " in line]
-    report.check("supplies are seeded at most once", len(seeds) <= 1, f"{len(seeds)} seed lines")
+    supplies = supply_count()
+    report.check("the first run seeds every supply, or none if the world was seeded before",
+                 first_seeds in (0, supplies), f"{first_seeds} seed lines, {supplies} supplies")
+    report.check("the second run seeds nothing", second_seeds == 0, f"{second_seeds} seed lines")
     status = run_reece("status")
     # Empty buckets stay in storage until a milk sale; the tools may already be in the workers' hands.
     report.check("supplies were seeded", bool(re.search(r"storage: .*bucket", status)))

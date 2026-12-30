@@ -53,7 +53,7 @@
       "home": [3387, 65, -4122],
       "area": {
         "type": "workers:croparea",
-        "pos": [3326, 71, -4074],
+        "pos": [3415, 64, -4141],
         "size": [9, 2, 9],
         "seed": "minecraft:wheat_seeds"
       }
@@ -158,6 +158,18 @@
     }
   ],
   "build": [
+    {
+      "name": "crop field 1",
+      "check": [3411, 63, -4137, "minecraft:spruce_slab"],
+      "commands": [
+        "fill 3407 64 -4141 3415 67 -4133 air",
+        "fill 3407 63 -4141 3415 63 -4133 dirt",
+        "setblock 3411 63 -4137 spruce_slab[type=bottom,waterlogged=true]",
+        "fill 3390 64 -4136 3398 67 -4128 air replace oak_log",
+        "fill 3390 64 -4136 3398 67 -4128 air replace oak_leaves",
+        "fill 3390 64 -4136 3398 67 -4128 air replace moss_carpet"
+      ]
+    },
     {
       "name": "home of farmer_2",
       "check": [3381, 70, -4141, "minecraft:spruce_planks"],

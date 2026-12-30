@@ -138,11 +138,16 @@ global.REECE_SPAWN_WORKER = (server, entry) => {
   let roster = global.REECE_ROSTER()
   let level = reeceLevel(server)
   let worker = level.createEntity(entry.entity)
+  // Place them before initSpawn: it tells the merchant, cook and storekeeper to hold the position they are at, and
+  // an unplaced entity is at 0,0,0, which they would walk off towards.
+  let [x, y, z] = reeceStandingSpot(level, entry.home)
+  worker.setPosition(x, y, z)
   // createEntity skips finalizeSpawn, so ask the mod for the name, cost and equipment a new worker gets
   worker.initSpawn()
 
   // FollowState 0 = free to work (merchant, cook and storekeeper start out holding position)
-  let nbt = [`OwnerUUID:${reeceUuidNbt(roster.owner)}`, 'isOwned:1b', 'FollowState:0', 'PersistenceRequired:1b',
+  let nbt = [`OwnerUUID:${reeceUuidNbt(roster.owner)}`, 'isOwned:1b', 'FollowState:0', 'ShouldHoldPos:0b',
+    'PersistenceRequired:1b',
     `Tags:["reece_worker","reece.${entry.id}"]`]
   let storage = reeceFindArea(server, 'workers:storagearea', roster.storage.pos)
   if (storage) nbt.push(`UpkeepUUID:${reeceUuidNbt(storage.uuid)}`)
@@ -168,8 +173,6 @@ global.REECE_SPAWN_WORKER = (server, entry) => {
   if (home) nbt.push(`homeAreaUUID:${reeceUuidNbt(home.uuid)}`)
   reeceMerge(worker, `{${nbt.join(',')}}`)
 
-  let [x, y, z] = reeceStandingSpot(level, entry.home)
-  worker.setPosition(x, y, z)
   worker.setHealth(worker.getMaxHealth())
   worker.spawn()
   if (home) {
@@ -277,11 +280,15 @@ function reeceSetup(server) {
   reeceAreaList(roster).forEach(area => reecePlaceArea(server, roster, area))
 
   if (!server.persistentData.getBoolean('reeceSeeded')) {
+    let stored = 0
     global.REECE_SUPPLIES.forEach(([id, count]) => {
-      if (reeceStore(server, roster, Item.of(id, count))) console.info(`[reece] seed ${count} ${id}`)
-      else console.warn(`[reece] seed failed, no room for ${id}`)
+      if (reeceStore(server, roster, Item.of(id, count))) {
+        stored++
+        console.info(`[reece] seed ${count} ${id}`)
+      } else console.warn(`[reece] seed failed, no room for ${id}`)
     })
-    server.persistentData.putBoolean('reeceSeeded', true)
+    // nothing stored (no chests, or all full): try again on the next setup
+    if (stored > 0) server.persistentData.putBoolean('reeceSeeded', true)
   }
 
   roster.workers.forEach(entry => {
