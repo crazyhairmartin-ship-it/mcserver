@@ -8,7 +8,7 @@
 {"name":"Miner 2","kind":"house","template":"house/small_3","box":[3273,-4129,9,9],"floor":72,"ground":70,"door":[3282,-4125,"east"],"steps":5,"homes":[[3277,72,-4127],[3277,72,-4126],[3277,72,-4128],[3276,72,-4127],[3276,72,-4126]]},
 {"name":"Woodcutter 1","kind":"house","template":"house/big_1","box":[3311,-4156,9,9],"floor":69,"ground":67,"door":[3315,-4157,"north"],"steps":4,"homes":[[3315,74,-4154],[3317,74,-4154],[3316,74,-4154],[3314,74,-4154],[3318,74,-4154],[3315,74,-4155],[3317,74,-4155],[3316,74,-4155],[3314,74,-4155],[3318,74,-4155]]},
 {"name":"Woodcutter 2","kind":"house","template":"house/small_3","box":[3361,-4168,9,9],"floor":68,"ground":66,"door":[3365,-4159,"south"],"steps":1,"homes":[[3367,68,-4166],[3366,68,-4166],[3368,68,-4166],[3367,68,-4167],[3366,68,-4167]]},
-{"name":"Stonemason","kind":"end","template":"jobsite/mason","box":[3305,-4077,9,8],"floor":81,"ground":79,"door":[3309,-4078,"north"],"steps":7},
+{"name":"Stonemason","kind":"end","template":"jobsite/mason","box":[3305,-4077,8,9],"floor":81,"ground":79,"door":[3304,-4073,"west"],"steps":1},
 {"name":"Statue","kind":"end","template":"deco/goddess_statue","box":[3407,-4104,5,5],"floor":64,"ground":62,"door":[3409,-4105,"north"],"steps":6},
 {"name":"Picnic lawn","kind":"end","template":"deco/picnic_mat","box":[3401,-4078,5,5],"floor":64,"ground":62,"door":[3403,-4078,"north"],"steps":null},
 {"name":"Fisher's house","kind":"end","template":"house/small_1","box":[3352,-4062,7,7],"floor":65,"ground":63,"door":[3355,-4063,"north"],"steps":1,"homes":[[3356,65,-4060],[3357,65,-4060],[3356,65,-4059],[3357,65,-4059]]},

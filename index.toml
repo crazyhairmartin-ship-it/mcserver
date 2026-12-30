@@ -2377,7 +2377,7 @@ hash = "99da66909f5ccb28b220723a1aa6e1909d95f8c2f8c43f2c6ffa070b574c6b31"
 
 [[files]]
 file = "kubejs/data/fotf/functions/reece/build_4.mcfunction"
-hash = "73a5f351794668290b78ddf0b694d5a62e585f754fc68065f310e1bae30ed2cb"
+hash = "647a08c7ce3eb452e5a44e18ed8b015d984a4f709af8bd9715452eb2adc8911f"
 
 [[files]]
 file = "kubejs/data/fotf/functions/reece/build_5.mcfunction"
@@ -2397,7 +2397,7 @@ hash = "da30559f136e7f56c20919f721dc23cfe7f6b1d9c0a1bc3c53ee205f9414c595"
 
 [[files]]
 file = "kubejs/data/fotf/functions/reece/build_9.mcfunction"
-hash = "32dafd0496f890372bad68fd2f4dbc18e71ceac2f9b8480cbdf77f5779ad9df1"
+hash = "1eae68dc124e6622c0ee4975a179194b10d7c52782ea8a018ffbed035067e3b6"
 
 [[files]]
 file = "kubejs/data/fotf/functions/reece/crops_16.mcfunction"
@@ -2457,7 +2457,7 @@ hash = "7ba24e1a11f678a1dc981e68a3fbbe08386d07eace56cc0c735de873334e2a30"
 
 [[files]]
 file = "kubejs/data/fotf/reece/roster.json"
-hash = "3255d9a2ddc4bdecc5afb407241058806fedbc17a8a28592616f3afbf2166769"
+hash = "91e860ea2abb55afc0914ec10aad7ded280d83704470c314ca5488e21ecaf3b4"
 
 [[files]]
 file = "kubejs/data/fotf/tags/items/lantern_backpacks.json"

@@ -14,7 +14,7 @@
 {"name":"Miner 2","kind":"house","box":[3273,-4129,9,9]},
 {"name":"Woodcutter 1","kind":"house","box":[3311,-4156,9,9]},
 {"name":"Woodcutter 2","kind":"house","box":[3361,-4168,9,9]},
-{"name":"Stonemason","kind":"end","box":[3305,-4077,9,8]},
+{"name":"Stonemason","kind":"end","box":[3305,-4077,9,9],"front":"west"},
 {"name":"Statue","kind":"end","box":[3407,-4104,5,5]},
 {"name":"Picnic lawn","kind":"end","box":[3401,-4078,5,5]},
 {"name":"Fisher's house","kind":"end","box":[3352,-4062,7,7]},

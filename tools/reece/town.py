@@ -391,7 +391,7 @@ class Town:
         best = None
         for r in range(4):
             (tw, td), blocks, (fx, fz), side = t.turned(r)
-            if tw > w or td > d:
+            if tw > w or td > d or side != place.get("front", side):
                 continue
             ox, oz = x0 + (w - tw) // 2, z0 + (d - td) // 2
             i, k = DIRS[side]
