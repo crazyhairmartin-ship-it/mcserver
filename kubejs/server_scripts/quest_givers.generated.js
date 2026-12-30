@@ -22152,14 +22152,14 @@ global.QUEST_AREAS = [
     "id": "bess",
     "dimension": "minecraft:overworld",
     "min": [
-      3344,
-      62,
-      -4128
+      3452,
+      59,
+      -4127
     ],
     "max": [
-      3368,
-      84,
-      -4104
+      3476,
+      81,
+      -4103
     ]
   },
   {
@@ -22180,14 +22180,14 @@ global.QUEST_AREAS = [
     "id": "brannock",
     "dimension": "minecraft:overworld",
     "min": [
-      3350,
-      67,
-      -4094
+      3287,
+      64,
+      -4169
     ],
     "max": [
-      3374,
-      89,
-      -4070
+      3311,
+      86,
+      -4145
     ]
   },
   {
@@ -22208,14 +22208,14 @@ global.QUEST_AREAS = [
     "id": "dagna",
     "dimension": "minecraft:overworld",
     "min": [
-      3333,
-      62,
-      -4085
+      3399,
+      63,
+      -4202
     ],
     "max": [
-      3357,
-      84,
-      -4061
+      3423,
+      85,
+      -4178
     ]
   },
   {
@@ -22236,14 +22236,14 @@ global.QUEST_AREAS = [
     "id": "fern",
     "dimension": "minecraft:overworld",
     "min": [
-      3405,
-      57,
-      -4132
+      3598,
+      69,
+      -4157
     ],
     "max": [
-      3429,
-      79,
-      -4108
+      3622,
+      91,
+      -4133
     ]
   },
   {
@@ -22264,14 +22264,14 @@ global.QUEST_AREAS = [
     "id": "hale",
     "dimension": "minecraft:overworld",
     "min": [
-      3358,
+      3354,
       57,
-      -4101
+      -4099
     ],
     "max": [
-      3382,
+      3378,
       79,
-      -4077
+      -4075
     ]
   },
   {
@@ -22306,14 +22306,14 @@ global.QUEST_AREAS = [
     "id": "ilse",
     "dimension": "minecraft:overworld",
     "min": [
-      3361,
-      71,
-      -4106
+      3579,
+      72,
+      -4176
     ],
     "max": [
-      3385,
-      93,
-      -4082
+      3603,
+      94,
+      -4152
     ]
   },
   {
@@ -22348,28 +22348,28 @@ global.QUEST_AREAS = [
     "id": "marta",
     "dimension": "minecraft:overworld",
     "min": [
-      3392,
-      57,
-      -4102
+      3571,
+      73,
+      -4160
     ],
     "max": [
-      3416,
-      79,
-      -4078
+      3595,
+      95,
+      -4136
     ]
   },
   {
     "id": "nell",
     "dimension": "minecraft:overworld",
     "min": [
-      3310,
-      63,
-      -4105
+      3418,
+      62,
+      -4201
     ],
     "max": [
-      3334,
-      85,
-      -4081
+      3442,
+      84,
+      -4177
     ]
   },
   {
@@ -22390,14 +22390,14 @@ global.QUEST_AREAS = [
     "id": "olsen",
     "dimension": "minecraft:overworld",
     "min": [
-      3342,
-      61,
-      -4157
+      3332,
+      63,
+      -4177
     ],
     "max": [
-      3366,
-      83,
-      -4133
+      3356,
+      85,
+      -4153
     ]
   },
   {
@@ -22447,12 +22447,12 @@ global.QUEST_AREAS = [
     "dimension": "minecraft:overworld",
     "min": [
       3304,
-      62,
+      63,
       -4142
     ],
     "max": [
       3328,
-      84,
+      85,
       -4118
     ]
   },
@@ -22474,14 +22474,14 @@ global.QUEST_AREAS = [
     "id": "vesna",
     "dimension": "minecraft:overworld",
     "min": [
-      3323,
-      62,
-      -4114
+      3368,
+      64,
+      -4188
     ],
     "max": [
-      3347,
-      84,
-      -4090
+      3392,
+      86,
+      -4164
     ]
   },
   {

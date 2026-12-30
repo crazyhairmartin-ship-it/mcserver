@@ -2,8 +2,9 @@
 
     python tools/reece/crew.py WORLD_FOLDER
 
-WORLD_FOLDER is a saved world where the town HAS been built; the couriers' routes are walked out on it. Rewrites the
-crew's part of kubejs/data/fotf/reece/roster.json and keeps the rest (owner, noble, quest characters).
+WORLD_FOLDER is the same world town.py was given: the build functions are laid over it, and the couriers' routes are
+walked out on the result. Rewrites kubejs/data/fotf/reece/roster.json but for its owner and noble, and the places of the
+quest characters who move (tools/quests/src/npc_positions.json; run tools/quests/make_quests.py afterwards).
 """
 import heapq
 import json
@@ -29,7 +30,7 @@ NAMES = {
     "merchant": ["Greengrocer Pearl", "Baker Oswin", "Butcher Hamish", "Dairymaid Elsie", "Fishmonger Marlow", "Weaver Isolde", "Joiner Linden", "Collier Bertram"],
     "courier": ["Carter Wilf", "Carter Nettie", "Carter Hugo", "Carter Sorrel"],
 }
-RESIDENTS = ["Ada", "Benedict", "Cecily", "Dorian", "Eloise", "Florian", "Greta", "Horace", "Ivy", "Jasper", "Katrin", "Leopold", "Mabel", "Nigel", "Ottilie",
+RESIDENTS = ["Agnes", "Benedict", "Cecily", "Dorian", "Eloise", "Florian", "Greta", "Horace", "Ivy", "Jasper", "Katrin", "Leopold", "Mabel", "Nigel", "Ottilie",
              "Percy", "Quilla", "Rupert", "Saffron", "Thaddeus", "Una", "Victor", "Winifred", "Yorick", "Zelda"]
 SEEDS = {"Wheat": "minecraft:wheat_seeds", "Carrots": "minecraft:carrot", "Potatoes": "minecraft:potato", "Beetroot": "minecraft:beetroot_seeds",
          "Corn": "farm_and_charm:kernels", "Barley": "farm_and_charm:barley_seeds", "Oats": "farm_and_charm:oat_seeds",
@@ -41,6 +42,15 @@ PENS = {  # name on the plan: (what the herder treats it as, the animal). No goa
     "Chickens": ("chicken", "minecraft:chicken"), "Turkeys": ("chicken", "wildernature:turkey"),
     "Water buffalo": ("cow", "meadow:water_buffalo"), "Mooblooms": ("cow", "friendsandfoes:moobloom"),
     "Bighorn sheep": ("sheep", "twilightforest:bighorn_sheep")}
+
+GUARDS = ["Guard Aldric", "Guard Berta", "Guard Cuthbert", "Guard Dagmar", "Guard Edric", "Guard Freya", "Guard Godwin", "Guard Hilda"]
+# villagers who live in the halls, besides whoever works there
+LODGERS = {"Great forge": 1, "School": 1, "Tavern": 3, "Observatory": 1, "Furrow farm": 2, "Sanctuary": 1, "Miners' guild": 2,
+           "Weaving house": 2, "Sawmill": 1, "Manor": 4, "Lake villa": 3}
+# where the quest characters who move stood before: that ground has to be loaded for them to be fetched
+STOOD = {"gil": (3408, -4056), "halloway": (3417, -4068), "hale": (3370, -4089), "brannock": (3362, -4082), "vesna": (3335, -4102),
+         "rue": (3316, -4130), "bess": (3356, -4116), "ilse": (3373, -4094), "marta": (3404, -4090), "fern": (3417, -4120),
+         "dagna": (3345, -4073), "nell": (3322, -4093), "olsen": (3354, -4145)}
 
 # what each kind of store never runs out of (id: how many); every store also keeps food and emeralds for wages
 FLOORS = {
@@ -125,6 +135,27 @@ def mc(item):
     return item if ":" in item else "minecraft:" + item
 
 
+class Built(survey.World):
+    """the world with the build functions laid over it"""
+
+    def __init__(self):
+        super().__init__()
+        self.over = {}
+        for f in [*FUNCTIONS.glob("build_*.mcfunction"), *FUNCTIONS.glob("crops_*.mcfunction")]:
+            for text in f.read_text(encoding="utf-8").splitlines():
+                t = text.split(" ", 7 if text.startswith("fill") else 4)
+                n = [int(v) for v in t[1:-1]]
+                (x, y, z), (x2, y2, z2) = n[:3], n[-3:]
+                name = t[-1].split("[")[0].split("{")[0]
+                for a in range(x, x2 + 1):
+                    for b in range(y, y2 + 1):
+                        for c in range(z, z2 + 1):
+                            self.over[a, b, c] = name if ":" in name else "minecraft:" + name
+
+    def name(self, x, y, z):
+        return self.over.get((x, y, z)) or super().name(x, y, z)
+
+
 class Walk:
     """finds a way on foot between two spots, along the streets where it can"""
 
@@ -159,6 +190,8 @@ class Walk:
             for i, k in ((1, 0), (-1, 0), (0, 1), (0, -1)):
                 for j in (0, 1, -1):
                     n = (p[0] + i, p[1] + j, p[2] + k)
+                    if not (3230 < n[0] < 3700 and -4280 < n[2] < -4020):
+                        continue
                     cost = self.stand(*n)
                     if cost and best[p] + cost < best.get(n, 1e9):
                         best[n], came[n] = best[p] + cost, p
@@ -175,14 +208,16 @@ def main():
     apart = lambda p, q: ((p[0] - q[0]) ** 2 + (p[1] - q[1]) ** 2) ** .5
     beds = {id(s): [] for s in sites}
 
-    def live(site):
+    def live(site, must=True):
         """the best free sleeping spot of a house, downstairs if there is one"""
         spots = sorted(site["homes"], key=lambda h: h[1] != site["floor"])
         for x, y, z in spots:
             if all(abs(x - a) > 2 or abs(z - c) > 2 or abs(y - b) > 2 for a, b, c in beds[id(site)]):
                 beds[id(site)].append((x, y, z))
                 return [x, y, z]
-        raise SystemExit(f"no bed left in {site['name']} {site['box']}")
+        if must:
+            raise SystemExit(f"no bed left in {site['name']} {site['box']}")
+        print("no bed left in", site["name"])
 
     spare = [s for s in sites if s["kind"] == "home" and s["homes"]]
 
@@ -244,7 +279,8 @@ def main():
         if s["kind"] == "pasture":
             near = min(herders, key=lambda h: apart(middle(named[h[2]]), middle(s)))
             pens[near[0]].append({"type": "workers:animalpenarea", "pos": s["area"]["pos"], "size": s["area"]["size"],
-                                  "animal": PENS[s["animal"]][0], "entity": PENS[s["animal"]][1], "spots": s["spots"], "gate": s["gate"]})
+                                  "animal": PENS[s["animal"]][0], "entity": PENS[s["animal"]][1], "spots": s["spots"], "gate": s["gate"],
+                                  "rows": s["rows"], "most": min(max(s["cells"] // 60, 5), 10)})
     for wid, home, where in herders:
         hire(wid, "animal_farmer", home, where, pens[wid])
     # the docks
@@ -267,7 +303,7 @@ def main():
                "stand": s["stand"]}],
              trades=[{"give": {"item": mc(i), "count": c}, "cost": {"item": "minecraft:emerald", "count": e}, "limit": -1} for i, c, e in trades])
     # couriers
-    walk, doors = Walk(survey.World()), {s["name"]: s["door"] for s in stores}
+    walk, doors = Walk(Built()), {s["name"]: s["door"] for s in stores}
     for n, stops in enumerate(ROUTES, 1):
         route, length = [], 0
         for i, (stop, loads) in enumerate(stops):
@@ -291,10 +327,24 @@ def main():
             site = next(s for s in sites if [x, y, z] in s.get("homes", []))
             way = walk.path([site["door"][0], site["ground"] + 1, site["door"][1]], w["lift"]["top"])
             w["lift"]["way"] = [list(p) for p in way[4:-4:8]] + [w["lift"]["top"]]
-    residents = [live(s) for s in spare]
+    residents = [live(s) for s in spare] + [bed for hall, count in LODGERS.items() for _ in range(count) if (bed := live(named[hall], must=False))]
 
-    positions = json.loads((PACK / "tools/quests/src/npc_positions.json").read_text(encoding="utf-8"))
-    moved = {who: positions[who] for who in ("gil", "halloway")}
+    # a guard by every tower, walking up and down the streets near it
+    guards, streets = [], [(int(x), h + 1, int(z)) for (x, z), h in ((c.split(","), h) for c, h in data["street"].items())]
+    for name, s in zip(GUARDS, (s for s in sites if "guard" in s)):
+        x, y, z = s["guard"]
+        beat = []
+        for p in sorted((p for p in streets if 8 < apart((x, z), (p[0], p[2])) < 26 and walk.stand(*p)), key=lambda p: -apart((x, z), (p[0], p[2]))):
+            if len(beat) < 3 and all(apart((p[0], p[2]), (q[0], q[2])) > 9 for q in beat):
+                beat.append(list(p))
+        guards.append({"name": name, "post": [x, y, z], "beat": beat})
+
+    source = PACK / "tools/quests/src/npc_positions.json"
+    positions = json.loads(source.read_text(encoding="utf-8"))
+    for s in sites:
+        positions.update(s.get("npcs") or {})
+    source.write_text(json.dumps(positions, indent=2, ensure_ascii=False) + "\n", encoding="utf-8", newline="\n")
+    moved = {who: positions[who] for who in STOOD}
 
     # chunks to keep loaded: everywhere somebody works, lives or stores things
     chunks = set()
@@ -313,8 +363,8 @@ def main():
         cover(*area_box(s))
     for x, _, z in residents:
         cover(x - 2, z, x, z + 2)
-    for x, z in [(3408, -4056), (3417, -4068)] + [(int(p['pos'][0] // 1), int(p['pos'][2] // 1)) for p in moved.values()]:
-        cover(x, z, x, z)  # where Gil and Halloway stood, and stand now
+    for x, z in [*STOOD.values()] + [(int(p['pos'][0] // 1), int(p['pos'][2] // 1)) for p in moved.values()] + [(g["post"][0], g["post"][2]) for g in guards]:
+        cover(x, z, x, z)
     rects = []
     left = set(chunks)
     while left:  # few rectangles, every chunk once
@@ -348,15 +398,15 @@ def main():
         "npc_moves": moved, "noble": old["noble"], "stores": stores,
         "caps": {mc(i): n for i, n in CAPS.items()},
         "containers": [c for s in stores for c in s["containers"]] + [c for w in workers if "area" in w for c in w["area"].get("containers", [])],
-        "opening": [[mc(i), n] for i, n in OPENING], "residents": residents, "resident_names": RESIDENTS, "workers": workers,
-        "build": {"parts": parts, "check": [3407, 64, -4048, "minecraft:stripped_oak_log"]},
+        "opening": [[mc(i), n] for i, n in OPENING], "residents": residents, "resident_names": RESIDENTS, "guards": guards, "workers": workers,
+        "build": {"parts": parts, "things": data["things"], "check": [3407, 64, -4048, "minecraft:stripped_oak_log"]},
     }
     text = json.dumps(roster, indent=1, ensure_ascii=False)
     # one line per small list, or the file is all brackets
     import re
     text = re.sub(r"\[[^\[\]{}]*\]", lambda m: re.sub(r"\s+", " ", m[0]).replace("[ ", "[").replace(" ]", "]"), text)
     ROSTER.write_text(text + "\n", encoding="utf-8", newline="\n")
-    print(len(workers), "workers,", len(residents), "residents,", len(chunks), "chunks in", len(rects), "rectangles,",
+    print(len(workers), "workers,", len(residents), "residents,", len(guards), "guards,", len(chunks), "chunks in", len(rects), "rectangles,",
           sum(len(p) for p in plots.values()), "plots:", [len(p) for p in plots.values()], "pens:", {k: len(v) for k, v in pens.items()})
     for w in workers:
         s = next(s for s in stores if s["id"] == w["store"])

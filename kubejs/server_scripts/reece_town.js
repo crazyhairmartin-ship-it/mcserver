@@ -1,15 +1,17 @@
-// Reece's outskirts: building them once, moving two quest characters onto the docks made for them, stocking the pens,
-// and helping anyone of the crew who is stuck. The blocks are in the functions fotf:reece/build_<n> and crops_<n>
+// Reece's outskirts: building them once, moving quest characters to the places made for them, stocking the pens, posting
+// guards, and helping anyone of the crew who is stuck. The blocks are in the functions fotf:reece/build_<n> and crops_<n>
 // (tools/reece/town.py), run one at a time with their ground loaded.
 //
 // Globals:
 //   REECE_BUILD(server, then)   builds what isn't built yet, then calls then()
-//   REECE_POPULATE(server)      pen animals and residents, and the two characters' places (safe to call again)
-//   REECE_UPKEEP(server)        one round of looking after the pens and everyone's names (reece_safety.js calls it every minute)
+//   REECE_POPULATE(server)      pen animals, guards and residents, and the characters' places (safe to call again)
+//   REECE_UPKEEP(server)        one round of looking after pens, guards and everyone's names (reece_safety.js calls it every minute)
 //
 // server.persistentData: reeceTown (built), reeceTownPart (how many steps are done, so a restart half way carries on).
 
-const REECE_PEN_START = 4 // animals a new pen gets
+const REECE_PEN_START = 4 // animals a new pen gets, or two under its roster number
+const REECE_CROWD = 3 // this many of a kind within two blocks of each other spread out
+const REECE_GUARD_REACH = 40 // a guard further than this from their tower is put back
 const REECE_PEN_LOW = 2 // fewer grown ones than this can't breed: bring in another
 
 let $ReeceTownUUID = Java.loadClass('java.util.UUID')
@@ -24,7 +26,7 @@ global.REECE_BUILD = (server, then) => {
   build.parts.forEach(part => steps.push({ run: `reece/build_${part.n}`, load: part.load }))
   // a second round: crops need light, which has only settled once the ground is cleared
   build.parts.filter(part => part.crops).forEach(part => steps.push({ run: `reece/crops_${part.n}`, load: part.load }))
-  steps.push({ run: 'reece/boats', load: [[3390, -4080], [3445, -4025]] })
+  build.things.forEach(thing => steps.push(thing)) // boats and minecarts
 
   let drops = level.gameRules.getBoolean(Java.loadClass('net.minecraft.world.level.GameRules').RULE_DOBLOCKDROPS)
   let finish = () => {
@@ -66,6 +68,16 @@ global.REECE_BUILD = (server, then) => {
 
 // ---- who lives there ----
 
+function reeceTownFlat(entity, x, z) {
+  return Math.sqrt(Math.pow(entity.x - x, 2) + Math.pow(entity.z - z, 2))
+}
+
+function reeceTownQuest(entity) {
+  let quest = false
+  entity.tags.forEach(tag => { if (String(tag).startsWith('fq_npc.')) quest = true })
+  return quest
+}
+
 function reeceTownSpawn(server, type, spot, nbt) {
   let entity = server.overworld().createEntity(type)
   entity.mergeNbt($ReeceTownParser.parseTag(nbt))
@@ -81,19 +93,24 @@ function reecePens(roster) {
   return pens
 }
 
-// grown animals of its kind inside a pen
-function reecePenCount(server, pen) {
-  let [x1, z1, x2, z2] = global.REECE_AREA_BOX(pen)
-  let count = 0
+// the pens follow the land, so each has rows of [z, from x, to x]
+function reeceInPen(pen, e) {
+  let x = Math.floor(e.x)
+  let z = Math.floor(e.z)
+  return pen.rows.some(row => row[0] === z && x >= row[1] && x <= row[2])
+}
+
+// animals of its kind inside a pen
+function reecePenned(server, pen) {
+  let found = []
   server.overworld().getEntities().forEach(e => {
-    if (e.isAlive() && String(e.type) === pen.entity && e.x >= x1 && e.x <= x2 + 1 && e.z >= z1 && e.z <= z2 + 1 &&
-      !e.isBaby()) count++
+    if (e.isAlive() && String(e.type) === pen.entity && reeceInPen(pen, e)) found.push(e)
   })
-  return count
+  return found
 }
 
 function reeceStockPen(server, pen, upTo) {
-  let missing = upTo - reecePenCount(server, pen)
+  let missing = upTo - reecePenned(server, pen).filter(e => !e.isBaby()).length // only grown ones can breed
   for (let n = 0; n < missing; n++) {
     reeceTownSpawn(server, pen.entity, pen.spots[n % pen.spots.length], '{PersistenceRequired:1b,Tags:["reece_animal"]}')
   }
@@ -102,15 +119,16 @@ function reeceStockPen(server, pen, upTo) {
 
 global.REECE_POPULATE = server => {
   let roster = global.REECE_ROSTER()
-  // Gil and Halloway each have a dock now. Only their place changes; they stay who and what they are.
+  // Only their place changes; they stay who and what they are.
   Object.keys(roster.npc_moves).forEach(who => {
     let { pos, yaw } = roster.npc_moves[who]
     server.runCommandSilent(`tp @e[tag=fq_npc.${who},limit=1] ${pos.join(' ')} ${yaw} 0`)
   })
 
   let brought = 0
-  reecePens(roster).forEach(pen => { brought += reeceStockPen(server, pen, REECE_PEN_START) })
+  reecePens(roster).forEach(pen => { brought += reeceStockPen(server, pen, Math.max(REECE_PEN_START, (pen.most || 0) - 2)) })
   if (brought) console.info(`[reece] animals +${brought}`)
+  reeceGuards(server, roster)
 
   // ordinary villagers for the houses nobody of the crew lives in: they find their own work at the shops
   if (server.persistentData.getBoolean('reeceResidents')) return
@@ -124,6 +142,54 @@ global.REECE_POPULATE = server => {
 
 // ---- upkeep ----
 
+// One guard for each tower. They walk between it and the streets near it, a new leg every minute, and go after monsters
+// by themselves (Guard Villagers); a tower without one gets a new one.
+let reeceBeat = 0
+function reeceGuards(server, roster) {
+  let level = server.overworld()
+  let there = {}
+  level.getEntities().forEach(e => {
+    if (!e.isAlive() || !e.tags.contains('reece_guard') || reeceTownQuest(e)) return
+    e.tags.forEach(tag => { if (String(tag).startsWith('reece_guard.')) there[String(tag)] = e })
+  })
+  reeceBeat++
+  let posted = 0
+  roster.guards.forEach((entry, n) => {
+    let [x, y, z] = entry.post
+    if (!level.isLoaded(new BlockPos(x, y, z))) return
+    let guard = there[`reece_guard.${n}`]
+    if (!guard) {
+      guard = level.createEntity('guardvillagers:guard')
+      guard.setPosition(x + 0.5, y, z + 0.5)
+      guard.mergeNbt($ReeceTownParser.parseTag('{PersistenceRequired:1b,Tags:["reece_guard","reece_guard.' + n + '"],' +
+        'HandItems:[{id:"minecraft:iron_sword",Count:1b},{id:"minecraft:shield",Count:1b}],' +
+        'ArmorItems:[{id:"minecraft:iron_boots",Count:1b},{id:"minecraft:iron_leggings",Count:1b},{id:"minecraft:iron_chestplate",Count:1b},{}]}'))
+      guard.setCustomName(Text.of(entry.name))
+      guard.setHealth(guard.getMaxHealth())
+      guard.spawn()
+      posted++
+    } else if (reeceTownFlat(guard, x + 0.5, z + 0.5) > REECE_GUARD_REACH && !guard.getTarget()) guard.teleportTo(x + 0.5, y, z + 0.5)
+    let stops = [entry.post].concat(entry.beat)
+    let [a, b, c] = stops[(reeceBeat + n) % stops.length]
+    guard.setPatrolPos(new BlockPos(a, b, c))
+    guard.setPatrolling(true)
+  })
+  if (posted) console.info(`[reece] guards +${posted}`)
+}
+
+// Animals that bunch up push each other over the fence. Those in a crowd walk off to the emptiest spot of the pen.
+function reeceSpread(server, pen) {
+  let herd = reecePenned(server, pen)
+  let near = (x, z, reach) => herd.filter(e => reeceTownFlat(e, x, z) < reach).length
+  let walked = 0
+  herd.forEach((e, n) => {
+    if (n % 2 || near(e.x, e.z, 2) < REECE_CROWD || e.isLeashed()) return
+    let spots = pen.spots.slice().sort((a, b) => near(a[0], a[2], 5) - near(b[0], b[2], 5))
+    let [x, y, z] = spots[walked++ % Math.min(2, spots.length)]
+    e.getNavigation().moveTo(x + 0.5, y, z + 0.5, 1)
+  })
+}
+
 // Pen animals that got out go back into the nearest pen of their kind. Only the ones brought here, and never a named or
 // leashed one.
 function reeceStrays(server, pens) {
@@ -131,11 +197,7 @@ function reeceStrays(server, pens) {
   server.overworld().getEntities().forEach(e => {
     if (!e.isAlive() || !e.tags.contains('reece_animal') || e.hasCustomName() || e.isLeashed() || e.isPassenger()) return
     let own = pens.filter(pen => String(e.type) === pen.entity)
-    let inside = own.some(pen => {
-      let [x1, z1, x2, z2] = global.REECE_AREA_BOX(pen)
-      return e.x >= x1 && e.x <= x2 + 1 && e.z >= z1 && e.z <= z2 + 1
-    })
-    if (inside || !own.length) return
+    if (!own.length || own.some(pen => reeceInPen(pen, e))) return
     let far = pen => Math.pow(pen.pos[0] - e.x, 2) + Math.pow(pen.pos[2] - e.z, 2)
     let [x, y, z] = own.sort((a, b) => far(a) - far(b))[0].spots[back % 3]
     e.teleportTo(x + 0.5, y, z + 0.5)
@@ -293,6 +355,22 @@ global.REECE_UPKEEP = server => {
   reeceNames(server, roster)
   let brought = 0
   reeceStrays(server, reecePens(roster))
-  reecePens(roster).forEach(pen => { brought += reeceStockPen(server, pen, REECE_PEN_LOW) })
+  reecePens(roster).forEach(pen => {
+    brought += reeceStockPen(server, pen, REECE_PEN_LOW)
+    reeceSpread(server, pen)
+  })
+  reeceGuards(server, roster)
   if (brought) console.info(`[reece] animals +${brought}`)
 }
+
+// The crew keeps Reece loaded day and night, so in every thunderstorm lightning would set some of its wood alight. Over
+// the town it only flashes.
+EntityEvents.spawned('minecraft:lightning_bolt', event => {
+  let bolt = event.entity
+  if (bolt.level.clientSide || String(bolt.level.dimension) !== 'minecraft:overworld') return
+  let inTown = global.REECE_GROUND().some(([low, high]) =>
+    bolt.x >= low[0] - 16 && bolt.x <= high[0] + 17 && bolt.z >= low[1] - 16 && bolt.z <= high[1] + 17)
+  if (!inTown) return
+  bolt.setVisualOnly(true)
+  console.info(`[reece] lightning over the town at ${Math.floor(bolt.x)} ${Math.floor(bolt.y)} ${Math.floor(bolt.z)}`)
+})

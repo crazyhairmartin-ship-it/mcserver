@@ -1,3 +1,35 @@
+fill 3410 68 -4072 3410 68 -4071 air
+fill 3416 68 -4072 3416 68 -4071 air
+fill 3413 68 -4067 3413 68 -4065 air
+setblock 3412 68 -4066 air
+setblock 3414 68 -4066 air
+fill 3410 68 -4064 3410 68 -4062 air
+setblock 3409 68 -4063 air
+setblock 3411 68 -4063 air
+fill 3410 67 -4072 3410 67 -4071 air
+fill 3416 67 -4072 3416 67 -4071 air
+fill 3413 67 -4067 3413 67 -4065 air
+setblock 3412 67 -4066 air
+setblock 3414 67 -4066 air
+fill 3410 67 -4064 3410 67 -4062 air
+setblock 3409 67 -4063 air
+setblock 3411 67 -4063 air
+fill 3410 66 -4072 3410 66 -4071 air
+fill 3416 66 -4072 3416 66 -4071 air
+fill 3413 66 -4067 3413 66 -4065 air
+setblock 3412 66 -4066 air
+setblock 3414 66 -4066 air
+fill 3410 66 -4064 3410 66 -4062 air
+setblock 3409 66 -4063 air
+setblock 3411 66 -4063 air
+setblock 3410 65 -4072 air
+setblock 3416 65 -4072 air
+setblock 3413 65 -4066 air
+setblock 3410 65 -4063 air
+setblock 3410 64 -4072 air
+setblock 3416 64 -4072 air
+setblock 3413 64 -4066 air
+setblock 3410 64 -4063 air
 setblock 3413 55 -4038 spruce_log
 setblock 3409 55 -4036 spruce_log
 setblock 3411 55 -4036 spruce_log
@@ -182,6 +214,8 @@ setblock 3413 62 -4036 spruce_log
 fill 3408 62 -4034 3408 62 -4033 spruce_slab[type=top,waterlogged=true]
 setblock 3409 62 -4033 spruce_slab[type=top,waterlogged=true]
 setblock 3410 62 -4033 spruce_log
+setblock 3410 63 -4072 grass_block
+setblock 3416 63 -4072 grass_block
 fill 3432 63 -4072 3432 63 -4071 spruce_log
 fill 3437 63 -4072 3438 63 -4072 spruce_log
 setblock 3424 63 -4071 spruce_log
@@ -194,12 +228,14 @@ setblock 3438 63 -4068 spruce_log
 fill 3424 63 -4067 3425 63 -4067 spruce_log
 setblock 3429 63 -4067 spruce_log
 fill 3432 63 -4067 3432 63 -4066 spruce_log
+setblock 3413 63 -4066 grass_block
 fill 3426 63 -4066 3428 63 -4066 spruce_stairs[facing=south,half=top]
 setblock 3433 63 -4066 spruce_log
 fill 3437 63 -4066 3438 63 -4066 spruce_log
 fill 3426 63 -4065 3428 63 -4065 spruce_stairs[facing=north]
 fill 3434 63 -4065 3436 63 -4065 spruce_stairs[facing=south,half=top]
 fill 3434 63 -4064 3436 63 -4064 spruce_stairs[facing=north]
+setblock 3410 63 -4063 grass_block
 setblock 3426 63 -4059 spruce_log
 setblock 3428 63 -4059 spruce_log
 setblock 3434 63 -4059 spruce_log
@@ -411,6 +447,12 @@ setblock 3436 64 -4059 spruce_trapdoor[half=bottom]
 setblock 3416 64 -4051 lantern
 setblock 3416 64 -4045 spruce_trapdoor[half=bottom]
 setblock 3410 64 -4033 spruce_trapdoor[half=bottom]
+setblock 3409 65 -4079 spruce_trapdoor[facing=south,half=bottom,open=true]
+setblock 3411 65 -4079 spruce_trapdoor[facing=south,half=bottom,open=true]
+setblock 3413 65 -4079 spruce_trapdoor[facing=south,half=bottom,open=true]
+setblock 3409 66 -4079 spruce_trapdoor[facing=south,half=bottom,open=true]
+setblock 3411 66 -4079 spruce_trapdoor[facing=south,half=bottom,open=true]
+setblock 3413 66 -4079 spruce_trapdoor[facing=south,half=bottom,open=true]
 fill 3432 66 -4072 3432 66 -4071 spruce_trapdoor[half=bottom]
 fill 3437 66 -4072 3438 66 -4072 lantern
 setblock 3426 66 -4071 lantern

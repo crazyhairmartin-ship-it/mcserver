@@ -7,8 +7,13 @@ Overhauled Village, whose own houses are used. Writes
   kubejs/data/fotf/functions/reece/build_<n>.mcfunction   the blocks, one file per 48x48 tile
   tools/reece/town_sites.json                             where everything ended up; crew.py turns it into the roster
 
+The buildings that are Reece's own are drawn in halls.py, fields and pastures in farmland.py, lamps, signs and other small
+things in dressing.py.
+
 Rules: only natural blocks are ever replaced, never one that a player or the village put there, and nothing changes
-within a block of a quest character. Streets and doorsteps never climb more than one block at a time, so workers can walk.
+within a block of a quest character. The exceptions, all asked for: surplus lamps of the old village go, its houses get
+flower boxes and shutters, and the characters in halls.py move house. Streets and doorsteps never climb more than one
+block at a time, so workers can walk.
 """
 import gzip
 import heapq
@@ -22,7 +27,10 @@ from pathlib import Path
 
 HERE = Path(__file__).resolve().parent
 sys.path[:0] = [str(HERE), str(HERE.parent / "seams")]
+import dressing  # noqa: E402
+import farmland  # noqa: E402
 import survey  # noqa: E402
+from halls import HALLS  # noqa: E402
 
 PACK = HERE.parents[1]
 FUNCTIONS = PACK / "kubejs/data/fotf/functions/reece"
@@ -88,6 +96,12 @@ def parse(state):
     return name, dict(p.split("=") for p in props.split(","))
 
 
+def sign_nbt(words):
+    """the block data of a sign with these four lines"""
+    lines = [json.dumps({"text": w}, ensure_ascii=False).replace("\\", "\\\\").replace("'", "\\'") for w in (*words, "", "", "", "")[:4]]
+    return "{front_text:{messages:[" + ",".join(f"'{line}'" for line in lines) + "]}}"
+
+
 def join(name, props):
     return name + ("[" + ",".join(f"{k}={v}" for k, v in sorted(props.items())) + "]" if props else "")
 
@@ -106,7 +120,7 @@ def turn(state, r):
         elif k == "axis" and v in "xz" and r % 2:
             v = "z" if v == "x" else "x"
         elif k == "rotation":
-            v = str((int(v) + 4 * r) % 16)
+            v = str((int(v) + r) % 4 if "globe" in name else (int(v) + 4 * r) % 16)
         out[k] = v
     return join(name, out)
 
@@ -118,6 +132,7 @@ class Land:
         self.world, self.new, self.tops, self.keep = world, {}, {}, keep
         self.cut, self.kept_wood = set(), 0
         self.refused = {}
+        self.force = False  # True: may replace what isn't nature's
 
     def original(self, x, y, z):
         return self.world.name(x, y, z)
@@ -145,7 +160,7 @@ class Land:
         if (x, z) in self.keep:
             return False
         there = self.world.name(x, y, z)
-        if not natural(there) and not (short(there) in STREET and short(state) in STREET) and not (y < 40 and short(there) in DEEP_ROCK):
+        if not self.force and not natural(there) and not (short(there) in STREET and short(state) in STREET) and not (y < 40 and short(there) in DEEP_ROCK):
             self.refused[short(there)] = self.refused.get(short(there), 0) + 1
             return False
         self.new[x, y, z] = state if ":" in state else "minecraft:" + state
@@ -190,14 +205,22 @@ class Land:
             if self.at(x, y, z) not in survey.AIR:
                 self.put(x, y, z, AIR)
 
-    def level(self, x, z, y, top="minecraft:grass_block", fill="minecraft:dirt", head=5):
+    def turf(self, x, z):
+        """what grows on top here: podzol stays podzol"""
+        for i, k in ((0, 0), (2, 0), (-2, 0), (0, 2), (0, -2), (4, 4), (-4, -4), (4, -4), (-4, 4), (8, 0), (-8, 0), (0, 8), (0, -8)):
+            top = short(self.world.name(x + i, self.world_ground(x + i, z + k), z + k))
+            if top in ("grass_block", "podzol", "coarse_dirt", "moss_block"):
+                return "minecraft:" + top
+        return "minecraft:grass_block"
+
+    def level(self, x, z, y, top="turf", fill="minecraft:dirt", head=5):
         """makes `y` the top ground block of a column"""
         g = self.ground(x, z)
         self.clear(x, z, y + 1, max(g, y) + head)
         for b in range(min(g, y), y):
             self.put(x, b, z, fill)
         if top:
-            self.put(x, y, z, top)
+            self.put(x, y, z, self.turf(x, z) if top == "turf" else top if ":" in top else "minecraft:" + top)
         self.tops[x, z] = y
 
     def tidy(self):
@@ -233,6 +256,9 @@ def read_tag(f, kind):
             out[name] = read_tag(f, k)
         return out
     return [unpack(*((">i", 4) if kind == 11 else (">q", 8))) for _ in range(unpack(">i", 4))]
+
+
+from draft import Draft  # noqa: E402
 
 
 class Template:
@@ -295,8 +321,9 @@ class Town:
         self.streets, self.taken = {}, set()
         self.sites, self.templates, self.boats = [], {}, []
         self.dug, self.growing, self.tunnels = [], [], []  # what the mines take up underground
+        self.open, self.old_lamps, self.carts = set(), [], []  # open: paths and gateways, to be kept clear
         for p in plan["places"]:
-            if p["kind"] != "wood":
+            if p["kind"] not in ("wood", "past", "field"):  # those two take what they need once the streets are there
                 x, z, w, d = p["box"]
                 self.taken |= {(a, c) for a in range(x, x + w) for c in range(z, z + d)}
 
@@ -346,13 +373,13 @@ class Town:
             if (x, z) in self.old or (x, z) in land.keep:
                 continue
             edge = (x, z) not in middle and noise(x, 1, z, 3) < .12
-            land.level(x, z, h, "minecraft:grass_block" if edge else paving(x, h, z), head=4)
+            land.level(x, z, h, "turf" if edge else paving(x, h, z), head=4)
 
     def steep(self):
         return [(c, n) for c in self.streets for i, k in ((1, 0), (0, 1)) if (n := (c[0] + i, c[1] + k)) in self.streets
                 and abs(self.streets[c] - self.streets[n]) > 1]
 
-    def way(self, start, taken_ok=()):
+    def way(self, start, avoid=(), limit=34):
         """shortest walk from a doorstep to a street: [cells], the last one on the street"""
         seen, queue = {start: None}, deque([start])
         while queue:
@@ -365,7 +392,7 @@ class Town:
                 return out[::-1]
             for i, k in DIRS.values():
                 n = (c[0] + i, c[1] + k)
-                if n in seen or abs(n[0] - start[0]) + abs(n[1] - start[1]) > 22:
+                if n in seen or abs(n[0] - start[0]) + abs(n[1] - start[1]) > limit or n in avoid:
                     continue
                 if n not in self.streets and (n in self.taken or self.land.built(*n) or n in self.land.keep):
                     continue
@@ -374,19 +401,31 @@ class Town:
         return None
 
     def doorstep(self, way, y):
-        """a path from a floor's own ground height y to the street, one step at a time"""
+        """a path three wide from a floor's own ground height y to the street, one step at a time"""
         if not way:
             return
-        end = self.streets[way[-1]]
-        for i, (x, z) in enumerate(way[:-1]):
+        land, end, line = self.land, self.streets[way[-1]], {}
+        for i, c in enumerate(way[:-1]):
             left = len(way) - 1 - i
-            y = max(min(y, end + left), end - left)
-            self.land.level(x, z, y, paving(x, y, z), head=4)
+            line[c] = y = max(min(y, end + left), end - left)
+        beside = {}
+        for n, ((x, z), h) in enumerate(line.items()):
+            for i in (-1, 0, 1):
+                for k in (-1, 0, 1):
+                    c = (x + i, z + k)
+                    if c in line or c in self.streets or c in self.taken or c in self.open or c in land.keep or land.built(*c):
+                        continue
+                    beside.setdefault(c, h)
+        for (x, z), h in line.items():
+            land.level(x, z, h, paving(x, h, z), head=4)
+        for (x, z), h in beside.items():
+            land.level(x, z, h, "turf" if noise(x, 1, z, 3) < .18 else paving(x, h, z), head=4)
+        self.open |= set(line) | set(beside)
 
     # -- buildings --
 
     def building(self, place, template, colour, inside=None, sink=None):
-        land, t = self.land, self.template(template)
+        land, t = self.land, template if isinstance(template, Draft) else self.template(template)
         x0, z0, w, d = place["box"]
         best = None
         for r in range(4):
@@ -398,12 +437,12 @@ class Town:
             start = (ox + fx + i, oz + fz + k)
             while x0 <= start[0] < x0 + w and z0 <= start[1] < z0 + d:
                 start = (start[0] + i, start[1] + k)
-            way = self.way(start)
+            way = self.way(start, limit=70 if place["name"].startswith("Watchtower") else 34)
             score = len(way) if way else 99
             if best is None or score < best[0]:
                 best = (score, r, ox, oz, tw, td, blocks, side, way, (ox + fx, oz + fz))
         if best is None:
-            raise SystemExit(f"{template} doesn't fit {place['name']} {place['box']}")
+            raise SystemExit(f"{t.name} doesn't fit {place['name']} {place['box']}")
         score, r, ox, oz, tw, td, blocks, side, way, front = best
         cells = [(x, z) for x in range(ox, ox + tw) for z in range(oz, oz + td)]
         heights = sorted(land.ground(x, z) for x, z in cells)
@@ -420,11 +459,15 @@ class Town:
             land.clear(x, z, ground + 1, max(base + top, g + 1))
             for y in range(low, ground):
                 land.put(x, y, z, stone(x, y, z) if edge and g < ground - 1 else "minecraft:dirt")
-            land.put(x, ground, z, "minecraft:grass_block")
+            land.put(x, ground, z, land.turf(x, z))
             land.tops[x, z] = ground
+        marks = {}
         for (a, y, c), state in sorted(blocks.items(), key=lambda b: b[0][1]):
             name = short(state)
             x, z = ox + a, oz + c
+            if t is template:  # one of Reece's own
+                self.set_down(t, (x, base + y, z), state, r, colour, marks)
+                continue
             if name in ("structure_void", "air", "empty") or not state.startswith(("minecraft:", "vinery:", "supplementaries:")):
                 if name == "goddess_statue" or name.startswith(("red_picnic", "picnic")):
                     land.put(x, base + y, z, "minecraft:lantern" if name == "goddess_statue" else "minecraft:hay_block")
@@ -432,12 +475,31 @@ class Town:
             land.put(x, base + y, z, recolour(state, colour, x, base + y, z))
         self.doorstep(way, ground)
         door = way[0] if way else front
-        site = {"name": place["name"], "kind": place["kind"], "template": template, "box": [ox, oz, tw, td], "floor": ground + 2,
+        site = {"name": place["name"], "kind": place["kind"], "template": t.name, "box": [ox, oz, tw, td], "floor": ground + 2,
                 "ground": ground, "door": [*door, side], "steps": len(way) - 1 if way else None}
+        if marks:
+            site["npcs"] = marks
+        if t is template:
+            self.feather(ox, oz, tw, td, lambda x, z: ground)
         if inside:
             inside(site, side)
         self.sites.append(site)
         return site
+
+    def set_down(self, draft, spot, state, r, colour, marks):
+        """one block of a Draft; its marks become signs, or places where characters stand"""
+        x, y, z = spot
+        if state.startswith("@sign:"):
+            facing, words, wood, hanging = draft.signs[int(state[6:])]
+            kind = "wall_hanging_sign" if hanging else "wall_sign"
+            self.land.put(x, y, z, f"minecraft:{wood}_{kind}[facing={TURN[(TURN.index(facing) + r) % 4]}]" + sign_nbt(words))
+        elif state.startswith("@npc:"):
+            _, who, facing = state.split(":")
+            yaw = {"south": 0, "west": 90, "north": 180, "east": -90}[TURN[(TURN.index(facing) + r) % 4]]
+            marks[who] = {"pos": [x + .5, y, z + .5], "yaw": yaw}
+            self.land.put(x, y, z, AIR)
+        else:
+            self.land.put(x, y, z, recolour(state, colour, x, y, z))
 
     def fill_store(self, site, _side):
         """four double chests round the walls of a village warehouse, a lamp in the middle"""
@@ -503,58 +565,46 @@ class Town:
         land, (x, z, w, d) = self.land, site["box"]
         out = []
         for y in (site["floor"], site["floor"] + 3, site["floor"] + 4, site["floor"] + 5):
-            for a in range(x + 3, x + w - 1):
-                for c in range(z + 1, z + d - 3):
+            for a in range(x + 2, x + w):
+                for c in range(z, z + d - 2):
                     cells = [(p, q) for p in range(a - 2, a + 1) for q in range(c, c + 3)]
                     here = [land.at(p, y, q) for p, q in cells]
                     if not any("_bed[" in s and "part=head" in s for s in here):
                         continue
                     room = sum(s == AIR and land.at(p, y + 1, q) == AIR for (p, q), s in zip(cells, here))
                     walls = sum(any(w in s for w in ("terracotta", "quartz", "log", "bricks")) for s in here)
-                    if room:
+                    if room > 2:
                         out.append((-room + 2 * walls, [a, y, c]))
         return [p for _, p in sorted(out)]
 
+    def castle(self):
+        """the old castle in the middle, turned half round: its gate opens on the wide street to the market now"""
+        land, (x0, y0, z0, x1, y1, z1) = self.land, CASTLE
+        land.force = True
+        stood = {(x, y, z): land.world.block(x, y, z) for x in range(x0, x1 + 1) for y in range(y0, y1 + 1) for z in range(z0, z1 + 1)}
+        for (x, y, z), (name, props) in stood.items():
+            land.put(x0 + x1 - x, y, z0 + z1 - z, turn(join(name, props), 2))
+        land.force = False
+        # an alley round the back joins the old street in the west to the ones north and south
+        alley = [(x, z) for x in (x0 - 2, x0 - 1, x0) for z in range(z0 - 1, z1 + 2)] + [(x, z) for x in range(x0 + 1, x0 + 10) for z in (z0 - 1, z0, z1, z1 + 1)]
+        for x, z in alley:
+            g = land.ground(x, z)
+            if g - y0 in (0, 1) and natural(land.at(x, g, z)) and not any(not natural(land.at(x, g + n, z)) for n in (1, 2, 3)):
+                land.level(x, z, g, "turf" if noise(x, 1, z, 3) < .15 else paving(x, g, z), head=3)
+                self.open.add((x, z))
+        self.taken |= {(x, z) for x in range(x0, x1 + 1) for z in range(z0, z1 + 1)}
+        self.sites.append({"name": "Castle", "kind": "castle", "box": [x0, z0, x1 - x0 + 1, z1 - z0 + 1],
+                           "npcs": {"hale": {"pos": [3366.26, 63, -4086.1], "yaw": 80.5}}})
+
+    def post(self, site, who):
+        """a character's place beside a building's door"""
+        x, z, side = site["door"]
+        i, k = DIRS[side]
+        x, z = x + 2 * abs(k), z + 2 * abs(i)
+        site["npcs"] = {**site.get("npcs", {}), who: {"pos": [x + .5, self.land.ground(x, z) + 1, z + .5], "yaw": {"south": 0, "west": 90, "north": 180, "east": -90}[side]}}
+        self.open.add((x, z))
+
     # -- small things --
-
-    def lamps(self):
-        land, done = self.land, 0
-        middle, turns = set(map(tuple, self.plan["streets"])), 0
-        for x, z in map(tuple, self.plan["lamps"]):
-            if (x, z) not in self.streets:
-                continue
-            h, turns = self.streets[x, z], turns + 1
-            order = TURN[turns % 4:] + TURN[:turns % 4]
-            for side in order:
-                i, k = DIRS[side]
-                post, arm = (x + 2 * i, z + 2 * k), (x + i, z + k)
-                if post in self.streets or post in self.taken or post in land.keep or land.built(*post) or arm not in self.streets:
-                    continue
-                if abs(land.ground(*post) - h) > 2 or land.built(*arm) or (x, z) not in middle:
-                    continue
-                if any((post[0] + a, post[1] + c) in self.lampposts for a in (-2, -1, 0, 1, 2) for c in (-2, -1, 0, 1, 2)):
-                    continue
-                y = self.streets[arm]
-                if any(short(land.original(post[0] + a, y + b, post[1] + c)) == "lantern"
-                       for a in range(-5, 6) for b in range(0, 7) for c in range(-5, 6)):
-                    break  # the village already lights this spot
-                land.level(*post, y, "minecraft:cobblestone", "minecraft:cobblestone", head=6)
-                land.put(post[0], y + 1, post[1], stone(post[0], y + 1, post[1]))
-                land.put(post[0], y + 2, post[1], "minecraft:stone_brick_wall")
-                land.put(post[0], y + 3, post[1], "minecraft:oak_fence")
-                land.put(post[0], y + 4, post[1], "minecraft:oak_fence")
-                land.clear(arm[0], arm[1], y + 1, y + 5)
-                land.put(arm[0], y + 4, arm[1], "minecraft:oak_fence")
-                land.put(arm[0], y + 3, arm[1], AIR)
-                land.put(arm[0], y + 5, arm[1], "minecraft:spruce_trapdoor[half=bottom]")
-                land.put(post[0], y + 5, post[1], "minecraft:lantern")
-                self.lampposts.add(post)
-                self.taken.add(post)
-                done += 1
-                break
-        return done
-
-    lampposts = set()
 
     def feather(self, x0, z0, w, d, level):
         """eases the ground around a levelled plot"""
@@ -571,165 +621,14 @@ class Town:
                     if to != g and short(self.land.at(x, g, z)) != "water":
                         self.land.level(x, z, to)
 
-    def field(self, place):
-        """9x9 plots in steps of at most one block, water in each middle, a low hedge with gaps round the whole field.
-        A field grows one crop, or the ones in its "crops" in turn: rows of plots going south, then the next column."""
-        land, (x0, z0, w, d) = self.land, place["box"]
-        sorts = place.get("crops") or [place["name"]]
-        cols, rows = w // 9, d // 9
-        level = {}
-        for a in range(cols):
-            for c in range(rows):
-                hs = sorted(land.ground(x, z) for x in range(x0 + 9 * a, x0 + 9 * a + 9) for z in range(z0 + 9 * c, z0 + 9 * c + 9))
-                level[a, c] = hs[len(hs) // 2]
-        dist = lambda p, q: abs(p[0] - q[0]) + abs(p[1] - q[1])
-        level = {p: (min(h + dist(p, q) for q, h in level.items()) + max(h - dist(p, q) for q, h in level.items())) // 2 for p in level}
-        site = {"name": place["name"], "kind": "field", "box": place["box"], "plots": [], "crops": []}
-        for n, ((a, c), y) in enumerate(sorted(level.items())):
-            crop, ripe = CROPS[sorts[n % len(sorts)]]
-            px, pz = x0 + 9 * a, z0 + 9 * c
-            age = int(noise(px, 0, pz, 2) * 5) + 2
-            for x in range(px, px + 9):
-                for z in range(pz, pz + 9):
-                    land.level(x, z, y, None, head=5)
-                    land.put(x, y - 1, z, "minecraft:dirt")
-                    if (x, z) == (px + 4, pz + 4):
-                        land.put(x, y, z, "minecraft:spruce_slab[type=bottom,waterlogged=true]")
-                    else:
-                        land.put(x, y, z, "minecraft:farmland[moisture=7]")
-                        grown = min(max(age + int(noise(x, 0, z, 4) * 3) - 1, 0), 7)
-                        land.put(x, y + 1, z, f"{crop}[age={grown * ripe // 7}]")
-            site["plots"].append([px + 8, y + 1, pz])
-            site["crops"].append(sorts[n % len(sorts)])
-        at = lambda x, z: level[(x - x0) // 9, (z - z0) // 9]
-        self.feather(x0, z0, w, d, at)
-        for x in range(x0 - 1, x0 + w + 1):
-            for z in range(z0 - 1, z0 + d + 1):
-                if x0 <= x < x0 + w and z0 <= z < z0 + d:
-                    continue
-                if (x, z) in self.streets or (x, z) in self.taken or (x, z) in land.keep or land.built(x, z):
-                    continue
-                corner = x in (x0 - 1, x0 + w) and z in (z0 - 1, z0 + d)
-                gap = abs(x - (x0 + w // 2)) <= 1 or abs(z - (z0 + d // 2)) <= 1
-                if gap and not corner:
-                    continue
-                g = land.ground(x, z)
-                land.clear(x, z, g + 1, g + 2)
-                land.put(x, g + 1, z, "minecraft:oak_log" if corner else "minecraft:oak_leaves[persistent=true]")
-        self.sites.append(site)
-
-    def pasture(self, place):
-        """a fence that follows the hill, a gate towards the street, a trough and hay; the grass and its trees stay"""
-        land, (x0, z0, w, d) = self.land, place["box"]
-        x1, z1 = x0 + w - 1, z0 + d - 1
-        ring = [(x, z) for x in range(x0, x1 + 1) for z in range(z0, z1 + 1) if x in (x0, x1) or z in (z0, z1)]
-        gates = [((x0 + w // 2, z1), "south"), ((x0 + w // 2, z0), "north"), ((x1, z0 + d // 2), "east"), ((x0, z0 + d // 2), "west")]
-        best = None
-        for (x, z), side in gates:
-            i, k = DIRS[side]
-            way = self.way((x + i, z + k))
-            if way and (best is None or len(way) < len(best[2])):
-                best = ((x, z), side, way)
-        (gx, gz), side, way = best or (*gates[0], None)
-        i, k = DIRS[side]
-        g = land.ground(gx, gz)
-        for step in (1, 0, -1, -2):  # flat ground right through the gate
-            if (gx + i * step, gz + k * step) not in self.streets:
-                land.level(gx + i * step, gz + k * step, g)
-        if way:
-            self.doorstep(way, g)
-        # read before the first post goes in: a fence would count as ground for the next one
-        around = {(x + a, z + c): land.ground(x + a, z + c) for x, z in ring for a in (-1, 0, 1) for c in (-1, 0, 1)}
-        for x, z in ring:
-            here = around[x, z]
-            if (x, z) == (gx, gz):
-                land.clear(x, z, here + 1, here + 3)
-                land.put(x, here + 1, z, f"minecraft:oak_fence_gate[facing={side}]")
-                continue
-            high = max(here, *(around[x + a, z + c] for a in (-1, 0, 1) for c in (-1, 0, 1) if not land.built(x + a, z + c)))
-            high = min(high, here + 3)
-            for y in range(here + 1, max(high, here) + 2):
-                if is_wood(land.at(x, y, z)):
-                    continue
-                land.put(x, y, z, "minecraft:oak_fence")
-            if (x, z) in ((x0, z0), (x1, z0), (x0, z1), (x1, z1)) and soft(land.at(x, high + 2, z)):
-                land.put(x, high + 2, z, "minecraft:lantern")
-        # trough and hay beside the gate, inside
-        for n, block in ((2, "minecraft:water_cauldron[level=3]"), (3, "minecraft:hay_block")):
-            x, z = gx - i * 3 + n * abs(k), gz - k * 3 + n * abs(i)  # well clear of the fence, or it makes a step over it
-            if x0 + 1 < x < x1 - 1 and z0 + 1 < z < z1 - 1 and not is_wood(land.at(x, land.ground(x, z) + 1, z)):
-                y = land.ground(x, z)
-                land.clear(x, z, y + 1, y + 2)
-                land.put(x, y + 1, z, block)
-        hs = [land.ground(x, z) for x in range(x0, x1 + 1) for z in range(z0, z1 + 1)]
-        mid = (x0 + w // 2, z0 + d // 2)
-        spots = []
-        for x in range(x0 + 2, x1 - 1, 2):
-            for z in range(z0 + 2, z1 - 1, 2):
-                y = land.ground(x, z)
-                if all(soft(land.at(x, y + b, z)) for b in (1, 2)) and short(land.at(x, y, z)) != "water" and "leaves" not in land.at(x, y + 1, z):
-                    spots.append((noise(x, 0, z, 8), [x, y + 1, z]))
-        self.sites.append({"name": place["name"], "kind": "pasture", "animal": place["name"],
-                           "box": place["box"], "area": {"pos": [x1, min(hs), z0], "size": [w, max(hs) - min(hs) + 5, d]},
-                           "gate": [gx, land.ground(gx, gz) + (0 if "gate" in land.at(gx, land.ground(gx, gz), gz) else 1), gz], "spots": [p for _, p in sorted(spots)[:6]], "middle": [mid[0], land.ground(*mid) + 1, mid[1]]})
-
-    def secure(self, site):
-        """walks out of a pasture the way an animal would, and puts another rail on the fence wherever that works"""
-        land, (x0, z0, w, d) = self.land, site["box"]
-        gate, raised = tuple(site["gate"]), 0
-
-        def height(x, y, z):
-            s = land.at(x, y, z)
-            n = short(s)
-            if s in survey.AIR or n == "water" or n.endswith("carpet"):
-                return 0
-            if "fence" in n or n.endswith("_wall"):
-                return 1.5
-            if "lantern" in n or "slab" in n and "type=bottom" in s:
-                return .5
-            return 0 if is_plant(s) and "leaves" not in n and "mushroom" not in n else 1
-
-        def step(x, z, h):
-            """where someone at height h ends up in the next column, or None"""
-            for y in range(int(h) + 1, int(h) - 5, -1):
-                t = height(x, y, z)
-                if t:
-                    return y + t if y + t <= h + 1.01 and not height(x, y + 1, z) else None
-            return None
-
-        def way_out():
-            seen, queue = {gate[::2]}, deque()  # the gate is shut
-            for x, y, z in site["spots"]:
-                seen.add((x, z))
-                queue.append((x, z, float(y)))
-            while queue:
-                x, z, h = queue.popleft()
-                for i, k in DIRS.values():
-                    n = (x + i, z + k)
-                    to = None if n in seen else step(*n, h)
-                    if to is None:
-                        continue
-                    if n[0] in (x0, x0 + w - 1) or n[1] in (z0, z0 + d - 1):
-                        return n, to
-                    seen.add(n)
-                    queue.append((*n, to))
-            return None
-
-        while (out := way_out()) and raised < 200:
-            (x, z), h = out
-            y = int(h)
-            if "lantern" in land.at(x, y, z):  # the lamp on a corner post goes one up
-                land.put(x, y + 1, z, "minecraft:lantern")
-            land.put(x, y, z, "minecraft:oak_fence")
-            raised += 1
-        return raised
-
     def stall(self, place, colour, label):
         """five by five: log posts, a sloping striped awning, a counter to the lane, chests at the back"""
         land, (x0, z0, w, d) = self.land, place["box"]
         front = "south" if z0 < -4146 else "north"
         hs = sorted(land.ground(x, z) for x in range(x0, x0 + w) for z in range(z0, z0 + d))
-        g = hs[len(hs) // 2]
+        out = z0 + d + 1 if front == "south" else z0 - 2
+        street = min(self.streets, key=lambda c: abs(c[0] - x0 - 2) + abs(c[1] - out))
+        g = self.streets[street] if abs(street[0] - x0 - 2) + abs(street[1] - out) < 4 else hs[len(hs) // 2]  # level with the lane
         zed = (lambda n: z0 + n) if front == "south" else (lambda n: z0 + d - 1 - n)  # 0 = back row, 4 = front row
         back = "north" if front == "south" else "south"
         for x in range(x0, x0 + w):
@@ -753,8 +652,7 @@ class Town:
             if n != 2:
                 land.put(x0, g + 1, zed(n), "minecraft:spruce_slab[type=top]")
         land.put(x0 + 2, g + 3, zed(2), "minecraft:lantern[hanging=true]")
-        words = [f"'{{\"text\":\"{t}\"}}'" for t in ("", *label, "", "")][:4]
-        sign = f"minecraft:oak_wall_sign[facing={front}]{{front_text:{{messages:[{','.join(words)}]}}}}"
+        sign = f"minecraft:oak_wall_sign[facing={front}]" + sign_nbt(("", *label))
         out = zed(4) + (1 if front == "south" else -1)
         land.clear(x0 + 2, out, land.ground(x0 + 2, out) + 1, g + 2)
         land.put(x0 + 2, g + 1, out, sign)
@@ -769,7 +667,7 @@ class Town:
 
     # -- mines --
 
-    def tunnel(self, cells, start, floor):
+    def tunnel(self, name, cells, start, floor):
         """three wide and three high, one step at a time from the street's height to the mine's floor"""
         land, y = self.land, start
         wide = {}
@@ -798,6 +696,9 @@ class Town:
             covered = not soft(land.at(x, y + 4, z)) and not soft(land.at(x, y + 5, z))
             inside += covered
             straight = nxt[0] == prv[0] or nxt[1] == prv[1]
+            if covered and inside == 1 and name in dressing.MINE_NAMES:
+                heading = next(s for s, (i, k) in DIRS.items() if (nxt[0] - x, nxt[1] - z) == (i, k))
+                self.mouth = dressing.portal(self, name, x, y, z, heading)
             if not covered or not straight or n in (0, len(cells) - 1) or (inside - 1) % 5:
                 continue
             i, k = (1, 0) if nxt[0] == prv[0] else (0, 1)  # across the tunnel
@@ -942,7 +843,8 @@ class Town:
     def mine(self, name, cells, start, corner, facing, room_y, deep=None):
         """facing: the way the room runs from its corner; the corner is where the miner walks in.
         deep: the way the rooms start from the hall at the bottom of a lift, for a mine that has one"""
-        end, frames = self.tunnel(cells, start, room_y - 1)
+        self.mouth = None
+        end, frames = self.tunnel(name, cells, start, room_y - 1)
         fx, fz, sx, sz = {"north": (0, -1, 1, 0), "south": (0, 1, -1, 0), "west": (-1, 0, 0, -1), "east": (1, 0, 0, 1)}[facing]
         cx, cz = corner
         far = (cx + 15 * (fx + sx), cz + 15 * (fz + sz))
@@ -972,6 +874,8 @@ class Town:
         holes = sum(self.land.original(x, y, z) in survey.AIR for x in range(x1, x2 + 1) for z in range(z1, z2 + 1)
                     for y in range(room_y, room_y + 8))
         site = {"name": name, "kind": "mine", "wet": len(wet), "holes": holes, "end": end, "frames": frames, "vein": "deep" if deep else "hill"}
+        if self.mouth:
+            site["mouth"] = self.mouth
         self.sites.append(site)
         if not deep:
             self.dug.append((x1, z1, x2, z2))
@@ -1247,6 +1151,56 @@ class Town:
                            "area": {"pos": [3410, 63, -4031], "size": [7, 2, 14]}})
         self.boats += [[3413, -4051, 180, "oak"], [3418, -4048, 0, "spruce"], [3402, -4031, 20, "dark_oak"]]
 
+    def porch(self):
+        """the tavern's porch, out over the lake: planks on pilings, a rail, tables, a stair down to the water"""
+        site = next((s for s in self.sites if s["name"] == "Tavern"), None)
+        if not site:
+            return
+        land, (x0, z0, w, d), y = self.land, site["box"], site["ground"] + 1
+        z1, x1, far = z0 + d, x0 + w - 1, z0 + d + 6
+        gap = range(x0 + 9, x0 + 12)
+        for x in range(x0, x1 + 1):
+            for z in range(z1, far + 1):
+                g = land.ground(x, z)
+                land.clear(x, z, y - 1 if g < y else g, y + 6)
+                rim = x in (x0, x1) or z == far
+                land.put(x, y, z, "minecraft:stripped_spruce_log[axis=%s]" % ("x" if z == far else "z") if rim else "minecraft:spruce_planks")
+                post = (x - x0) % 5 == 0 and (z - z1) % 3 == 0 and rim
+                if post or (x - x0) % 5 == 0 and (z - z1) % 3 == 0:
+                    b = y - 1
+                    while b > 45 and soft(land.at(x, b, z)) or short(land.at(x, b, z)) in WET:
+                        land.put(x, b, z, "minecraft:oak_log")
+                        b -= 1
+                if not rim or z == far and x in gap:
+                    continue
+                if post:
+                    land.put(x, y + 1, z, "minecraft:oak_log"), land.put(x, y + 2, z, "minecraft:oak_fence"), land.put(x, y + 3, z, "minecraft:oak_fence")
+                else:
+                    land.put(x, y + 1, z, "minecraft:spruce_fence")
+        # lanterns on a line between the posts, and a striped awning by the door
+        for x in range(x0, x1 + 1):
+            land.put(x, y + 4, far, "minecraft:stripped_spruce_log[axis=x]")
+            if (x - x0) % 5 == 2:
+                land.put(x, y + 3, far, "minecraft:lantern[hanging=true]")
+        for z in range(z1, far):
+            for x in (x0, x1):
+                land.put(x, y + 4, z, "minecraft:stripped_spruce_log[axis=z]")
+        for x in range(x0 + 7, x0 + 15):
+            for z, h, half in ((z1, 5, "bottom"), (z1 + 1, 4, "top")):
+                land.put(x, y + h, z, f"minecraft:{'brick' if x % 2 else 'spruce'}_slab[type={half}]")
+        for n, x in enumerate((x0 + 3, x0 + 7, x0 + 13, x0 + 17)):
+            z = z1 + 3 - n % 2
+            land.put(x, y + 1, z, "minecraft:oak_fence"), land.put(x, y + 2, z, "minecraft:red_carpet" if n % 2 else "minecraft:white_carpet")
+            land.put(x - 1, y + 1, z, "minecraft:spruce_stairs[facing=west]"), land.put(x + 1, y + 1, z, "minecraft:spruce_stairs[facing=east]")
+        for x in (x0 + 1, x1 - 1):
+            land.put(x, y + 1, z1 + 1, "minecraft:barrel[facing=up]"), land.put(x, y + 2, z1 + 1, "minecraft:potted_red_tulip")
+        for x in gap:
+            for n in range(1, 3):
+                land.put(x, y - n + 1, far + n, "minecraft:spruce_stairs[facing=north]")
+            land.put(x, y - 2, far + 3, "minecraft:spruce_slab[type=top,waterlogged=true]"), land.put(x, y - 2, far + 4, "minecraft:spruce_slab[type=top,waterlogged=true]")
+        self.taken |= {(x, z) for x in range(x0, x1 + 1) for z in range(z1, far + 5)}
+        self.boats += [[x0 + 7, far + 4, 90, "oak"], [x0 + 14, far + 4, 270, "spruce"]]
+
     def boat_landing(self):
         """two railed piers round a small harbour, a pavilion where they meet, and floating walkways with boats between them"""
         land = self.land
@@ -1293,9 +1247,10 @@ HOUSES = {(9, 9): ["small_3", "big_1"], (9, 11): ["big_3"], (9, 7): ["small_2"],
           (13, 9): ["big_2"], (7, 8): ["small_4"]}
 SHOPS = {"Orchard": "orchard", "Library": "library", "Tannery": "tannery", "Cartographer": "cartographer", "Alchemist": "alchemist",
          "Vineyard": "vineyard", "Smith": "butcher"}  # the mod's smithy is too big for its plot
-STALLS = {"Produce": ("lime", ("Reece", "Produce")), "Bakery": ("yellow", ("Reece", "Bakery")), "Butcher": ("red", ("Reece", "Butcher")),
-          "Dairy & eggs": ("light_blue", ("Dairy", "and eggs")), "Fish": ("blue", ("Reece", "Fish")), "Wool": ("pink", ("Reece", "Wool")),
-          "Timber": ("brown", ("Reece", "Timber")), "Stone & coal": ("gray", ("Stone", "and coal"))}
+STALLS = {"Produce": ("lime", ("The Green", "Basket")), "Bakery": ("yellow", ("The Warm", "Loaf")), "Butcher": ("red", ("The Good", "Cut")),
+          "Dairy & eggs": ("light_blue", ("Cream", "& Coop")), "Fish": ("blue", ("The Silver", "Scale")), "Wool": ("pink", ("The Woolly", "Ewe")),
+          "Timber": ("brown", ("Heart", "of Oak")), "Stone & coal": ("gray", ("The Black", "Diamond"))}
+CASTLE = (3360, 62, -4096, 3376, 89, -4080)
 DEEP = -56  # floor of the deep mines: diamonds are commonest just above the bedrock
 MADE = ("planks", "brick", "chest", "spawner", "fence", "cobweb", "rail", "sculk", "stairs", "slab", "wool", "log", "torch", "lantern", "door",
         "mossy", "chiseled", "polished", "bone", "portal", "tiles", "vault", "amethyst")
@@ -1347,6 +1302,10 @@ def write(land, lifts):
     for old in (*FUNCTIONS.glob("build_*.mcfunction"), *FUNCTIONS.glob("crops_*.mcfunction")):
         old.unlink()
     changed = {}
+    for (x, y, z), state in list(land.new.items()):  # a path with something solid on it turns to dirt
+        if state == "minecraft:dirt_path" and (above := land.at(x, y + 1, z)) not in survey.AIR and not soft(above) and not any(
+                w in above for w in ("fence", "carpet", "sign", "lantern", "torch", "rail", "door", "wall", "pane", "chain")):
+            land.new[x, y, z] = "minecraft:coarse_dirt"
     for p, state in land.new.items():
         name, props = land.world.block(*p)
         if state == AIR and name in survey.AIR or state == name and not props:
@@ -1381,16 +1340,32 @@ def main():
     roster = json.loads((PACK / "kubejs/data/fotf/reece/roster.json").read_text(encoding="utf-8"))
     # Gil and Halloway move onto the docks once those are built (crew.py); in WORLD_FOLDER they still stand on the shore
     stood = {**roster["fq_npc_positions"], "gil": [3408, 63, -4056], "halloway": [3417, 63, -4068]}
-    town = Town(world, jar, plan, list(stood.values()))
+    movers = {s.split(":")[1] for draw in HALLS.values() for s in draw().blocks.values() if s.startswith("@npc:")} | {"hale", "brannock"}
+    town = Town(world, jar, plan, [p for who, p in stood.items() if who not in movers])
     land = town.land
 
     town.plan_streets()
     print("street blocks", len(town.streets), "old ones kept", len(town.old), "steps over one block", town.steep()[:8])
+    old = dressing.old_pieces(world)
+    print("old lamps kept, taken away", dressing.thin_lamps(town, old))
+    town.castle()
     town.pave()
     homes = 0
     for p in plan["places"]:
         kind, name = p["kind"], p["name"]
         size = tuple(p["box"][2:])
+        if kind == "hall":
+            land.force = p["hall"] == "stump"  # it stands across the end of an old dead-end path
+            site = town.building(p, HALLS[p["hall"]](), 2)
+            land.force = False
+            site["homes"] = town.beds(site)
+            if "npc" in p:
+                town.post(site, p["npc"])
+            if p["name"].startswith("Watchtower"):
+                x, z, side = site["door"]
+                site["guard"] = [x - 2 * abs(DIRS[side][1]), land.ground(x, z) + 1, z - 2 * abs(DIRS[side][0])]
+                town.open.add((site["guard"][0], site["guard"][2]))
+            continue
         if kind in ("house", "home") and name != "Cook's bakery" or name == "Fisher's house":
             kinds = HOUSES.get(size) or HOUSES[size[::-1]]
             homes += 1
@@ -1412,12 +1387,26 @@ def main():
             town.building(p, "deco/fountain" if name == "Fountain" else "deco/well", 2)
         elif kind == "stall":
             town.stall(p, *STALLS[name])
-    for p in plan["places"]:
-        if p["kind"] == "field":
-            town.field(p)
+    town.porch()
+    print("dressed", sum(dressing.dress(town, [s["box"][0], s["ground"] + 1, s["box"][1], s["box"][0] + s["box"][2] - 1, s["ground"] + 16, s["box"][1] + s["box"][3] - 1], s["box"][:2])
+                         for s in town.sites if s["kind"] in ("home", "house", "shop", "end", "store")), "details on the new houses,",
+          sum(dressing.dress(town, box, box[::2], old=True) for name, box in old if name.startswith(("house/", "jobsite/")) and "farm" not in name), "on the old ones")
+    signs = 0
+    for s in town.sites:
+        if s["name"] in dressing.SHOP_SIGNS and s.get("door"):
+            signs += dressing.shop_sign(town, (s["door"][0], s["ground"] + 3, s["door"][1]), s["door"][2], dressing.SHOP_SIGNS[s["name"]])
+    for piece, box in old:
+        for x, z in ((x, z) for x in range(box[0], box[3] + 1) for z in range(box[2], box[5] + 1)) if piece in dressing.OLD_SIGNS else ():
+            y = next((y for y in range(box[1], box[1] + 5) if "_door" in land.at(x, y, z) and "trapdoor" not in land.at(x, y, z)), None)
+            side = y and next((s for s, (i, k) in DIRS.items() if land.at(x + i, y, z + k) == AIR and land.at(x + 2 * i, y, z + 2 * k) == AIR and land.at(x + 3 * i, y + 3, z + 3 * k) == AIR), None)
+            if side and dressing.shop_sign(town, (x + DIRS[side][0], y + 1, z + DIRS[side][1]), side, dressing.OLD_SIGNS[piece]):
+                signs += 1
+                break
+    print("shop signs", signs)
+    farmland.fields(town, [p for p in plan["places"] if p["kind"] == "field"], CROPS)
     for p in plan["places"]:
         if p["kind"] == "past":
-            town.pasture(p)
+            farmland.pasture(town, p)
         elif p["kind"] == "wood":
             x, z, w, d = p["box"]
             hs = [land.ground(a, c) for a in range(x, x + w) for c in range(z, z + d)]
@@ -1434,22 +1423,46 @@ def main():
     town.grow()
     town.fishing_dock()
     town.boat_landing()
-    FUNCTIONS.mkdir(parents=True, exist_ok=True)
-    boats = [f'summon boat {x}.5 63 {z}.5 {{Rotation:[{turned}f,0f],Type:"{wood}",Tags:["reece_town"]}}' for x, z, turned, wood in town.boats]
-    (FUNCTIONS / "boats.mcfunction").write_text("\n".join(boats) + "\n", encoding="utf-8", newline="\n")
+    # boats, minecarts, and the castle's golems out of its new walls: one function for each patch of ground they need loaded
+    things = [(x, z, f'summon boat {x}.5 63 {z}.5 {{Rotation:[{turned}f,0f],Type:"{wood}",Tags:["reece_town"]}}') for x, z, turned, wood in town.boats]
+    things += [(x, z, f'summon minecart {x}.5 {y} {z}.5 {{Tags:["reece_town"]}}') for x, y, z in town.carts]
+    things.append((3368, -4092, "tp @e[type=minecraft:iron_golem,x=3360,y=62,z=-4096,dx=16,dy=27,dz=16] 3367.5 63 -4092"))
+    patches = {}
+    for x, z, text in things:
+        patches.setdefault((x // 48, z // 48), []).append((x, z, text))
+    for f in FUNCTIONS.glob("boats*.mcfunction"):
+        f.unlink()
+    loads = []
+    for n, (_, group) in enumerate(sorted(patches.items()), 1):
+        (FUNCTIONS / f"boats_{n}.mcfunction").write_text("\n".join(t for _, _, t in group) + "\n", encoding="utf-8", newline="\n")
+        xs, zs = [g[0] for g in group], [g[1] for g in group]
+        loads.append({"run": f"reece/boats_{n}", "load": [[min(xs) - 16, min(zs) - 16], [max(xs) + 16, max(zs) + 16]]})
 
-    lamps = town.lamps()
-    print("rails added to pastures", {tuple(s["box"]): town.secure(s) for s in town.sites if s["kind"] == "pasture"})
+    lamps = dressing.lamps(town)
+    print("by the wayside", dressing.wayside(town))
+    for s in town.sites:
+        if s["kind"] == "pasture":
+            print(s["name"], s["cells"], "cells,", len(s["spots"]), "spots, cave blocks filled and pits levelled", s["filled"], "rails added", farmland.secure(town, s))
+            rows = {}  # what is inside, fence included: [z, from x, to x]
+            for x, z in sorted(s["_mask"] | s["_ring"], key=lambda c: (c[1], c[0])):
+                runs = rows.setdefault(z, [])
+                if runs and runs[-1][1] == x - 1:
+                    runs[-1][1] = x
+                else:
+                    runs.append([x, x])
+            s["rows"] = [[z, *run] for z, runs in rows.items() for run in runs]
+            for k in ("_mask", "_ring", "_used"):
+                del s[k]
     land.tidy()
     count = write(land, [s["lift"]["top"][::2] for s in town.sites if "lift" in s])
     street = {f"{x},{z}": h for (x, z), h in town.streets.items()}
-    SITES.write_text(json.dumps({"files": count, "sites": town.sites, "middle": plan["streets"],
+    SITES.write_text(json.dumps({"files": count, "sites": town.sites, "things": loads, "middle": plan["streets"],
                                  "street": street}, separators=(",", ":")).replace('{"name"', '\n{"name"') + "\n", encoding="utf-8", newline="\n")
     print("lamps", lamps, "trees that touch something built, only trimmed", land.kept_wood, "left alone", land.refused)
     for s in town.sites:
         if s["kind"] == "mine":
             print(s["name"], len(s["rooms"]), "rooms", s.get("lift", ""), {k: s[k] for k in ("wet", "holes", "end", "frames")})
-        elif s.get("template") and (s["steps"] is None or "homes" in s and not s["homes"]):
+        elif s.get("template") and (s["steps"] is None or "homes" in s and not s["homes"] and s["kind"] != "hall"):
             print("!!", s["name"], s["template"], "steps", s["steps"], "homes", s.get("homes", [])[:1])
 
 

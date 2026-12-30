@@ -9,6 +9,7 @@
 // Globals for the other Reece scripts:
 //   REECE_ROSTER()                      the parsed roster
 //   REECE_READY(server)                 true once the town's entities are loaded (check before trusting REECE_FIND)
+//   REECE_GROUND()                      [[x1, z1], [x2, z2]] of every piece of ground the town keeps loaded
 //   REECE_FIND(server, id)              the loaded entity tagged reece.<id>, or null
 //   REECE_SPAWN_WORKER(server, entry)   spawns a roster worker at its home and returns its UUID string
 //   REECE_WORK_AREAS(entry)             a roster worker's areas (none for a courier)
@@ -28,7 +29,7 @@ let $ReeceChunkManager = Java.loadClass('net.minecraftforge.common.world.ForgeCh
 const REECE_FACINGS = { north: 2, south: 3, west: 4, east: 5 }
 const REECE_HOME_SIZE = [3, 4, 3]
 const REECE_ANIMALS = { chicken: 0, cow: 1, sheep: 2, pig: 3 }
-const REECE_MAX_ANIMALS = 8 // herders cull a pen down to this many
+const REECE_MAX_ANIMALS = 6 // herders cull a pen down to this many, unless the roster has its own number for it
 
 let reeceRoster = null // read once; a reload reads it again
 global.REECE_ROSTER = () => reeceRoster || (reeceRoster = JSON.parse(String(JsonIO.readString('kubejs/data/fotf/reece/roster.json'))))
@@ -68,6 +69,8 @@ function reeceForceloads() {
   let roster = global.REECE_ROSTER()
   return roster.forceloads.concat([roster.noble.forceload], global.REECE_MINE_GROUND(roster))
 }
+
+global.REECE_GROUND = reeceForceloads
 
 global.REECE_READY = server => {
   let level = reeceLevel(server)
@@ -126,7 +129,7 @@ function reeceMakeArea(server, roster, area) {
   if (area.type === 'workers:animalpenarea') {
     // gather would lure any animal within 32 blocks, players' own included: the pens are stocked by reece_town.js instead
     nbt.push(`animalType:${REECE_ANIMALS[area.animal]}`, 'special:1b', 'breed:1b', 'slaughter:1b', 'gather:0b',
-      `maxAnimals:${REECE_MAX_ANIMALS}`)
+      `maxAnimals:${area.most || REECE_MAX_ANIMALS}`)
   }
   if (area.type === 'workers:lumberarea') {
     nbt.push(`saplingItem:{id:"${area.sapling}",Count:1b}`, 'replantTrees:1b', 'stripLogs:0b', 'shearLeaves:0b')
@@ -443,7 +446,7 @@ function reeceTeardown(server) {
   })
   reeceTagged(server, 'reece_noble').forEach(noble => noble.discard())
   reeceTagged(server, 'reece_animal').forEach(animal => animal.discard())
-  reeceTagged(server, 'reece_hireling').concat(reeceTagged(server, 'reece_resident')).forEach(villager => {
+  reeceTagged(server, 'reece_hireling').concat(reeceTagged(server, 'reece_resident'), reeceTagged(server, 'reece_guard')).forEach(villager => {
     let quest = false
     villager.tags.forEach(tag => { if (String(tag).startsWith('fq_npc.')) quest = true })
     if (!quest) villager.discard()
