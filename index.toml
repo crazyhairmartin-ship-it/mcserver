@@ -2253,7 +2253,7 @@ hash = "a2d23ac9a8734d2e2113153e321a2f260363e3b952f956fb2ec3c8fb67ddca37"
 
 [[files]]
 file = "kubejs/data/fotf/functions/reece/boats_1.mcfunction"
-hash = "adbc9b86320d60e3b348f06eb3c2cb336a445eda4acda8ab40b26c073ae84669"
+hash = "2ac241f3a05c22bb3077659fe1064d0022d98483ea6998aede14cfebc2fb1f2b"
 
 [[files]]
 file = "kubejs/data/fotf/functions/reece/boats_2.mcfunction"
@@ -2273,7 +2273,7 @@ hash = "9618880daffc611bf2820efc4ea6c6686b3f6c92360193cf0e2671e46c650543"
 
 [[files]]
 file = "kubejs/data/fotf/functions/reece/boats_6.mcfunction"
-hash = "543e9245ae82a41df4e076d426dbfdb6f13290d655fd72fa5403760e99f62cb6"
+hash = "975d41e9b689e7ee9fa5494f6c8d47454fef26b1752e95c7edc70b857803589d"
 
 [[files]]
 file = "kubejs/data/fotf/functions/reece/build_1.mcfunction"
@@ -3217,7 +3217,7 @@ hash = "075d44ad3bff2e90107623b32510dee9b16887c58896e2854da43593f355f9b5"
 
 [[files]]
 file = "kubejs/server_scripts/reece_town.js"
-hash = "21295ac56e4bb8ebda67e8b1645ecdd243b8a176e230f7d778948ce03c40f0c1"
+hash = "6d993760088b32a7d3d1136e0613b87a0834302fb3841bf8760298004cd74211"
 
 [[files]]
 file = "kubejs/server_scripts/saddle_recipe.js"
