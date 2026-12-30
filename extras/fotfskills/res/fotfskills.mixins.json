@@ -34,7 +34,12 @@
     "BloodCauldronReachMixin",
     "ScrollForgeXpMixin",
     "VillagerEventsMixin",
-    "MessageHireFromNobleVillagerMixin"
+    "MessageHireFromNobleVillagerMixin",
+    "WorkerPathNavigationMixin",
+    "AsyncPathNavigationMixin",
+    "WorkerGoHomeGoalMixin",
+    "GetNeededItemsFromStorageMixin",
+    "FarmerWorkGoalMixin"
   ],
   "client": [
     "WeaponLayoutMixin",

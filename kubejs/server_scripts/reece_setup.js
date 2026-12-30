@@ -495,9 +495,11 @@ ServerEvents.commandRegistry(event => {
     }))))
 })
 
-// So a hurt worker's attacker shows up in the log.
+// Animals can't hurt the crew (turkeys gang up on whoever slaughters one, and killed a herder). Anyone else who hurts
+// a worker shows up in the log.
 EntityEvents.hurt(event => {
   if (!event.entity.tags.contains('reece_worker')) return
   let attacker = event.source.actual
+  if (attacker && attacker.isAnimal()) return event.cancel()
   console.info(`[reece] hurt ${event.entity.getName().getString()} by ${attacker ? attacker.type : event.source.type}`)
 })

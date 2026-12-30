@@ -99,14 +99,14 @@ public final class BanisterCornerModels {
         public List<BakedQuad> getQuads(BlockState state, Direction dir, RandomSource rand, ModelData data, RenderType type) {
             // the same plank pick for both halves (woods with random plank textures)
             List<BakedQuad> out = new ArrayList<>();
-            for (BakedQuad q : ((net.minecraftforge.client.extensions.IForgeBakedModel) originalModel).getQuads(straight, dir, RandomSource.m_216335_(42L), data, type)) {
+            for (BakedQuad q : faces(originalModel, straight, dir, data, type)) {
                 BakedQuad kept = inner ? q : stub(q);
                 if (kept != null) {
                     out.add(kept);
                 }
             }
             if (inner) {
-                for (BakedQuad q : ((net.minecraftforge.client.extensions.IForgeBakedModel) other).getQuads(beside, dir, RandomSource.m_216335_(42L), data, type)) {
+                for (BakedQuad q : faces(other, beside, dir, data, type)) {
                     BakedQuad kept = trimmed(q);
                     if (kept != null) {
                         out.add(kept);
@@ -114,6 +114,42 @@ public final class BanisterCornerModels {
                 }
             }
             return out;
+        }
+
+        /**
+         * A straight banister's faces for one side of the block, or (dir null) the ones that always show. Twilight Forest
+         * marks the inward faces of the rail and posts as hidden by the block on that side, though they are 12-13 px
+         * away from it. In a straight run nothing stands there, but at a corner the next banister does, and the posts
+         * lost their fronts (Dylan's screenshot, 2026-12-30). Only faces right on the block's edge may be hidden.
+         */
+        private static List<BakedQuad> faces(BakedModel model, BlockState state, Direction dir, ModelData data, RenderType type) {
+            List<BakedQuad> out = new ArrayList<>();
+            net.minecraftforge.client.extensions.IForgeBakedModel m = (net.minecraftforge.client.extensions.IForgeBakedModel) model;
+            if (dir != null) {
+                for (BakedQuad q : m.getQuads(state, dir, RandomSource.m_216335_(42L), data, type)) {
+                    if (flush(q, dir)) {
+                        out.add(q);
+                    }
+                }
+                return out;
+            }
+            out.addAll(m.getQuads(state, null, RandomSource.m_216335_(42L), data, type));
+            for (Direction d : Direction.values()) {
+                for (BakedQuad q : m.getQuads(state, d, RandomSource.m_216335_(42L), data, type)) {
+                    if (!flush(q, d)) {
+                        out.add(q);
+                    }
+                }
+            }
+            return out;
+        }
+
+        private static boolean flush(BakedQuad q, Direction dir) {
+            int axis = dir.m_122434_() == Direction.Axis.X ? QuadGeometry.X
+                : dir.m_122434_() == Direction.Axis.Y ? QuadGeometry.Y : QuadGeometry.Z;
+            float[][] f = read(q);
+            float at = QuadGeometry.centre(f, axis);
+            return QuadGeometry.extent(f, axis) < EPS && (positive(dir) ? at > 1 - EPS : at < EPS);
         }
 
         /**
