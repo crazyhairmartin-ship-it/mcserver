@@ -15,10 +15,12 @@
 //   REECE_CONTAINERS(server, area)      the loaded chests of a roster work area
 //   REECE_STORE(server, stack)          puts a stack into town storage; returns what didn't fit
 //   REECE_HOME_SPOT(server, home)       [x, y, z] to stand at inside a home
+//   REECE_DISCARD_WORKER(server, w)     removes a worker and the chunks they force-load
 
 let $ReeceTagParser = Java.loadClass('net.minecraft.nbt.TagParser')
 let $ReeceUUID = Java.loadClass('java.util.UUID')
 let $ReeceChunkPos = Java.loadClass('net.minecraft.world.level.ChunkPos')
+let $ReeceChunkManager = Java.loadClass('net.minecraftforge.common.world.ForgeChunkManager')
 
 const REECE_FACING_SOUTH = 3
 const REECE_HOME_SIZE = [3, 4, 3]
@@ -201,6 +203,25 @@ function reeceSpawnNoble(server, roster) {
   console.info(`[reece] spawn noble ${noble.uuid} at ${roster.noble.pos.join(' ')}`)
 }
 
+// Workers force-load the 3x3 chunks around them and only let go when they die (AbstractChunkLoaderEntity), so a
+// plain discard() would leave those chunks loaded for good.
+global.REECE_DISCARD_WORKER = (server, worker) => {
+  // forceChunk is overloaded on the owner's type (BlockPos, UUID, Entity), which Rhino can't tell apart by itself
+  let release = $ReeceChunkManager['forceChunk(net.minecraft.server.level.ServerLevel,java.lang.String,' +
+    'net.minecraft.world.entity.Entity,int,int,boolean,boolean)']
+  let nbt = worker.nbt
+  let centres = [[Math.floor(worker.x) >> 4, Math.floor(worker.z) >> 4]]
+  if (nbt.contains('chunkX')) centres.push([nbt.getInt('chunkX'), nbt.getInt('chunkZ')])
+  centres.forEach(centre => {
+    for (let dx = -1; dx <= 1; dx++) {
+      for (let dz = -1; dz <= 1; dz++) {
+        release(reeceLevel(server), 'recruits', worker, centre[0] + dx, centre[1] + dz, false, false)
+      }
+    }
+  })
+  worker.discard()
+}
+
 // ---- containers ----
 
 // the roster containers inside a work area's footprint (the area faces south: west of pos and south of it)
@@ -327,7 +348,7 @@ function reeceTeardown(server) {
       carried.setItem(slot, left.isEmpty() ? Item.empty : left)
     }
     console.info(`[reece] remove ${worker.uuid} ${worker.getName().getString()}`)
-    worker.discard()
+    global.REECE_DISCARD_WORKER(server, worker)
   })
   reeceTagged(server, 'reece_area').forEach(area => {
     if (String(area.type) === 'workers:homearea') area.clearResident() // frees the bed

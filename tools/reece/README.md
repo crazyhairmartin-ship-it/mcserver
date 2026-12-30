@@ -39,7 +39,7 @@ Exit code 0 means every check passed.
 | `setup` | Runs `/reece setup` twice: one owned worker per roster entry, the noble, every area and home, the trades, and no change the second time |
 | `teardown` | Runs `/reece teardown`, checks builds and chest contents survive, then runs setup again |
 | `guards` | Takes 20 minutes, which is less than a full in-game day here (`golden_hours.js` slows the clock). Guard Villagers among the workers: no guard attacks, everyone at full health |
-| `safety` | About 20 minutes. The safety net: replacing a killed worker, no replacement when the force-load is removed, sending one home (`/reece debug fast`), the food, emerald and bucket floor, market earnings to storage, removing a duplicate, and silence after teardown. `safety <case>...` runs some: `replace`, `unloaded`, `send_home`, `topup`, `market`, `dedupe`, `after_teardown` |
+| `safety` | About 20 minutes. The safety net: replacing a killed worker, no replacement when the force-load is removed, sending one home (`/reece debug fast`), the food, emerald and bucket floor, market earnings to storage, removing a duplicate, and silence after teardown. `safety <case>...` runs some: `replace`, `unloaded`, `send_home`, `topup`, `blacklist`, `market`, `dedupe`, `after_teardown` |
 | `lock` | Town containers (both halves of a double chest) open and break for ops only; a chest outside the roster is untouched. Uses a stand-in player, so no login is needed |
 
 In game, ops have `/reece setup`, `/reece status` and `/reece teardown` (`kubejs/server_scripts/reece_setup.js`). Setup

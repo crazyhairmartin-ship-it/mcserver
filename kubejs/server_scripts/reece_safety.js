@@ -27,8 +27,13 @@ const REECE_BREAD_NUTRITION = 5
 const REECE_TOPUP_FOOD = 'minecraft:baked_potato'
 const REECE_EMERALD_FLOOR = 8
 const REECE_BUCKET_FLOOR = 4 // milk sales take buckets out of town
+const REECE_SHORT_REPEAT = 10 // checks before an unchanged "no room" warning is logged again
+// the workers' own list of food they won't eat (FoodBlackList in recruits-server.toml)
+let $ReeceRecruitsConfig = Java.loadClass('com.talhanation.recruits.config.RecruitsServerConfig')
 
 let reeceTicks = 0
+let reeceShort = '' // the last "no room" warning, and the check it was logged at
+let reeceShortAt = 0
 let reeceFastLeft = 0 // checks left in debug fast mode; in memory only, so a restart clears it
 
 // {id: [workers tagged reece.<id>]}, quest characters excluded
@@ -92,7 +97,7 @@ function reeceDedupe(server, entry, copies) {
     if (entry.entity === 'workers:merchant' && extra.currentMarketArea) {
       extra.currentMarketArea.assignMerchant(kept.uuid, kept.getName().getString())
     }
-    extra.discard()
+    global.REECE_DISCARD_WORKER(server, extra)
   })
   // a copy that was spawned later took the bed
   let [x, y, z] = entry.home
@@ -181,11 +186,13 @@ function reeceMarketToStorage(server, roster) {
 
 function reeceTopUp(server, roster, state) {
   let nutrition = 0, emeralds = 0, buckets = 0
+  let refused = []
+  $ReeceRecruitsConfig.FoodBlackList.get().forEach(id => refused.push(String(id)))
   global.REECE_CONTAINERS(server, roster.storage).forEach(chest => {
     for (let slot = 0; slot < chest.getContainerSize(); slot++) {
       let stack = chest.getItem(slot)
       if (stack.isEmpty()) continue
-      if (stack.isEdible()) nutrition += stack.getItem().getFoodProperties().getNutrition() * stack.count
+      if (stack.isEdible() && refused.indexOf(String(stack.id)) < 0) nutrition += stack.getItem().getFoodProperties().getNutrition() * stack.count
       if (String(stack.id) === 'minecraft:emerald') emeralds += stack.count
       if (String(stack.id) === 'minecraft:bucket') buckets += stack.count
     }
@@ -197,7 +204,15 @@ function reeceTopUp(server, roster, state) {
   let wanted = [Math.max(food, 0), Math.max(REECE_EMERALD_FLOOR - emeralds, 0), Math.max(REECE_BUCKET_FLOOR - buckets, 0)]
   if (!wanted.some(n => n > 0)) return
   let added = [add(REECE_TOPUP_FOOD, wanted[0]), add('minecraft:emerald', wanted[1]), add('minecraft:bucket', wanted[2])]
-  if (added.some((n, i) => n < wanted[i])) console.warn('[reece] topup short: no room in town storage')
+  let short = added.map((n, i) => wanted[i] - n)
+  if (short.some(n => n > 0)) {
+    let check = state.getInt('checks')
+    if (String(short) !== reeceShort || check - reeceShortAt >= REECE_SHORT_REPEAT) {
+      console.warn(`[reece] topup short: no room in town storage for food=${short[0]} emeralds=${short[1]} buckets=${short[2]}`)
+      reeceShort = String(short)
+      reeceShortAt = check
+    }
+  } else reeceShort = ''
   if (!added.some(n => n > 0)) return
   state.putInt('topups', state.getInt('topups') + 1)
   // a baked potato is one bread's worth, so food= reads in bread
@@ -214,7 +229,9 @@ global.REECE_TICK = server => {
   state.putInt('checks', state.getInt('checks') + 1)
   server.persistentData.put('reece', state)
 
-  if (global.REECE_READY(server)) {
+  // misses only count in a row: one seen before the town unloaded says nothing about now
+  if (!global.REECE_READY(server)) state.remove('missing')
+  else {
     if (!reeceSetUp(server, roster)) {
       // never set up, or torn down: start counting afresh next time
       state.remove('missing')
@@ -229,6 +246,11 @@ global.REECE_TICK = server => {
 
   if (reeceFastLeft > 0 && --reeceFastLeft === 0) console.info('[reece] debug fast off')
 }
+
+// nor does one from before a restart
+ServerEvents.loaded(event => {
+  reeceState(event.server).remove('missing')
+})
 
 ServerEvents.tick(event => {
   if (++reeceTicks < REECE_CHECK_TICKS) return

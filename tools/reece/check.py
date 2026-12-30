@@ -4,6 +4,7 @@
 
 Exit code 0 means every check passed. See README.md for how to start the test server.
 """
+import gzip
 import json
 import math
 import re
@@ -891,6 +892,36 @@ def safety_topup(report: Report, data: dict) -> None:
     report.check("(d) no top-up while at or above the floor", ran and not logged(again, r"\[reece\] topup"))
 
 
+def safety_blacklist(report: Report, data: dict) -> None:
+    """Food the workers refuse to eat (FoodBlackList) doesn't count towards the floor."""
+    storage = area_containers(data, data["storage"])
+    wait_checks(1)
+    remove_items(storage, lambda item: item in FOOD or not item.startswith("minecraft:"))
+    start = mark()
+    for _ in range(2):  # 128 pufferfish: more than 16 bread by nutrition
+        add_item(storage, "minecraft:pufferfish", 64)
+    try:
+        wait_checks(1)
+        now = totals(storage)["minecraft:baked_potato"]
+        report.check("(h) a store of pufferfish is still topped up", now >= 14, f"{now} baked potatoes")
+        report.check("(h) log has a food top-up", bool(logged(start, r"\[reece\] topup food=1[456] ")))
+    finally:
+        remove_items(storage, lambda item: item == "minecraft:pufferfish")
+
+
+def holds_chunks(owner: str) -> bool:
+    """Whether an entity still has a force-loaded chunk ticket, from the saved chunks.dat (not in `forceload query`)."""
+    rcon("save-all flush")
+    time.sleep(2)
+    saved = gzip.decompress((DATA / "world" / "data" / "chunks.dat").read_bytes())
+    return uuid.UUID(owner).bytes in saved
+
+
+def entity_uuid(selector: str) -> str:
+    ints = re.findall(r"-?\d+", data_get(f"entity {selector}", "UUID").split(";", 1)[1])
+    return str(uuid.UUID(bytes=b"".join(int(i).to_bytes(4, "big", signed=True) for i in ints)))
+
+
 def safety_market(report: Report, data: dict) -> None:
     storage = area_containers(data, data["storage"])
     market = area_containers(data, next(w["area"] for w in data["workers"] if w["id"] == "merchant"))
@@ -915,13 +946,18 @@ def safety_dedupe(report: Report, data: dict) -> None:
     start = mark()
     x, z = data["forceload"][0][0] + 4, data["forceload"][1][1] - 4
     far = f"execute positioned {x} 0 {z} positioned over motion_blocking_no_leaves run summon "
-    rcon(far + 'workers:farmer ~ ~ ~ {Tags:["reece_worker","reece.farmer_1"],PersistenceRequired:1b,'
+    extra = str(uuid.uuid4())
+    rcon(far + 'workers:farmer ~ ~ ~ {UUID:' + uuid_ints(extra).replace(" ", "") +
+         ',Tags:["reece_worker","reece.farmer_1"],PersistenceRequired:1b,'
          'Items:[{Slot:8b,id:"minecraft:diamond",Count:3b}]}')
     # a quest character must be left alone even if it somehow carried a worker's tags
     rcon(far + 'minecraft:armor_stand ~ ~ ~ {Tags:["reece_worker","reece.farmer_1","fq_npc.reece_check"]}')
     try:
+        time.sleep(2)
+        report.check("(f) the duplicate force-loads its chunks while it exists", holds_chunks(extra))
         wait_checks(1)
         time.sleep(2)
+        report.check("(f) its chunk tickets are released with it", not holds_chunks(extra))
         n = count("@e[tag=reece.farmer_1,type=workers:farmer]")
         report.check("(f) the duplicate is removed", n == 1, str(n))
         report.check("(f) the one nearest home is kept", n == 1 and worker_uuid("farmer_1") == original)
@@ -935,8 +971,14 @@ def safety_dedupe(report: Report, data: dict) -> None:
 
 
 def safety_after_teardown(report: Report, data: dict) -> None:
+    owners = [entity_uuid(f"@e[tag=reece.{w['id']},limit=1]") for w in data["workers"]]
+    held = sum(holds_chunks(owner) for owner in owners)
     run_reece("teardown")
     try:
+        time.sleep(2)
+        left = sum(holds_chunks(owner) for owner in owners)
+        report.check("(g) teardown releases the workers' chunk tickets", held > 0 and left == 0,
+                     f"{held} workers held tickets before, {left} after")
         # force-loaded again by hand, so only the missing setup keeps the safety net quiet
         low, high = data["forceload"]
         rcon(f"forceload add {low[0]} {low[1]} {high[0]} {high[1]}")
@@ -949,7 +991,8 @@ def safety_after_teardown(report: Report, data: dict) -> None:
         run_reece("setup")
 
 
-SAFETY_CASES = [safety_replace, safety_unloaded, safety_send_home, safety_topup, safety_market, safety_dedupe,
+SAFETY_CASES = [safety_replace, safety_unloaded, safety_send_home, safety_topup, safety_blacklist,
+                safety_market, safety_dedupe,
                 safety_after_teardown]
 
 
