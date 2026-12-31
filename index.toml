@@ -1708,6 +1708,18 @@ file = "kubejs/assets/farmersdelight/lang/en_us.json"
 hash = "6d370cb5667feb8296d6a9dd3589030dbd50e53e8093c1e0fee107f1ebf5fa23"
 
 [[files]]
+file = "kubejs/assets/fotf/font/jacquard12.ttf"
+hash = "b1560583565a37f3d3a25cf2572df3efd2d773ecdcbb459dcd7ea0398cb840d1"
+
+[[files]]
+file = "kubejs/assets/fotf/font/jacquard12_ofl.txt"
+hash = "dea0ea45c7835a51c20d24b9ef2ac03f5beec858995f5eda085540f1f7c713b7"
+
+[[files]]
+file = "kubejs/assets/fotf/font/reece.json"
+hash = "2d8cc5a05e46690b39bb27ffa6f372d3361b327ee244d6b8e27077db5ce7b449"
+
+[[files]]
 file = "kubejs/assets/fotf/lang/en_us.json"
 hash = "48564f533f6476412da5ac77277137117d7961e9393251a20601f649ff8472aa"
 
@@ -3945,7 +3957,7 @@ hash = "b1828c7f8e2965872232aafd214b069c818d3f482e0ca72bbcc0235d10a10027"
 
 [[files]]
 file = "kubejs/server_scripts/reece_talk_lines.js"
-hash = "15b3ad8125d8831308366285e3dd13c059aec80756d22205739bf45894cb666a"
+hash = "9198310cfd93e2edcc897eb7b6c437db968ee97f4ac07aee7872b5b06011d0ca"
 
 [[files]]
 file = "kubejs/server_scripts/reece_town.js"
