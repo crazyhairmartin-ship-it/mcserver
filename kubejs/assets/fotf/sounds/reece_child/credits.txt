@@ -1,0 +1,4 @@
+The voices of the children of Reece come from "Cuter Villager Noises" by SappyEddie
+https://www.curseforge.com/minecraft/texture-packs/cute-villager-noises
+Licence: Creative Commons Attribution 4.0 International, https://creativecommons.org/licenses/by/4.0/
+Changed for this pack: made mono, silence cut off, made louder; only children in Reece use them.

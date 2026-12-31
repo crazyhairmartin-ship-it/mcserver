@@ -1,0 +1,6 @@
+{
+  "reece.child.talk": { "subtitle": "subtitles.fotf.reece.child.talk", "sounds": ["fotf:reece_child/ambient", "fotf:reece_child/ambient_happy", "fotf:reece_child/trade"] },
+  "reece.child.happy": { "subtitle": "subtitles.fotf.reece.child.happy", "sounds": ["fotf:reece_child/ambient_happy", "fotf:reece_child/celebrate", "fotf:reece_child/yes"] },
+  "reece.child.yes": { "subtitle": "subtitles.fotf.reece.child.talk", "sounds": ["fotf:reece_child/yes"] },
+  "reece.child.no": { "subtitle": "subtitles.fotf.reece.child.talk", "sounds": ["fotf:reece_child/no", "fotf:reece_child/hurt"] }
+}

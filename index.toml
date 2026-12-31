@@ -1709,7 +1709,43 @@ hash = "6d370cb5667feb8296d6a9dd3589030dbd50e53e8093c1e0fee107f1ebf5fa23"
 
 [[files]]
 file = "kubejs/assets/fotf/lang/en_us.json"
-hash = "936789b8afc2f755a85d29ff9958dc14f331bd9ddc7d133d5369bfdbe39e00f8"
+hash = "48564f533f6476412da5ac77277137117d7961e9393251a20601f649ff8472aa"
+
+[[files]]
+file = "kubejs/assets/fotf/sounds.json"
+hash = "e1a23cca3a513d3cb517a3119fc4954e7e5473e0046d239288d5dea8da011354"
+
+[[files]]
+file = "kubejs/assets/fotf/sounds/reece_child/ambient.ogg"
+hash = "de12324528b1bf65c522ebfd8cd4547c00aface4d8844073919cc014baf737f4"
+
+[[files]]
+file = "kubejs/assets/fotf/sounds/reece_child/ambient_happy.ogg"
+hash = "c8960a7a44002c492b1897aa6796062fd0fdddb83d2b972ebeb4f9458465b6b1"
+
+[[files]]
+file = "kubejs/assets/fotf/sounds/reece_child/celebrate.ogg"
+hash = "f06d3218c4d2e4c20c15f4fae5e5209eb9e3ef2090b542949ef1e77a2e29a155"
+
+[[files]]
+file = "kubejs/assets/fotf/sounds/reece_child/credits.txt"
+hash = "fad3d28d7f0e89a7a76630cb00893bbdacd1bca7485b4deeccfd666822363f12"
+
+[[files]]
+file = "kubejs/assets/fotf/sounds/reece_child/hurt.ogg"
+hash = "f265821e1acfb175f2f25a54cefefcfdae6750261088e78dfe0ff692afde38f1"
+
+[[files]]
+file = "kubejs/assets/fotf/sounds/reece_child/no.ogg"
+hash = "7a371b51965b5838743342adce967f3a057a2d92eda296736d228564f1f2691e"
+
+[[files]]
+file = "kubejs/assets/fotf/sounds/reece_child/trade.ogg"
+hash = "6ddc4a03c7853d8e5cb00cfeddf5aab4d83f48656e4397b2a15ca859a7dc6350"
+
+[[files]]
+file = "kubejs/assets/fotf/sounds/reece_child/yes.ogg"
+hash = "4cb534f641c4b498f8ce9739158e018cf8461b1e238720ea1888ce31764467be"
 
 [[files]]
 file = "kubejs/assets/fotf/textures/slot/lantern_slot.png"
@@ -3368,8 +3404,16 @@ file = "kubejs/server_scripts/reece_cats.js"
 hash = "5bf92e164d9b660b16f3e4d4ea152b1142523bd5c23a0e5c15dfa3db2fa553e0"
 
 [[files]]
+file = "kubejs/server_scripts/reece_characters.js"
+hash = "ef8203542d41c97b926728c44cb22e99e75101222a77a8e8975e5eb0ebd53c95"
+
+[[files]]
 file = "kubejs/server_scripts/reece_days.js"
-hash = "bb0db0cb9982147a0b1b4c77302a4fc0540a2afb7ab48a90b6879109a2137281"
+hash = "7e9e7fadf5b961b2c52eb43c55a3546ba878db23289f1c36a739f92d8bbc301b"
+
+[[files]]
+file = "kubejs/server_scripts/reece_families.js"
+hash = "cce5863f734c4c8c370ac549eb3cc8d12b1fdddc01415b49dfae8e46933d4147"
 
 [[files]]
 file = "kubejs/server_scripts/reece_hiring.js"
@@ -3388,20 +3432,24 @@ file = "kubejs/server_scripts/reece_safety.js"
 hash = "4d4ac90a5817deaf47d536971c20def716be9dedbdc372367bbf05299ce0d4d1"
 
 [[files]]
+file = "kubejs/server_scripts/reece_seats.js"
+hash = "c84575b6cc0bdd1761b6e68325f45fe38bae41088f2746c137f37a69cd5baebf"
+
+[[files]]
 file = "kubejs/server_scripts/reece_setup.js"
 hash = "41b7f9884497fd35c3763103518de3be63ebdbeba5288ef99b76a12119d08ccd"
 
 [[files]]
 file = "kubejs/server_scripts/reece_talk.js"
-hash = "8e2111bbc63d8d154895316a53e8c9dcb2aebc4f4449f3096ef6ac9243f3a071"
+hash = "d4d99a31bbb2eb06eaaab9f5b8082149f99816995112c16fdf51abd054ec9ddd"
 
 [[files]]
 file = "kubejs/server_scripts/reece_talk_lines.js"
-hash = "1eea4bfd9914fbf6bade7f298e3532f4a3c657eef268f317a6fef21b643d1a5d"
+hash = "4a81121f094743d1f56bf94c62349190267624cf1e7f7019391e7e5081bd9661"
 
 [[files]]
 file = "kubejs/server_scripts/reece_town.js"
-hash = "3153c4cc253358f6f6fe450f1f316ae1c12b96df22bd26ba8580d36b62709131"
+hash = "87f7bfe160b1fda2d15f0d786275e301ba34a65ee19e1ece181e5ecb07267db6"
 
 [[files]]
 file = "kubejs/server_scripts/saddle_recipe.js"

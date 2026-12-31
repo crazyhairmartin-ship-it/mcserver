@@ -19,6 +19,10 @@ const REECE_GREET_REST = 6000 // the same person to the same player
 const REECE_GREET_GAP = 300 // between any two greetings to one player
 const REECE_TALK_FORGET = 70 // what was said this many conversations ago may be said again, if there is choice
 
+const REECE_TALK_PLACES = { // which lines go with a place (REECE_PLACES in reece_days.js)
+  tavern: 'tavern', guild: 'guild', observatory: 'observatory', library: 'library', sanctuary: 'sanctuary', fountain: 'square', statue: 'square', lawn: 'water', dock: 'water',
+  landing: 'water', orchard: 'garden', vineyard: 'garden', terraces: 'garden', barn: 'garden', forge: 'craft', sawmill: 'craft', weaver: 'craft',
+}
 
 let $ReeceTalkParser = Java.loadClass('net.minecraft.nbt.TagParser')
 let $ReeceTalkMemory = Java.loadClass('net.minecraft.world.entity.ai.memory.MemoryModuleType')
@@ -64,10 +68,18 @@ function reeceTalkRoll(level) {
     })
     if (!kind || kind === 'quest') return
     if (trade === 'merchant') kind = 'merchant'
+    if (kind === 'child' && !e.isSilent()) e.setSilent(true)
     let words = e.getName().getString().split(' ')
-    folk.push({ who: e, id: String(e.uuid), kind: kind, trade: trade || kind, name: String(words[words.length - 1]) })
+    folk.push({ who: e, id: String(e.uuid), kind: kind, trade: trade || kind, name: String(kind === 'resident' || kind === 'child' ? words[0] : words[words.length - 1]) }) // families have a surname
   })
   reeceFolk = folk
+}
+
+// The children have voices of their own (assets/fotf/sounds.json; from Cuter Villager Noises by SappyEddie, CC BY 4.0), each
+// a little higher or lower than the others. The villager's own are switched off in reeceTalkRoll.
+function reeceTalkVoice(p, kind) {
+  let pitch = 0.95 + (p.name.length * 7 + 'abcdefghijklmnopqrstuvwxyz'.indexOf(p.name.substring(1, 2)) * 3) % 30 / 100 + Math.random() * 0.08
+  p.who.server.runCommandSilent(`execute positioned ${p.who.x.toFixed(2)} ${(p.who.y + 0.8).toFixed(2)} ${p.who.z.toFixed(2)} run playsound fotf:reece.child.${kind} neutral @a[distance=..20] ~ ~ ~ 0.7 ${pitch.toFixed(2)}`)
 }
 
 function reeceTalkSay(p, words, ticks) {
@@ -81,6 +93,7 @@ function reeceTalkSay(p, words, ticks) {
   shown.setPosition(who.x, who.y + (small ? 0.73 : 1.46), who.z)
   shown.spawn()
   shown.startRiding(who, true)
+  if (small) reeceTalkVoice(p, /!$/.test(words) ? 'happy' : /^(No|Not)\b/.test(words) ? 'no' : /^Yes\b/.test(words) ? 'yes' : 'talk')
   reeceTalkBubbles[p.id] = { shown: shown, until: reeceTalkTicks + ticks }
 }
 
@@ -146,7 +159,10 @@ function reeceTalkAbout(a, b, hour, wet) {
   let first = kind => a.kind === kind ? [a, b] : [b, a]
   let has = kind => a.kind === kind || b.kind === kind
   let by = (table, trade) => table[trade] ? [table[trade]] : []
+  let kin = global.REECE_KIN(a.name, b.name)
+  if (kin === 'child' || kin === 'grandchild') return reeceTalkAbout(b, a, hour, wet) // the elder one starts
   if (has('child')) {
+    if (kin === 'parent' || kin === 'grandparent') return { pair: [a, b], lists: [all.family[kin]] }
     if (same) return { pair: [a, b], lists: [all.children] }
     let pair = first('child')
     return { pair: pair, lists: [all.child].concat(pair[1].kind === 'guard' ? [all.childGuard] : pair[1].kind === 'resident' ? [] : [all.childWorker]) }
@@ -157,7 +173,12 @@ function reeceTalkAbout(a, b, hour, wet) {
     return pair[1].kind === 'merchant' ? null : { pair: pair, lists: [all.worker].concat(by(all.workerBy, pair[1].trade)) } // customers: at the stall
   }
   if (!has('resident')) return { pair: [a, b], lists: [all.workmates].concat(a.trade === b.trade ? by(all.matesBy, a.trade) : []) }
-  return { pair: [a, b], lists: [all.neighbours].concat(wet ? [all.rain] : hour < 3000 ? [all.morning] : hour >= 10500 ? [all.evening] : []) }
+  let [mine, yours] = [global.REECE_DAYS_OF(a.id), global.REECE_DAYS_OF(b.id)]
+  let place = all.places[REECE_TALK_PLACES[mine.place || yours.place]]
+  if (place && Math.random() < 0.7) return { pair: [a, b], lists: [place] }
+  if (kin && all.family[kin] && Math.random() < 0.7) return { pair: [a, b], lists: [all.family[kin]] }
+  if (mine.seated && yours.seated && Math.random() < 0.4) return { pair: [a, b], lists: [all.seated] }
+  return { pair: [a, b], lists: [all.neighbours].concat(hour < 9000 ? by(all.days, global.REECE_TODAY()) : [], wet ? [all.rain] : hour < 3000 ? [all.morning] : hour >= 10500 ? [all.evening] : []) }
 }
 
 // one that hasn't been heard lately
@@ -185,6 +206,8 @@ function reeceTalkRound(server) {
   let near = reeceFolk.filter(p => p.who.isAlive() && !reeceTalking[p.id] && players.some(player => player.distanceToEntity(p.who) < REECE_TALK_NEAR) && reeceTalkFree(p))
   let hour = Number(level.getDayTime()) % 24000
   let wet = level.isRaining()
+
+  near.forEach(p => { if (p.kind === 'child' && !reeceTalkBubbles[p.id] && Math.random() < (hour >= 2000 && hour < 5600 ? 0.015 : 0.05)) reeceTalkVoice(p, 'talk') })
 
   // someone comes by
   players.forEach(player => {

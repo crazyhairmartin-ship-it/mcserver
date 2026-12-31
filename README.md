@@ -25,3 +25,7 @@ In the main menu, click **Multiplayer > Add Server** and enter the address Dylan
 - **The updater window shows an error:** check your internet connection and relaunch. If it keeps failing, send Dylan a screenshot.
 - **The game crashes on launch:** make sure the instance has at least 6 GB of RAM (step 4).
 - **"Mod mismatch" when joining:** close the game and launch again so the updater can fetch the latest mods.
+
+## Credits
+
+- The voices of the children in Reece are from [Cuter Villager Noises](https://www.curseforge.com/minecraft/texture-packs/cute-villager-noises) by SappyEddie, licensed under [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/). They were made mono, trimmed and made louder for this pack.

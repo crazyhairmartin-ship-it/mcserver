@@ -411,7 +411,7 @@ function reeceNames(server, roster) {
         if (name && e.getName().getString() !== name) e.setCustomName(Text.of(name))
       })
     } else if (e.tags.contains('reece_resident')) {
-      if (e.hasCustomName()) taken[e.getName().getString()] = true
+      if (e.hasCustomName()) taken[String(e.getName().getString()).split(' ')[0]] = true // families have a surname too
       else nameless.push(e)
     }
   })
