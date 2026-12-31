@@ -3393,7 +3393,11 @@ hash = "41b7f9884497fd35c3763103518de3be63ebdbeba5288ef99b76a12119d08ccd"
 
 [[files]]
 file = "kubejs/server_scripts/reece_talk.js"
-hash = "812e1fd4937236461670e71f8aa09e59a4bc0a4ff787748d25ebf40aa6454bec"
+hash = "8e2111bbc63d8d154895316a53e8c9dcb2aebc4f4449f3096ef6ac9243f3a071"
+
+[[files]]
+file = "kubejs/server_scripts/reece_talk_lines.js"
+hash = "1eea4bfd9914fbf6bade7f298e3532f4a3c657eef268f317a6fef21b643d1a5d"
 
 [[files]]
 file = "kubejs/server_scripts/reece_town.js"
