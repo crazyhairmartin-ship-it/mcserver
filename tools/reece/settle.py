@@ -6,6 +6,7 @@
 Built on the live world on 2026-12-31 (build_homes.py), with greens.py for the plots left empty. Who sleeps where after that is in roster.json (workers) and
 reece_families.js (families); crew.py still knows only the cottages, so running it again would send the workers back to those.
 """
+import json
 import re
 import sys
 from pathlib import Path
@@ -57,6 +58,8 @@ PLOTS = {
     "marsh": dict(at=(3418, -4100), front="west", ground=62, old=[(3419, -4098, 9, 9)], tweak=lake_front, signs=[((3, 3, 10), 2, "Lake Street")]),
     "morcar": dict(at=(3442, -4136), front="north", ground=63, old=[(3443, -4134, 7, 8)], start=[(5, 10)], signs=[((4, 3, 9), 5, "Carter Street")]),
 }
+# what was put right after Dylan had walked round them (2026-12-31): glass at the sides of the bays, no shelves or chimneys behind windows, landings before doors
+TOUCHUPS = {n: {(x, y, z): b for x, y, z, b in v} for n, v in json.loads((HERE / "home_touchups.json").read_text()).items()}
 LATE = re.compile(r"lantern|torch|carpet|_door|bed\[|candle|chain|flower_box|shutter|potted|tulip|allium|poppy|daisy|bluet|cornflower|fern\b|rose|campfire|banister|"
                   r"cooking_pot|skillet|ladder|lily|frame|sconce|azalea|_sign|sink|chimney|pressure|button|vine|grass\b|sapling|moss_carpet|petals|branch")
 
@@ -92,7 +95,7 @@ class Plan:
         self.fell()
         self.lay(blocks)
         self.laid = True
-        for at, state in p.get("also", {}).items():
+        for at, state in [*p.get("also", {}).items(), *TOUCHUPS.get(name, {}).items()]:
             self.put[at] = state if ":" in state else "minecraft:" + state
         for (a, b, c), number, street in p.get("signs", ()):
             a, c = self.cell(a, c)
