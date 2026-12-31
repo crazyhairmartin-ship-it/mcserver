@@ -3,11 +3,11 @@
   {
    "type": "ttf",
    "file": "fotf:vt323.ttf",
-   "size": 19.643,
-   "oversample": 1.9091,
+   "size": 15.179,
+   "oversample": 2.4706,
    "shift": [
     0.0,
-    -1.5
+    2.5
    ],
    "skip": ""
   },

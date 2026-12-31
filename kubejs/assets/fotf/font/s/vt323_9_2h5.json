@@ -2,12 +2,12 @@
  "providers": [
   {
    "type": "ttf",
-   "file": "fotf:silkscreen.ttf",
-   "size": 34.816,
-   "oversample": 0.8824,
+   "file": "fotf:vt323.ttf",
+   "size": 16.071,
+   "oversample": 2.3333,
    "shift": [
     0.0,
-    -6.5
+    2.5
    ],
    "skip": ""
   },

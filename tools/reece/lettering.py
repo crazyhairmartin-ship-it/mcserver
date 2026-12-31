@@ -1,6 +1,6 @@
 """Letters the signs of Reece: each as large as its board allows, in one of four pixel fonts.
 
-    python tools/reece/lettering.py <world> <plan.json of addresses.py> <out folder>
+    python tools/reece/lettering.py <world> <out folder>
 
 Run it after signs.py. Reads the words off the saved world and writes merges.txt (commands), undo.json, and the fonts that are used
 (kubejs/assets/fotf/font/s/<face>_<height>_<shift>.json; both players have to restart the game for new ones). Changes no world itself.
@@ -38,7 +38,7 @@ def wide(face, text):
 def lay(text, kind, face):
     """[(row, words, font id)] for these words"""
     width, height, rows, apart, first, tallest = BOARDS[kind]
-    name, ascent, descent, capital, pixel = FACES[face]
+    capital = FACES[face][3]
     phrases, best = [part.split() for part in text.split(" / ")], None
     breaks = [[[" ".join(words[a:b]) for a, b in zip((0,) + cuts, cuts + (len(words),))] for n in range(len(words)) for cuts in itertools.combinations(range(1, len(words)), n)] for words in phrases]
     for lines in sorted((sum(way, []) for way in itertools.product(*breaks)), key=len):
@@ -51,17 +51,33 @@ def lay(text, kind, face):
             best = (tall, lines)
     tall, lines = best
     n, out = len(lines), []
-    size = tall * (ascent + descent) / capital
     pitch = min(tall * 1.55, (height - tall * 1.25) / max(1, n - 1))
     for i, line in enumerate(lines):
         row = (rows - n) // 2 + i
-        middle = (i - (n - 1) / 2) * pitch
-        shift = round(middle + tall / 2 - (first + row * apart) + 3 - ascent * size / (ascent + descent)) / 2  # the game moves it by twice as much
-        font = f"s/{face}_{tall:g}_{shift:g}".replace(".", "h").replace("-", "m")
-        used[font] = {"providers": [{"type": "ttf", "file": f"fotf:{name}", "size": round(size, 3), "oversample": round(3 / (pixel * size / (ascent + descent)), 4), "shift": [0.0, shift], "skip": ""},
-                                    {"type": "reference", "id": "minecraft:default"}]}
-        out.append((row, line, "fotf:" + font))
+        out.append((row, line, sized(face, tall, (i - (n - 1) / 2) * pitch, first + row * apart)))
     return out
+
+
+def sized(face, tall, middle, at):
+    """the font with capitals this tall, that moves a row the game puts at `at` so that its middle is at `middle`"""
+    name, ascent, descent, capital, pixel = FACES[face]
+    size = tall * (ascent + descent) / capital
+    shift = round(middle + tall / 2 - at + 3 - ascent * size / (ascent + descent)) / 2  # the game moves it by twice as much
+    font = f"s/{face}_{tall:g}_{shift:g}".replace(".", "h").replace("-", "m")
+    used[font] = {"providers": [{"type": "ttf", "file": f"fotf:{name}", "size": round(size, 3), "oversample": round(3 / (pixel * size / (ascent + descent)), 4), "shift": [0.0, shift], "skip": ""},
+                                {"type": "reference", "id": "minecraft:default"}]}
+    return "fotf:" + font
+
+
+def number(house, street):
+    """a house's sign: the number, and the street under it"""
+    width, height, rows, apart, first, _ = BOARDS["wall"]
+    face = "silkscreen"  # Jacquard's numbers are hard to read, and Pixelify's 2 looks like an 8
+    small = min(10, int(width / wide(STREET, street) * FACES[STREET][3] * 2) / 2)
+    tall, gap = 15, 5
+    top = -(tall + gap + small) / 2
+    return (f"[{snbt('')},{snbt(house, sized(face, tall, top + tall / 2, first + apart))},"
+            f"{snbt(street, sized(STREET, small, top + tall + gap + small / 2, first + 2 * apart))},{snbt('')}]")
 
 
 def snbt(text, font=None):
@@ -83,9 +99,8 @@ def face_of(text, at):
 
 def main():
     survey.WORLD = Path(sys.argv[1])
-    world, plan, target = survey.World(), json.loads(Path(sys.argv[2]).read_text()), Path(sys.argv[3])
+    world, target = survey.World(), Path(sys.argv[2])
     target.mkdir(parents=True, exist_ok=True)
-    doors = [(p["door"], p["says"]) for p in plan if p.get("door")]
     merges, undo, count = [], [], {}
     for cx in range(3230 >> 4, (3670 >> 4) + 1):
         for cz in range(-4250 >> 4, (-4030 >> 4) + 1):
@@ -95,26 +110,24 @@ def main():
                 part = []
                 if "canvas_" in name and "sign" in name:
                     kind = "hanging" if "hanging" in name else "wall"
+                    front = lines_of(e, "front_text")
+                    if kind == "wall" and front and front[0].isdigit():
+                        kind = "house"
                     for side in ("front_text", "back_text"):
+                        if kind == "house":
+                            part.append(f"{side}:{{messages:{number(front[0], ' '.join(front[1:]))}}}")
+                            continue
                         text = " ".join(lines_of(e, side))
                         if kind == "wall" and at in SIGNS and SIGNS[at][1]:
                             text = " / ".join(SIGNS[at][1])  # stalls: the name, then the wares
-                        part.append(f"{side}:{{messages:{messages(text, kind, face_of(text, at))}}}")
-                elif name == "sign_post_wall":
-                    kind = "house"
-                    door, (number, street) = min(doors, key=lambda d: sum(abs(a - b) for a, b in zip(d[0], at)))
-                    street, up = RENAMED.get(street, street), e["SignUp"]
-                    i, k = {"north": (0, -1), "south": (0, 1), "west": (-1, 0), "east": (1, 0)}[world.block(*at)[1]["facing"]]
-                    left = int((at[0] - door[0]) * -k + (at[2] - door[2]) * i > 0)  # away from the door, as in signs.py
-                    face = MIXED[sorted(STREETS).index(street) % 2]  # Jacquard's numbers are hard to read
-                    part = [f"SignUp:{{Left:{left}b,TextHolder:{{color:\"white\",message:{messages(str(number), 'post', face)}}}}}",
-                            f"SignDown:{{Active:1b,Left:{left}b,Yaw:{float(up['Yaw'])}f,WoodType:\"{up['WoodType']}\",TextHolder:{{color:\"white\",message:{messages(street, 'post', STREET)}}}}}"]
+                        lit = int(name.startswith(("gray_", "brown_", "black_")))  # white letters are dimmed to grey unless they glow
+                        part.append(f"{side}:{{has_glowing_text:{lit}b,messages:{messages(text, kind, face_of(text, at))}}}")
                 elif name == "sign_post":
                     kind = "arrow"
                     for side in ("SignUp", "SignDown"):
                         if e.get(side, {}).get("Active"):
                             text = " ".join(lines_of({"t": {"messages": e[side]["TextHolder"]["message"]}}, "t"))
-                            part.append(f"{side}:{{TextHolder:{{color:\"white\",message:{messages(text, 'post', STREET if text in STREETS else MIXED[sum(map(ord, text)) % 2])}}}}}")
+                            part.append(f"{side}:{{WoodType:\"minecraft:birch\",TextHolder:{{color:\"black\",message:{messages(text, 'post', STREET if text in STREETS else MIXED[sum(map(ord, text)) % 2])}}}}}")
                 if part:
                     count[kind] = count.get(kind, 0) + 1
                     merges.append(f"data merge block {at[0]} {at[1]} {at[2]} {{{','.join(part)}}}")

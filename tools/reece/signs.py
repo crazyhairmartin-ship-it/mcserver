@@ -4,12 +4,13 @@
 
 Reads the saved world and writes setblocks.txt (commands) and undo.json (what was there, block entities too). Changes nothing itself.
 Every family keeps to one canvas, on whatever it runs. White canvas: places that belong to the town or to someone without a
-family here; plain canvas: streets and fields. Houses have only their number, on a sign post board fixed to the wall by the door.
+family here; plain canvas: streets, fields and the numbers of houses, with the street under the number, on the wall by the door.
 Can be run again on a town that has been dressed already.
 The lettering is assets/fotf/font/reece.json (Jacquard 12, SIL Open Font Licence). A sign retyped by a player loses it.
 Dylan, 2026-12-31: "swap to using variations of the canvas signs", "on houses use just their number on sign post signs", "more
 creative names for buildings and businesses that relate to the families involved with them", font: "8", "I want the signpost signs directly
-on the buildings and I'd like to limit the canvas colors to the neutral ones".
+on the buildings and I'd like to limit the canvas colors to the neutral ones", and later, when the boards stuck out past the corners
+and were hard to read: "can we swap to canvas signs for house numbers".
 """
 import json, os, sys
 from pathlib import Path
@@ -193,24 +194,20 @@ def main():
         facing = p["put"].split("facing=")[1][:-1]
         i, k = {"north": (0, -1), "south": (0, 1), "west": (-1, 0), "east": (1, 0)}[facing]
         spots = [(x + i + s * abs(k), y + up, z + k + s * abs(i)) for up in (1, 2) for s in (1, -1, 2, -2)] + [(x + i, y + 2, z + k)]
-        spot = next((c for c in spots if look(c) == "air" and FLAT(short(world.name(c[0] - i, c[1], c[2] - k)))), None)
+        numbered = lambda c: look(c) == "sign_post_wall" or look(c) == "canvas_wall_sign" and "".join(lines_of(entities.get(c, {}), "front_text")[:1]).isdigit()
+        spot = next((c for c in spots if numbered(c)), None) or next((c for c in spots if look(c) == "air" and FLAT(short(world.name(c[0] - i, c[1], c[2] - k)))), None)
         if not spot:
             print("no wall for", p["says"], p["door"], [(look(c), short(world.name(c[0] - i, c[1], c[2] - k))) for c in spots])
             continue
-        a, b, c = spot
-        # the arrow points away from the door (Dylan asked). Left is the reader's left, who looks against the facing
-        left = (a - x) * -k + (c - z) * i > 0
-        yaw = 90 - {"south": 0, "west": 90, "north": 180, "east": 270}[facing]
         if tuple(p["at"]) != spot and "canvas" in look(tuple(p["at"])):
             put[tuple(p["at"])] = "minecraft:air"
-        put[spot] = (f"supplementaries:sign_post_wall[facing={facing}]{{Waxed:1b,SignUp:{{Active:1b,Left:{int(left)}b,Yaw:{yaw}.0f,WoodType:\"minecraft:spruce\","
-                     f"TextHolder:{{color:\"black\",message:[{words(str(p['says'][0]))}]}}}}}}")
+        put[spot] = canvas("canvas_wall_sign", "", {"facing": facing}, [str(p["says"][0]), RENAMED.get(p["says"][1], p["says"][1])])
 
     undo = [{"at": at, "was": world.block(*at), "entity": entities.get(at)} for at in put] + [{"at": m.split()[3:6], "entity": entities[tuple(map(int, m.split()[3:6]))]} for m in merge]
     (target / "undo.json").write_text(json.dumps(undo, indent=1, default=lambda v: list(v) if not isinstance(v, bytes) else v.hex()))
     order = sorted(put, key=lambda at: ("sign" in put[at], at[1]))  # posts and arms first
     (target / "setblocks.txt").write_text("\n".join([f"setblock {x} {y} {z} {put[x, y, z]}" for x, y, z in order] + merge), encoding="utf-8")
-    print(len(put), "blocks,", sum("canvas" in v for v in put.values()), "canvas signs,", sum("supplementaries" in v for v in put.values()), "numbers,", len(merge), "arrow posts")
+    print(len(put), "blocks,", sum("canvas" in v for v in put.values()), "canvas signs,", sum("canvas_wall_sign[facing" in v for v in put.values()), "on walls,", len(merge), "arrow posts")
 
 
 if __name__ == "__main__":
