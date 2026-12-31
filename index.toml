@@ -1940,10 +1940,6 @@ file = "kubejs/assets/wildernature/lang/en_us.json"
 hash = "ed1dd1560a6e7a900e61709af69801cd7f385751c934f7a2355bc4ed9ae0ed32"
 
 [[files]]
-file = "kubejs/client_scripts/chimney_smoke.js"
-hash = "3e7e75f6a6be6aaa00f5189bde8c020df76c0a23e9a4550237ff58b77d1adb25"
-
-[[files]]
 file = "kubejs/client_scripts/hide_duplicates.js"
 hash = "0c035630121e5ed9b1c1a50b3ce098adca9020da1f2aa4695d92b02e6e8cda09"
 
@@ -3721,7 +3717,7 @@ metafile = true
 
 [[files]]
 file = "mods/fotfmail.pw.toml"
-hash = "08a09a3b6a56b0b6967a96c40316806d9f9c92fc75d426a524811f548fc6c1c4"
+hash = "1771f2cb60defe82b9d86e6774aacf4b10496fff9d650af3f40871b301d9d0a5"
 metafile = true
 
 [[files]]
