@@ -1,13 +1,15 @@
-"""Dresses the signs of Reece: canvas in the colour of the family, the town's own lettering, names of families on their businesses.
+"""Dresses the signs of Reece: neutral canvas, the town's own lettering, names of families on their businesses, numbers on houses.
 
-    python tools/reece/signs.py <world> <plan.json of addresses.py> <out folder>
+    python tools/reece/signs.py <world> <plan.json of addresses.py> <out folder> [undo.json of the number posts to take away]
 
 Reads the saved world and writes setblocks.txt (commands) and undo.json (what was there, block entities too). Changes nothing itself.
-Every family has a canvas of its own, on its home and on whatever it runs. White canvas: places that belong to the town or to
-someone without a family here; plain canvas: streets and fields. House numbers stand on a little post by the door.
+Every family keeps to one canvas, on whatever it runs. White canvas: places that belong to the town or to someone without a
+family here; plain canvas: streets and fields. Houses have only their number, on a sign post board fixed to the wall by the door.
+Can be run again on a town that has been dressed already.
 The lettering is assets/fotf/font/reece.json (Jacquard 12, SIL Open Font Licence). A sign retyped by a player loses it.
 Dylan, 2026-12-31: "swap to using variations of the canvas signs", "on houses use just their number on sign post signs", "more
-creative names for buildings and businesses that relate to the families involved with them", font: "8".
+creative names for buildings and businesses that relate to the families involved with them", font: "8", "I want the signpost signs directly
+on the buildings and I'd like to limit the canvas colors to the neutral ones".
 """
 import json, os, sys
 from pathlib import Path
@@ -18,9 +20,9 @@ import survey
 FONT = "fotf:reece"
 TTF = Path(__file__).resolve().parents[2] / "kubejs/assets/fotf/font/jacquard12.ttf"
 SIZE = 10.5
-FAMILY = {"Flint": "gray", "Greenwood": "green", "Barley": "yellow", "Appleby": "red", "Barrow": "purple", "Lindley": "orange", "Wickham": "magenta", "Reed": "brown",
-          "Moss": "lime", "Marsh": "cyan", "Fenn": "light_blue", "Harrow": "pink", "Alder": "blue", "Thatcher": "light_gray", "Town": "white", "": ""}
-DARK = {"gray", "green", "red", "purple", "magenta", "brown", "blue", "cyan", "black"}  # white letters on these
+FAMILY = {"Flint": "gray", "Greenwood": "brown", "Barley": "", "Appleby": "light_gray", "Barrow": "brown", "Lindley": "", "Wickham": "light_gray", "Reed": "brown",
+          "Moss": "brown", "Marsh": "black", "Fenn": "light_gray", "Harrow": "gray", "Alder": "black", "Thatcher": "", "Town": "white", "": ""}  # neutral ones only
+DARK = {"gray", "brown", "black"}  # white letters on these
 RENAMED = {"Miners' Row": "West Road", "Mine Lane": "Miners' Rise", "Sanctuary Lane": "Thistle Way", "Merchant Street": "Carter Street", "Carter Street": "Merchants' Row",
            "Vineyard Street": "Manor Row", "Tanner Street": "Copperpot Lane", "Field Street": "Harvest Road", "Observatory Lane": "Furrow Road"}  # the first plan's names
 SAME = None  # the words stay as they are
@@ -56,7 +58,8 @@ SIGNS = {  # where: (whose colour, the words)
                                  (3306, 70, -4105), (3600, 72, -4180), (3388, 69, -4165), (3402, 68, -4152), (3437, 69, -4165), (3474, 67, -4142), (3528, 70, -4168), (3572, 73, -4180))},
 }
 SIDES = [(1, 0), (-1, 0), (0, 1), (0, -1)]
-SOFT = {"air", "grass", "fern", "tall_grass", "poppy", "dandelion", "oxeye_daisy", "cornflower", "azure_bluet", "allium", "clover", "snow"}
+NOT_A_WALL = ("air", "stairs", "slab", "fence", "door", "shutter", "glass", "pane", "_wall", "leaves", "lantern", "torch", "sign", "chimney", "ladder", "bars", "vine", "carpet", "water", "pot", "box", "banner", "button", "path")
+FLAT = lambda name: not any(t in name for t in NOT_A_WALL)
 short = lambda name: name.split(":")[1]
 
 
@@ -107,25 +110,26 @@ def main():
         for cz in range(-4250 >> 4, (-4030 >> 4) + 1):
             for b in (world.chunk("region", cx, cz) or {}).get("block_entities", []):
                 entities[b["x"], b["y"], b["z"]] = b
-    put = {}  # where: setblock argument
+    put, cleared = {}, set()  # where: setblock argument
     look = lambda at: put[at].split("[")[0].split("{")[0].split(":")[1] if at in put else short(world.name(*at))
 
     # the signs that are there
     for at, e in entities.items():
         name, props = world.block(*at)
-        if "sign" not in e["id"] or "spruce" not in name and "oak" not in name:
+        if "sign" not in e["id"] or not any(t in name for t in ("spruce", "oak", "canvas")) or "sign_post" in name:
             continue
         front, back = lines_of(e, "front_text"), lines_of(e, "back_text")
         home = next((f for f in FAMILY if f and f in front), None) if "Home" in front or "Home of" in front else None
-        if home:
-            whose, text = home, SAME
+        if home:  # houses have only their number
+            put[at] = "minecraft:air"
+            continue
         elif at in SIGNS:
             whose, text = SIGNS[at]
         else:
-            if not any(tuple(p["at"]) == at for p in plan):
+            if "canvas" not in name and not any(tuple(p["at"]) == at for p in plan):
                 print("left alone:", at, name, front)
             continue
-        kind = "wall_hanging_canvas_sign" if name.endswith("wall_hanging_sign") else "hanging_canvas_sign" if name.endswith("hanging_sign") else "canvas_wall_sign"
+        kind = "wall_hanging_canvas_sign" if "wall_hanging" in name else "hanging_canvas_sign" if "hanging" in name else "canvas_wall_sign"
         put[at] = canvas(kind, FAMILY[whose], {k: v for k, v in props.items() if k != "waterlogged"}, text or front, text or back or front)
     for at in SIGNS:
         if at not in put:
@@ -135,6 +139,8 @@ def main():
     # street names: they hang from an arm of the lamp, or of the post
     for p in (p for p in plan if p["put"] == "supplementaries:sign_post"):
         x, y, z = p["at"]
+        if short(world.name(x, y, z)) == "oak_fence":  # hangs already
+            continue
         arrows = p["lamp"] and world.name(x, y + 1, z).endswith("sign_post")
         arm = y + (3 if arrows else 2) if p["lamp"] else y + 1
         free = [(i, k) for i, k in SIDES if look((x + i, arm, z + k)) == "air" and look((x + i, arm - 1, z + k)) == "air"]
@@ -158,7 +164,7 @@ def main():
 
     # the arrows to the landmarks keep their boards
     for at, e in entities.items():
-        if e["id"].endswith("sign_post") and at not in put and at not in boards:
+        if e["id"].endswith("sign_post") and at not in put and at not in boards and FONT not in json.dumps([e.get(t) for t in ("SignUp", "SignDown")], default=str):
             part = []
             for side in ("SignUp", "SignDown"):
                 if e.get(side, {}).get("Active"):
@@ -166,34 +172,39 @@ def main():
                     part.append(f"{side}:{{TextHolder:{{message:[{words(said['text'] if isinstance(said, dict) else said)}]}}}}")
             merge.append(f"data merge block {at[0]} {at[1]} {at[2]} {{{','.join(part)}}}")
 
-    # house numbers
+    # the number posts of the first try make way for what was there before
+    if len(sys.argv) > 4:
+        posts = {at for at, e in entities.items() if short(world.name(*at)) == "sign_post" and lines_of({"t": {"messages": e.get("SignUp", {}).get("TextHolder", {}).get("message", [])}}, "t")[:1]
+                 and "".join(lines_of({"t": {"messages": e["SignUp"]["TextHolder"]["message"]}}, "t")).isdigit()}
+        for old in json.loads(Path(sys.argv[4]).read_text()):
+            if "was" not in old:
+                continue
+            x, y, z = map(int, old["at"])
+            under = short(world.name(x, y, z)) == "oak_fence" and any((x, y + up, z) in posts for up in (1, 2))
+            if (x, y, z) in posts or under:
+                name, props = old["was"] if "sign" not in old["was"][0] else ("minecraft:air", {})
+                put[x, y, z] = name + ("[" + ",".join(f"{k}={v}" for k, v in props.items()) + "]" if props else "")
+                cleared.add((x, y, z))
+        print(len(posts - cleared), "number posts without a record")
+
+    # house numbers, on the wall by the door
     for p in (p for p in plan if p.get("door")):
         x, y, z = p["door"]
-        i, k = {"north": (0, -1), "south": (0, 1), "west": (-1, 0), "east": (1, 0)}[p["put"].split("facing=")[1][:-1]]
-        put[tuple(p["at"])] = "minecraft:air"
-        spot = None
-        for far in (1, 2):
-            for s in (1, -1, 2, -2):
-                c = (x + i * far + s * abs(k), y, z + k * far + s * abs(i))
-                below = short(world.name(c[0], y - 1, c[2]))
-                if look(c) in SOFT and look((c[0], y + 1, c[2])) in SOFT and below not in SOFT and not any(t in below for t in ("water", "leaves", "fence", "slab", "stairs", "trapdoor", "farmland")):
-                    spot = spot or (c, s)
+        facing = p["put"].split("facing=")[1][:-1]
+        i, k = {"north": (0, -1), "south": (0, 1), "west": (-1, 0), "east": (1, 0)}[facing]
+        spots = [(x + i + s * abs(k), y + up, z + k + s * abs(i)) for up in (1, 2) for s in (1, -1, 2, -2)] + [(x + i, y + 2, z + k)]
+        spot = next((c for c in spots if look(c) == "air" and FLAT(short(world.name(c[0] - i, c[1], c[2] - k)))), None)
         if not spot:
-            for s in (1, -1, 2, -2):  # the ground is a step lower beside the door
-                c = (x + i + s * abs(k), y - 1, z + k + s * abs(i))
-                if not spot and look(c) in SOFT and look((c[0], y, c[2])) in SOFT and look((c[0], y + 1, c[2])) in SOFT and short(world.name(c[0], y - 2, c[2])) not in SOFT:
-                    spot = ((c[0], y, c[2]), s)
-                    put[c] = "minecraft:oak_fence"
-        if not spot:
-            put[tuple(p["at"])] = canvas("canvas_wall_sign", "", {"facing": p["put"].split("facing=")[1][:-1]}, [str(p["says"][0])])
+            print("no wall for", p["says"], p["door"], [(look(c), short(world.name(c[0] - i, c[1], c[2] - k))) for c in spots])
             continue
-        (a, b, c), s = spot
-        put[a, b, c] = "minecraft:oak_fence"
-        di, dk = -abs(k) * (1 if s > 0 else -1), -abs(i) * (1 if s > 0 else -1)  # points to the door
-        yaw = {(0, 1): 0, (1, 0): 90, (0, -1): 180, (-1, 0): -90}[di, dk] - 180
-        yaw = yaw + 360 if yaw < -180 else yaw
-        put[a, b + 1, c] = (f"supplementaries:sign_post{{Mimic:{{Name:\"minecraft:oak_fence\"}},Waxed:1b,SignUp:{{Active:1b,Left:1b,Yaw:{yaw}.0f,WoodType:\"minecraft:spruce\","
-                            f"TextHolder:{{color:\"black\",message:[{words(str(p['says'][0]))}]}}}}}}")
+        a, b, c = spot
+        # the arrow points to the door. Left is the reader's left, who looks against the facing
+        left = (a - x) * -k + (c - z) * i < 0
+        yaw = 90 - {"south": 0, "west": 90, "north": 180, "east": 270}[facing]
+        if tuple(p["at"]) != spot and "canvas" in look(tuple(p["at"])):
+            put[tuple(p["at"])] = "minecraft:air"
+        put[spot] = (f"supplementaries:sign_post_wall[facing={facing}]{{Waxed:1b,SignUp:{{Active:1b,Left:{int(left)}b,Yaw:{yaw}.0f,WoodType:\"minecraft:spruce\","
+                     f"TextHolder:{{color:\"black\",message:[{words(str(p['says'][0]))}]}}}}}}")
 
     undo = [{"at": at, "was": world.block(*at), "entity": entities.get(at)} for at in put] + [{"at": m.split()[3:6], "entity": entities[tuple(map(int, m.split()[3:6]))]} for m in merge]
     (target / "undo.json").write_text(json.dumps(undo, indent=1, default=lambda v: list(v) if not isinstance(v, bytes) else v.hex()))
