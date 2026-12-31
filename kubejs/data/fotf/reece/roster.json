@@ -804,7 +804,7 @@
   ["meadow:raw_buffalo_meat", 8]
  ],
  "residents": [
-  [3280, 72, -4141],
+  [3278, 72, -4128],
   [3524, 75, -4152],
   [3375, 74, -4179],
   [3393, 69, -4131],
@@ -1158,7 +1158,7 @@
    "id": "miner_2",
    "entity": "workers:miner",
    "name": "Miner Tilda",
-   "home": [3277, 72, -4127],
+   "home": [3279, 76, -4129],
    "store": "deep_west",
    "area": {
     "type": "workers:miningarea",
@@ -1324,7 +1324,7 @@
    "id": "miner_3",
    "entity": "workers:miner",
    "name": "Miner Osric",
-   "home": [3398, 72, -4206],
+   "home": [3393, 77, -4211],
    "store": "hill_north",
    "area": {
     "type": "workers:miningarea",
@@ -1422,7 +1422,7 @@
    "id": "miner_4",
    "entity": "workers:miner",
    "name": "Miner Brunna",
-   "home": [3397, 75, -4191],
+   "home": [3394, 77, -4205],
    "store": "deep_north",
    "area": {
     "type": "workers:miningarea",
@@ -2021,7 +2021,7 @@
    "id": "farmer_3",
    "entity": "workers:farmer",
    "name": "Farmer Tobin",
-   "home": [3518, 71, -4132],
+   "home": [3567, 81, -4159],
    "store": "shore",
    "area": {
     "type": "workers:croparea",
@@ -2192,7 +2192,7 @@
    "id": "farmer_6",
    "entity": "workers:farmer",
    "name": "Farmer Wynn",
-   "home": [3567, 77, -4162],
+   "home": [3567, 81, -4163],
    "store": "east",
    "area": {
     "type": "workers:croparea",
@@ -2402,7 +2402,7 @@
    "id": "herder_2",
    "entity": "workers:animal_farmer",
    "name": "Shepherd Jory",
-   "home": [3559, 73, -4182],
+   "home": [3557, 77, -4183],
    "store": "east",
    "area": {
     "type": "workers:animalpenarea",
@@ -2574,7 +2574,7 @@
    "id": "herder_3",
    "entity": "workers:animal_farmer",
    "name": "Shepherd Poppy",
-   "home": [3492, 70, -4132],
+   "home": [3560, 77, -4183],
    "store": "shore",
    "area": {
     "type": "workers:animalpenarea",
@@ -2729,7 +2729,7 @@
    "id": "fisherman_2",
    "entity": "workers:fisherman",
    "name": "Fisher Isemay",
-   "home": [3435, 64, -4129],
+   "home": [3424, 64, -4096],
    "store": "dock",
    "area": {
     "type": "workers:fishingarea",
@@ -2742,7 +2742,7 @@
    "id": "cook",
    "entity": "workers:cook",
    "name": "Baker Hawise",
-   "home": [3430, 68, -4159],
+   "home": [3414, 72, -4174],
    "store": "market",
    "area": {
     "type": "workers:kitchenarea",
@@ -2758,7 +2758,7 @@
    "id": "storekeeper",
    "entity": "workers:storekeeper",
    "name": "Quartermaster Edmund",
-   "home": [3414, 68, -4173],
+   "home": [3414, 68, -4176],
    "store": "market",
    "area": {
     "type": "workers:storagearea",
@@ -3265,7 +3265,7 @@
    "id": "merchant_5",
    "entity": "workers:merchant",
    "name": "Fishmonger Morcar",
-   "home": [3445, 65, -4129],
+   "home": [3446, 65, -4133],
    "store": "market",
    "area": {
     "type": "workers:marketarea",
@@ -3353,7 +3353,7 @@
    "id": "merchant_6",
    "entity": "workers:merchant",
    "name": "Weaver Isolde",
-   "home": [3469, 68, -4147],
+   "home": [3480, 73, -4161],
    "store": "market",
    "area": {
     "type": "workers:marketarea",
@@ -3474,7 +3474,7 @@
    "id": "merchant_7",
    "entity": "workers:merchant",
    "name": "Joiner Linden",
-   "home": [3472, 69, -4161],
+   "home": [3469, 73, -4161],
    "store": "market",
    "area": {
     "type": "workers:marketarea",
@@ -3922,7 +3922,7 @@
    "id": "courier_2",
    "entity": "workers:courier",
    "name": "Carter Nesta",
-   "home": [3413, 65, -4145],
+   "home": [3414, 68, -4173],
    "store": "market",
    "route": [
     {
@@ -4763,7 +4763,7 @@
    "id": "courier_4",
    "entity": "workers:courier",
    "name": "Carter Sorrel",
-   "home": [3511, 70, -4147],
+   "home": [3515, 76, -4132],
    "store": "market",
    "route": [
     {

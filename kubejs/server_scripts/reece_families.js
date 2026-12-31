@@ -20,15 +20,15 @@
 const REECE_HOUSEHOLDS = [ // beds in the order: parents, children
   { name: 'Thatcher', couple: ['Benedict', 'Agnes'], children: ['Tansy'], beds: [[3524, 75, -4152], [3524, 75, -4150], [3524, 75, -4148]] },
   { name: 'Harrow', couple: ['Florian', 'Cecily'], children: ['Wren'], beds: [[3421, 64, -4078], [3423, 64, -4078], [3425, 64, -4078]] },
-  { name: 'Alder', couple: ['Doran', 'Sunniva'], children: ['Hazel'], beds: [[3353, 73, -4113], [3355, 73, -4113], [3357, 73, -4113]] },
-  { name: 'Fenn', parent: 'Gytha', children: ['Robin', 'Tam'], beds: [[3332, 75, -4084], [3334, 75, -4084], [3336, 75, -4084]] },
-  { name: 'Fenn', grandparent: 'Harding', beds: [[3332, 71, -4075]] }, // Gytha's father, next door
-  { name: 'Lindley', couple: ['Leofric', 'Aldith'], grown: ['Hawise'], beds: [[3428, 68, -4159], [3428, 68, -4157]] },
+  { name: 'Alder', couple: ['Doran', 'Sunniva'], children: ['Hazel'], beds: [[3333, 72, -4105], [3335, 72, -4105], [3337, 72, -4105]] },
+  { name: 'Fenn', parent: 'Gytha', children: ['Robin', 'Tam'], beds: [[3343, 72, -4105], [3340, 72, -4105], [3341, 72, -4105]] },
+  { name: 'Fenn', grandparent: 'Harding', beds: [[3345, 72, -4105]] }, // Gytha's father, under the same roof
+  { name: 'Lindley', couple: ['Leofric', 'Aldith'], grown: ['Hawise'], beds: [[3410, 72, -4173], [3410, 72, -4172]] },
   { name: 'Barrow', couple: ['Radulf', 'Mabel'], grown: ['Elswyth'], beds: [[3445, 69, -4159], [3445, 69, -4157]] },
-  { name: 'Moss', couple: ['Halden', 'Ivy'], grown: ['Sorrel'], beds: [[3511, 70, -4147], [3511, 70, -4145]] },
-  { name: 'Reed', siblings: ['Ottilie', 'Quenna', 'Linden'], beds: [[3472, 69, -4161], [3472, 69, -4159]] },
-  { name: 'Wickham', siblings: ['Wystan', 'Perkin', 'Isolde'], beds: [[3469, 68, -4147], [3469, 68, -4145]] },
-  { name: 'Marsh', parent: 'Eloise', grown: ['Isemay'], beds: [[3435, 64, -4129]] },
+  { name: 'Moss', couple: ['Halden', 'Ivy'], grown: ['Sorrel'], beds: [[3510, 76, -4130], [3511, 76, -4130]] },
+  { name: 'Reed', siblings: ['Ottilie', 'Quenna', 'Linden'], beds: [[3470, 73, -4161], [3472, 73, -4161]] },
+  { name: 'Wickham', siblings: ['Wystan', 'Perkin', 'Isolde'], beds: [[3475, 73, -4161], [3477, 73, -4161]] },
+  { name: 'Marsh', parent: 'Eloise', grown: ['Isemay'], beds: [[3420, 64, -4094]] },
   { name: 'Flint', couple: ['Garrick', 'Una'], children: ['Bryn'], beds: [null, [3300, 75, -4130], [3300, 75, -4128]] },
   { name: 'Greenwood', couple: ['Rowan', 'Winifred'], children: ['Edlin'], beds: [null, [3315, 74, -4154], [3317, 74, -4154]] },
   { name: 'Barley', couple: ['Marjory', 'Thurstan'], children: ['Posy'], beds: [null, [3506, 75, -4158], [3506, 75, -4156]] },
@@ -103,6 +103,9 @@ function reeceIsBed(level, at) {
   return state.isBed(level, pos, null) && !/part=foot/.test(String(state))
 }
 
+// Villagers only know the game's own beds as a home; the furniture mods' beds are for hired workers, who take any.
+let reeceIsHome = (level, at) => level.getPoiManager().exists(new BlockPos(at[0], at[1], at[2]), kind => true)
+
 // A bed can stay marked as taken when whoever slept there vanished (a restart, a script): then nobody ever lies down in it again.
 // True if it is free, or was made so.
 let $ReeceBedBlock = Java.loadClass('net.minecraft.world.level.block.BedBlock')
@@ -131,14 +134,14 @@ global.REECE_BED_FREE = (level, at) => {
 }
 
 // free beds around a spot, the nearest first
-function reeceBedsAround(level, at) {
+function reeceBedsAround(level, at, villager) {
   let [wide, high] = REECE_BED_REACH
   let taken = {}
   Object.keys(reeceBeds).forEach(name => { if (!reeceBeds[name].gone) taken[reeceBeds[name].bed.join(' ')] = true })
   Object.keys(reeceWorkerBeds).forEach(id => { taken[reeceWorkerBeds[id].join(' ')] = true })
   let found = []
   for (let x = at[0] - wide; x <= at[0] + wide; x++) for (let z = at[2] - wide; z <= at[2] + wide; z++) for (let y = at[1] - high; y <= at[1] + high; y++) {
-    if (!taken[`${x} ${y} ${z}`] && /_bed$/.test(String(level.getBlock(x, y, z).id)) && reeceIsBed(level, [x, y, z]) && !/occupied=true/.test(String(level.getBlock(x, y, z).blockState))) found.push([x, y, z])
+    if (!taken[`${x} ${y} ${z}`] && /_bed$/.test(String(level.getBlock(x, y, z).id)) && reeceIsBed(level, [x, y, z]) && (!villager || reeceIsHome(level, [x, y, z])) && !/occupied=true/.test(String(level.getBlock(x, y, z).blockState))) found.push([x, y, z])
   }
   let far = b => Math.abs(b[0] - at[0]) + Math.abs(b[2] - at[2]) + 2 * Math.abs(b[1] - at[1])
   return found.sort((a, b) => far(a) - far(b))
@@ -171,8 +174,9 @@ function reeceBedsMoved(server) {
   Object.keys(reeceBeds).forEach(name => {
     let own = reeceBeds[name]
     if (!level.isLoaded(new BlockPos(own.bed[0], own.bed[1], own.bed[2]))) return
-    if (reeceIsBed(level, own.bed)) global.REECE_BED_FREE(level, own.bed)
-    if (reeceIsBed(level, own.bed) && !workers[own.bed.join(' ')]) {
+    let good = reeceIsBed(level, own.bed) && reeceIsHome(level, own.bed)
+    if (good) global.REECE_BED_FREE(level, own.bed)
+    if (good && !workers[own.bed.join(' ')]) {
       own.missed = 0
       own.gone = false
       return
@@ -180,7 +184,7 @@ function reeceBedsMoved(server) {
     own.missed = (own.missed || 0) + 1
     if (own.missed < 2 && !workers[own.bed.join(' ')]) return // they may still be carrying it
     own.gone = true
-    let bed = reeceBedsAround(level, own.bed)[0]
+    let bed = reeceBedsAround(level, own.bed, true)[0]
     if (!bed) return
     let moved = data.contains('reeceBedsMoved') ? JSON.parse(String(data.getString('reeceBedsMoved'))) : {}
     moved[name] = { from: own.first, to: bed }
@@ -216,7 +220,7 @@ function reeceHomeRound(server, moving) {
     let homeless = !old || !reeceIsBed(level, [old.x, old.y, old.z])
     if (reeceBeds[first].gone || !near || !moving && !homeless || who.isSleeping() || same(reeceHomeOf(who), bed)) return
     let pos = new BlockPos(bed[0], bed[1], bed[2])
-    if (!level.isLoaded(pos) || !/_bed$/.test(String(level.getBlock(pos).id))) return
+    if (!level.isLoaded(pos) || !/_bed$/.test(String(level.getBlock(pos).id)) || !reeceIsHome(level, bed)) return
     all.filter(other => other !== who && same(reeceHomeOf(other), bed) && !other.isSleeping()).forEach(other => reeceHomeRelease(other))
     let beds = level.getPoiManager()
     let take = () => beds.take(kind => true, (kind, at) => at.x === bed[0] && at.y === bed[1] && at.z === bed[2], pos, 1)

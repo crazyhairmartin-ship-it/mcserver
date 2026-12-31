@@ -80,7 +80,14 @@ class Home(Draft):
         w, _, d = self.size
         move = [lambda x, z: (x, z), lambda x, z: (d - 1 - z, x), lambda x, z: (w - 1 - x, d - 1 - z), lambda x, z: (z, w - 1 - x)][r]
         self.held = {(move(x, z)[0], y, move(x, z)[1]): n for (x, y, z), n in self.nbt.items() if (x, y, z) in self.blocks}
-        return super().turned(r)
+        size, blocks, front, side = super().turned(r)
+        for at, s in blocks.items():  # a table says which way it goes on by name
+            if "_table[" in s and "shape=" in s:
+                shape = re.search(r"shape=(\w+)", s)[1]
+                turned = "_".join(TURN[(TURN.index(w) + r) % 4] if w in TURN else w for w in shape.split("_"))
+                turned = {"west_east_center": "east_west_center", "south_north_center": "north_south_center"}.get(turned, turned)
+                blocks[at] = s.replace("shape=" + shape, "shape=" + turned)
+        return size, blocks, front, side
 
     def rail(self, x1, x2, y, z, wood):
         self.fill(x1, y, z, x2, y, z, f"twilightforest:{wood}_banister[facing=north,shape=tall,extended=false]")
@@ -139,6 +146,9 @@ class Home(Draft):
             self.put(x + i, y, z + k, f"{wood}_fence"), self.put(x + i, y + 1, z + k, f"candle[candles={1 + up},lit=true]")
 
     def bed2(self, x, y, z, head, colour, wood="spruce", shape="single"):
+        """a fancy bed for workers; villagers only know the game's own as a home, so where they live it is one of those"""
+        if self.name in ("lodge", "oldlane", "highstreet", "moss") or self.name == "northstreet" and y > 5:
+            return self.bed(x, y, z, head, colour)
         i, k = DIRS[head]
         for part, a, c in (("foot", 0, 0), ("head", i, k)):
             self.put(x + a, y, z + c, f"handcrafted:{wood}_fancy_bed[facing={head},part={part},color={colour},shape={shape},occupied=false]")
