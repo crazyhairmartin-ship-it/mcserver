@@ -2,7 +2,13 @@ import sys; sys.dont_write_bytecode=True; sys.path.insert(0,'C:/Users/Dylan/Docu
 from papyrus import *; from addresses import STREETS
 M=19; W_,H_=480,320; w,h=W_-2*M,H_-2*M; q=np.load('town_px.npz'); X0,Z0=3218,-4288; o,wa=q['o'][:h,:w],q['wa'][:h,:w]
 P,g=sheet(H_,W_,5); lab,n=nd.label(wa); wa=wa&(np.bincount(lab.ravel())>60)[lab]
-P[M:M+h,M:M+w]=wash(o,wa,P[M:M+h,M:M+w],keep=.62,lift=.33); border(P,M,X0,Z0,1,25); P=fray(P,g); s=Map(P,4); at=lambda x,z:(M+x-X0,M+z-Z0)
+built,road,show=[q[k][:h,:w] for k in ('built','road','show')]
+wood=show&~built; bare=wash(o,wa,P[M:M+h,M:M+w],keep=.30,lift=.62)
+# houses: whole roofs only, a warm wash and an ink line round them
+b=nd.binary_closing(built&~road,iterations=1)&~wa&~road; lab,n=nd.label(b); b=(np.bincount(lab.ravel())>=22)[lab]&b
+ii=nd.distance_transform_edt(~(b&~show),return_distances=False,return_indices=True); o=np.where((b&show)[...,None],o[ii[0],ii[1]],o)
+roof=wash(o,wa,P[M:M+h,M:M+w],keep=.50,lift=.40,coast=False); bare[b]=roof[b]; rim=~b&~wa&nd.binary_dilation(b); bare[rim]=bare[rim]*.45+np.array(INKC)*.55
+P[M:M+h,M:M+w]=bare; roofs=b.copy(); border(P,M,X0,Z0,1,25); P=fray(P,g); s=Map(P,4); at=lambda x,z:(M+x-X0,M+z-Z0)
 used=[]
 def clear(b,pad=0): return all(b[2]+pad<=a[0] or b[0]-pad>=a[2] or b[3]+pad<=a[1] or b[1]-pad>=a[3] for a in used) and b[0]>=M and b[2]<=W_-M and b[1]>=M and b[3]<=H_-M
 # numbers of the places, told in the key on the lake
@@ -34,6 +40,18 @@ miss=[n for n in miss if not (place(n,2,1.3) or place(n,2,1.3,(0,2,-2,3,-3,4,-4)
 for n in sorted(big,key=lambda n:legs(STREETS[n])[0][0]-size(n,3)): 
     if not (place(n,3) or place(n,2) or place(n,2,1.2,(0,2,-2,3,-3,4,-4))): miss.append(n)
 print('streets named',len(put),'of',len(STREETS),'small',[p[0] for p in put if p[4]==2],'not',miss)
+# little trees in the woods, clear of houses, streets and names
+block=np.zeros((H_,W_),bool); block[M:M+h,M:M+w]=nd.binary_dilation(roofs|wa,iterations=1)|road
+for u in used: block[max(0,int(u[1])-1):int(u[3])+2,max(0,int(u[0])-1):int(u[2])+2]=True
+for x,z in ((3297,-4161),(3368,-4257),(3443,-4270),(3594,-4070),(3241,-4089),(3652,-4116)): x,y=map(int,at(x,z)); block[max(0,y-14):y+8,x-6:x+7]=True
+for x0_,y0_,x1_,y1_ in ((20,22,150,70),(18,240,204,302),(408,238,462,302),(296,282,356,302)): block[y0_:y1_,x0_:x1_]=True
+wd=np.zeros((H_,W_)); wd[M:M+h,M:M+w]=nd.uniform_filter(show.astype(float),9); G=[]
+for _ in range(9000):
+    x,y=R.randrange(M+5,W_-M-5),R.randrange(M+9,H_-M-2)
+    if wd[y,x]<.5 or block[y-8:y+1,x-4:x+5].any() or any((x-a)**2+((y-c)*1.3)**2<(12+R.random()*3)**2 for c,a,_ in G): continue
+    G.append((y,x,R.choice(['round','round','pine','fir'])))
+for y,x,k in sorted(G): s.art(TREES[k],FILL,x,y-3.5,shadow=False)
+print('trees',len(G))
 for n,x,y,t,k in put: say(s,n,x+.5,y+.5,k,turn=t,rim=(240,220,174))
 for i,(n,x,z) in enumerate(KEY): tag(i+1,*at(x,z))
 for x,z in ((3297,-4161),(3368,-4257),(3443,-4270),(3538,-4284),(3594,-4070),(3241,-4089),(3652,-4116)):

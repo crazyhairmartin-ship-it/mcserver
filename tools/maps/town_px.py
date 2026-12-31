@@ -24,4 +24,4 @@ show=green&~road&~wa&~(near&(g2<.6)); hl=hh+lf*6+np.random.default_rng(5).normal
 o=np.where(show[...,None],trees,plain); 
 rd=shade(np.broadcast_to(np.array([222,196,140.]),a.shape).copy(),hh,3); o=np.where(road[...,None],rd,o)
 o=np.where(wa[...,None],shade(water(np.minimum(nd.distance_transform_edt(wa),14)*.75),hh*0,0)*255/220,o)
-np.savez('town_px.npz',o=o,wa=wa); P=paper(H_,W_,M,M); P[M:M+h,M:M+w]=o; Map(P,4).im.save('town_base.png')
+np.savez('town_px.npz',o=o,wa=wa,built=built,road=road,show=show); P=paper(H_,W_,M,M); P[M:M+h,M:M+w]=o; Map(P,4).im.save('town_base.png')
