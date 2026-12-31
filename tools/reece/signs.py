@@ -24,7 +24,7 @@ SIZE = 10.5
 FAMILY = {"Flint": "gray", "Greenwood": "brown", "Barley": "", "Appleby": "light_gray", "Barrow": "brown", "Lindley": "", "Wickham": "light_gray", "Reed": "brown",
           "Moss": "brown", "Marsh": "black", "Fenn": "light_gray", "Harrow": "gray", "Alder": "black", "Thatcher": "", "Town": "white", "": ""}  # neutral ones only
 DARK = {"gray", "brown", "black"}  # white letters on these
-RENAMED = {"Miners' Row": "West Road", "Mine Lane": "Miners' Rise", "Sanctuary Lane": "Thistle Way", "Merchant Street": "Carter Street", "Carter Street": "Merchants' Row",
+RENAMED = {"Miners' Row": "West Road", "Mine Lane": "Miners' Rise", "Sanctuary Lane": "Thistle Way", "Merchant Street": "Carter Street", "Carter Street": "Merchant Row",
            "Vineyard Street": "Manor Row", "Tanner Street": "Copperpot Lane", "Field Street": "Harvest Road", "Observatory Lane": "Furrow Road"}  # the first plan's names
 SAME = None  # the words stay as they are
 SIGNS = {  # where: (whose colour, the words)

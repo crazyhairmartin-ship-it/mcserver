@@ -429,7 +429,7 @@ FARM = [(cart, 6, 3), (scarecrow, 3, 2), (hives, 3, 2), (crates, 3, 2), (sprig, 
 WOODS = [(logpile, 5, 2), (campfire, 5, 4), (cart, 6, 3), (ruin, 5, 2), (hives, 3, 2)]
 ROCKS = [(orecart, 5, 2), (crates, 3, 2), (ruin, 5, 2), (cart, 6, 3), (orecart, 5, 2)]
 # street names: a sign in Reece is a name, never a message to whoever reads it
-POSTS = [((3404, -4152), ("Merchants' Row",)), ((3530, -4167), ("Harvest Road",)), ((3306, -4103), ("Miners' Rise",)), ((3388, -4167), ("Forge Street",)),
+POSTS = [((3404, -4152), ("Merchant Row",)), ((3530, -4167), ("Harvest Road",)), ((3306, -4103), ("Miners' Rise",)), ((3388, -4167), ("Forge Street",)),
          ((3574, -4180), ("Furrow Road",)), ((3602, -4180), ("Thistle Way",)), ((3474, -4140), ("Copperpot Lane",)), ((3440, -4167), ("Manor Row",))]
 
 

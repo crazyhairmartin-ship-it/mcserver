@@ -1,0 +1,7 @@
+Wall maps of Reece and the lands around it, Minecraft style on papyrus (Dylan, 2026-12-31). Reads the saved world only.
+
+    land.py -> world_px.py -> world_pap.py     the wider world, 3 x 3 blocks
+    town.py -> town_px.py -> town_pap.py       Reece, 3 x 2 blocks, one map pixel to a block
+
+Run them in a working folder with these scripts and `tex/` (item, map and font pictures from the 1.20.1 client jar; not kept here).
+Places are only those the players have unlocked. Hang the pictures with the camera (sneak + right-click with paper).

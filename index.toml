@@ -4514,7 +4514,7 @@ hash = "9b9f60d1de0a7e8d78f975095aba8b8f5a2a0ae92b8d8929134564fb3510cebe"
 
 [[files]]
 file = "kubejs/server_scripts/reece_families.js"
-hash = "3bbac8f039cbc47a1e8b5eb3de457adba6dfe70971d19125d7e9c9caac94f12b"
+hash = "8a102ffa610f75f96ef00660ee8744676310994b5eaabd7f8667cbfe7a5f4dd2"
 
 [[files]]
 file = "kubejs/server_scripts/reece_hiring.js"

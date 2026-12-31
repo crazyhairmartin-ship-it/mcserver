@@ -42,7 +42,7 @@ const REECE_TIES = [ // kin who live in different houses: what the first is to t
 const REECE_KIN_BACK = { couple: 'couple', siblings: 'siblings', parent: 'child', grandparent: 'grandchild', elder: 'grown' }
 const REECE_HOME_FAR = 130 // villagers forget a bed further than 150 blocks away; reece_days.js still walks them there
 const REECE_BED_REACH = [8, 4] // how far from the old spot a moved bed can be: sideways, up or down
-const REECE_MOVE_HOURS = [200, 10000]
+const REECE_MOVE_HOURS = [200, 16000]
 
 let $ReeceHomeMemory = Java.loadClass('net.minecraft.world.entity.ai.memory.MemoryModuleType')
 let $ReeceGlobalPos = Java.loadClass('net.minecraft.core.GlobalPos')
@@ -219,6 +219,9 @@ function reeceHomeRound(server, moving) {
     let who = folk[first]
     let { bed, surname } = reeceBeds[first]
     if (String(who.getName().getString()) !== first + ' ' + surname) who.setCustomName(Text.of(first + ' ' + surname))
+    // The game gives up a bed it has not found the whole way to within a minute, and takes the nearest free one instead:
+    // someone at the far end of town at dusk would never sleep at home. Until late in the evening they may go on trying.
+    if (moving && !who.isSleeping() && same(reeceHomeOf(who), bed)) who.getBrain().eraseMemory($ReeceHomeMemory.CANT_REACH_WALK_TARGET_SINCE)
     let near = Math.abs(who.x - bed[0]) + Math.abs(who.z - bed[2]) < REECE_HOME_FAR
     if (reeceBeds[first].gone && same(reeceHomeOf(who), bed) && !who.isSleeping()) who.getBrain().eraseMemory($ReeceHomeMemory.HOME) // a worker sleeps there
     let old = reeceHomeOf(who)
