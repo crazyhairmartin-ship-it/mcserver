@@ -4409,6 +4409,10 @@ file = "kubejs/server_scripts/fish_fillet_tags.js"
 hash = "80d3641f176a87625f5bda0d1e3dcb550fec30bc15cd800c28c0a6e459c00b59"
 
 [[files]]
+file = "kubejs/server_scripts/furniture_tags.js"
+hash = "12426fe4a61f20ea6e7895a679eb63d4c723353af5a2d3fbcb1cd8ebcd0d5c77"
+
+[[files]]
 file = "kubejs/server_scripts/golden_hours.js"
 hash = "4f07804bdbab5f443d11ae7d35c71a9fe17dd5b4f25f007405e609c7d4706632"
 
@@ -4611,6 +4615,14 @@ hash = "9343c14a1e08aaff0a5de6b7e81ce563aaed35bea37bb16658c0eed8c91197a0"
 [[files]]
 file = "kubejs/startup_scripts/friendly_fireballs.js"
 hash = "8c1add65c50ab5ee9d0024a42000ae68e570884f7c3542d1881775f6605d1e56"
+
+[[files]]
+file = "kubejs/startup_scripts/furniture_groups.js"
+hash = "f8d98855b1d61d1337db1a57e261d5411de035a0b983fddd000f113438aa32c8"
+
+[[files]]
+file = "kubejs/startup_scripts/furniture_tabs.js"
+hash = "c7a1b305dc15f77d08fde52265eda6eca5548caa4e20f177f260a65779c65364"
 
 [[files]]
 file = "kubejs/startup_scripts/mailbox_woods.js"
