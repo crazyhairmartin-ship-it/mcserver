@@ -1,7 +1,7 @@
 // What people in Reece do all day, besides their work.
 //
-// Residents (ordinary villagers, tag reece_resident) go to the market now and then: they walk to a stall, stand at it for
-// a moment, and carry what they bought home. Five children (tag reece_child, made and kept up here) have lessons in the
+// Residents (ordinary villagers, tag reece_resident) go to the market or a well now and then: they walk there, stand at it
+// for a moment, and carry home what they came for. Five children (tag reece_child, made and kept up here) have lessons in the
 // schoolhouse in the morning with one of the residents teaching, play on the picnic lawn or by the fountain afterwards,
 // and go home for the evening, or when it rains. Towards nightfall everybody walks home.
 //
@@ -21,11 +21,17 @@ const REECE_STALLS = [ // where a customer stands, where they look, and what the
   { name: 'wool', at: [3375, 67, -4145], see: [3375, 68, -4141], goods: ['minecraft:white_wool', 'minecraft:string'] },
   { name: 'timber', at: [3388, 67, -4145], see: [3388, 68, -4141], goods: ['minecraft:stick', 'minecraft:oak_planks'] },
   { name: 'stone', at: [3397, 67, -4145], see: [3397, 68, -4141], goods: ['minecraft:coal'] },
+  // water from the wells, which is the only errand near enough for the outermost houses
+  { name: 'west well', at: [3285, 70, -4116], see: [3282, 70, -4116], goods: ['minecraft:water_bucket'] },
+  { name: 'north well', at: [3361, 75, -4206], see: [3361, 75, -4209], goods: ['minecraft:water_bucket'] },
+  { name: 'east well', at: [3438, 65, -4146], see: [3435, 65, -4146], goods: ['minecraft:water_bucket'] },
+  { name: 'vineyard well', at: [3505, 68, -4124], see: [3505, 68, -4127], goods: ['minecraft:water_bucket'] },
 ]
-const REECE_MARKET = [3382, -4146]
-const REECE_MARKET_REACH = 100 // residents who live further out get by on their own
+const REECE_ERRAND_REACH = 150 // no further than this from where they are
+const REECE_ERRAND_PICK = 7 // one of this many, the nearest
+const REECE_TEACHER_REACH = 100
 const REECE_SHOP_HOURS = [1500, 10500]
-const REECE_SHOPPERS = 5 // at a time
+const REECE_SHOPPERS = 9 // at a time
 const REECE_SHOP_CHANCE = 0.02 // per resident, every two seconds
 const REECE_AT_STALL = 160 // ticks
 const REECE_TRIP_TICKS = 2400 // then they give up, or put away what they carry
@@ -63,6 +69,7 @@ let $ReeceDaysParser = Java.loadClass('net.minecraft.nbt.TagParser')
 
 let reeceDaysPeople = { residents: [], children: {} }
 let reeceTrips = {} // per resident: { stall, step: 'going' | 'buying' | 'home', since }
+let reeceDaysPens = []
 let reeceTeacher = ''
 let reeceChildless = 0
 let reeceDayTicks = 0
@@ -78,16 +85,24 @@ function reeceDaysFar(who, at) {
   return Math.sqrt(Math.pow(who.x - at[0] - 0.5, 2) + Math.pow(who.z - at[2] - 0.5, 2)) + Math.max(0, Math.abs(who.y - at[1]) - 1.5)
 }
 
-function reeceDaysBusy(who) {
+function reeceDaysAway(who) {
   let brain = who.getBrain()
   return reeceClimbs[String(who.uuid)] != null || who.isSleeping() || who.getTradingPlayer() != null || who.isPassenger() || who.isLeashed() ||
     brain.isActive($ReeceActivity.PANIC) || brain.isActive($ReeceActivity.HIDE) || brain.isActive($ReeceActivity.RAID)
 }
 
+function reeceDaysBusy(who) {
+  return reeceDaysAway(who) || global.REECE_TALKING(String(who.uuid))
+}
+
+// for reece_talk.js
+global.REECE_DAYS_AWAY = who => reeceDaysAway(who)
+global.REECE_DAYS_LOOK = (who, other) => reeceDaysLook(who, [Math.floor(other.x), Math.floor(other.y + other.getEyeHeight()), Math.floor(other.z)])
+global.REECE_DAYS_OF = id => ({ step: reeceTrips[id] ? reeceTrips[id].step : '', stall: reeceTrips[id] ? reeceTrips[id].stall : '', teacher: id === reeceTeacher })
+
 function reeceDaysSight(who, far) {
   who.setAttributeBaseValue('minecraft:generic.follow_range', far ? REECE_FARSIGHT : 48)
   who.getNavigation().setMaxVisitedNodesMultiplier(far ? 8 : 1)
-  who.setPathfindingMalus($ReecePathTypes.TRAPDOOR, far ? -1 : 0) // the flower boxes: they think they fit through
 }
 
 function reeceDaysReaches(who, at, near) {
@@ -99,7 +114,25 @@ function reeceDaysUpstairs(at, ladder) {
   return Math.abs(at[0] - ladder[0]) <= REECE_UPSTAIRS_REACH && Math.abs(at[2] - ladder[1]) <= REECE_UPSTAIRS_REACH && Math.abs(at[1] - ladder[3]) <= 1.5
 }
 
-// The way to a place, or null: straight there, or to the ladder they need first.
+// Villagers can't open a gate: whoever strolled into a pasture behind a herder stays there for days. The pen they are in, if
+// the place they want to go to is outside it, as { inside, outside }: the spots on either side of its gate.
+function reeceDaysGate(who, at) {
+  let level = who.level
+  let within = (pen, x, z) => pen.rows.some(row => row[0] === Math.floor(z) && x >= row[1] && x < row[2] + 1)
+  let pen = reeceDaysPens.filter(p => Math.abs(p.gate[1] - who.y) < 12 && within(p, who.x, who.z) && !within(p, at[0], at[2]))[0]
+  if (!pen) return null
+  let [x, y, z] = pen.gate
+  let across = /^(north|south)$/.test(String(level.getBlock(x, y, z).properties.get('facing'))) ? [0, 1] : [1, 0]
+  let sides = [1, -1].map(d => [x + across[0] * d, y, z + across[1] * d]).map(side => {
+    let clear = up => level.getBlockState(new BlockPos(side[0], y + up, side[2])).getCollisionShape(level, new BlockPos(side[0], y + up, side[2])).isEmpty()
+    let up = [0, 1, -1].filter(j => !clear(j - 1) && clear(j) && clear(j + 1))[0]
+    return up == null ? null : [side[0], y + up, side[2]]
+  })
+  if (!sides[0] || !sides[1]) return null
+  return within(pen, sides[0][0], sides[0][2]) ? { inside: sides[0], outside: sides[1] } : { inside: sides[1], outside: sides[0] }
+}
+
+// The way to a place, or null: straight there, or to the ladder or the gate they need first.
 function reeceDaysRoute(who, at, near) {
   reeceDaysSight(who, true)
   if (reeceDaysReaches(who, at, near)) return { leg: at, near: near }
@@ -108,6 +141,8 @@ function reeceDaysRoute(who, at, near) {
   if (up) return { leg: [up[0], up[2], up[1]], near: 0, climb: up, up: true }
   let down = REECE_LADDERS.filter(l => reeceDaysUpstairs(me, l) && reeceDaysReaches(who, [l[0], l[3], l[1]], 1))[0]
   if (down) return { leg: [down[0], down[3], down[1]], near: 1, climb: down, up: false }
+  let gate = reeceDaysGate(who, at)
+  if (gate && reeceDaysReaches(who, gate.inside, 0)) return { leg: gate.inside, near: 0, gate: gate.outside }
   return null
 }
 
@@ -134,6 +169,12 @@ function reeceDaysWalk(who, at, speed, near) {
     delete reeceRoutes[id]
     who.getNavigation().stop()
     who.getBrain().eraseMemory($ReeceMemory.WALK_TARGET)
+    return true
+  }
+  if (route.gate && reeceDaysFar(who, route.leg) < 1.2) { // through the gate
+    who.getNavigation().stop()
+    who.setPosition(route.gate[0] + 0.5, route.gate[1], route.gate[2] + 0.5)
+    delete reeceRoutes[id]
     return true
   }
   route.who = who
@@ -245,6 +286,8 @@ function reeceDaysRoll(level) {
     let quest = false
     e.tags.forEach(tag => { if (String(tag).startsWith('fq_npc.')) quest = true })
     if (quest) return
+    // Open trapdoors (flower boxes, the buckets in the wells): they think they fit through, and drop into the well.
+    e.setPathfindingMalus($ReecePathTypes.TRAPDOOR, -1)
     if (!child) return people.residents.push(e)
     REECE_CHILDREN.forEach(c => {
       if (!e.tags.contains('reece_child.' + c.name)) return
@@ -253,6 +296,7 @@ function reeceDaysRoll(level) {
     })
   })
   reeceDaysPeople = people
+  reeceDaysPens = global.REECE_PENS()
 }
 
 // ---- to market ----
@@ -280,9 +324,9 @@ function reeceDaysMarket(server, now, hour, dry) {
     if (!trip) {
       if (who.tags.contains('reece_shopping')) reeceDaysHold(who, null) // the server stopped half way
       if (!open || out >= REECE_SHOPPERS || id === reeceTeacher || Math.random() >= REECE_SHOP_CHANCE || who.isBaby() || reeceDaysBusy(who)) return
-      if (Math.abs(who.x - REECE_MARKET[0]) > REECE_MARKET_REACH || Math.abs(who.z - REECE_MARKET[1]) > REECE_MARKET_REACH) return
       let taken = Object.keys(reeceTrips).map(key => reeceTrips[key].stall)
-      let free = REECE_STALLS.filter(s => taken.indexOf(s.name) < 0 && reeceDaysLoaded(level, s.at))
+      let free = REECE_STALLS.filter(s => taken.indexOf(s.name) < 0 && reeceDaysFar(who, s.at) < REECE_ERRAND_REACH && reeceDaysLoaded(level, s.at))
+        .sort((a, b) => reeceDaysFar(who, a.at) - reeceDaysFar(who, b.at)).slice(0, REECE_ERRAND_PICK)
       if (!free.length) return
       reeceTrips[id] = { stall: free[Math.floor(Math.random() * free.length)].name, step: 'going', since: now }
       out++
@@ -365,7 +409,7 @@ function reeceDaysChooseTeacher(day, hour) {
     return
   }
   if (reeceTeacher && reeceDaysPeople.residents.some(who => String(who.uuid) === reeceTeacher && who.isAlive())) return
-  let near = reeceDaysPeople.residents.filter(who => who.isAlive() && !who.isBaby() && !reeceTrips[String(who.uuid)] && !reeceDaysBusy(who) && reeceDaysFar(who, REECE_TEACHER.at) < REECE_MARKET_REACH)
+  let near = reeceDaysPeople.residents.filter(who => who.isAlive() && !who.isBaby() && !reeceTrips[String(who.uuid)] && !reeceDaysBusy(who) && reeceDaysFar(who, REECE_TEACHER.at) < REECE_TEACHER_REACH)
   if (!near.length) return
   near.sort((a, b) => String(a.uuid) < String(b.uuid) ? -1 : 1)
   for (let i = 0; i < near.length; i++) {
@@ -420,11 +464,20 @@ function reeceDaysNewChildren(server) {
   console.info(`[reece] children +${missing.length}`)
 }
 
+// where their way to a place breaks off
+function reeceDaysBreak(who, to) {
+  let at = to.split(' ').map(Number)
+  let path = who.getNavigation().createPath(at[0] + 0.5, at[1], at[2] + 0.5, 1)
+  if (!path || !path.getNodeCount()) return 'nowhere to go at all'
+  let end = path.getEndNode()
+  return `gets to ${end.x} ${end.y} ${end.z}, ${path.getNodeCount()} steps`
+}
+
 global.REECE_DAYS_DEBUG = () => {
   let say = who => {
     let route = reeceRoutes[String(who.uuid)]
     return `${who.getName().getString()} ${Math.floor(who.x)} ${Math.floor(who.y)} ${Math.floor(who.z)}` +
-      (route ? ` (to ${route.to}${route.climb ? ' by ladder ' + (route.up ? 'up' : 'down') + ' at' : route.leg ? '' : ': no way'} ${route.climb ? route.leg.join(' ') : ''})` : '')
+      (route ? ` (to ${route.to}${route.climb ? ' by ladder ' + (route.up ? 'up' : 'down') + ' at' : route.gate ? ' by the gate at ' + route.leg.join(' ') : route.leg ? '' : ': no way, ' + reeceDaysBreak(who, route.to)} ${route.climb ? route.leg.join(' ') : ''})` : '')
   }
   let lines = Object.keys(reeceDaysPeople.children).map(name => 'child ' + say(reeceDaysPeople.children[name]))
   reeceDaysPeople.residents.forEach(who => {
@@ -436,6 +489,11 @@ global.REECE_DAYS_DEBUG = () => {
   Object.keys(reeceClimbs).forEach(id => lines.push(`${reeceClimbs[id].up ? 'up' : 'down'} a ladder: ${say(reeceClimbs[id].who)}`))
   return lines
 }
+
+// `/kubejs custom_command reece_days` writes the same to the server log
+ServerEvents.customCommand('reece_days', event => {
+  global.REECE_DAYS_DEBUG().forEach(line => console.info(`[reece] ${line}`))
+})
 
 ServerEvents.tick(event => {
   reeceDayTicks++

@@ -18,6 +18,7 @@ const REECE_EMPTY_ROUNDS = 3 // rounds without a resident before a newcomer move
 const REECE_PEN_THIN = 0.6 // a herd smaller than this share of its number gets one more each round
 
 let $ReeceTownUUID = Java.loadClass('java.util.UUID')
+let $ReeceTownPathTypes = Java.loadClass('net.minecraft.world.level.pathfinder.BlockPathTypes')
 let $ReeceTownParser = Java.loadClass('net.minecraft.nbt.TagParser')
 
 global.REECE_BUILD = (server, then) => {
@@ -103,6 +104,8 @@ function reeceInPen(pen, e) {
   return pen.rows.some(row => row[0] === z && x >= row[1] && x <= row[2])
 }
 
+global.REECE_PENS = () => reecePens(global.REECE_ROSTER())
+
 // animals of its kind inside a pen
 function reecePenned(server, pen) {
   let found = []
@@ -172,6 +175,7 @@ function reeceGuards(server, roster) {
   let there = {}
   level.getEntities().forEach(e => {
     if (!e.isAlive() || !e.tags.contains('reece_guard') || reeceTownQuest(e)) return
+    e.setPathfindingMalus($ReeceTownPathTypes.TRAPDOOR, -1) // see reece_days.js: or they walk into the wells
     e.tags.forEach(tag => { if (String(tag).startsWith('reece_guard.')) there[String(tag)] = e })
   })
   reeceBeat++
@@ -286,6 +290,28 @@ function reeceFooting(level, x, y, z) {
   return best
 }
 
+// Whoever is in a well is lifted out beside it. The bucket hangs so low over the water that they can't climb out.
+const REECE_WELLS = [ // the north-west corner, the y of the ground around it, and the way out
+  { box: [3280, 69, -4118], out: [3285, -4116] }, { box: [3359, 74, -4211], out: [3361, -4206] },
+  { box: [3433, 64, -4148], out: [3438, -4146] }, { box: [3503, 67, -4129], out: [3505, -4124] },
+]
+const REECE_FOLK = ['reece_worker', 'reece_resident', 'reece_child', 'reece_guard']
+function reeceWells(server) {
+  let level = server.overworld()
+  REECE_WELLS.forEach(well => {
+    let [x, y, z] = well.box
+    if (!level.isLoaded(new BlockPos(x, y, z))) return
+    level.getEntitiesWithin(AABB.of(x, y - 3, z, x + 5, y + 2, z + 5)).forEach(e => {
+      if (!e.isInWater() || !REECE_FOLK.some(tag => e.tags.contains(tag))) return
+      let to = reeceFooting(level, well.out[0], y + 1, well.out[1])
+      if (!to) return
+      e.getNavigation().stop()
+      e.teleportTo(to.x + 0.5, to.y, to.z + 0.5)
+      console.info(`[reece] ${e.getName().getString()} out of the well at ${x} ${z}, to ${to.x} ${to.y} ${to.z}`)
+    })
+  })
+}
+
 // Those with several fields or pens pick the next one from whatever of their trade lies within 64 blocks of them, a
 // neighbour's as well as their own. Back from a far store that can be none at all, and they would stand there until
 // bedtime: walk them towards the nearest of their own.
@@ -365,6 +391,7 @@ ServerEvents.tick(event => {
     reeceGates(event.server, roster)
     reeceFishers(event.server, roster)
     reeceUnstick(event.server, roster)
+    reeceWells(event.server)
   } catch (e) {
     if (reeceTownTicks % 1200 === 0) console.error(`[reece] town tick failed: ${e}`)
   }

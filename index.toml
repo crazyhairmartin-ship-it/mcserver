@@ -3369,7 +3369,7 @@ hash = "5bf92e164d9b660b16f3e4d4ea152b1142523bd5c23a0e5c15dfa3db2fa553e0"
 
 [[files]]
 file = "kubejs/server_scripts/reece_days.js"
-hash = "63da30ae7fa1d5cf3a1df6b6951d150129d4210e6e2fe25a3e0bbd88dc53890c"
+hash = "24f77159197e6ff6062d77f80b46cb315c522c63cb7eea8a608e4fd7090e69d9"
 
 [[files]]
 file = "kubejs/server_scripts/reece_hiring.js"
@@ -3392,8 +3392,12 @@ file = "kubejs/server_scripts/reece_setup.js"
 hash = "41b7f9884497fd35c3763103518de3be63ebdbeba5288ef99b76a12119d08ccd"
 
 [[files]]
+file = "kubejs/server_scripts/reece_talk.js"
+hash = "812e1fd4937236461670e71f8aa09e59a4bc0a4ff787748d25ebf40aa6454bec"
+
+[[files]]
 file = "kubejs/server_scripts/reece_town.js"
-hash = "b72c0ab6ef9627c34dbc62451fa5719d56b2390b3a0ba4efe57f753199448482"
+hash = "3153c4cc253358f6f6fe450f1f316ae1c12b96df22bd26ba8580d36b62709131"
 
 [[files]]
 file = "kubejs/server_scripts/saddle_recipe.js"
