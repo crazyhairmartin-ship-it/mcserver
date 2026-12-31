@@ -30,6 +30,7 @@ HERE = Path(__file__).resolve().parent
 sys.path[:0] = [str(HERE), str(HERE.parent / "seams")]
 import dressing  # noqa: E402
 import farmland  # noqa: E402
+import hand  # noqa: E402
 import survey  # noqa: E402
 import trails  # noqa: E402
 import trees  # noqa: E402
@@ -1572,6 +1573,8 @@ def main():
         loads.append({"run": f"reece/boats_{n}", "load": [[min(xs) - 16, min(zs) - 16], [max(xs) + 16, max(zs) + 16]]})
 
     print("pits filled", len(pits := town.mend()), pits[:12])
+    print("shaped by hand", hand.apply(town))
+    hand.mine_path(town)
     lamps = dressing.lamps(town)
     print("by the wayside", dressing.wayside(town))
     dressing.waymarks(town)

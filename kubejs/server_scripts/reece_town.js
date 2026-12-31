@@ -13,7 +13,8 @@ const REECE_PEN_START = 4 // animals a new pen gets, or two under its roster num
 const REECE_PEN_OVER = 3 // herders cull a pen, but breeding can outrun them: this many over its number and the rest go
 const REECE_CROWD = 3 // this many of a kind within two blocks of each other spread out
 const REECE_GUARD_REACH = 40 // a guard further than this from their tower is put back
-const REECE_PEN_LOW = 2 // fewer grown ones than this can't breed: bring in another
+const REECE_PEN_LOW = 2 // fewer grown ones than this can't breed: bring in more at once
+const REECE_PEN_THIN = 0.6 // a herd smaller than this share of its number gets one more each round
 
 let $ReeceTownUUID = Java.loadClass('java.util.UUID')
 let $ReeceTownParser = Java.loadClass('net.minecraft.nbt.TagParser')
@@ -386,7 +387,15 @@ global.REECE_UPKEEP = server => {
       own.sort((a, b) => Number(a.isBaby()) - Number(b.isBaby())).slice(-over).forEach(e => e.discard())
       console.info(`[reece] ${pen.entity} ${over} too many`)
     }
+    // a poultry herder also throws eggs, and out of those come plain chickens, whatever the pen is for
+    if (pen.animal === 'chicken' && pen.entity !== 'minecraft:chicken') {
+      let hatched = reecePenned(server, { entity: 'minecraft:chicken', rows: pen.rows }).filter(e => !e.hasCustomName() && !e.isLeashed())
+      hatched.forEach(e => e.discard())
+      if (hatched.length) console.info(`[reece] ${hatched.length} hatched chickens out of the ${pen.entity} pen`)
+    }
     brought += reeceStockPen(server, pen, REECE_PEN_LOW)
+    let herd = reecePenned(server, pen)
+    if (herd.length < Math.ceil((pen.most || REECE_PEN_START) * REECE_PEN_THIN)) brought += reeceStockPen(server, pen, herd.filter(e => !e.isBaby()).length + 1)
     reeceSpread(server, pen)
   })
   reeceGuards(server, roster)

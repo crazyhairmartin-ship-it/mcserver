@@ -1,1457 +1,2451 @@
-setblock 3581 98 -4108 air
-fill 3580 97 -4108 3581 97 -4108 air
-fill 3580 96 -4108 3581 96 -4108 air
-fill 3590 96 -4105 3590 96 -4103 air
-setblock 3589 96 -4104 air
-setblock 3590 96 -4083 air
-setblock 3590 96 -4081 air
-fill 3587 95 -4109 3588 95 -4109 air
-fill 3580 95 -4108 3581 95 -4108 air
-fill 3588 95 -4108 3589 95 -4104 air
-setblock 3591 95 -4108 air
-fill 3590 95 -4107 3590 95 -4103 air
-setblock 3591 95 -4106 air
-setblock 3587 95 -4105 air
-setblock 3589 95 -4088 air
-setblock 3589 95 -4086 air
-fill 3587 94 -4110 3589 94 -4109 air
-fill 3590 94 -4109 3591 94 -4108 air
-fill 3579 94 -4108 3581 94 -4108 air
-fill 3588 94 -4108 3589 94 -4103 air
-fill 3590 94 -4107 3590 94 -4105 air
-setblock 3579 94 -4106 air
-fill 3591 94 -4106 3591 94 -4105 air
-setblock 3587 94 -4105 air
-fill 3587 93 -4110 3590 93 -4109 air
-fill 3591 93 -4109 3591 93 -4108 air
-fill 3579 93 -4108 3581 93 -4108 air
-fill 3588 93 -4108 3590 93 -4104 air
-fill 3591 93 -4106 3591 93 -4105 air
-setblock 3587 93 -4105 air
-setblock 3591 93 -4103 air
-setblock 3570 92 -4122 air
-fill 3580 92 -4109 3581 92 -4108 air
-fill 3587 92 -4109 3589 92 -4109 air
-setblock 3579 92 -4108 air
-fill 3588 92 -4108 3588 92 -4107 air
-setblock 3579 92 -4106 air
-setblock 3591 92 -4105 air
-setblock 3590 92 -4104 air
-setblock 3591 92 -4103 air
-fill 3570 91 -4123 3570 91 -4121 air
-fill 3580 91 -4109 3581 91 -4108 air
-fill 3587 91 -4109 3589 91 -4109 air
-setblock 3579 91 -4108 air
-fill 3588 91 -4108 3588 91 -4107 air
-fill 3570 90 -4123 3570 90 -4121 air
-fill 3580 90 -4109 3581 90 -4108 air
-setblock 3589 90 -4109 air
-fill 3588 90 -4108 3588 90 -4107 air
-setblock 3579 90 -4106 air
-setblock 3588 90 -4100 air
-fill 3588 89 -4126 3588 89 -4124 air
-setblock 3587 89 -4125 air
-setblock 3589 89 -4125 air
-fill 3570 89 -4123 3570 89 -4121 air
-fill 3580 89 -4109 3581 89 -4108 air
-setblock 3579 89 -4108 air
-fill 3588 89 -4108 3588 89 -4107 air
-setblock 3579 89 -4106 air
-setblock 3588 89 -4101 air
-fill 3588 88 -4128 3588 88 -4121 air
-setblock 3587 88 -4127 air
-setblock 3589 88 -4127 air
-setblock 3587 88 -4125 air
-setblock 3589 88 -4125 air
-setblock 3571 88 -4124 air
-fill 3569 88 -4123 3570 88 -4123 air
-fill 3570 88 -4122 3570 88 -4120 air
-setblock 3587 88 -4122 air
-setblock 3589 88 -4122 air
-setblock 3569 88 -4121 air
-fill 3580 88 -4109 3580 88 -4108 air
-setblock 3581 88 -4108 air
-fill 3588 88 -4108 3588 88 -4107 air
-setblock 3579 88 -4106 air
-fill 3555 88 -4103 3556 88 -4103 air
-fill 3588 87 -4128 3588 87 -4121 air
-setblock 3587 87 -4127 air
-setblock 3589 87 -4127 air
-fill 3590 87 -4126 3590 87 -4124 air
-fill 3589 87 -4125 3589 87 -4122 air
-setblock 3591 87 -4125 air
-fill 3570 87 -4124 3572 87 -4124 air
-fill 3569 87 -4123 3570 87 -4121 air
-setblock 3587 87 -4122 air
-setblock 3570 87 -4120 air
-fill 3580 87 -4108 3581 87 -4108 air
-fill 3588 87 -4108 3588 87 -4106 air
-fill 3589 87 -4105 3589 87 -4104 air
-fill 3554 87 -4103 3555 87 -4103 air
-fill 3588 86 -4126 3588 86 -4123 air
-fill 3590 86 -4126 3590 86 -4123 air
-fill 3589 86 -4125 3589 86 -4123 air
-fill 3591 86 -4125 3591 86 -4122 air
-fill 3570 86 -4124 3572 86 -4124 air
-setblock 3587 86 -4124 air
-fill 3569 86 -4123 3570 86 -4121 air
-setblock 3592 86 -4123 air
-fill 3588 86 -4108 3588 86 -4107 air
-fill 3554 86 -4103 3556 86 -4103 air
-fill 3587 85 -4126 3587 85 -4124 air
-setblock 3586 85 -4125 air
-fill 3588 85 -4125 3588 85 -4123 air
-fill 3570 85 -4124 3572 85 -4124 air
-setblock 3589 85 -4124 air
-fill 3591 85 -4124 3591 85 -4122 air
-fill 3569 85 -4123 3570 85 -4121 air
-setblock 3590 85 -4123 air
-setblock 3592 85 -4123 air
-setblock 3570 85 -4120 air
-fill 3555 85 -4103 3556 85 -4103 air
-fill 3589 84 -4127 3589 84 -4124 air
-fill 3587 84 -4126 3588 84 -4126 air
-setblock 3590 84 -4126 air
-setblock 3586 84 -4125 air
-fill 3570 84 -4124 3572 84 -4124 air
-setblock 3587 84 -4124 air
-setblock 3590 84 -4124 air
-fill 3570 84 -4123 3570 84 -4120 air
-setblock 3569 84 -4122 air
-fill 3554 84 -4103 3556 84 -4103 air
-fill 3589 83 -4127 3589 83 -4125 air
-setblock 3588 83 -4126 air
-setblock 3590 83 -4126 air
-fill 3570 83 -4123 3570 83 -4121 air
-fill 3588 83 -4113 3588 83 -4112 air
-fill 3554 83 -4103 3555 83 -4103 air
-setblock 3557 82 -4122 air
-setblock 3588 82 -4113 air
-fill 3554 82 -4103 3556 82 -4103 air
-setblock 3588 81 -4125 air
-setblock 3557 81 -4122 air
-setblock 3588 81 -4114 air
-setblock 3588 80 -4125 air
-setblock 3588 79 -4125 air
-setblock 3589 79 -4124 air
-setblock 3588 79 -4121 air
-setblock 3557 77 -4122 air
-setblock 3552 75 -4120 air
-fill 3555 64 -4119 3555 64 -4117 stone
-fill 3552 65 -4122 3553 65 -4119 stone
-fill 3558 65 -4122 3558 65 -4121 stone
-fill 3554 65 -4121 3557 65 -4121 stone
-fill 3554 65 -4120 3555 65 -4117 stone
-setblock 3553 65 -4118 stone
-fill 3556 66 -4123 3558 66 -4121 stone
-fill 3552 66 -4122 3553 66 -4119 stone
-fill 3555 66 -4122 3555 66 -4117 stone
-fill 3554 66 -4121 3554 66 -4118 stone
-setblock 3553 66 -4118 stone
-fill 3552 67 -4125 3556 67 -4121 stone
-fill 3557 67 -4124 3558 67 -4121 stone
-fill 3552 67 -4120 3555 67 -4120 stone
-fill 3553 67 -4119 3555 67 -4119 stone
-fill 3554 67 -4118 3555 67 -4118 stone
-setblock 3555 67 -4117 stone
-fill 3552 68 -4126 3554 68 -4119 stone
-fill 3555 68 -4125 3556 68 -4121 stone
-fill 3557 68 -4124 3558 68 -4121 stone
-fill 3555 68 -4120 3555 68 -4118 stone
-setblock 3554 68 -4118 stone
-fill 3552 69 -4126 3554 69 -4120 stone
-fill 3555 69 -4125 3555 69 -4118 stone
-fill 3556 69 -4124 3557 69 -4121 stone
-fill 3558 69 -4123 3558 69 -4121 stone
-fill 3553 69 -4119 3554 69 -4119 stone
-setblock 3554 69 -4118 stone
-fill 3552 70 -4126 3552 70 -4120 stone
-fill 3553 70 -4125 3554 70 -4120 stone
-fill 3555 70 -4124 3556 70 -4121 stone
-fill 3557 70 -4123 3557 70 -4121 stone
-setblock 3558 70 -4121 stone
-setblock 3555 70 -4120 stone
-setblock 3554 70 -4119 stone
-fill 3552 71 -4125 3552 71 -4122 stone
-fill 3553 71 -4124 3553 71 -4122 stone
-fill 3554 71 -4123 3554 71 -4122 stone
-fill 3556 75 -4128 3556 75 -4127 oak_fence
-setblock 3553 75 -4120 oak_fence
-fill 3556 76 -4127 3556 76 -4124 oak_fence
-setblock 3553 76 -4123 spruce_log[axis=y]
-fill 3554 76 -4123 3555 76 -4123 oak_fence
-setblock 3556 76 -4123 spruce_log[axis=y]
-fill 3553 76 -4122 3553 76 -4118 oak_fence
-setblock 3552 76 -4117 oak_fence
-setblock 3590 77 -4128 cobblestone
-setblock 3553 77 -4123 spruce_log[axis=y]
-fill 3554 77 -4123 3555 77 -4123 oak_fence
-setblock 3556 77 -4123 spruce_log[axis=y]
-setblock 3553 77 -4118 oak_fence
-setblock 3552 77 -4117 oak_fence
-setblock 3553 77 -4117 spruce_log[axis=y]
-fill 3588 78 -4128 3588 78 -4127 cobblestone
-fill 3589 78 -4128 3589 78 -4127 dirt_path
-setblock 3590 78 -4128 podzol
-setblock 3590 78 -4127 cobblestone
-setblock 3593 78 -4127 oak_log[axis=y]
-fill 3588 78 -4126 3589 78 -4125 mossy_cobblestone
-fill 3590 78 -4126 3590 78 -4125 dirt_path
-setblock 3587 78 -4125 stone_bricks
-setblock 3597 78 -4125 regions_unexplored:small_oak_log[axis=y,waterlogged=false]
-fill 3588 78 -4124 3588 78 -4122 podzol
-fill 3589 78 -4124 3590 78 -4124 cobblestone
-setblock 3553 78 -4123 spruce_log[axis=y]
-setblock 3589 78 -4123 dirt_path
-fill 3590 78 -4123 3590 78 -4122 podzol
-setblock 3589 78 -4122 mossy_cobblestone
-fill 3588 78 -4121 3590 78 -4121 dirt_path
-fill 3589 78 -4120 3590 78 -4120 cobblestone
-setblock 3590 78 -4119 cobblestone
-setblock 3553 78 -4117 spruce_log[axis=y]
-setblock 3593 79 -4127 oak_log[axis=y]
-setblock 3587 79 -4125 stone_brick_wall
-setblock 3597 79 -4125 regions_unexplored:small_oak_log[axis=y,waterlogged=false]
-setblock 3593 79 -4121 regions_unexplored:small_oak_log[axis=y,waterlogged=false]
-setblock 3588 79 -4120 dirt_path
-setblock 3590 79 -4120 dirt_path
-setblock 3588 79 -4119 mossy_cobblestone_stairs[facing=south]
-setblock 3589 79 -4119 cobblestone_stairs[facing=south]
-setblock 3590 79 -4119 stone_brick_stairs[facing=south]
-setblock 3597 79 -4119 regions_unexplored:small_oak_log[axis=y,waterlogged=false]
-setblock 3588 79 -4118 podzol
-setblock 3589 79 -4118 dirt_path
-setblock 3590 79 -4118 podzol
-fill 3588 79 -4117 3588 79 -4116 dirt_path
-fill 3589 79 -4117 3589 79 -4116 cobblestone
-setblock 3590 79 -4117 dirt_path
-fill 3590 79 -4116 3590 79 -4114 cobblestone
-setblock 3588 79 -4115 cobblestone
-setblock 3589 79 -4115 dirt_path
-fill 3591 79 -4113 3591 79 -4112 dirt
-fill 3592 79 -4112 3592 79 -4111 dirt
-fill 3593 79 -4111 3593 79 -4110 dirt
-setblock 3593 80 -4127 oak_log[axis=y]
-setblock 3587 80 -4125 oak_fence
-setblock 3597 80 -4125 regions_unexplored:small_oak_log[axis=y,waterlogged=false]
-setblock 3584 80 -4123 spruce_log[axis=y]
-setblock 3593 80 -4121 regions_unexplored:small_oak_log[axis=y,waterlogged=false]
-setblock 3597 80 -4119 regions_unexplored:small_oak_log[axis=y,waterlogged=false]
-setblock 3588 80 -4115 dirt_path
-setblock 3590 80 -4115 dirt_path
-fill 3588 80 -4114 3590 80 -4114 cobblestone_stairs[facing=south]
-setblock 3590 80 -4113 cobblestone
-setblock 3591 80 -4113 podzol
-setblock 3594 80 -4113 oak_log[axis=y]
-fill 3591 80 -4112 3591 80 -4111 dirt
-setblock 3592 80 -4112 podzol
-fill 3592 80 -4111 3592 80 -4110 dirt
-setblock 3593 80 -4111 podzol
-fill 3593 80 -4110 3593 80 -4109 dirt
-setblock 3599 80 -4110 spruce_log[axis=y]
-setblock 3593 81 -4127 oak_log[axis=y]
-setblock 3587 81 -4125 oak_fence
-setblock 3597 81 -4125 regions_unexplored:small_oak_log[axis=y,waterlogged=false]
-setblock 3583 81 -4124 biomesoplenty:cypress_leaves[distance=2,persistent=false,waterlogged=false]
-setblock 3584 81 -4124 biomesoplenty:cypress_leaves[distance=1,persistent=false,waterlogged=false]
-setblock 3585 81 -4124 biomesoplenty:cypress_leaves[distance=2,persistent=false,waterlogged=false]
-setblock 3583 81 -4123 biomesoplenty:cypress_leaves[distance=1,persistent=false,waterlogged=false]
-setblock 3584 81 -4123 spruce_log[axis=y]
-setblock 3585 81 -4123 biomesoplenty:cypress_leaves[distance=1,persistent=false,waterlogged=false]
-setblock 3583 81 -4122 biomesoplenty:cypress_leaves[distance=2,persistent=false,waterlogged=false]
-setblock 3584 81 -4122 biomesoplenty:cypress_leaves[distance=1,persistent=false,waterlogged=false]
-setblock 3585 81 -4122 biomesoplenty:cypress_leaves[distance=2,persistent=false,waterlogged=false]
-setblock 3592 81 -4121 regions_unexplored:small_oak_leaves[distance=1,persistent=false,waterlogged=false]
-setblock 3593 81 -4121 regions_unexplored:small_oak_log[axis=y,waterlogged=false]
-setblock 3593 81 -4120 regions_unexplored:small_oak_leaves[distance=1,persistent=false,waterlogged=false]
-setblock 3597 81 -4120 regions_unexplored:small_oak_leaves[distance=1,persistent=false,waterlogged=false]
-setblock 3597 81 -4119 regions_unexplored:small_oak_log[axis=y,waterlogged=false]
-setblock 3588 81 -4113 stone_brick_stairs[facing=south]
-setblock 3589 81 -4113 cobblestone_stairs[facing=south]
-setblock 3590 81 -4113 stone_brick_stairs[facing=south]
-setblock 3594 81 -4113 oak_log[axis=y]
-setblock 3590 81 -4112 cobblestone
-setblock 3591 81 -4112 podzol
-fill 3591 81 -4111 3591 81 -4110 dirt
-setblock 3592 81 -4111 podzol
-setblock 3598 81 -4111 biomesoplenty:cypress_leaves[distance=2,persistent=false,waterlogged=false]
-setblock 3599 81 -4111 biomesoplenty:cypress_leaves[distance=1,persistent=false,waterlogged=false]
-fill 3592 81 -4110 3592 81 -4109 dirt
-fill 3593 81 -4110 3593 81 -4109 podzol
-setblock 3598 81 -4110 biomesoplenty:cypress_leaves[distance=1,persistent=false,waterlogged=false]
-setblock 3599 81 -4110 spruce_log[axis=y]
-setblock 3598 81 -4109 biomesoplenty:cypress_leaves[distance=2,persistent=false,waterlogged=false]
-setblock 3599 81 -4109 biomesoplenty:cypress_leaves[distance=1,persistent=false,waterlogged=false]
-setblock 3593 81 -4108 dirt
-setblock 3593 82 -4127 oak_log[axis=y]
-setblock 3597 82 -4126 regions_unexplored:small_oak_leaves[distance=1,persistent=false,waterlogged=false]
-setblock 3584 82 -4125 biomesoplenty:cypress_leaves[distance=2,persistent=false,waterlogged=false]
-setblock 3585 82 -4125 biomesoplenty:cypress_leaves[distance=3,persistent=false,waterlogged=false]
-setblock 3587 82 -4125 oak_fence
-setblock 3597 82 -4125 regions_unexplored:small_oak_log[axis=y,waterlogged=false]
-setblock 3598 82 -4125 regions_unexplored:small_oak_leaves[distance=1,persistent=false,waterlogged=false]
-setblock 3582 82 -4124 biomesoplenty:cypress_leaves[distance=3,persistent=false,waterlogged=false]
-setblock 3583 82 -4124 biomesoplenty:cypress_leaves[distance=2,persistent=false,waterlogged=false]
-setblock 3584 82 -4124 biomesoplenty:cypress_leaves[distance=1,persistent=false,waterlogged=false]
-setblock 3585 82 -4124 biomesoplenty:cypress_leaves[distance=2,persistent=false,waterlogged=false]
-setblock 3597 82 -4124 regions_unexplored:small_oak_leaves[distance=1,persistent=false,waterlogged=false]
-setblock 3582 82 -4123 biomesoplenty:cypress_leaves[distance=2,persistent=false,waterlogged=false]
-setblock 3583 82 -4123 biomesoplenty:cypress_leaves[distance=1,persistent=false,waterlogged=false]
-setblock 3584 82 -4123 spruce_log[axis=y]
-setblock 3585 82 -4123 biomesoplenty:cypress_leaves[distance=1,persistent=false,waterlogged=false]
-setblock 3583 82 -4122 biomesoplenty:cypress_leaves[distance=2,persistent=false,waterlogged=false]
-setblock 3584 82 -4122 biomesoplenty:cypress_leaves[distance=1,persistent=false,waterlogged=false]
-setblock 3585 82 -4122 biomesoplenty:cypress_leaves[distance=2,persistent=false,waterlogged=false]
-fill 3592 82 -4122 3593 82 -4122 regions_unexplored:small_oak_leaves[distance=1,persistent=false,waterlogged=false]
-setblock 3585 82 -4121 biomesoplenty:cypress_leaves[distance=3,persistent=false,waterlogged=false]
-setblock 3591 82 -4121 regions_unexplored:small_oak_leaves[distance=1,persistent=false,waterlogged=false]
-setblock 3593 82 -4121 regions_unexplored:small_oak_log[axis=y,waterlogged=false]
-fill 3594 82 -4121 3594 82 -4120 regions_unexplored:small_oak_leaves[distance=1,persistent=false,waterlogged=false]
-setblock 3597 82 -4121 regions_unexplored:small_oak_leaves[distance=1,persistent=false,waterlogged=false]
-setblock 3578 82 -4120 spruce_log[axis=y]
-setblock 3592 82 -4120 regions_unexplored:small_oak_leaves[distance=1,persistent=false,waterlogged=false]
-fill 3596 82 -4120 3596 82 -4119 regions_unexplored:small_oak_leaves[distance=1,persistent=false,waterlogged=false]
-fill 3598 82 -4120 3598 82 -4119 regions_unexplored:small_oak_leaves[distance=1,persistent=false,waterlogged=false]
-setblock 3593 82 -4119 regions_unexplored:small_oak_leaves[distance=1,persistent=false,waterlogged=false]
-setblock 3597 82 -4119 regions_unexplored:small_oak_log[axis=y,waterlogged=false]
-setblock 3597 82 -4118 regions_unexplored:small_oak_leaves[distance=1,persistent=false,waterlogged=false]
-setblock 3594 82 -4113 oak_log[axis=y]
-setblock 3588 82 -4112 cobblestone_stairs[facing=south]
-fill 3589 82 -4112 3590 82 -4112 mossy_cobblestone_stairs[facing=south]
-setblock 3599 82 -4112 biomesoplenty:cypress_leaves[distance=2,persistent=false,waterlogged=false]
-fill 3590 82 -4111 3590 82 -4110 cobblestone
-setblock 3591 82 -4111 podzol
-setblock 3598 82 -4111 biomesoplenty:cypress_leaves[distance=2,persistent=false,waterlogged=false]
-setblock 3599 82 -4111 biomesoplenty:cypress_leaves[distance=1,persistent=false,waterlogged=false]
-fill 3591 82 -4110 3591 82 -4109 dirt
-fill 3592 82 -4110 3592 82 -4109 podzol
-setblock 3597 82 -4110 biomesoplenty:cypress_leaves[distance=2,persistent=false,waterlogged=false]
-setblock 3598 82 -4110 biomesoplenty:cypress_leaves[distance=1,persistent=false,waterlogged=false]
-setblock 3599 82 -4110 spruce_log[axis=y]
-setblock 3598 82 -4109 biomesoplenty:cypress_leaves[distance=2,persistent=false,waterlogged=false]
-setblock 3599 82 -4109 biomesoplenty:cypress_leaves[distance=1,persistent=false,waterlogged=false]
-setblock 3592 82 -4108 dirt
-setblock 3593 82 -4108 podzol
-setblock 3598 82 -4108 biomesoplenty:cypress_leaves[distance=3,persistent=false,waterlogged=false]
-setblock 3599 82 -4108 biomesoplenty:cypress_leaves[distance=2,persistent=false,waterlogged=false]
-setblock 3593 83 -4127 oak_log[axis=y]
-setblock 3597 83 -4127 regions_unexplored:small_oak_leaves[distance=1,persistent=false,waterlogged=false]
-fill 3596 83 -4126 3596 83 -4124 regions_unexplored:small_oak_leaves[distance=1,persistent=false,waterlogged=false]
-setblock 3598 83 -4126 regions_unexplored:small_oak_leaves[distance=1,persistent=false,waterlogged=false]
-setblock 3583 83 -4125 biomesoplenty:cypress_leaves[distance=3,persistent=false,waterlogged=false]
-setblock 3584 83 -4125 biomesoplenty:cypress_leaves[distance=2,persistent=false,waterlogged=false]
-setblock 3585 83 -4125 biomesoplenty:cypress_leaves[distance=3,persistent=false,waterlogged=false]
-fill 3587 83 -4125 3588 83 -4125 oak_fence
-setblock 3597 83 -4125 regions_unexplored:small_oak_log[axis=y,waterlogged=false]
-setblock 3599 83 -4125 regions_unexplored:small_oak_leaves[distance=1,persistent=false,waterlogged=false]
-setblock 3582 83 -4124 biomesoplenty:cypress_leaves[distance=3,persistent=false,waterlogged=false]
-setblock 3583 83 -4124 biomesoplenty:cypress_leaves[distance=2,persistent=false,waterlogged=false]
-setblock 3584 83 -4124 biomesoplenty:cypress_leaves[distance=1,persistent=false,waterlogged=false]
-setblock 3585 83 -4124 biomesoplenty:cypress_leaves[distance=2,persistent=false,waterlogged=false]
-setblock 3598 83 -4124 regions_unexplored:small_oak_leaves[distance=1,persistent=false,waterlogged=false]
-setblock 3583 83 -4123 biomesoplenty:cypress_leaves[distance=1,persistent=false,waterlogged=false]
-setblock 3584 83 -4123 spruce_log[axis=y]
-setblock 3585 83 -4123 biomesoplenty:cypress_leaves[distance=1,persistent=false,waterlogged=false]
-setblock 3593 83 -4123 regions_unexplored:small_oak_leaves[distance=1,persistent=false,waterlogged=false]
-setblock 3597 83 -4123 regions_unexplored:small_oak_leaves[distance=1,persistent=false,waterlogged=false]
-setblock 3582 83 -4122 biomesoplenty:cypress_leaves[distance=3,persistent=false,waterlogged=false]
-setblock 3583 83 -4122 biomesoplenty:cypress_leaves[distance=2,persistent=false,waterlogged=false]
-setblock 3584 83 -4122 biomesoplenty:cypress_leaves[distance=1,persistent=false,waterlogged=false]
-setblock 3585 83 -4122 biomesoplenty:cypress_leaves[distance=2,persistent=false,waterlogged=false]
-fill 3592 83 -4122 3592 83 -4120 regions_unexplored:small_oak_leaves[distance=1,persistent=false,waterlogged=false]
-setblock 3594 83 -4122 regions_unexplored:small_oak_leaves[distance=1,persistent=false,waterlogged=false]
-setblock 3577 83 -4121 biomesoplenty:cypress_leaves[distance=2,persistent=false,waterlogged=false]
-setblock 3578 83 -4121 biomesoplenty:cypress_leaves[distance=1,persistent=false,waterlogged=false]
-setblock 3579 83 -4121 biomesoplenty:cypress_leaves[distance=2,persistent=false,waterlogged=false]
-setblock 3584 83 -4121 biomesoplenty:cypress_leaves[distance=2,persistent=false,waterlogged=false]
-setblock 3585 83 -4121 biomesoplenty:cypress_leaves[distance=3,persistent=false,waterlogged=false]
-setblock 3593 83 -4121 regions_unexplored:small_oak_log[axis=y,waterlogged=false]
-setblock 3595 83 -4121 regions_unexplored:small_oak_leaves[distance=1,persistent=false,waterlogged=false]
-setblock 3577 83 -4120 biomesoplenty:cypress_leaves[distance=1,persistent=false,waterlogged=false]
-setblock 3578 83 -4120 spruce_log[axis=y]
-setblock 3579 83 -4120 biomesoplenty:cypress_leaves[distance=1,persistent=false,waterlogged=false]
-fill 3593 83 -4120 3594 83 -4120 regions_unexplored:small_oak_leaves[distance=1,persistent=false,waterlogged=false]
-fill 3596 83 -4120 3598 83 -4120 regions_unexplored:small_oak_leaves[distance=1,persistent=false,waterlogged=false]
-setblock 3577 83 -4119 biomesoplenty:cypress_leaves[distance=2,persistent=false,waterlogged=false]
-setblock 3578 83 -4119 biomesoplenty:cypress_leaves[distance=1,persistent=false,waterlogged=false]
-setblock 3579 83 -4119 biomesoplenty:cypress_leaves[distance=2,persistent=false,waterlogged=false]
-setblock 3595 83 -4119 regions_unexplored:small_oak_leaves[distance=1,persistent=false,waterlogged=false]
-setblock 3597 83 -4119 regions_unexplored:small_oak_log[axis=y,waterlogged=false]
-setblock 3599 83 -4119 regions_unexplored:small_oak_leaves[distance=1,persistent=false,waterlogged=false]
-setblock 3596 83 -4118 regions_unexplored:small_oak_leaves[distance=1,persistent=false,waterlogged=false]
-setblock 3598 83 -4118 regions_unexplored:small_oak_leaves[distance=1,persistent=false,waterlogged=false]
-setblock 3597 83 -4117 regions_unexplored:small_oak_leaves[distance=1,persistent=false,waterlogged=false]
-setblock 3594 83 -4113 oak_log[axis=y]
-setblock 3598 83 -4112 biomesoplenty:cypress_leaves[distance=3,persistent=false,waterlogged=false]
-setblock 3599 83 -4112 biomesoplenty:cypress_leaves[distance=2,persistent=false,waterlogged=false]
-setblock 3588 83 -4111 mossy_cobblestone_stairs[facing=south]
-setblock 3589 83 -4111 stone_brick_stairs[facing=south]
-setblock 3590 83 -4111 cobblestone_stairs[facing=south]
-setblock 3598 83 -4111 biomesoplenty:cypress_leaves[distance=2,persistent=false,waterlogged=false]
-setblock 3599 83 -4111 biomesoplenty:cypress_leaves[distance=1,persistent=false,waterlogged=false]
-setblock 3589 83 -4110 mossy_cobblestone
-fill 3590 83 -4110 3590 83 -4109 cobblestone
-fill 3591 83 -4110 3591 83 -4109 podzol
-setblock 3597 83 -4110 biomesoplenty:cypress_leaves[distance=2,persistent=false,waterlogged=false]
-setblock 3598 83 -4110 biomesoplenty:cypress_leaves[distance=1,persistent=false,waterlogged=false]
-setblock 3599 83 -4110 spruce_log[axis=y]
-setblock 3597 83 -4109 biomesoplenty:cypress_leaves[distance=3,persistent=false,waterlogged=false]
-setblock 3598 83 -4109 biomesoplenty:cypress_leaves[distance=2,persistent=false,waterlogged=false]
-setblock 3599 83 -4109 biomesoplenty:cypress_leaves[distance=1,persistent=false,waterlogged=false]
-setblock 3591 83 -4108 dirt
-setblock 3592 83 -4108 podzol
-setblock 3598 83 -4108 biomesoplenty:cypress_leaves[distance=3,persistent=false,waterlogged=false]
-setblock 3592 84 -4127 oak_leaves[distance=1,persistent=false,waterlogged=false]
-setblock 3593 84 -4127 oak_log[axis=y]
-setblock 3593 84 -4126 oak_leaves[distance=1,persistent=false,waterlogged=false]
-fill 3596 84 -4126 3598 84 -4126 regions_unexplored:small_oak_leaves[distance=1,persistent=false,waterlogged=false]
-setblock 3584 84 -4125 biomesoplenty:cypress_leaves[distance=2,persistent=false,waterlogged=false]
-setblock 3595 84 -4125 regions_unexplored:small_oak_leaves[distance=1,persistent=false,waterlogged=false]
-setblock 3597 84 -4125 regions_unexplored:small_oak_log[axis=y,waterlogged=false]
-fill 3598 84 -4125 3598 84 -4124 regions_unexplored:small_oak_leaves[distance=1,persistent=false,waterlogged=false]
-setblock 3583 84 -4124 biomesoplenty:cypress_leaves[distance=2,persistent=false,waterlogged=false]
-setblock 3584 84 -4124 biomesoplenty:cypress_leaves[distance=1,persistent=false,waterlogged=false]
-setblock 3585 84 -4124 biomesoplenty:cypress_leaves[distance=2,persistent=false,waterlogged=false]
-fill 3596 84 -4124 3597 84 -4124 regions_unexplored:small_oak_leaves[distance=1,persistent=false,waterlogged=false]
-setblock 3582 84 -4123 biomesoplenty:cypress_leaves[distance=2,persistent=false,waterlogged=false]
-setblock 3583 84 -4123 biomesoplenty:cypress_leaves[distance=1,persistent=false,waterlogged=false]
-setblock 3584 84 -4123 spruce_log[axis=y]
-setblock 3585 84 -4123 biomesoplenty:cypress_leaves[distance=1,persistent=false,waterlogged=false]
-setblock 3577 84 -4122 biomesoplenty:cypress_leaves[distance=3,persistent=false,waterlogged=false]
-setblock 3578 84 -4122 biomesoplenty:cypress_leaves[distance=2,persistent=false,waterlogged=false]
-setblock 3582 84 -4122 biomesoplenty:cypress_leaves[distance=3,persistent=false,waterlogged=false]
-setblock 3583 84 -4122 biomesoplenty:cypress_leaves[distance=2,persistent=false,waterlogged=false]
-setblock 3584 84 -4122 biomesoplenty:cypress_leaves[distance=1,persistent=false,waterlogged=false]
-setblock 3585 84 -4122 biomesoplenty:cypress_leaves[distance=2,persistent=false,waterlogged=false]
-setblock 3593 84 -4122 regions_unexplored:small_oak_leaves[distance=1,persistent=false,waterlogged=false]
-setblock 3576 84 -4121 biomesoplenty:cypress_leaves[distance=3,persistent=false,waterlogged=false]
-setblock 3577 84 -4121 biomesoplenty:cypress_leaves[distance=2,persistent=false,waterlogged=false]
-setblock 3578 84 -4121 biomesoplenty:cypress_leaves[distance=1,persistent=false,waterlogged=false]
-setblock 3579 84 -4121 biomesoplenty:cypress_leaves[distance=2,persistent=false,waterlogged=false]
-setblock 3580 84 -4121 biomesoplenty:cypress_leaves[distance=3,persistent=false,waterlogged=false]
-setblock 3583 84 -4121 biomesoplenty:cypress_leaves[distance=3,persistent=false,waterlogged=false]
-setblock 3584 84 -4121 biomesoplenty:cypress_leaves[distance=2,persistent=false,waterlogged=false]
-setblock 3585 84 -4121 biomesoplenty:cypress_leaves[distance=3,persistent=false,waterlogged=false]
-setblock 3592 84 -4121 regions_unexplored:small_oak_leaves[distance=1,persistent=false,waterlogged=false]
-setblock 3593 84 -4121 regions_unexplored:small_oak_log[axis=y,waterlogged=false]
-setblock 3594 84 -4121 regions_unexplored:small_oak_leaves[distance=1,persistent=false,waterlogged=false]
-setblock 3576 84 -4120 biomesoplenty:cypress_leaves[distance=2,persistent=false,waterlogged=false]
-setblock 3577 84 -4120 biomesoplenty:cypress_leaves[distance=1,persistent=false,waterlogged=false]
-setblock 3578 84 -4120 spruce_log[axis=y]
-setblock 3579 84 -4120 biomesoplenty:cypress_leaves[distance=1,persistent=false,waterlogged=false]
-setblock 3580 84 -4120 biomesoplenty:cypress_leaves[distance=2,persistent=false,waterlogged=false]
-setblock 3593 84 -4120 regions_unexplored:small_oak_leaves[distance=1,persistent=false,waterlogged=false]
-setblock 3597 84 -4120 regions_unexplored:small_oak_leaves[distance=1,persistent=false,waterlogged=false]
-setblock 3576 84 -4119 biomesoplenty:cypress_leaves[distance=3,persistent=false,waterlogged=false]
-setblock 3577 84 -4119 biomesoplenty:cypress_leaves[distance=2,persistent=false,waterlogged=false]
-setblock 3578 84 -4119 biomesoplenty:cypress_leaves[distance=1,persistent=false,waterlogged=false]
-setblock 3579 84 -4119 biomesoplenty:cypress_leaves[distance=2,persistent=false,waterlogged=false]
-setblock 3580 84 -4119 biomesoplenty:cypress_leaves[distance=3,persistent=false,waterlogged=false]
-setblock 3596 84 -4119 regions_unexplored:small_oak_leaves[distance=1,persistent=false,waterlogged=false]
-setblock 3597 84 -4119 regions_unexplored:small_oak_log[axis=y,waterlogged=false]
-setblock 3598 84 -4119 regions_unexplored:small_oak_leaves[distance=1,persistent=false,waterlogged=false]
-setblock 3577 84 -4118 biomesoplenty:cypress_leaves[distance=3,persistent=false,waterlogged=false]
-setblock 3579 84 -4118 biomesoplenty:cypress_leaves[distance=3,persistent=false,waterlogged=false]
-setblock 3597 84 -4118 regions_unexplored:small_oak_leaves[distance=1,persistent=false,waterlogged=false]
-setblock 3574 84 -4117 regions_unexplored:small_oak_log[axis=y,waterlogged=false]
-setblock 3583 84 -4115 regions_unexplored:small_oak_log[axis=y,waterlogged=false]
-setblock 3579 84 -4113 regions_unexplored:small_oak_log[axis=y,waterlogged=false]
-setblock 3594 84 -4113 oak_log[axis=y]
-setblock 3598 84 -4112 biomesoplenty:cypress_leaves[distance=3,persistent=false,waterlogged=false]
-setblock 3599 84 -4112 biomesoplenty:cypress_leaves[distance=2,persistent=false,waterlogged=false]
-setblock 3597 84 -4111 biomesoplenty:cypress_leaves[distance=3,persistent=false,waterlogged=false]
-setblock 3598 84 -4111 biomesoplenty:cypress_leaves[distance=2,persistent=false,waterlogged=false]
-setblock 3599 84 -4111 biomesoplenty:cypress_leaves[distance=1,persistent=false,waterlogged=false]
-setblock 3588 84 -4110 dirt_path
-setblock 3590 84 -4110 cobblestone
-setblock 3597 84 -4110 biomesoplenty:cypress_leaves[distance=2,persistent=false,waterlogged=false]
-setblock 3598 84 -4110 biomesoplenty:cypress_leaves[distance=1,persistent=false,waterlogged=false]
-setblock 3599 84 -4110 spruce_log[axis=y]
-setblock 3587 84 -4109 stone_bricks
-fill 3588 84 -4109 3589 84 -4109 cobblestone_stairs[facing=south]
-setblock 3590 84 -4109 stone_brick_stairs[facing=south]
-setblock 3597 84 -4109 biomesoplenty:cypress_leaves[distance=3,persistent=false,waterlogged=false]
-setblock 3598 84 -4109 biomesoplenty:cypress_leaves[distance=2,persistent=false,waterlogged=false]
-setblock 3599 84 -4109 biomesoplenty:cypress_leaves[distance=1,persistent=false,waterlogged=false]
-setblock 3589 84 -4108 dirt_path
-setblock 3590 84 -4108 cobblestone
-setblock 3591 84 -4108 podzol
-setblock 3591 85 -4128 oak_leaves[distance=3,persistent=false,waterlogged=false]
-setblock 3592 85 -4128 oak_leaves[distance=2,persistent=false,waterlogged=false]
-setblock 3593 85 -4128 oak_leaves[distance=1,persistent=false,waterlogged=false]
-setblock 3594 85 -4128 oak_leaves[distance=2,persistent=false,waterlogged=false]
-setblock 3595 85 -4128 oak_leaves[distance=3,persistent=false,waterlogged=false]
-setblock 3591 85 -4127 oak_leaves[distance=2,persistent=false,waterlogged=false]
-setblock 3592 85 -4127 oak_leaves[distance=1,persistent=false,waterlogged=false]
-setblock 3593 85 -4127 oak_log[axis=y]
-setblock 3594 85 -4127 oak_leaves[distance=1,persistent=false,waterlogged=false]
-setblock 3595 85 -4127 oak_leaves[distance=2,persistent=false,waterlogged=false]
-setblock 3592 85 -4126 oak_leaves[distance=2,persistent=false,waterlogged=false]
-setblock 3593 85 -4126 oak_leaves[distance=1,persistent=false,waterlogged=false]
-setblock 3594 85 -4126 oak_leaves[distance=2,persistent=false,waterlogged=false]
-setblock 3595 85 -4126 oak_leaves[distance=3,persistent=false,waterlogged=false]
-setblock 3597 85 -4126 regions_unexplored:small_oak_leaves[distance=1,persistent=false,waterlogged=false]
-setblock 3583 85 -4125 biomesoplenty:cypress_leaves[distance=3,persistent=false,waterlogged=false]
-setblock 3584 85 -4125 biomesoplenty:cypress_leaves[distance=2,persistent=false,waterlogged=false]
-setblock 3585 85 -4125 biomesoplenty:cypress_leaves[distance=3,persistent=false,waterlogged=false]
-setblock 3596 85 -4125 regions_unexplored:small_oak_leaves[distance=1,persistent=false,waterlogged=false]
-setblock 3597 85 -4125 regions_unexplored:small_oak_log[axis=y,waterlogged=false]
-setblock 3598 85 -4125 regions_unexplored:small_oak_leaves[distance=1,persistent=false,waterlogged=false]
-setblock 3583 85 -4124 biomesoplenty:cypress_leaves[distance=2,persistent=false,waterlogged=false]
-setblock 3584 85 -4124 biomesoplenty:cypress_leaves[distance=1,persistent=false,waterlogged=false]
-setblock 3585 85 -4124 biomesoplenty:cypress_leaves[distance=2,persistent=false,waterlogged=false]
-setblock 3597 85 -4124 regions_unexplored:small_oak_leaves[distance=1,persistent=false,waterlogged=false]
-setblock 3582 85 -4123 biomesoplenty:cypress_leaves[distance=2,persistent=false,waterlogged=false]
-setblock 3583 85 -4123 biomesoplenty:cypress_leaves[distance=1,persistent=false,waterlogged=false]
-setblock 3584 85 -4123 spruce_log[axis=y]
-setblock 3585 85 -4123 biomesoplenty:cypress_leaves[distance=1,persistent=false,waterlogged=false]
-setblock 3578 85 -4122 biomesoplenty:cypress_leaves[distance=2,persistent=false,waterlogged=false]
-setblock 3579 85 -4122 biomesoplenty:cypress_leaves[distance=3,persistent=false,waterlogged=false]
-setblock 3582 85 -4122 biomesoplenty:cypress_leaves[distance=3,persistent=false,waterlogged=false]
-setblock 3583 85 -4122 biomesoplenty:cypress_leaves[distance=2,persistent=false,waterlogged=false]
-setblock 3584 85 -4122 biomesoplenty:cypress_leaves[distance=1,persistent=false,waterlogged=false]
-setblock 3585 85 -4122 biomesoplenty:cypress_leaves[distance=2,persistent=false,waterlogged=false]
-fill 3593 85 -4122 3593 85 -4120 regions_unexplored:small_oak_leaves[distance=1,persistent=false,waterlogged=false]
-setblock 3576 85 -4121 biomesoplenty:cypress_leaves[distance=3,persistent=false,waterlogged=false]
-setblock 3577 85 -4121 biomesoplenty:cypress_leaves[distance=2,persistent=false,waterlogged=false]
-setblock 3578 85 -4121 biomesoplenty:cypress_leaves[distance=1,persistent=false,waterlogged=false]
-setblock 3579 85 -4121 biomesoplenty:cypress_leaves[distance=2,persistent=false,waterlogged=false]
-setblock 3583 85 -4121 biomesoplenty:cypress_leaves[distance=3,persistent=false,waterlogged=false]
-setblock 3584 85 -4121 biomesoplenty:cypress_leaves[distance=2,persistent=false,waterlogged=false]
-setblock 3592 85 -4121 regions_unexplored:small_oak_leaves[distance=1,persistent=false,waterlogged=false]
-setblock 3594 85 -4121 regions_unexplored:small_oak_leaves[distance=1,persistent=false,waterlogged=false]
-setblock 3576 85 -4120 biomesoplenty:cypress_leaves[distance=2,persistent=false,waterlogged=false]
-setblock 3577 85 -4120 biomesoplenty:cypress_leaves[distance=1,persistent=false,waterlogged=false]
-setblock 3578 85 -4120 spruce_log[axis=y]
-setblock 3579 85 -4120 biomesoplenty:cypress_leaves[distance=1,persistent=false,waterlogged=false]
-setblock 3580 85 -4120 biomesoplenty:cypress_leaves[distance=2,persistent=false,waterlogged=false]
-fill 3597 85 -4120 3597 85 -4118 regions_unexplored:small_oak_leaves[distance=1,persistent=false,waterlogged=false]
-setblock 3577 85 -4119 biomesoplenty:cypress_leaves[distance=2,persistent=false,waterlogged=false]
-setblock 3578 85 -4119 biomesoplenty:cypress_leaves[distance=1,persistent=false,waterlogged=false]
-setblock 3579 85 -4119 biomesoplenty:cypress_leaves[distance=2,persistent=false,waterlogged=false]
-setblock 3580 85 -4119 biomesoplenty:cypress_leaves[distance=3,persistent=false,waterlogged=false]
-setblock 3596 85 -4119 regions_unexplored:small_oak_leaves[distance=1,persistent=false,waterlogged=false]
-setblock 3598 85 -4119 regions_unexplored:small_oak_leaves[distance=1,persistent=false,waterlogged=false]
-setblock 3577 85 -4118 biomesoplenty:cypress_leaves[distance=3,persistent=false,waterlogged=false]
-setblock 3578 85 -4118 biomesoplenty:cypress_leaves[distance=2,persistent=false,waterlogged=false]
-setblock 3579 85 -4118 biomesoplenty:cypress_leaves[distance=3,persistent=false,waterlogged=false]
-setblock 3574 85 -4117 regions_unexplored:small_oak_log[axis=y,waterlogged=false]
-setblock 3583 85 -4115 regions_unexplored:small_oak_log[axis=y,waterlogged=false]
-setblock 3579 85 -4113 regions_unexplored:small_oak_log[axis=y,waterlogged=false]
-setblock 3594 85 -4113 oak_log[axis=y]
-setblock 3599 85 -4112 biomesoplenty:cypress_leaves[distance=2,persistent=false,waterlogged=false]
-setblock 3575 85 -4111 dark_oak_log[axis=y]
-setblock 3597 85 -4111 biomesoplenty:cypress_leaves[distance=3,persistent=false,waterlogged=false]
-setblock 3598 85 -4111 biomesoplenty:cypress_leaves[distance=2,persistent=false,waterlogged=false]
-setblock 3599 85 -4111 biomesoplenty:cypress_leaves[distance=1,persistent=false,waterlogged=false]
-setblock 3597 85 -4110 biomesoplenty:cypress_leaves[distance=2,persistent=false,waterlogged=false]
-setblock 3598 85 -4110 biomesoplenty:cypress_leaves[distance=1,persistent=false,waterlogged=false]
-setblock 3599 85 -4110 spruce_log[axis=y]
-setblock 3587 85 -4109 stone_brick_wall
-setblock 3597 85 -4109 biomesoplenty:cypress_leaves[distance=3,persistent=false,waterlogged=false]
-setblock 3598 85 -4109 biomesoplenty:cypress_leaves[distance=2,persistent=false,waterlogged=false]
-setblock 3599 85 -4109 biomesoplenty:cypress_leaves[distance=1,persistent=false,waterlogged=false]
-setblock 3588 85 -4108 podzol
-setblock 3590 85 -4108 dirt_path
-setblock 3598 85 -4108 biomesoplenty:cypress_leaves[distance=3,persistent=false,waterlogged=false]
-fill 3588 85 -4107 3589 85 -4107 mossy_cobblestone_stairs[facing=south]
-setblock 3590 85 -4107 cobblestone_stairs[facing=south]
-setblock 3590 85 -4106 cobblestone
-setblock 3591 86 -4128 oak_leaves[distance=3,persistent=false,waterlogged=false]
-setblock 3592 86 -4128 oak_leaves[distance=2,persistent=false,waterlogged=false]
-setblock 3593 86 -4128 oak_leaves[distance=1,persistent=false,waterlogged=false]
-setblock 3594 86 -4128 oak_leaves[distance=2,persistent=false,waterlogged=false]
-setblock 3595 86 -4128 oak_leaves[distance=3,persistent=false,waterlogged=false]
-setblock 3591 86 -4127 oak_leaves[distance=2,persistent=false,waterlogged=false]
-setblock 3592 86 -4127 oak_leaves[distance=1,persistent=false,waterlogged=false]
-setblock 3593 86 -4127 oak_log[axis=y]
-setblock 3594 86 -4127 oak_leaves[distance=1,persistent=false,waterlogged=false]
-setblock 3595 86 -4127 oak_leaves[distance=2,persistent=false,waterlogged=false]
-setblock 3591 86 -4126 oak_leaves[distance=3,persistent=false,waterlogged=false]
-setblock 3592 86 -4126 oak_leaves[distance=2,persistent=false,waterlogged=false]
-setblock 3593 86 -4126 oak_leaves[distance=1,persistent=false,waterlogged=false]
-setblock 3594 86 -4126 oak_leaves[distance=2,persistent=false,waterlogged=false]
-setblock 3595 86 -4126 oak_leaves[distance=3,persistent=false,waterlogged=false]
-fill 3597 86 -4126 3597 86 -4124 regions_unexplored:small_oak_leaves[distance=1,persistent=false,waterlogged=false]
-setblock 3584 86 -4125 biomesoplenty:cypress_leaves[distance=2,persistent=false,waterlogged=false]
-setblock 3585 86 -4125 biomesoplenty:cypress_leaves[distance=3,persistent=false,waterlogged=false]
-setblock 3594 86 -4125 oak_leaves[distance=3,persistent=false,waterlogged=false]
-setblock 3596 86 -4125 regions_unexplored:small_oak_leaves[distance=1,persistent=false,waterlogged=false]
-setblock 3598 86 -4125 regions_unexplored:small_oak_leaves[distance=1,persistent=false,waterlogged=false]
-setblock 3583 86 -4124 biomesoplenty:cypress_leaves[distance=2,persistent=false,waterlogged=false]
-setblock 3584 86 -4124 biomesoplenty:cypress_leaves[distance=1,persistent=false,waterlogged=false]
-setblock 3585 86 -4124 biomesoplenty:cypress_leaves[distance=2,persistent=false,waterlogged=false]
-setblock 3582 86 -4123 biomesoplenty:cypress_leaves[distance=2,persistent=false,waterlogged=false]
-setblock 3583 86 -4123 biomesoplenty:cypress_leaves[distance=1,persistent=false,waterlogged=false]
-setblock 3584 86 -4123 spruce_log[axis=y]
-setblock 3585 86 -4123 biomesoplenty:cypress_leaves[distance=1,persistent=false,waterlogged=false]
-setblock 3577 86 -4122 biomesoplenty:cypress_leaves[distance=3,persistent=false,waterlogged=false]
-setblock 3579 86 -4122 biomesoplenty:cypress_leaves[distance=3,persistent=false,waterlogged=false]
-setblock 3582 86 -4122 biomesoplenty:cypress_leaves[distance=3,persistent=false,waterlogged=false]
-setblock 3583 86 -4122 biomesoplenty:cypress_leaves[distance=2,persistent=false,waterlogged=false]
-setblock 3584 86 -4122 biomesoplenty:cypress_leaves[distance=1,persistent=false,waterlogged=false]
-setblock 3585 86 -4122 biomesoplenty:cypress_leaves[distance=2,persistent=false,waterlogged=false]
-setblock 3576 86 -4121 biomesoplenty:cypress_leaves[distance=3,persistent=false,waterlogged=false]
-setblock 3577 86 -4121 biomesoplenty:cypress_leaves[distance=2,persistent=false,waterlogged=false]
-setblock 3578 86 -4121 biomesoplenty:cypress_leaves[distance=1,persistent=false,waterlogged=false]
-setblock 3579 86 -4121 biomesoplenty:cypress_leaves[distance=2,persistent=false,waterlogged=false]
-setblock 3580 86 -4121 biomesoplenty:cypress_leaves[distance=3,persistent=false,waterlogged=false]
-setblock 3583 86 -4121 biomesoplenty:cypress_leaves[distance=3,persistent=false,waterlogged=false]
-setblock 3584 86 -4121 biomesoplenty:cypress_leaves[distance=2,persistent=false,waterlogged=false]
-setblock 3585 86 -4121 biomesoplenty:cypress_leaves[distance=3,persistent=false,waterlogged=false]
-setblock 3593 86 -4121 regions_unexplored:small_oak_leaves[distance=1,persistent=false,waterlogged=false]
-setblock 3577 86 -4120 biomesoplenty:cypress_leaves[distance=1,persistent=false,waterlogged=false]
-setblock 3578 86 -4120 spruce_log[axis=y]
-setblock 3579 86 -4120 biomesoplenty:cypress_leaves[distance=1,persistent=false,waterlogged=false]
-setblock 3580 86 -4120 biomesoplenty:cypress_leaves[distance=2,persistent=false,waterlogged=false]
-setblock 3576 86 -4119 biomesoplenty:cypress_leaves[distance=3,persistent=false,waterlogged=false]
-setblock 3577 86 -4119 biomesoplenty:cypress_leaves[distance=2,persistent=false,waterlogged=false]
-setblock 3578 86 -4119 biomesoplenty:cypress_leaves[distance=1,persistent=false,waterlogged=false]
-setblock 3579 86 -4119 biomesoplenty:cypress_leaves[distance=2,persistent=false,waterlogged=false]
-setblock 3580 86 -4119 biomesoplenty:cypress_leaves[distance=3,persistent=false,waterlogged=false]
-setblock 3597 86 -4119 regions_unexplored:small_oak_leaves[distance=1,persistent=false,waterlogged=false]
-setblock 3578 86 -4118 biomesoplenty:cypress_leaves[distance=2,persistent=false,waterlogged=false]
-setblock 3579 86 -4118 biomesoplenty:cypress_leaves[distance=3,persistent=false,waterlogged=false]
-setblock 3574 86 -4117 regions_unexplored:small_oak_log[axis=y,waterlogged=false]
-setblock 3583 86 -4115 regions_unexplored:small_oak_log[axis=y,waterlogged=false]
-setblock 3579 86 -4114 regions_unexplored:small_oak_leaves[distance=1,persistent=false,waterlogged=false]
-setblock 3579 86 -4113 regions_unexplored:small_oak_log[axis=y,waterlogged=false]
-setblock 3594 86 -4113 oak_log[axis=y]
-setblock 3598 86 -4112 biomesoplenty:cypress_leaves[distance=3,persistent=false,waterlogged=false]
-setblock 3599 86 -4112 biomesoplenty:cypress_leaves[distance=2,persistent=false,waterlogged=false]
-setblock 3575 86 -4111 dark_oak_log[axis=y]
-setblock 3598 86 -4111 biomesoplenty:cypress_leaves[distance=2,persistent=false,waterlogged=false]
-setblock 3599 86 -4111 biomesoplenty:cypress_leaves[distance=1,persistent=false,waterlogged=false]
-fill 3574 86 -4110 3574 86 -4109 dark_oak_log[axis=y]
-setblock 3597 86 -4110 biomesoplenty:cypress_leaves[distance=2,persistent=false,waterlogged=false]
-setblock 3598 86 -4110 biomesoplenty:cypress_leaves[distance=1,persistent=false,waterlogged=false]
-setblock 3599 86 -4110 spruce_log[axis=y]
-setblock 3587 86 -4109 oak_fence
-setblock 3597 86 -4109 biomesoplenty:cypress_leaves[distance=3,persistent=false,waterlogged=false]
-setblock 3598 86 -4109 biomesoplenty:cypress_leaves[distance=2,persistent=false,waterlogged=false]
-setblock 3599 86 -4109 biomesoplenty:cypress_leaves[distance=1,persistent=false,waterlogged=false]
-setblock 3599 86 -4108 biomesoplenty:cypress_leaves[distance=2,persistent=false,waterlogged=false]
-setblock 3577 86 -4106 oak_log[axis=y]
-fill 3588 86 -4106 3589 86 -4106 stone_brick_stairs[facing=south]
-setblock 3590 86 -4106 mossy_cobblestone_stairs[facing=south]
-fill 3588 86 -4105 3589 86 -4105 dirt_path
-fill 3590 86 -4105 3590 86 -4104 cobblestone
-setblock 3589 86 -4104 dirt_path
-setblock 3599 86 -4102 regions_unexplored:small_oak_log[axis=y,waterlogged=false]
-setblock 3592 87 -4128 oak_leaves[distance=2,persistent=false,waterlogged=false]
-setblock 3593 87 -4128 oak_leaves[distance=1,persistent=false,waterlogged=false]
-setblock 3594 87 -4128 oak_leaves[distance=2,persistent=false,waterlogged=false]
-setblock 3592 87 -4127 oak_leaves[distance=1,persistent=false,waterlogged=false]
-setblock 3593 87 -4127 oak_log[axis=y]
-setblock 3594 87 -4127 oak_leaves[distance=1,persistent=false,waterlogged=false]
-setblock 3591 87 -4126 oak_leaves[distance=3,persistent=false,waterlogged=false]
-setblock 3592 87 -4126 oak_leaves[distance=2,persistent=false,waterlogged=false]
-setblock 3593 87 -4126 oak_leaves[distance=1,persistent=false,waterlogged=false]
-setblock 3592 87 -4125 oak_leaves[distance=3,persistent=false,waterlogged=false]
-setblock 3593 87 -4125 oak_leaves[distance=2,persistent=false,waterlogged=false]
-setblock 3594 87 -4125 oak_leaves[distance=3,persistent=false,waterlogged=false]
-setblock 3597 87 -4125 regions_unexplored:small_oak_leaves[distance=1,persistent=false,waterlogged=false]
-setblock 3583 87 -4124 biomesoplenty:cypress_leaves[distance=2,persistent=false,waterlogged=false]
-setblock 3584 87 -4124 biomesoplenty:cypress_leaves[distance=1,persistent=false,waterlogged=false]
-setblock 3585 87 -4124 biomesoplenty:cypress_leaves[distance=2,persistent=false,waterlogged=false]
-setblock 3583 87 -4123 biomesoplenty:cypress_leaves[distance=1,persistent=false,waterlogged=false]
-setblock 3584 87 -4123 spruce_log[axis=y]
-setblock 3585 87 -4123 biomesoplenty:cypress_leaves[distance=1,persistent=false,waterlogged=false]
-setblock 3577 87 -4122 biomesoplenty:cypress_leaves[distance=4,persistent=false,waterlogged=false]
-setblock 3578 87 -4122 biomesoplenty:cypress_leaves[distance=3,persistent=false,waterlogged=false]
-setblock 3579 87 -4122 biomesoplenty:cypress_leaves[distance=4,persistent=false,waterlogged=false]
-setblock 3583 87 -4122 biomesoplenty:cypress_leaves[distance=2,persistent=false,waterlogged=false]
-setblock 3584 87 -4122 biomesoplenty:cypress_leaves[distance=1,persistent=false,waterlogged=false]
-setblock 3585 87 -4122 biomesoplenty:cypress_leaves[distance=2,persistent=false,waterlogged=false]
-setblock 3576 87 -4121 biomesoplenty:cypress_leaves[distance=4,persistent=false,waterlogged=false]
-setblock 3577 87 -4121 biomesoplenty:cypress_leaves[distance=3,persistent=false,waterlogged=false]
-setblock 3578 87 -4121 biomesoplenty:cypress_leaves[distance=2,persistent=false,waterlogged=false]
-setblock 3579 87 -4121 biomesoplenty:cypress_leaves[distance=3,persistent=false,waterlogged=false]
-setblock 3580 87 -4121 biomesoplenty:cypress_leaves[distance=4,persistent=false,waterlogged=false]
-setblock 3593 87 -4121 regions_unexplored:small_oak_leaves[distance=1,persistent=false,waterlogged=false]
-setblock 3576 87 -4120 biomesoplenty:cypress_leaves[distance=3,persistent=false,waterlogged=false]
-setblock 3577 87 -4120 biomesoplenty:cypress_leaves[distance=2,persistent=false,waterlogged=false]
-setblock 3578 87 -4120 spruce_log[axis=y]
-setblock 3579 87 -4120 biomesoplenty:cypress_leaves[distance=2,persistent=false,waterlogged=false]
-setblock 3580 87 -4120 biomesoplenty:cypress_leaves[distance=3,persistent=false,waterlogged=false]
-setblock 3576 87 -4119 biomesoplenty:cypress_leaves[distance=4,persistent=false,waterlogged=false]
-setblock 3577 87 -4119 biomesoplenty:cypress_leaves[distance=3,persistent=false,waterlogged=false]
-setblock 3578 87 -4119 biomesoplenty:cypress_leaves[distance=2,persistent=false,waterlogged=false]
-setblock 3579 87 -4119 biomesoplenty:cypress_leaves[distance=3,persistent=false,waterlogged=false]
-setblock 3580 87 -4119 biomesoplenty:cypress_leaves[distance=4,persistent=false,waterlogged=false]
-setblock 3597 87 -4119 regions_unexplored:small_oak_leaves[distance=1,persistent=false,waterlogged=false]
-setblock 3578 87 -4118 biomesoplenty:cypress_leaves[distance=3,persistent=false,waterlogged=false]
-setblock 3574 87 -4117 regions_unexplored:small_oak_log[axis=y,waterlogged=false]
-setblock 3575 87 -4117 regions_unexplored:small_oak_leaves[distance=1,persistent=false,waterlogged=false]
-setblock 3579 87 -4115 regions_unexplored:small_oak_leaves[distance=1,persistent=false,waterlogged=false]
-setblock 3583 87 -4115 regions_unexplored:small_oak_log[axis=y,waterlogged=false]
-setblock 3584 87 -4115 regions_unexplored:small_oak_leaves[distance=1,persistent=false,waterlogged=false]
-setblock 3593 87 -4115 oak_leaves[distance=3,persistent=false,waterlogged=false]
-setblock 3594 87 -4115 oak_leaves[distance=2,persistent=false,waterlogged=false]
-setblock 3595 87 -4115 oak_leaves[distance=3,persistent=false,waterlogged=false]
-fill 3578 87 -4114 3578 87 -4113 regions_unexplored:small_oak_leaves[distance=1,persistent=false,waterlogged=false]
-fill 3580 87 -4114 3580 87 -4113 regions_unexplored:small_oak_leaves[distance=1,persistent=false,waterlogged=false]
-setblock 3592 87 -4114 oak_leaves[distance=3,persistent=false,waterlogged=false]
-setblock 3593 87 -4114 oak_leaves[distance=2,persistent=false,waterlogged=false]
-setblock 3594 87 -4114 oak_leaves[distance=1,persistent=false,waterlogged=false]
-setblock 3595 87 -4114 oak_leaves[distance=2,persistent=false,waterlogged=false]
-setblock 3596 87 -4114 oak_leaves[distance=3,persistent=false,waterlogged=false]
-setblock 3579 87 -4113 regions_unexplored:small_oak_log[axis=y,waterlogged=false]
-setblock 3592 87 -4113 oak_leaves[distance=2,persistent=false,waterlogged=false]
-setblock 3593 87 -4113 oak_leaves[distance=1,persistent=false,waterlogged=false]
-setblock 3594 87 -4113 oak_log[axis=y]
-setblock 3595 87 -4113 oak_leaves[distance=1,persistent=false,waterlogged=false]
-setblock 3596 87 -4113 oak_leaves[distance=2,persistent=false,waterlogged=false]
-setblock 3579 87 -4112 regions_unexplored:small_oak_leaves[distance=1,persistent=false,waterlogged=false]
-setblock 3592 87 -4112 oak_leaves[distance=3,persistent=false,waterlogged=false]
-setblock 3593 87 -4112 oak_leaves[distance=2,persistent=false,waterlogged=false]
-setblock 3594 87 -4112 oak_leaves[distance=1,persistent=false,waterlogged=false]
-setblock 3595 87 -4112 oak_leaves[distance=2,persistent=false,waterlogged=false]
-setblock 3596 87 -4112 oak_leaves[distance=3,persistent=false,waterlogged=false]
-setblock 3575 87 -4111 dark_oak_log[axis=y]
-setblock 3592 87 -4111 oak_leaves[distance=4,persistent=false,waterlogged=false]
-setblock 3593 87 -4111 oak_leaves[distance=3,persistent=false,waterlogged=false]
-setblock 3594 87 -4111 oak_leaves[distance=2,persistent=false,waterlogged=false]
-setblock 3595 87 -4111 oak_leaves[distance=3,persistent=false,waterlogged=false]
-setblock 3596 87 -4111 oak_leaves[distance=4,persistent=false,waterlogged=false]
-setblock 3598 87 -4111 biomesoplenty:cypress_leaves[distance=2,persistent=false,waterlogged=false]
-setblock 3599 87 -4111 biomesoplenty:cypress_leaves[distance=1,persistent=false,waterlogged=false]
-fill 3574 87 -4110 3574 87 -4109 dark_oak_log[axis=y]
-setblock 3598 87 -4110 biomesoplenty:cypress_leaves[distance=1,persistent=false,waterlogged=false]
-setblock 3599 87 -4110 spruce_log[axis=y]
-setblock 3587 87 -4109 oak_fence
-setblock 3598 87 -4109 biomesoplenty:cypress_leaves[distance=2,persistent=false,waterlogged=false]
-setblock 3599 87 -4109 biomesoplenty:cypress_leaves[distance=1,persistent=false,waterlogged=false]
-setblock 3577 87 -4106 oak_log[axis=y]
-setblock 3588 87 -4104 podzol
-setblock 3590 87 -4104 podzol
-setblock 3588 87 -4103 cobblestone_stairs[facing=south]
-setblock 3589 87 -4103 mossy_cobblestone_stairs[facing=south]
-setblock 3590 87 -4103 cobblestone_stairs[facing=south]
-setblock 3574 87 -4102 dark_oak_log[axis=y]
-setblock 3589 87 -4102 dirt_path
-fill 3590 87 -4102 3590 87 -4101 cobblestone
-setblock 3599 87 -4102 regions_unexplored:small_oak_log[axis=y,waterlogged=false]
-setblock 3591 87 -4100 dirt
-setblock 3592 87 -4099 dirt
-setblock 3593 88 -4128 oak_leaves[distance=2,persistent=false,waterlogged=false]
-setblock 3592 88 -4127 oak_leaves[distance=2,persistent=false,waterlogged=false]
-setblock 3593 88 -4127 oak_leaves[distance=1,persistent=false,waterlogged=false]
-setblock 3594 88 -4127 oak_leaves[distance=2,persistent=false,waterlogged=false]
-setblock 3593 88 -4126 oak_leaves[distance=2,persistent=false,waterlogged=false]
-setblock 3597 88 -4125 regions_unexplored:small_oak_leaves[distance=1,persistent=false,waterlogged=false]
-setblock 3583 88 -4124 biomesoplenty:cypress_leaves[distance=2,persistent=false,waterlogged=false]
-setblock 3584 88 -4124 biomesoplenty:cypress_leaves[distance=1,persistent=false,waterlogged=false]
-setblock 3585 88 -4124 biomesoplenty:cypress_leaves[distance=2,persistent=false,waterlogged=false]
-setblock 3583 88 -4123 biomesoplenty:cypress_leaves[distance=1,persistent=false,waterlogged=false]
-setblock 3584 88 -4123 spruce_log[axis=y]
-setblock 3585 88 -4123 biomesoplenty:cypress_leaves[distance=1,persistent=false,waterlogged=false]
-setblock 3578 88 -4122 biomesoplenty:cypress_leaves[distance=2,persistent=false,waterlogged=false]
-setblock 3579 88 -4122 biomesoplenty:cypress_leaves[distance=3,persistent=false,waterlogged=false]
-setblock 3583 88 -4122 biomesoplenty:cypress_leaves[distance=2,persistent=false,waterlogged=false]
-setblock 3584 88 -4122 biomesoplenty:cypress_leaves[distance=1,persistent=false,waterlogged=false]
-setblock 3585 88 -4122 biomesoplenty:cypress_leaves[distance=2,persistent=false,waterlogged=false]
-setblock 3577 88 -4121 biomesoplenty:cypress_leaves[distance=2,persistent=false,waterlogged=false]
-setblock 3578 88 -4121 biomesoplenty:cypress_leaves[distance=1,persistent=false,waterlogged=false]
-setblock 3579 88 -4121 biomesoplenty:cypress_leaves[distance=2,persistent=false,waterlogged=false]
-setblock 3580 88 -4121 biomesoplenty:cypress_leaves[distance=3,persistent=false,waterlogged=false]
-setblock 3576 88 -4120 biomesoplenty:cypress_leaves[distance=2,persistent=false,waterlogged=false]
-setblock 3577 88 -4120 biomesoplenty:cypress_leaves[distance=1,persistent=false,waterlogged=false]
-setblock 3578 88 -4120 spruce_log[axis=y]
-setblock 3579 88 -4120 biomesoplenty:cypress_leaves[distance=1,persistent=false,waterlogged=false]
-setblock 3577 88 -4119 biomesoplenty:cypress_leaves[distance=2,persistent=false,waterlogged=false]
-setblock 3578 88 -4119 biomesoplenty:cypress_leaves[distance=1,persistent=false,waterlogged=false]
-setblock 3579 88 -4119 biomesoplenty:cypress_leaves[distance=2,persistent=false,waterlogged=false]
-fill 3574 88 -4118 3575 88 -4118 regions_unexplored:small_oak_leaves[distance=1,persistent=false,waterlogged=false]
-setblock 3577 88 -4118 biomesoplenty:cypress_leaves[distance=3,persistent=false,waterlogged=false]
-setblock 3579 88 -4118 biomesoplenty:cypress_leaves[distance=3,persistent=false,waterlogged=false]
-setblock 3573 88 -4117 regions_unexplored:small_oak_leaves[distance=1,persistent=false,waterlogged=false]
-setblock 3574 88 -4117 regions_unexplored:small_oak_log[axis=y,waterlogged=false]
-setblock 3576 88 -4117 regions_unexplored:small_oak_leaves[distance=1,persistent=false,waterlogged=false]
-fill 3574 88 -4116 3575 88 -4116 regions_unexplored:small_oak_leaves[distance=1,persistent=false,waterlogged=false]
-fill 3583 88 -4116 3584 88 -4116 regions_unexplored:small_oak_leaves[distance=1,persistent=false,waterlogged=false]
-setblock 3582 88 -4115 regions_unexplored:small_oak_leaves[distance=1,persistent=false,waterlogged=false]
-setblock 3583 88 -4115 regions_unexplored:small_oak_log[axis=y,waterlogged=false]
-setblock 3585 88 -4115 regions_unexplored:small_oak_leaves[distance=1,persistent=false,waterlogged=false]
-setblock 3592 88 -4115 oak_leaves[distance=4,persistent=false,waterlogged=false]
-setblock 3593 88 -4115 oak_leaves[distance=3,persistent=false,waterlogged=false]
-setblock 3594 88 -4115 oak_leaves[distance=2,persistent=false,waterlogged=false]
-setblock 3595 88 -4115 oak_leaves[distance=3,persistent=false,waterlogged=false]
-fill 3578 88 -4114 3580 88 -4114 regions_unexplored:small_oak_leaves[distance=1,persistent=false,waterlogged=false]
-fill 3583 88 -4114 3584 88 -4114 regions_unexplored:small_oak_leaves[distance=1,persistent=false,waterlogged=false]
-setblock 3592 88 -4114 oak_leaves[distance=3,persistent=false,waterlogged=false]
-setblock 3593 88 -4114 oak_leaves[distance=2,persistent=false,waterlogged=false]
-setblock 3594 88 -4114 oak_leaves[distance=1,persistent=false,waterlogged=false]
-setblock 3595 88 -4114 oak_leaves[distance=2,persistent=false,waterlogged=false]
-setblock 3577 88 -4113 regions_unexplored:small_oak_leaves[distance=1,persistent=false,waterlogged=false]
-setblock 3579 88 -4113 regions_unexplored:small_oak_log[axis=y,waterlogged=false]
-setblock 3581 88 -4113 regions_unexplored:small_oak_leaves[distance=1,persistent=false,waterlogged=false]
-setblock 3592 88 -4113 oak_leaves[distance=2,persistent=false,waterlogged=false]
-setblock 3593 88 -4113 oak_leaves[distance=1,persistent=false,waterlogged=false]
-setblock 3594 88 -4113 oak_log[axis=y]
-setblock 3595 88 -4113 oak_leaves[distance=1,persistent=false,waterlogged=false]
-setblock 3596 88 -4113 oak_leaves[distance=2,persistent=false,waterlogged=false]
-setblock 3574 88 -4112 dark_oak_log[axis=y]
-setblock 3578 88 -4112 regions_unexplored:small_oak_leaves[distance=1,persistent=false,waterlogged=false]
-setblock 3580 88 -4112 regions_unexplored:small_oak_leaves[distance=1,persistent=false,waterlogged=false]
-setblock 3592 88 -4112 oak_leaves[distance=3,persistent=false,waterlogged=false]
-setblock 3593 88 -4112 oak_leaves[distance=2,persistent=false,waterlogged=false]
-setblock 3594 88 -4112 oak_leaves[distance=1,persistent=false,waterlogged=false]
-setblock 3595 88 -4112 oak_leaves[distance=2,persistent=false,waterlogged=false]
-setblock 3596 88 -4112 oak_leaves[distance=3,persistent=false,waterlogged=false]
-setblock 3575 88 -4111 dark_oak_log[axis=y]
-setblock 3579 88 -4111 regions_unexplored:small_oak_leaves[distance=1,persistent=false,waterlogged=false]
-setblock 3592 88 -4111 oak_leaves[distance=4,persistent=false,waterlogged=false]
-setblock 3593 88 -4111 oak_leaves[distance=3,persistent=false,waterlogged=false]
-setblock 3594 88 -4111 oak_leaves[distance=2,persistent=false,waterlogged=false]
-setblock 3595 88 -4111 oak_leaves[distance=3,persistent=false,waterlogged=false]
-setblock 3596 88 -4111 oak_leaves[distance=4,persistent=false,waterlogged=false]
-setblock 3598 88 -4111 biomesoplenty:cypress_leaves[distance=2,persistent=false,waterlogged=false]
-setblock 3599 88 -4111 biomesoplenty:cypress_leaves[distance=1,persistent=false,waterlogged=false]
-fill 3574 88 -4110 3574 88 -4109 dark_oak_log[axis=y]
-setblock 3598 88 -4110 biomesoplenty:cypress_leaves[distance=1,persistent=false,waterlogged=false]
-setblock 3599 88 -4110 spruce_log[axis=y]
-setblock 3587 88 -4109 oak_fence
-setblock 3598 88 -4109 biomesoplenty:cypress_leaves[distance=2,persistent=false,waterlogged=false]
-setblock 3599 88 -4109 biomesoplenty:cypress_leaves[distance=1,persistent=false,waterlogged=false]
-setblock 3577 88 -4106 oak_log[axis=y]
-setblock 3574 88 -4102 dark_oak_log[axis=y]
-setblock 3588 88 -4102 cobblestone
-setblock 3590 88 -4102 dirt_path
-setblock 3599 88 -4102 regions_unexplored:small_oak_log[axis=y,waterlogged=false]
-fill 3573 88 -4101 3573 88 -4100 dark_oak_log[axis=y]
-fill 3588 88 -4101 3589 88 -4101 cobblestone_stairs[facing=south]
-setblock 3590 88 -4101 mossy_cobblestone_stairs[facing=south]
-setblock 3580 88 -4100 oak_log[axis=y]
-setblock 3590 88 -4100 cobblestone
-setblock 3591 88 -4100 grass_block
-setblock 3591 88 -4099 dirt
-setblock 3592 88 -4099 podzol
-setblock 3592 88 -4098 dirt
-setblock 3595 88 -4098 regions_unexplored:small_oak_log[axis=y,waterlogged=false]
-setblock 3599 88 -4098 biomesoplenty:cypress_leaves[distance=2,persistent=false,waterlogged=false]
-setblock 3593 88 -4097 dirt
-setblock 3599 88 -4097 biomesoplenty:cypress_leaves[distance=1,persistent=false,waterlogged=false]
-setblock 3599 88 -4096 biomesoplenty:cypress_leaves[distance=2,persistent=false,waterlogged=false]
-setblock 3597 88 -4094 oak_log[axis=y]
-setblock 3583 89 -4124 biomesoplenty:cypress_leaves[distance=2,persistent=false,waterlogged=false]
-setblock 3584 89 -4124 biomesoplenty:cypress_leaves[distance=1,persistent=false,waterlogged=false]
-setblock 3585 89 -4124 biomesoplenty:cypress_leaves[distance=2,persistent=false,waterlogged=false]
-setblock 3583 89 -4123 biomesoplenty:cypress_leaves[distance=1,persistent=false,waterlogged=false]
-setblock 3584 89 -4123 spruce_log[axis=y]
-setblock 3585 89 -4123 biomesoplenty:cypress_leaves[distance=1,persistent=false,waterlogged=false]
-setblock 3578 89 -4122 biomesoplenty:cypress_leaves[distance=2,persistent=false,waterlogged=false]
-setblock 3579 89 -4122 biomesoplenty:cypress_leaves[distance=3,persistent=false,waterlogged=false]
-setblock 3583 89 -4122 biomesoplenty:cypress_leaves[distance=2,persistent=false,waterlogged=false]
-setblock 3584 89 -4122 biomesoplenty:cypress_leaves[distance=1,persistent=false,waterlogged=false]
-setblock 3585 89 -4122 biomesoplenty:cypress_leaves[distance=2,persistent=false,waterlogged=false]
-setblock 3576 89 -4121 biomesoplenty:cypress_leaves[distance=3,persistent=false,waterlogged=false]
-setblock 3577 89 -4121 biomesoplenty:cypress_leaves[distance=2,persistent=false,waterlogged=false]
-setblock 3578 89 -4121 biomesoplenty:cypress_leaves[distance=1,persistent=false,waterlogged=false]
-setblock 3579 89 -4121 biomesoplenty:cypress_leaves[distance=2,persistent=false,waterlogged=false]
-setblock 3580 89 -4121 biomesoplenty:cypress_leaves[distance=3,persistent=false,waterlogged=false]
-setblock 3576 89 -4120 biomesoplenty:cypress_leaves[distance=2,persistent=false,waterlogged=false]
-setblock 3577 89 -4120 biomesoplenty:cypress_leaves[distance=1,persistent=false,waterlogged=false]
-setblock 3578 89 -4120 spruce_log[axis=y]
-setblock 3579 89 -4120 biomesoplenty:cypress_leaves[distance=1,persistent=false,waterlogged=false]
-setblock 3580 89 -4120 biomesoplenty:cypress_leaves[distance=2,persistent=false,waterlogged=false]
-setblock 3574 89 -4119 regions_unexplored:small_oak_leaves[distance=1,persistent=false,waterlogged=false]
-setblock 3576 89 -4119 biomesoplenty:cypress_leaves[distance=3,persistent=false,waterlogged=false]
-setblock 3577 89 -4119 biomesoplenty:cypress_leaves[distance=2,persistent=false,waterlogged=false]
-setblock 3578 89 -4119 biomesoplenty:cypress_leaves[distance=1,persistent=false,waterlogged=false]
-setblock 3579 89 -4119 biomesoplenty:cypress_leaves[distance=2,persistent=false,waterlogged=false]
-setblock 3573 89 -4118 regions_unexplored:small_oak_leaves[distance=1,persistent=false,waterlogged=false]
-fill 3575 89 -4118 3575 89 -4116 regions_unexplored:small_oak_leaves[distance=1,persistent=false,waterlogged=false]
-setblock 3577 89 -4118 biomesoplenty:cypress_leaves[distance=3,persistent=false,waterlogged=false]
-setblock 3579 89 -4118 biomesoplenty:cypress_leaves[distance=3,persistent=false,waterlogged=false]
-setblock 3572 89 -4117 regions_unexplored:small_oak_leaves[distance=1,persistent=false,waterlogged=false]
-setblock 3574 89 -4117 regions_unexplored:small_oak_log[axis=y,waterlogged=false]
-setblock 3583 89 -4117 regions_unexplored:small_oak_leaves[distance=1,persistent=false,waterlogged=false]
-setblock 3573 89 -4116 regions_unexplored:small_oak_leaves[distance=1,persistent=false,waterlogged=false]
-setblock 3582 89 -4116 regions_unexplored:small_oak_leaves[distance=1,persistent=false,waterlogged=false]
-fill 3584 89 -4116 3584 89 -4114 regions_unexplored:small_oak_leaves[distance=1,persistent=false,waterlogged=false]
-setblock 3581 89 -4115 regions_unexplored:small_oak_leaves[distance=1,persistent=false,waterlogged=false]
-setblock 3583 89 -4115 regions_unexplored:small_oak_log[axis=y,waterlogged=false]
-setblock 3573 89 -4114 dark_oak_leaves[distance=3,persistent=false,waterlogged=false]
-setblock 3574 89 -4114 dark_oak_leaves[distance=2,persistent=false,waterlogged=false]
-setblock 3575 89 -4114 dark_oak_leaves[distance=3,persistent=false,waterlogged=false]
-setblock 3579 89 -4114 regions_unexplored:small_oak_leaves[distance=1,persistent=false,waterlogged=false]
-setblock 3582 89 -4114 regions_unexplored:small_oak_leaves[distance=1,persistent=false,waterlogged=false]
-setblock 3593 89 -4114 oak_leaves[distance=2,persistent=false,waterlogged=false]
-setblock 3594 89 -4114 oak_leaves[distance=1,persistent=false,waterlogged=false]
-setblock 3572 89 -4113 dark_oak_leaves[distance=3,persistent=false,waterlogged=false]
-setblock 3573 89 -4113 dark_oak_leaves[distance=2,persistent=false,waterlogged=false]
-setblock 3574 89 -4113 dark_oak_leaves[distance=1,persistent=false,waterlogged=false]
-setblock 3575 89 -4113 dark_oak_leaves[distance=2,persistent=false,waterlogged=false]
-setblock 3578 89 -4113 regions_unexplored:small_oak_leaves[distance=1,persistent=false,waterlogged=false]
-setblock 3579 89 -4113 regions_unexplored:small_oak_log[axis=y,waterlogged=false]
-setblock 3580 89 -4113 regions_unexplored:small_oak_leaves[distance=1,persistent=false,waterlogged=false]
-setblock 3593 89 -4113 oak_leaves[distance=1,persistent=false,waterlogged=false]
-setblock 3594 89 -4113 oak_log[axis=y]
-setblock 3595 89 -4113 oak_leaves[distance=1,persistent=false,waterlogged=false]
-setblock 3572 89 -4112 dark_oak_leaves[distance=2,persistent=false,waterlogged=false]
-setblock 3573 89 -4112 dark_oak_leaves[distance=1,persistent=false,waterlogged=false]
-setblock 3574 89 -4112 dark_oak_log[axis=y]
-setblock 3579 89 -4112 regions_unexplored:small_oak_leaves[distance=1,persistent=false,waterlogged=false]
-setblock 3593 89 -4112 oak_leaves[distance=2,persistent=false,waterlogged=false]
-setblock 3594 89 -4112 oak_leaves[distance=1,persistent=false,waterlogged=false]
-setblock 3572 89 -4111 dark_oak_leaves[distance=3,persistent=false,waterlogged=false]
-setblock 3573 89 -4111 dark_oak_leaves[distance=2,persistent=false,waterlogged=false]
-setblock 3574 89 -4111 dark_oak_leaves[distance=1,persistent=false,waterlogged=false]
-setblock 3575 89 -4111 dark_oak_log[axis=y]
-setblock 3599 89 -4111 biomesoplenty:cypress_leaves[distance=1,persistent=false,waterlogged=false]
-fill 3572 89 -4110 3572 89 -4109 dark_oak_leaves[distance=2,persistent=false,waterlogged=false]
-fill 3573 89 -4110 3573 89 -4109 dark_oak_leaves[distance=1,persistent=false,waterlogged=false]
-fill 3574 89 -4110 3574 89 -4109 dark_oak_log[axis=y]
-setblock 3598 89 -4110 biomesoplenty:cypress_leaves[distance=1,persistent=false,waterlogged=false]
-setblock 3599 89 -4110 spruce_log[axis=y]
-fill 3587 89 -4109 3588 89 -4109 oak_fence
-setblock 3599 89 -4109 biomesoplenty:cypress_leaves[distance=1,persistent=false,waterlogged=false]
-setblock 3572 89 -4108 dark_oak_leaves[distance=3,persistent=false,waterlogged=false]
-setblock 3573 89 -4108 dark_oak_leaves[distance=2,persistent=false,waterlogged=false]
-setblock 3574 89 -4108 dark_oak_leaves[distance=1,persistent=false,waterlogged=false]
-setblock 3575 89 -4108 dark_oak_leaves[distance=2,persistent=false,waterlogged=false]
-setblock 3573 89 -4107 dark_oak_leaves[distance=3,persistent=false,waterlogged=false]
-setblock 3574 89 -4107 dark_oak_leaves[distance=2,persistent=false,waterlogged=false]
-fill 3575 89 -4107 3576 89 -4107 dark_oak_leaves[distance=3,persistent=false,waterlogged=false]
-setblock 3577 89 -4106 oak_log[axis=y]
-setblock 3574 89 -4102 dark_oak_log[axis=y]
-setblock 3599 89 -4102 regions_unexplored:small_oak_log[axis=y,waterlogged=false]
-fill 3573 89 -4101 3573 89 -4100 dark_oak_log[axis=y]
-setblock 3580 89 -4100 oak_log[axis=y]
-setblock 3588 89 -4100 stone_brick_stairs[facing=south]
-setblock 3589 89 -4100 mossy_cobblestone_stairs[facing=south]
-setblock 3590 89 -4100 cobblestone_stairs[facing=south]
-setblock 3590 89 -4099 cobblestone
-setblock 3591 89 -4099 grass_block
-setblock 3591 89 -4098 dirt
-setblock 3592 89 -4098 podzol
-setblock 3595 89 -4098 regions_unexplored:small_oak_log[axis=y,waterlogged=false]
-setblock 3599 89 -4098 biomesoplenty:cypress_leaves[distance=2,persistent=false,waterlogged=false]
-setblock 3593 89 -4097 podzol
-setblock 3598 89 -4097 biomesoplenty:cypress_leaves[distance=2,persistent=false,waterlogged=false]
-setblock 3599 89 -4097 biomesoplenty:cypress_leaves[distance=1,persistent=false,waterlogged=false]
-setblock 3599 89 -4096 biomesoplenty:cypress_leaves[distance=2,persistent=false,waterlogged=false]
-setblock 3599 89 -4095 biomesoplenty:cypress_leaves[distance=3,persistent=false,waterlogged=false]
-setblock 3597 89 -4094 oak_log[axis=y]
-setblock 3584 90 -4124 biomesoplenty:cypress_leaves[distance=1,persistent=false,waterlogged=false]
-setblock 3583 90 -4123 biomesoplenty:cypress_leaves[distance=1,persistent=false,waterlogged=false]
-setblock 3584 90 -4123 spruce_log[axis=y]
-setblock 3585 90 -4123 biomesoplenty:cypress_leaves[distance=1,persistent=false,waterlogged=false]
-setblock 3584 90 -4122 biomesoplenty:cypress_leaves[distance=1,persistent=false,waterlogged=false]
-setblock 3577 90 -4121 biomesoplenty:cypress_leaves[distance=2,persistent=false,waterlogged=false]
-setblock 3578 90 -4121 biomesoplenty:cypress_leaves[distance=1,persistent=false,waterlogged=false]
-setblock 3579 90 -4121 biomesoplenty:cypress_leaves[distance=2,persistent=false,waterlogged=false]
-setblock 3577 90 -4120 biomesoplenty:cypress_leaves[distance=1,persistent=false,waterlogged=false]
-setblock 3578 90 -4120 spruce_log[axis=y]
-setblock 3579 90 -4120 biomesoplenty:cypress_leaves[distance=1,persistent=false,waterlogged=false]
-setblock 3577 90 -4119 biomesoplenty:cypress_leaves[distance=2,persistent=false,waterlogged=false]
-setblock 3578 90 -4119 biomesoplenty:cypress_leaves[distance=1,persistent=false,waterlogged=false]
-setblock 3579 90 -4119 biomesoplenty:cypress_leaves[distance=2,persistent=false,waterlogged=false]
-setblock 3574 90 -4118 regions_unexplored:small_oak_leaves[distance=1,persistent=false,waterlogged=false]
-setblock 3573 90 -4117 regions_unexplored:small_oak_leaves[distance=1,persistent=false,waterlogged=false]
-setblock 3574 90 -4117 regions_unexplored:small_oak_log[axis=y,waterlogged=false]
-setblock 3575 90 -4117 regions_unexplored:small_oak_leaves[distance=1,persistent=false,waterlogged=false]
-setblock 3574 90 -4116 regions_unexplored:small_oak_leaves[distance=1,persistent=false,waterlogged=false]
-setblock 3583 90 -4116 regions_unexplored:small_oak_leaves[distance=1,persistent=false,waterlogged=false]
-setblock 3582 90 -4115 regions_unexplored:small_oak_leaves[distance=1,persistent=false,waterlogged=false]
-setblock 3583 90 -4115 regions_unexplored:small_oak_log[axis=y,waterlogged=false]
-setblock 3584 90 -4115 regions_unexplored:small_oak_leaves[distance=1,persistent=false,waterlogged=false]
-fill 3595 90 -4115 3595 90 -4114 oak_leaves[distance=3,persistent=false,waterlogged=false]
-setblock 3573 90 -4114 dark_oak_leaves[distance=4,persistent=false,waterlogged=false]
-fill 3574 90 -4114 3575 90 -4114 dark_oak_leaves[distance=3,persistent=false,waterlogged=false]
-fill 3579 90 -4114 3579 90 -4112 regions_unexplored:small_oak_leaves[distance=1,persistent=false,waterlogged=false]
-setblock 3583 90 -4114 regions_unexplored:small_oak_leaves[distance=1,persistent=false,waterlogged=false]
-setblock 3594 90 -4114 oak_leaves[distance=2,persistent=false,waterlogged=false]
-setblock 3572 90 -4113 dark_oak_leaves[distance=4,persistent=false,waterlogged=false]
-setblock 3573 90 -4113 dark_oak_leaves[distance=3,persistent=false,waterlogged=false]
-fill 3574 90 -4113 3575 90 -4113 dark_oak_leaves[distance=2,persistent=false,waterlogged=false]
-setblock 3578 90 -4113 regions_unexplored:small_oak_leaves[distance=1,persistent=false,waterlogged=false]
-setblock 3580 90 -4113 regions_unexplored:small_oak_leaves[distance=1,persistent=false,waterlogged=false]
-setblock 3593 90 -4113 oak_leaves[distance=2,persistent=false,waterlogged=false]
-setblock 3594 90 -4113 oak_leaves[distance=1,persistent=false,waterlogged=false]
-setblock 3595 90 -4113 oak_leaves[distance=2,persistent=false,waterlogged=false]
-setblock 3596 90 -4113 oak_leaves[distance=3,persistent=false,waterlogged=false]
-fill 3572 90 -4112 3572 90 -4109 dark_oak_leaves[distance=3,persistent=false,waterlogged=false]
-fill 3573 90 -4112 3573 90 -4109 dark_oak_leaves[distance=2,persistent=false,waterlogged=false]
-fill 3574 90 -4112 3574 90 -4109 dark_oak_leaves[distance=1,persistent=false,waterlogged=false]
-setblock 3594 90 -4112 oak_leaves[distance=2,persistent=false,waterlogged=false]
-setblock 3575 90 -4111 dark_oak_log[axis=y]
-setblock 3599 90 -4110 biomesoplenty:cypress_leaves[distance=1,persistent=false,waterlogged=false]
-setblock 3573 90 -4108 dark_oak_leaves[distance=3,persistent=false,waterlogged=false]
-fill 3574 90 -4108 3575 90 -4108 dark_oak_leaves[distance=2,persistent=false,waterlogged=false]
-setblock 3573 90 -4107 dark_oak_leaves[distance=4,persistent=false,waterlogged=false]
-fill 3574 90 -4107 3576 90 -4107 dark_oak_leaves[distance=3,persistent=false,waterlogged=false]
-setblock 3577 90 -4106 oak_log[axis=y]
-setblock 3577 90 -4105 oak_leaves[distance=1,persistent=false,waterlogged=false]
-setblock 3573 90 -4103 dark_oak_log[axis=y]
-setblock 3599 90 -4103 regions_unexplored:small_oak_leaves[distance=1,persistent=false,waterlogged=false]
-setblock 3574 90 -4102 dark_oak_log[axis=y]
-setblock 3598 90 -4102 regions_unexplored:small_oak_leaves[distance=1,persistent=false,waterlogged=false]
-setblock 3599 90 -4102 regions_unexplored:small_oak_log[axis=y,waterlogged=false]
-fill 3573 90 -4101 3573 90 -4100 dark_oak_log[axis=y]
-setblock 3599 90 -4101 regions_unexplored:small_oak_leaves[distance=1,persistent=false,waterlogged=false]
-setblock 3580 90 -4100 oak_log[axis=y]
-setblock 3588 90 -4099 mossy_cobblestone_stairs[facing=south]
-fill 3589 90 -4099 3590 90 -4099 cobblestone_stairs[facing=south]
-setblock 3599 90 -4099 biomesoplenty:cypress_leaves[distance=3,persistent=false,waterlogged=false]
-setblock 3589 90 -4098 dirt_path
-fill 3590 90 -4098 3590 90 -4097 cobblestone
-setblock 3591 90 -4098 grass_block
-setblock 3595 90 -4098 regions_unexplored:small_oak_log[axis=y,waterlogged=false]
-setblock 3599 90 -4098 biomesoplenty:cypress_leaves[distance=2,persistent=false,waterlogged=false]
-setblock 3598 90 -4097 biomesoplenty:cypress_leaves[distance=2,persistent=false,waterlogged=false]
-setblock 3599 90 -4097 biomesoplenty:cypress_leaves[distance=1,persistent=false,waterlogged=false]
-setblock 3598 90 -4096 biomesoplenty:cypress_leaves[distance=3,persistent=false,waterlogged=false]
-setblock 3599 90 -4096 biomesoplenty:cypress_leaves[distance=2,persistent=false,waterlogged=false]
-setblock 3599 90 -4095 biomesoplenty:cypress_leaves[distance=3,persistent=false,waterlogged=false]
-setblock 3597 90 -4094 oak_log[axis=y]
-setblock 3584 91 -4123 biomesoplenty:cypress_leaves[distance=1,persistent=false,waterlogged=false]
-setblock 3577 91 -4121 biomesoplenty:cypress_leaves[distance=2,persistent=false,waterlogged=false]
-setblock 3578 91 -4121 biomesoplenty:cypress_leaves[distance=1,persistent=false,waterlogged=false]
-setblock 3579 91 -4121 biomesoplenty:cypress_leaves[distance=2,persistent=false,waterlogged=false]
-setblock 3577 91 -4120 biomesoplenty:cypress_leaves[distance=1,persistent=false,waterlogged=false]
-setblock 3578 91 -4120 spruce_log[axis=y]
-setblock 3579 91 -4120 biomesoplenty:cypress_leaves[distance=1,persistent=false,waterlogged=false]
-setblock 3577 91 -4119 biomesoplenty:cypress_leaves[distance=2,persistent=false,waterlogged=false]
-setblock 3578 91 -4119 biomesoplenty:cypress_leaves[distance=1,persistent=false,waterlogged=false]
-setblock 3579 91 -4119 biomesoplenty:cypress_leaves[distance=2,persistent=false,waterlogged=false]
-fill 3574 91 -4118 3574 91 -4116 regions_unexplored:small_oak_leaves[distance=1,persistent=false,waterlogged=false]
-setblock 3573 91 -4117 regions_unexplored:small_oak_leaves[distance=1,persistent=false,waterlogged=false]
-setblock 3575 91 -4117 regions_unexplored:small_oak_leaves[distance=1,persistent=false,waterlogged=false]
-fill 3583 91 -4116 3583 91 -4114 regions_unexplored:small_oak_leaves[distance=1,persistent=false,waterlogged=false]
-setblock 3582 91 -4115 regions_unexplored:small_oak_leaves[distance=1,persistent=false,waterlogged=false]
-setblock 3584 91 -4115 regions_unexplored:small_oak_leaves[distance=1,persistent=false,waterlogged=false]
-fill 3595 91 -4115 3595 91 -4114 oak_leaves[distance=4,persistent=false,waterlogged=false]
-setblock 3575 91 -4113 dark_oak_leaves[distance=3,persistent=false,waterlogged=false]
-setblock 3579 91 -4113 regions_unexplored:small_oak_leaves[distance=1,persistent=false,waterlogged=false]
-setblock 3596 91 -4113 oak_leaves[distance=4,persistent=false,waterlogged=false]
-fill 3574 91 -4112 3574 91 -4109 dark_oak_leaves[distance=2,persistent=false,waterlogged=false]
-fill 3573 91 -4111 3573 91 -4110 dark_oak_leaves[distance=3,persistent=false,waterlogged=false]
-setblock 3575 91 -4111 dark_oak_leaves[distance=1,persistent=false,waterlogged=false]
-setblock 3599 91 -4110 biomesoplenty:cypress_leaves[distance=2,persistent=false,waterlogged=false]
-setblock 3575 91 -4108 dark_oak_leaves[distance=3,persistent=false,waterlogged=false]
-setblock 3577 91 -4107 oak_leaves[distance=1,persistent=false,waterlogged=false]
-setblock 3576 91 -4106 oak_leaves[distance=1,persistent=false,waterlogged=false]
-setblock 3577 91 -4106 oak_log[axis=y]
-setblock 3572 91 -4105 dark_oak_leaves[distance=3,persistent=false,waterlogged=false]
-setblock 3573 91 -4105 dark_oak_leaves[distance=2,persistent=false,waterlogged=false]
-setblock 3574 91 -4105 dark_oak_leaves[distance=3,persistent=false,waterlogged=false]
-setblock 3576 91 -4105 oak_leaves[distance=2,persistent=false,waterlogged=false]
-setblock 3577 91 -4105 oak_leaves[distance=1,persistent=false,waterlogged=false]
-setblock 3571 91 -4104 dark_oak_leaves[distance=3,persistent=false,waterlogged=false]
-setblock 3572 91 -4104 dark_oak_leaves[distance=2,persistent=false,waterlogged=false]
-setblock 3573 91 -4104 dark_oak_leaves[distance=1,persistent=false,waterlogged=false]
-setblock 3574 91 -4104 dark_oak_leaves[distance=2,persistent=false,waterlogged=false]
-setblock 3576 91 -4104 oak_leaves[distance=3,persistent=false,waterlogged=false]
-setblock 3577 91 -4104 oak_leaves[distance=2,persistent=false,waterlogged=false]
-setblock 3599 91 -4104 regions_unexplored:small_oak_leaves[distance=1,persistent=false,waterlogged=false]
-setblock 3571 91 -4103 dark_oak_leaves[distance=2,persistent=false,waterlogged=false]
-setblock 3572 91 -4103 dark_oak_leaves[distance=1,persistent=false,waterlogged=false]
-setblock 3573 91 -4103 dark_oak_log[axis=y]
-fill 3577 91 -4103 3578 91 -4103 oak_leaves[distance=3,persistent=false,waterlogged=false]
-setblock 3598 91 -4103 regions_unexplored:small_oak_leaves[distance=1,persistent=false,waterlogged=false]
-setblock 3571 91 -4102 dark_oak_leaves[distance=3,persistent=false,waterlogged=false]
-setblock 3572 91 -4102 dark_oak_leaves[distance=2,persistent=false,waterlogged=false]
-setblock 3573 91 -4102 dark_oak_leaves[distance=1,persistent=false,waterlogged=false]
-setblock 3574 91 -4102 dark_oak_log[axis=y]
-setblock 3597 91 -4102 regions_unexplored:small_oak_leaves[distance=1,persistent=false,waterlogged=false]
-setblock 3599 91 -4102 regions_unexplored:small_oak_log[axis=y,waterlogged=false]
-fill 3571 91 -4101 3571 91 -4100 dark_oak_leaves[distance=2,persistent=false,waterlogged=false]
-fill 3572 91 -4101 3572 91 -4100 dark_oak_leaves[distance=1,persistent=false,waterlogged=false]
-fill 3573 91 -4101 3573 91 -4100 dark_oak_log[axis=y]
-setblock 3598 91 -4101 regions_unexplored:small_oak_leaves[distance=1,persistent=false,waterlogged=false]
-setblock 3580 91 -4100 oak_log[axis=y]
-setblock 3571 91 -4099 dark_oak_leaves[distance=3,persistent=false,waterlogged=false]
-setblock 3572 91 -4099 dark_oak_leaves[distance=2,persistent=false,waterlogged=false]
-setblock 3573 91 -4099 dark_oak_leaves[distance=1,persistent=false,waterlogged=false]
-setblock 3574 91 -4099 dark_oak_leaves[distance=2,persistent=false,waterlogged=false]
-setblock 3599 91 -4099 biomesoplenty:cypress_leaves[distance=3,persistent=false,waterlogged=false]
-setblock 3572 91 -4098 dark_oak_leaves[distance=3,persistent=false,waterlogged=false]
-setblock 3573 91 -4098 dark_oak_leaves[distance=2,persistent=false,waterlogged=false]
-fill 3574 91 -4098 3575 91 -4098 dark_oak_leaves[distance=3,persistent=false,waterlogged=false]
-setblock 3588 91 -4098 mossy_cobblestone
-setblock 3590 91 -4098 cobblestone
-setblock 3595 91 -4098 regions_unexplored:small_oak_log[axis=y,waterlogged=false]
-setblock 3598 91 -4098 biomesoplenty:cypress_leaves[distance=3,persistent=false,waterlogged=false]
-setblock 3599 91 -4098 biomesoplenty:cypress_leaves[distance=2,persistent=false,waterlogged=false]
-setblock 3588 91 -4097 mossy_cobblestone_stairs[facing=south]
-fill 3589 91 -4097 3590 91 -4097 cobblestone_stairs[facing=south]
-setblock 3598 91 -4097 biomesoplenty:cypress_leaves[distance=2,persistent=false,waterlogged=false]
-setblock 3599 91 -4097 biomesoplenty:cypress_leaves[distance=1,persistent=false,waterlogged=false]
-setblock 3589 91 -4096 dirt_path
-fill 3590 91 -4096 3590 91 -4095 cobblestone
-setblock 3598 91 -4096 biomesoplenty:cypress_leaves[distance=3,persistent=false,waterlogged=false]
-setblock 3599 91 -4096 biomesoplenty:cypress_leaves[distance=2,persistent=false,waterlogged=false]
-fill 3591 91 -4094 3591 91 -4093 dirt
-setblock 3597 91 -4094 oak_log[axis=y]
-setblock 3584 92 -4123 biomesoplenty:cypress_leaves[distance=2,persistent=false,waterlogged=false]
-setblock 3577 92 -4121 biomesoplenty:cypress_leaves[distance=2,persistent=false,waterlogged=false]
-setblock 3578 92 -4121 biomesoplenty:cypress_leaves[distance=1,persistent=false,waterlogged=false]
-setblock 3579 92 -4121 biomesoplenty:cypress_leaves[distance=2,persistent=false,waterlogged=false]
-setblock 3577 92 -4120 biomesoplenty:cypress_leaves[distance=1,persistent=false,waterlogged=false]
-setblock 3578 92 -4120 spruce_log[axis=y]
-setblock 3579 92 -4120 biomesoplenty:cypress_leaves[distance=1,persistent=false,waterlogged=false]
-setblock 3577 92 -4119 biomesoplenty:cypress_leaves[distance=2,persistent=false,waterlogged=false]
-setblock 3578 92 -4119 biomesoplenty:cypress_leaves[distance=1,persistent=false,waterlogged=false]
-setblock 3579 92 -4119 biomesoplenty:cypress_leaves[distance=2,persistent=false,waterlogged=false]
-setblock 3574 92 -4117 regions_unexplored:small_oak_leaves[distance=1,persistent=false,waterlogged=false]
-setblock 3583 92 -4115 regions_unexplored:small_oak_leaves[distance=1,persistent=false,waterlogged=false]
-fill 3595 92 -4115 3595 92 -4114 oak_leaves[distance=5,persistent=false,waterlogged=false]
-setblock 3579 92 -4113 regions_unexplored:small_oak_leaves[distance=1,persistent=false,waterlogged=false]
-setblock 3596 92 -4113 oak_leaves[distance=5,persistent=false,waterlogged=false]
-setblock 3577 92 -4108 oak_leaves[distance=2,persistent=false,waterlogged=false]
-setblock 3577 92 -4107 oak_leaves[distance=1,persistent=false,waterlogged=false]
-setblock 3576 92 -4106 oak_leaves[distance=1,persistent=false,waterlogged=false]
-setblock 3577 92 -4106 oak_log[axis=y]
-setblock 3572 92 -4105 dark_oak_leaves[distance=4,persistent=false,waterlogged=false]
-fill 3573 92 -4105 3574 92 -4105 dark_oak_leaves[distance=3,persistent=false,waterlogged=false]
-setblock 3576 92 -4105 oak_leaves[distance=2,persistent=false,waterlogged=false]
-setblock 3577 92 -4105 oak_leaves[distance=1,persistent=false,waterlogged=false]
-setblock 3571 92 -4104 dark_oak_leaves[distance=4,persistent=false,waterlogged=false]
-setblock 3572 92 -4104 dark_oak_leaves[distance=3,persistent=false,waterlogged=false]
-fill 3573 92 -4104 3574 92 -4104 dark_oak_leaves[distance=2,persistent=false,waterlogged=false]
-setblock 3576 92 -4104 oak_leaves[distance=3,persistent=false,waterlogged=false]
-setblock 3577 92 -4104 oak_leaves[distance=2,persistent=false,waterlogged=false]
-fill 3571 92 -4103 3571 92 -4100 dark_oak_leaves[distance=3,persistent=false,waterlogged=false]
-fill 3572 92 -4103 3572 92 -4100 dark_oak_leaves[distance=2,persistent=false,waterlogged=false]
-fill 3573 92 -4103 3573 92 -4100 dark_oak_leaves[distance=1,persistent=false,waterlogged=false]
-setblock 3577 92 -4103 oak_leaves[distance=3,persistent=false,waterlogged=false]
-setblock 3578 92 -4103 oak_leaves[distance=4,persistent=false,waterlogged=false]
-setblock 3599 92 -4103 regions_unexplored:small_oak_leaves[distance=1,persistent=false,waterlogged=false]
-setblock 3574 92 -4102 dark_oak_log[axis=y]
-setblock 3598 92 -4102 regions_unexplored:small_oak_leaves[distance=1,persistent=false,waterlogged=false]
-setblock 3599 92 -4102 regions_unexplored:small_oak_log[axis=y,waterlogged=false]
-setblock 3599 92 -4101 regions_unexplored:small_oak_leaves[distance=1,persistent=false,waterlogged=false]
-setblock 3580 92 -4100 oak_log[axis=y]
-setblock 3572 92 -4099 dark_oak_leaves[distance=3,persistent=false,waterlogged=false]
-fill 3573 92 -4099 3574 92 -4099 dark_oak_leaves[distance=2,persistent=false,waterlogged=false]
-setblock 3595 92 -4099 regions_unexplored:small_oak_leaves[distance=1,persistent=false,waterlogged=false]
-setblock 3572 92 -4098 dark_oak_leaves[distance=4,persistent=false,waterlogged=false]
-fill 3573 92 -4098 3575 92 -4098 dark_oak_leaves[distance=3,persistent=false,waterlogged=false]
-setblock 3595 92 -4098 regions_unexplored:small_oak_log[axis=y,waterlogged=false]
-setblock 3596 92 -4098 regions_unexplored:small_oak_leaves[distance=1,persistent=false,waterlogged=false]
-setblock 3598 92 -4098 biomesoplenty:cypress_leaves[distance=3,persistent=false,waterlogged=false]
-setblock 3599 92 -4098 biomesoplenty:cypress_leaves[distance=2,persistent=false,waterlogged=false]
-setblock 3595 92 -4097 regions_unexplored:small_oak_leaves[distance=1,persistent=false,waterlogged=false]
-setblock 3598 92 -4097 biomesoplenty:cypress_leaves[distance=2,persistent=false,waterlogged=false]
-setblock 3599 92 -4097 biomesoplenty:cypress_leaves[distance=1,persistent=false,waterlogged=false]
-setblock 3588 92 -4096 grass_block
-setblock 3590 92 -4096 dirt_path
-setblock 3598 92 -4096 biomesoplenty:cypress_leaves[distance=3,persistent=false,waterlogged=false]
-setblock 3599 92 -4096 biomesoplenty:cypress_leaves[distance=2,persistent=false,waterlogged=false]
-setblock 3588 92 -4095 stone_brick_stairs[facing=south]
-setblock 3589 92 -4095 cobblestone_stairs[facing=south]
-setblock 3590 92 -4095 mossy_cobblestone_stairs[facing=south]
-setblock 3599 92 -4095 biomesoplenty:cypress_leaves[distance=3,persistent=false,waterlogged=false]
-setblock 3589 92 -4094 mossy_cobblestone
-fill 3590 92 -4094 3590 92 -4092 cobblestone
-fill 3591 92 -4094 3591 92 -4093 grass_block
-setblock 3597 92 -4094 oak_log[axis=y]
-setblock 3597 92 -4093 oak_leaves[distance=1,persistent=false,waterlogged=false]
-setblock 3591 92 -4091 dirt
-setblock 3578 93 -4121 biomesoplenty:cypress_leaves[distance=1,persistent=false,waterlogged=false]
-setblock 3577 93 -4120 biomesoplenty:cypress_leaves[distance=1,persistent=false,waterlogged=false]
-setblock 3578 93 -4120 spruce_log[axis=y]
-setblock 3579 93 -4120 biomesoplenty:cypress_leaves[distance=1,persistent=false,waterlogged=false]
-setblock 3578 93 -4119 biomesoplenty:cypress_leaves[distance=1,persistent=false,waterlogged=false]
-setblock 3574 93 -4117 regions_unexplored:small_oak_leaves[distance=1,persistent=false,waterlogged=false]
-setblock 3583 93 -4115 regions_unexplored:small_oak_leaves[distance=1,persistent=false,waterlogged=false]
-setblock 3576 93 -4108 oak_leaves[distance=4,persistent=false,waterlogged=false]
-setblock 3577 93 -4108 oak_leaves[distance=3,persistent=false,waterlogged=false]
-setblock 3575 93 -4107 oak_leaves[distance=4,persistent=false,waterlogged=false]
-setblock 3576 93 -4107 oak_leaves[distance=3,persistent=false,waterlogged=false]
-setblock 3577 93 -4107 oak_leaves[distance=2,persistent=false,waterlogged=false]
-setblock 3575 93 -4106 oak_leaves[distance=3,persistent=false,waterlogged=false]
-setblock 3576 93 -4106 oak_leaves[distance=2,persistent=false,waterlogged=false]
-setblock 3577 93 -4106 oak_leaves[distance=1,persistent=false,waterlogged=false]
-setblock 3575 93 -4105 oak_leaves[distance=4,persistent=false,waterlogged=false]
-setblock 3576 93 -4105 oak_leaves[distance=3,persistent=false,waterlogged=false]
-setblock 3577 93 -4105 oak_leaves[distance=2,persistent=false,waterlogged=false]
-setblock 3574 93 -4104 dark_oak_leaves[distance=3,persistent=false,waterlogged=false]
-setblock 3576 93 -4104 oak_leaves[distance=4,persistent=false,waterlogged=false]
-setblock 3577 93 -4104 oak_leaves[distance=3,persistent=false,waterlogged=false]
-fill 3573 93 -4103 3573 93 -4100 dark_oak_leaves[distance=2,persistent=false,waterlogged=false]
-setblock 3577 93 -4103 oak_leaves[distance=4,persistent=false,waterlogged=false]
-setblock 3578 93 -4103 oak_leaves[distance=5,persistent=false,waterlogged=false]
-fill 3599 93 -4103 3599 93 -4101 regions_unexplored:small_oak_leaves[distance=1,persistent=false,waterlogged=false]
-fill 3572 93 -4102 3572 93 -4101 dark_oak_leaves[distance=3,persistent=false,waterlogged=false]
-setblock 3574 93 -4102 dark_oak_leaves[distance=1,persistent=false,waterlogged=false]
-setblock 3598 93 -4102 regions_unexplored:small_oak_leaves[distance=1,persistent=false,waterlogged=false]
-setblock 3580 93 -4100 oak_log[axis=y]
-setblock 3595 93 -4100 regions_unexplored:small_oak_leaves[distance=1,persistent=false,waterlogged=false]
-setblock 3574 93 -4099 dark_oak_leaves[distance=3,persistent=false,waterlogged=false]
-fill 3594 93 -4099 3594 93 -4097 regions_unexplored:small_oak_leaves[distance=1,persistent=false,waterlogged=false]
-setblock 3596 93 -4099 regions_unexplored:small_oak_leaves[distance=1,persistent=false,waterlogged=false]
-setblock 3599 93 -4099 biomesoplenty:cypress_leaves[distance=3,persistent=false,waterlogged=false]
-setblock 3595 93 -4098 regions_unexplored:small_oak_log[axis=y,waterlogged=false]
-setblock 3597 93 -4098 regions_unexplored:small_oak_leaves[distance=1,persistent=false,waterlogged=false]
-setblock 3599 93 -4098 biomesoplenty:cypress_leaves[distance=2,persistent=false,waterlogged=false]
-setblock 3596 93 -4097 regions_unexplored:small_oak_leaves[distance=1,persistent=false,waterlogged=false]
-setblock 3598 93 -4097 biomesoplenty:cypress_leaves[distance=2,persistent=false,waterlogged=false]
-setblock 3599 93 -4097 biomesoplenty:cypress_leaves[distance=1,persistent=false,waterlogged=false]
-setblock 3595 93 -4096 regions_unexplored:small_oak_leaves[distance=1,persistent=false,waterlogged=false]
-setblock 3598 93 -4096 biomesoplenty:cypress_leaves[distance=3,persistent=false,waterlogged=false]
-setblock 3599 93 -4096 biomesoplenty:cypress_leaves[distance=2,persistent=false,waterlogged=false]
-setblock 3597 93 -4095 oak_leaves[distance=1,persistent=false,waterlogged=false]
-setblock 3588 93 -4094 grass_block
-setblock 3590 93 -4094 cobblestone
-setblock 3596 93 -4094 oak_leaves[distance=1,persistent=false,waterlogged=false]
-setblock 3597 93 -4094 oak_log[axis=y]
-setblock 3587 93 -4093 stone_bricks
-setblock 3588 93 -4093 mossy_cobblestone_stairs[facing=south]
-setblock 3589 93 -4093 stone_brick_stairs[facing=south]
-setblock 3590 93 -4093 mossy_cobblestone_stairs[facing=south]
-setblock 3596 93 -4093 oak_leaves[distance=2,persistent=false,waterlogged=false]
-setblock 3597 93 -4093 oak_leaves[distance=1,persistent=false,waterlogged=false]
-setblock 3588 93 -4092 grass_block
-setblock 3589 93 -4092 mossy_cobblestone
-setblock 3590 93 -4092 dirt_path
-setblock 3596 93 -4092 oak_leaves[distance=3,persistent=false,waterlogged=false]
-setblock 3597 93 -4092 oak_leaves[distance=2,persistent=false,waterlogged=false]
-fill 3589 93 -4091 3590 93 -4091 cobblestone
-setblock 3591 93 -4091 grass_block
-fill 3597 93 -4091 3598 93 -4091 oak_leaves[distance=3,persistent=false,waterlogged=false]
-setblock 3590 93 -4090 cobblestone
-setblock 3578 94 -4120 biomesoplenty:cypress_leaves[distance=1,persistent=false,waterlogged=false]
-setblock 3576 94 -4108 oak_leaves[distance=5,persistent=false,waterlogged=false]
-setblock 3577 94 -4108 oak_leaves[distance=4,persistent=false,waterlogged=false]
-setblock 3575 94 -4107 oak_leaves[distance=5,persistent=false,waterlogged=false]
-setblock 3576 94 -4107 oak_leaves[distance=4,persistent=false,waterlogged=false]
-setblock 3577 94 -4107 oak_leaves[distance=3,persistent=false,waterlogged=false]
-setblock 3575 94 -4106 oak_leaves[distance=4,persistent=false,waterlogged=false]
-setblock 3576 94 -4106 oak_leaves[distance=3,persistent=false,waterlogged=false]
-setblock 3577 94 -4106 oak_leaves[distance=2,persistent=false,waterlogged=false]
-setblock 3575 94 -4105 oak_leaves[distance=5,persistent=false,waterlogged=false]
-setblock 3576 94 -4105 oak_leaves[distance=4,persistent=false,waterlogged=false]
-setblock 3577 94 -4105 oak_leaves[distance=3,persistent=false,waterlogged=false]
-setblock 3576 94 -4104 oak_leaves[distance=5,persistent=false,waterlogged=false]
-setblock 3577 94 -4104 oak_leaves[distance=4,persistent=false,waterlogged=false]
-setblock 3599 94 -4102 regions_unexplored:small_oak_leaves[distance=1,persistent=false,waterlogged=false]
-setblock 3580 94 -4100 oak_log[axis=y]
-fill 3594 94 -4099 3596 94 -4099 regions_unexplored:small_oak_leaves[distance=1,persistent=false,waterlogged=false]
-setblock 3593 94 -4098 regions_unexplored:small_oak_leaves[distance=1,persistent=false,waterlogged=false]
-setblock 3595 94 -4098 regions_unexplored:small_oak_log[axis=y,waterlogged=false]
-fill 3596 94 -4098 3596 94 -4097 regions_unexplored:small_oak_leaves[distance=1,persistent=false,waterlogged=false]
-setblock 3599 94 -4098 biomesoplenty:cypress_leaves[distance=2,persistent=false,waterlogged=false]
-fill 3594 94 -4097 3595 94 -4097 regions_unexplored:small_oak_leaves[distance=1,persistent=false,waterlogged=false]
-setblock 3599 94 -4097 biomesoplenty:cypress_leaves[distance=1,persistent=false,waterlogged=false]
-setblock 3597 94 -4096 oak_leaves[distance=2,persistent=false,waterlogged=false]
-setblock 3599 94 -4096 biomesoplenty:cypress_leaves[distance=2,persistent=false,waterlogged=false]
-setblock 3597 94 -4095 oak_leaves[distance=1,persistent=false,waterlogged=false]
-setblock 3596 94 -4094 oak_leaves[distance=1,persistent=false,waterlogged=false]
-setblock 3597 94 -4094 oak_log[axis=y]
-setblock 3587 94 -4093 stone_brick_wall
-setblock 3596 94 -4093 oak_leaves[distance=2,persistent=false,waterlogged=false]
-setblock 3597 94 -4093 oak_leaves[distance=1,persistent=false,waterlogged=false]
-setblock 3596 94 -4092 oak_leaves[distance=3,persistent=false,waterlogged=false]
-setblock 3597 94 -4092 oak_leaves[distance=2,persistent=false,waterlogged=false]
-setblock 3588 94 -4091 dirt_path
-setblock 3590 94 -4091 mossy_cobblestone
-setblock 3597 94 -4091 oak_leaves[distance=3,persistent=false,waterlogged=false]
-setblock 3598 94 -4091 oak_leaves[distance=4,persistent=false,waterlogged=false]
-setblock 3588 94 -4090 mossy_cobblestone_stairs[facing=south]
-fill 3589 94 -4090 3590 94 -4090 stone_brick_stairs[facing=south]
-setblock 3588 94 -4089 grass_block
-setblock 3589 94 -4089 mossy_cobblestone
-setblock 3590 94 -4089 cobblestone
-fill 3588 94 -4088 3589 94 -4088 dirt_path
-setblock 3590 94 -4088 mossy_cobblestone
-fill 3588 94 -4087 3590 94 -4087 cobblestone
-setblock 3589 94 -4086 dirt_path
-fill 3590 94 -4086 3590 94 -4085 cobblestone
-setblock 3578 95 -4120 biomesoplenty:cypress_leaves[distance=2,persistent=false,waterlogged=false]
-setblock 3576 95 -4108 oak_leaves[distance=6,persistent=false,waterlogged=false]
-setblock 3577 95 -4108 oak_leaves[distance=5,persistent=false,waterlogged=false]
-setblock 3575 95 -4107 oak_leaves[distance=6,persistent=false,waterlogged=false]
-setblock 3576 95 -4107 oak_leaves[distance=5,persistent=false,waterlogged=false]
-setblock 3577 95 -4107 oak_leaves[distance=4,persistent=false,waterlogged=false]
-setblock 3575 95 -4106 oak_leaves[distance=5,persistent=false,waterlogged=false]
-setblock 3576 95 -4106 oak_leaves[distance=4,persistent=false,waterlogged=false]
-setblock 3577 95 -4106 oak_leaves[distance=3,persistent=false,waterlogged=false]
-setblock 3575 95 -4105 oak_leaves[distance=6,persistent=false,waterlogged=false]
-setblock 3576 95 -4105 oak_leaves[distance=5,persistent=false,waterlogged=false]
-setblock 3577 95 -4105 oak_leaves[distance=4,persistent=false,waterlogged=false]
-setblock 3576 95 -4104 oak_leaves[distance=6,persistent=false,waterlogged=false]
-setblock 3577 95 -4104 oak_leaves[distance=5,persistent=false,waterlogged=false]
-setblock 3579 95 -4102 oak_leaves[distance=3,persistent=false,waterlogged=false]
-setblock 3580 95 -4102 oak_leaves[distance=2,persistent=false,waterlogged=false]
-setblock 3581 95 -4102 oak_leaves[distance=3,persistent=false,waterlogged=false]
-setblock 3599 95 -4102 regions_unexplored:small_oak_leaves[distance=1,persistent=false,waterlogged=false]
-setblock 3578 95 -4101 oak_leaves[distance=3,persistent=false,waterlogged=false]
-setblock 3579 95 -4101 oak_leaves[distance=2,persistent=false,waterlogged=false]
-setblock 3580 95 -4101 oak_leaves[distance=1,persistent=false,waterlogged=false]
-setblock 3581 95 -4101 oak_leaves[distance=2,persistent=false,waterlogged=false]
-setblock 3582 95 -4101 oak_leaves[distance=3,persistent=false,waterlogged=false]
-setblock 3578 95 -4100 oak_leaves[distance=2,persistent=false,waterlogged=false]
-setblock 3579 95 -4100 oak_leaves[distance=1,persistent=false,waterlogged=false]
-setblock 3580 95 -4100 oak_log[axis=y]
-setblock 3581 95 -4100 oak_leaves[distance=1,persistent=false,waterlogged=false]
-setblock 3582 95 -4100 oak_leaves[distance=2,persistent=false,waterlogged=false]
-setblock 3578 95 -4099 oak_leaves[distance=3,persistent=false,waterlogged=false]
-setblock 3579 95 -4099 oak_leaves[distance=2,persistent=false,waterlogged=false]
-setblock 3580 95 -4099 oak_leaves[distance=1,persistent=false,waterlogged=false]
-setblock 3581 95 -4099 oak_leaves[distance=2,persistent=false,waterlogged=false]
-setblock 3582 95 -4099 oak_leaves[distance=3,persistent=false,waterlogged=false]
-setblock 3595 95 -4099 regions_unexplored:small_oak_leaves[distance=1,persistent=false,waterlogged=false]
-setblock 3578 95 -4098 oak_leaves[distance=4,persistent=false,waterlogged=false]
-setblock 3579 95 -4098 oak_leaves[distance=3,persistent=false,waterlogged=false]
-setblock 3580 95 -4098 oak_leaves[distance=2,persistent=false,waterlogged=false]
-setblock 3581 95 -4098 oak_leaves[distance=3,persistent=false,waterlogged=false]
-setblock 3582 95 -4098 oak_leaves[distance=4,persistent=false,waterlogged=false]
-setblock 3594 95 -4098 regions_unexplored:small_oak_leaves[distance=1,persistent=false,waterlogged=false]
-setblock 3595 95 -4098 regions_unexplored:small_oak_log[axis=y,waterlogged=false]
-setblock 3596 95 -4098 regions_unexplored:small_oak_leaves[distance=1,persistent=false,waterlogged=false]
-setblock 3599 95 -4098 biomesoplenty:cypress_leaves[distance=2,persistent=false,waterlogged=false]
-setblock 3595 95 -4097 regions_unexplored:small_oak_leaves[distance=1,persistent=false,waterlogged=false]
-setblock 3599 95 -4097 biomesoplenty:cypress_leaves[distance=1,persistent=false,waterlogged=false]
-setblock 3596 95 -4096 oak_leaves[distance=4,persistent=false,waterlogged=false]
-setblock 3597 95 -4096 oak_leaves[distance=3,persistent=false,waterlogged=false]
-setblock 3599 95 -4096 biomesoplenty:cypress_leaves[distance=2,persistent=false,waterlogged=false]
-setblock 3595 95 -4095 oak_leaves[distance=4,persistent=false,waterlogged=false]
-setblock 3596 95 -4095 oak_leaves[distance=3,persistent=false,waterlogged=false]
-setblock 3597 95 -4095 oak_leaves[distance=2,persistent=false,waterlogged=false]
-setblock 3595 95 -4094 oak_leaves[distance=3,persistent=false,waterlogged=false]
-setblock 3596 95 -4094 oak_leaves[distance=2,persistent=false,waterlogged=false]
-setblock 3597 95 -4094 oak_leaves[distance=1,persistent=false,waterlogged=false]
-setblock 3587 95 -4093 oak_fence
-setblock 3595 95 -4093 oak_leaves[distance=4,persistent=false,waterlogged=false]
-setblock 3596 95 -4093 oak_leaves[distance=3,persistent=false,waterlogged=false]
-setblock 3597 95 -4093 oak_leaves[distance=2,persistent=false,waterlogged=false]
-setblock 3596 95 -4092 oak_leaves[distance=4,persistent=false,waterlogged=false]
-setblock 3597 95 -4092 oak_leaves[distance=3,persistent=false,waterlogged=false]
-setblock 3597 95 -4091 oak_leaves[distance=4,persistent=false,waterlogged=false]
-setblock 3598 95 -4091 oak_leaves[distance=5,persistent=false,waterlogged=false]
-setblock 3588 95 -4086 cobblestone
-setblock 3590 95 -4086 dirt_path
-fill 3588 95 -4085 3589 95 -4085 stone_brick_stairs[facing=south]
-setblock 3590 95 -4085 cobblestone_stairs[facing=south]
-fill 3588 95 -4084 3588 95 -4083 grass_block
-fill 3589 95 -4084 3589 95 -4083 dirt_path
-setblock 3590 95 -4084 grass_block
-setblock 3590 95 -4083 mossy_cobblestone
-setblock 3588 95 -4082 dirt_path
-fill 3589 95 -4082 3590 95 -4081 cobblestone
-setblock 3588 95 -4081 grass_block
-setblock 3577 96 -4107 oak_leaves[distance=5,persistent=false,waterlogged=false]
-setblock 3576 96 -4106 oak_leaves[distance=5,persistent=false,waterlogged=false]
-setblock 3577 96 -4106 oak_leaves[distance=4,persistent=false,waterlogged=false]
-setblock 3577 96 -4105 oak_leaves[distance=5,persistent=false,waterlogged=false]
-setblock 3578 96 -4102 oak_leaves[distance=4,persistent=false,waterlogged=false]
-setblock 3579 96 -4102 oak_leaves[distance=3,persistent=false,waterlogged=false]
-setblock 3580 96 -4102 oak_leaves[distance=2,persistent=false,waterlogged=false]
-setblock 3581 96 -4102 oak_leaves[distance=3,persistent=false,waterlogged=false]
-setblock 3578 96 -4101 oak_leaves[distance=3,persistent=false,waterlogged=false]
-setblock 3579 96 -4101 oak_leaves[distance=2,persistent=false,waterlogged=false]
-setblock 3580 96 -4101 oak_leaves[distance=1,persistent=false,waterlogged=false]
-setblock 3581 96 -4101 oak_leaves[distance=2,persistent=false,waterlogged=false]
-setblock 3578 96 -4100 oak_leaves[distance=2,persistent=false,waterlogged=false]
-setblock 3579 96 -4100 oak_leaves[distance=1,persistent=false,waterlogged=false]
-setblock 3580 96 -4100 oak_log[axis=y]
-setblock 3581 96 -4100 oak_leaves[distance=1,persistent=false,waterlogged=false]
-setblock 3582 96 -4100 oak_leaves[distance=2,persistent=false,waterlogged=false]
-setblock 3578 96 -4099 oak_leaves[distance=3,persistent=false,waterlogged=false]
-setblock 3579 96 -4099 oak_leaves[distance=2,persistent=false,waterlogged=false]
-setblock 3580 96 -4099 oak_leaves[distance=1,persistent=false,waterlogged=false]
-setblock 3581 96 -4099 oak_leaves[distance=2,persistent=false,waterlogged=false]
-setblock 3582 96 -4099 oak_leaves[distance=3,persistent=false,waterlogged=false]
-fill 3595 96 -4099 3595 96 -4097 regions_unexplored:small_oak_leaves[distance=1,persistent=false,waterlogged=false]
-setblock 3578 96 -4098 oak_leaves[distance=4,persistent=false,waterlogged=false]
-setblock 3579 96 -4098 oak_leaves[distance=3,persistent=false,waterlogged=false]
-setblock 3580 96 -4098 oak_leaves[distance=2,persistent=false,waterlogged=false]
-setblock 3581 96 -4098 oak_leaves[distance=3,persistent=false,waterlogged=false]
-setblock 3582 96 -4098 oak_leaves[distance=4,persistent=false,waterlogged=false]
-setblock 3594 96 -4098 regions_unexplored:small_oak_leaves[distance=1,persistent=false,waterlogged=false]
-setblock 3596 96 -4098 regions_unexplored:small_oak_leaves[distance=1,persistent=false,waterlogged=false]
-setblock 3599 96 -4097 biomesoplenty:cypress_leaves[distance=1,persistent=false,waterlogged=false]
-setblock 3596 96 -4096 oak_leaves[distance=5,persistent=false,waterlogged=false]
-setblock 3597 96 -4096 oak_leaves[distance=4,persistent=false,waterlogged=false]
-setblock 3595 96 -4095 oak_leaves[distance=5,persistent=false,waterlogged=false]
-setblock 3596 96 -4095 oak_leaves[distance=4,persistent=false,waterlogged=false]
-setblock 3597 96 -4095 oak_leaves[distance=3,persistent=false,waterlogged=false]
-setblock 3595 96 -4094 oak_leaves[distance=4,persistent=false,waterlogged=false]
-setblock 3596 96 -4094 oak_leaves[distance=3,persistent=false,waterlogged=false]
-setblock 3597 96 -4094 oak_leaves[distance=2,persistent=false,waterlogged=false]
-setblock 3587 96 -4093 oak_fence
-setblock 3595 96 -4093 oak_leaves[distance=5,persistent=false,waterlogged=false]
-setblock 3596 96 -4093 oak_leaves[distance=4,persistent=false,waterlogged=false]
-setblock 3597 96 -4093 oak_leaves[distance=3,persistent=false,waterlogged=false]
-setblock 3596 96 -4092 oak_leaves[distance=5,persistent=false,waterlogged=false]
-setblock 3597 96 -4092 oak_leaves[distance=4,persistent=false,waterlogged=false]
-setblock 3579 97 -4101 oak_leaves[distance=2,persistent=false,waterlogged=false]
-setblock 3580 97 -4101 oak_leaves[distance=1,persistent=false,waterlogged=false]
-setblock 3579 97 -4100 oak_leaves[distance=1,persistent=false,waterlogged=false]
-setblock 3580 97 -4100 oak_log[axis=y]
-setblock 3581 97 -4100 oak_leaves[distance=1,persistent=false,waterlogged=false]
-setblock 3579 97 -4099 oak_leaves[distance=2,persistent=false,waterlogged=false]
-setblock 3580 97 -4099 oak_leaves[distance=1,persistent=false,waterlogged=false]
-setblock 3595 97 -4098 regions_unexplored:small_oak_leaves[distance=1,persistent=false,waterlogged=false]
-setblock 3596 97 -4096 oak_leaves[distance=6,persistent=false,waterlogged=false]
-setblock 3597 97 -4096 oak_leaves[distance=5,persistent=false,waterlogged=false]
-setblock 3595 97 -4095 oak_leaves[distance=6,persistent=false,waterlogged=false]
-setblock 3596 97 -4095 oak_leaves[distance=5,persistent=false,waterlogged=false]
-setblock 3597 97 -4095 oak_leaves[distance=4,persistent=false,waterlogged=false]
-setblock 3595 97 -4094 oak_leaves[distance=5,persistent=false,waterlogged=false]
-setblock 3596 97 -4094 oak_leaves[distance=4,persistent=false,waterlogged=false]
-setblock 3597 97 -4094 oak_leaves[distance=3,persistent=false,waterlogged=false]
-setblock 3587 97 -4093 oak_fence
-setblock 3595 97 -4093 oak_leaves[distance=6,persistent=false,waterlogged=false]
-setblock 3596 97 -4093 oak_leaves[distance=5,persistent=false,waterlogged=false]
-setblock 3597 97 -4093 oak_leaves[distance=4,persistent=false,waterlogged=false]
-setblock 3596 97 -4092 oak_leaves[distance=6,persistent=false,waterlogged=false]
-setblock 3597 97 -4092 oak_leaves[distance=5,persistent=false,waterlogged=false]
-fill 3581 98 -4102 3581 98 -4101 oak_leaves[distance=3,persistent=false,waterlogged=false]
-setblock 3580 98 -4101 oak_leaves[distance=2,persistent=false,waterlogged=false]
-setblock 3579 98 -4100 oak_leaves[distance=2,persistent=false,waterlogged=false]
-setblock 3580 98 -4100 oak_leaves[distance=1,persistent=false,waterlogged=false]
-setblock 3581 98 -4100 oak_leaves[distance=2,persistent=false,waterlogged=false]
-setblock 3582 98 -4100 oak_leaves[distance=3,persistent=false,waterlogged=false]
-setblock 3580 98 -4099 oak_leaves[distance=2,persistent=false,waterlogged=false]
-setblock 3595 98 -4098 regions_unexplored:small_oak_leaves[distance=1,persistent=false,waterlogged=false]
-setblock 3597 98 -4095 oak_leaves[distance=5,persistent=false,waterlogged=false]
-setblock 3596 98 -4094 oak_leaves[distance=5,persistent=false,waterlogged=false]
-setblock 3597 98 -4094 oak_leaves[distance=4,persistent=false,waterlogged=false]
-fill 3587 98 -4093 3588 98 -4093 oak_fence
-setblock 3597 98 -4093 oak_leaves[distance=5,persistent=false,waterlogged=false]
-fill 3581 99 -4102 3581 99 -4101 oak_leaves[distance=4,persistent=false,waterlogged=false]
-setblock 3582 99 -4100 oak_leaves[distance=4,persistent=false,waterlogged=false]
-fill 3581 100 -4102 3581 100 -4101 oak_leaves[distance=5,persistent=false,waterlogged=false]
-setblock 3582 100 -4100 oak_leaves[distance=5,persistent=false,waterlogged=false]
-setblock 3553 79 -4123 lantern
-setblock 3588 82 -4125 lantern[hanging=true]
-setblock 3592 82 -4121 regions_unexplored:oak_branch[facing=west]
-setblock 3593 82 -4120 regions_unexplored:oak_branch[facing=south]
-setblock 3597 82 -4120 regions_unexplored:oak_branch[facing=north]
-setblock 3597 83 -4126 regions_unexplored:oak_branch[facing=north]
-setblock 3598 83 -4125 regions_unexplored:oak_branch[facing=east]
-setblock 3597 83 -4124 regions_unexplored:oak_branch[facing=south]
-setblock 3593 83 -4122 regions_unexplored:oak_branch[facing=north]
-setblock 3594 83 -4121 regions_unexplored:oak_branch[facing=east]
-setblock 3596 83 -4119 regions_unexplored:oak_branch[facing=west]
-setblock 3598 83 -4119 regions_unexplored:oak_branch[facing=east]
-setblock 3597 83 -4118 regions_unexplored:oak_branch[facing=south]
-fill 3587 84 -4125 3588 84 -4125 spruce_trapdoor[half=bottom]
-setblock 3596 84 -4125 regions_unexplored:oak_branch[facing=west]
-setblock 3579 87 -4114 regions_unexplored:oak_branch[facing=north]
-setblock 3575 88 -4117 regions_unexplored:oak_branch[facing=east]
-setblock 3584 88 -4115 regions_unexplored:oak_branch[facing=east]
-setblock 3578 88 -4113 regions_unexplored:oak_branch[facing=west]
-setblock 3580 88 -4113 regions_unexplored:oak_branch[facing=east]
-setblock 3579 88 -4112 regions_unexplored:oak_branch[facing=south]
-setblock 3588 88 -4109 lantern[hanging=true]
-setblock 3574 89 -4118 regions_unexplored:oak_branch[facing=north]
-setblock 3573 89 -4117 regions_unexplored:oak_branch[facing=west]
-setblock 3574 89 -4116 regions_unexplored:oak_branch[facing=south]
-setblock 3583 89 -4116 regions_unexplored:oak_branch[facing=north]
-setblock 3582 89 -4115 regions_unexplored:oak_branch[facing=west]
-setblock 3583 89 -4114 regions_unexplored:oak_branch[facing=south]
-fill 3587 90 -4109 3588 90 -4109 spruce_trapdoor[half=bottom]
-setblock 3599 91 -4103 regions_unexplored:oak_branch[facing=north]
-setblock 3598 91 -4102 regions_unexplored:oak_branch[facing=west]
-setblock 3599 91 -4101 regions_unexplored:oak_branch[facing=south]
-setblock 3595 93 -4099 regions_unexplored:oak_branch[facing=north]
-setblock 3596 93 -4098 regions_unexplored:oak_branch[facing=east]
-setblock 3595 93 -4097 regions_unexplored:oak_branch[facing=south]
-setblock 3594 94 -4098 regions_unexplored:oak_branch[facing=west]
-setblock 3588 97 -4093 lantern[hanging=true]
-fill 3587 99 -4093 3588 99 -4093 spruce_trapdoor[half=bottom]
+setblock 3494 77 -4117 air
+setblock 3495 77 -4110 air
+setblock 3494 76 -4117 air
+setblock 3503 76 -4117 air
+setblock 3495 76 -4110 air
+setblock 3479 75 -4123 air
+fill 3494 75 -4118 3494 75 -4116 air
+setblock 3493 75 -4117 air
+setblock 3495 75 -4117 air
+setblock 3503 75 -4117 air
+fill 3495 75 -4111 3495 75 -4109 air
+setblock 3494 75 -4110 air
+setblock 3496 75 -4110 air
+fill 3479 74 -4124 3479 74 -4122 air
+setblock 3478 74 -4123 air
+fill 3493 74 -4118 3495 74 -4116 air
+fill 3503 74 -4118 3503 74 -4116 air
+setblock 3502 74 -4117 air
+fill 3494 74 -4111 3496 74 -4109 air
+fill 3478 73 -4124 3480 73 -4124 air
+fill 3478 73 -4123 3479 73 -4122 air
+setblock 3480 73 -4122 air
+fill 3493 73 -4118 3495 73 -4116 air
+fill 3502 73 -4118 3503 73 -4116 air
+fill 3494 73 -4111 3496 73 -4109 air
+fill 3478 72 -4124 3480 72 -4124 air
+fill 3478 72 -4123 3479 72 -4122 air
+setblock 3480 72 -4122 air
+fill 3493 72 -4118 3495 72 -4116 air
+fill 3502 72 -4118 3503 72 -4116 air
+fill 3494 72 -4111 3496 72 -4109 air
+fill 3477 71 -4124 3481 71 -4124 air
+fill 3477 71 -4123 3479 71 -4123 air
+fill 3481 71 -4123 3481 71 -4122 air
+fill 3478 71 -4122 3480 71 -4122 air
+fill 3479 71 -4121 3480 71 -4121 air
+fill 3493 71 -4119 3494 71 -4116 air
+fill 3495 71 -4118 3496 71 -4116 air
+fill 3502 71 -4118 3503 71 -4116 air
+fill 3492 71 -4117 3492 71 -4116 air
+setblock 3494 71 -4115 air
+fill 3496 71 -4112 3496 71 -4109 air
+fill 3493 71 -4111 3495 71 -4111 air
+fill 3497 71 -4111 3497 71 -4109 air
+fill 3494 71 -4110 3495 71 -4109 air
+fill 3478 70 -4125 3480 70 -4124 air
+fill 3477 70 -4124 3477 70 -4122 air
+fill 3478 70 -4123 3479 70 -4121 air
+setblock 3481 70 -4123 air
+fill 3480 70 -4122 3480 70 -4121 air
+fill 3493 70 -4119 3493 70 -4116 air
+fill 3495 70 -4119 3495 70 -4116 air
+fill 3502 70 -4119 3503 70 -4118 air
+fill 3492 70 -4118 3492 70 -4116 air
+fill 3496 70 -4118 3496 70 -4117 air
+fill 3494 70 -4117 3494 70 -4115 air
+fill 3503 70 -4117 3503 70 -4115 air
+fill 3502 70 -4116 3502 70 -4115 air
+fill 3496 70 -4112 3496 70 -4109 air
+fill 3493 70 -4111 3495 70 -4111 air
+fill 3497 70 -4111 3497 70 -4109 air
+fill 3494 70 -4110 3495 70 -4109 air
+setblock 3493 70 -4109 air
+setblock 3495 70 -4108 air
+fill 3478 69 -4125 3479 69 -4121 air
+setblock 3480 69 -4124 air
+fill 3481 69 -4123 3481 69 -4122 air
+setblock 3477 69 -4122 air
+fill 3480 69 -4122 3480 69 -4121 air
+fill 3502 69 -4118 3503 69 -4118 air
+fill 3503 69 -4117 3503 69 -4115 air
+fill 3502 69 -4116 3502 69 -4115 air
+fill 3494 69 -4112 3496 69 -4108 air
+fill 3493 69 -4111 3493 69 -4109 air
+fill 3497 69 -4110 3497 69 -4109 air
+fill 3501 68 -4126 3501 68 -4124 air
+fill 3478 68 -4125 3480 68 -4124 air
+fill 3500 68 -4125 3500 68 -4124 air
+setblock 3502 68 -4125 air
+setblock 3477 68 -4124 air
+fill 3481 68 -4124 3481 68 -4123 air
+fill 3478 68 -4123 3479 68 -4121 air
+setblock 3477 68 -4122 air
+fill 3480 68 -4122 3480 68 -4121 air
+fill 3494 68 -4119 3494 68 -4115 air
+fill 3502 68 -4119 3503 68 -4119 air
+fill 3492 68 -4118 3493 68 -4118 air
+fill 3495 68 -4118 3495 68 -4115 air
+fill 3503 68 -4118 3503 68 -4115 air
+fill 3493 68 -4117 3493 68 -4115 air
+setblock 3496 68 -4117 air
+setblock 3492 68 -4116 air
+setblock 3502 68 -4115 air
+fill 3494 68 -4108 3495 68 -4108 air
+fill 3499 67 -4126 3502 67 -4125 air
+fill 3478 67 -4125 3480 67 -4124 air
+setblock 3484 67 -4125 air
+setblock 3477 67 -4124 air
+fill 3481 67 -4124 3481 67 -4122 air
+fill 3499 67 -4124 3501 67 -4124 air
+setblock 3503 67 -4124 air
+fill 3478 67 -4123 3479 67 -4122 air
+fill 3500 67 -4123 3502 67 -4123 air
+setblock 3477 67 -4122 air
+fill 3480 67 -4122 3480 67 -4121 air
+fill 3484 67 -4122 3485 67 -4122 air
+setblock 3491 67 -4122 air
+setblock 3488 67 -4121 air
+fill 3493 67 -4119 3494 67 -4116 air
+fill 3502 67 -4119 3503 67 -4119 air
+fill 3492 67 -4118 3492 67 -4116 air
+fill 3495 67 -4118 3496 67 -4116 air
+setblock 3503 67 -4118 air
+fill 3503 67 -4116 3503 67 -4115 air
+setblock 3494 67 -4115 air
+setblock 3502 67 -4115 air
+fill 3494 67 -4112 3494 67 -4108 air
+fill 3496 67 -4112 3496 67 -4108 air
+setblock 3493 67 -4111 air
+fill 3495 67 -4110 3495 67 -4109 air
+setblock 3493 67 -4109 air
+setblock 3497 67 -4109 air
+fill 3484 66 -4128 3484 66 -4127 air
+setblock 3481 66 -4125 air
+fill 3483 66 -4125 3484 66 -4125 air
+fill 3478 66 -4124 3480 66 -4124 air
+fill 3478 66 -4123 3479 66 -4122 air
+setblock 3492 66 -4123 air
+fill 3494 66 -4123 3498 66 -4123 air
+setblock 3480 66 -4122 air
+fill 3484 66 -4122 3485 66 -4122 air
+setblock 3489 66 -4122 air
+fill 3491 66 -4122 3491 66 -4121 air
+fill 3495 66 -4122 3496 66 -4122 air
+setblock 3498 66 -4122 air
+fill 3487 66 -4121 3488 66 -4121 air
+fill 3502 66 -4119 3503 66 -4118 air
+fill 3493 66 -4118 3495 66 -4118 air
+fill 3494 66 -4117 3495 66 -4116 air
+fill 3503 66 -4117 3503 66 -4116 air
+setblock 3493 66 -4116 air
+fill 3502 66 -4116 3502 66 -4115 air
+fill 3494 66 -4112 3494 66 -4109 air
+fill 3496 66 -4112 3496 66 -4109 air
+setblock 3493 66 -4111 air
+fill 3495 66 -4111 3495 66 -4108 air
+setblock 3497 66 -4111 air
+setblock 3493 66 -4109 air
+setblock 3497 66 -4109 air
+fill 3456 65 -4128 3456 65 -4126 air
+setblock 3469 65 -4128 air
+setblock 3473 65 -4128 air
+fill 3474 65 -4127 3475 65 -4127 air
+setblock 3476 65 -4124 air
+setblock 3479 65 -4123 air
+fill 3489 65 -4123 3498 65 -4122 air
+fill 3484 65 -4122 3488 65 -4122 air
+fill 3487 65 -4121 3494 65 -4121 air
+fill 3496 65 -4121 3498 65 -4121 air
+setblock 3481 65 -4120 air
+setblock 3498 65 -4120 air
+fill 3488 65 -4119 3495 65 -4119 air
+setblock 3492 65 -4118 air
+fill 3502 65 -4118 3503 65 -4116 air
+setblock 3487 65 -4115 air
+setblock 3497 65 -4111 air
+fill 3494 65 -4110 3496 65 -4109 air
+setblock 3497 65 -4109 air
+fill 3495 65 -4108 3496 65 -4108 air
+fill 3502 65 -4096 3503 65 -4095 air
+setblock 3501 65 -4095 air
+setblock 3502 65 -4094 air
+fill 3456 64 -4128 3457 64 -4126 air
+setblock 3471 64 -4128 air
+setblock 3463 64 -4125 air
+setblock 3474 64 -4125 air
+setblock 3472 64 -4123 air
+fill 3489 64 -4123 3498 64 -4123 air
+fill 3470 64 -4122 3470 64 -4121 air
+fill 3489 64 -4122 3497 64 -4122 air
+setblock 3465 64 -4121 air
+setblock 3469 64 -4121 air
+setblock 3476 64 -4121 air
+fill 3479 64 -4121 3481 64 -4121 air
+fill 3484 64 -4121 3489 64 -4121 air
+fill 3491 64 -4121 3498 64 -4121 air
+setblock 3463 64 -4120 air
+setblock 3479 64 -4120 air
+setblock 3481 64 -4120 air
+setblock 3503 64 -4117 air
+fill 3501 64 -4097 3503 64 -4095 air
+fill 3500 64 -4093 3502 64 -4093 air
+setblock 3480 63 -4109 air
+setblock 3461 61 -4103 oak_log
+setblock 3466 61 -4103 oak_log
+fill 3461 62 -4117 3462 62 -4110 dirt
+fill 3463 62 -4116 3465 62 -4113 dirt
+fill 3466 62 -4115 3467 62 -4110 dirt
+fill 3468 62 -4114 3468 62 -4110 dirt
+fill 3469 62 -4113 3469 62 -4110 dirt
+fill 3497 62 -4113 3497 62 -4108 dirt
+fill 3463 62 -4112 3464 62 -4110 dirt
+fill 3470 62 -4112 3471 62 -4110 dirt
+fill 3495 62 -4112 3496 62 -4111 dirt
+fill 3465 62 -4111 3465 62 -4110 dirt
+fill 3494 62 -4111 3494 62 -4108 dirt
+fill 3472 62 -4110 3474 62 -4110 dirt
+fill 3493 62 -4110 3493 62 -4108 dirt
+fill 3496 62 -4110 3496 62 -4108 dirt
+setblock 3461 62 -4109 oak_log
+fill 3491 62 -4109 3492 62 -4108 dirt
+fill 3495 62 -4109 3495 62 -4108 dirt
+setblock 3490 62 -4108 dirt
+setblock 3461 62 -4106 oak_log
+setblock 3466 62 -4106 oak_log
+fill 3501 62 -4104 3503 62 -4103 coarse_dirt
+setblock 3461 62 -4103 oak_log
+setblock 3466 62 -4103 oak_log
+setblock 3471 62 -4103 oak_log
+setblock 3476 62 -4103 oak_log
+setblock 3481 62 -4103 oak_log
+fill 3501 62 -4102 3502 62 -4102 coarse_dirt
+fill 3470 62 -4100 3472 62 -4099 spruce_slab[type=top,waterlogged=true]
+setblock 3456 63 -4128 coarse_dirt
+fill 3457 63 -4128 3459 63 -4128 grass_block
+fill 3464 63 -4128 3465 63 -4128 grass_block
+fill 3467 63 -4128 3469 63 -4124 grass_block
+fill 3470 63 -4128 3471 63 -4128 coarse_dirt
+fill 3463 63 -4127 3464 63 -4124 grass_block
+fill 3466 63 -4127 3466 63 -4124 grass_block
+fill 3470 63 -4127 3471 63 -4126 grass_block
+setblock 3472 63 -4127 cobblestone
+fill 3465 63 -4126 3465 63 -4124 grass_block
+fill 3473 63 -4126 3473 63 -4125 dirt_path
+setblock 3470 63 -4125 grass_block
+setblock 3474 63 -4125 cobblestone
+fill 3476 63 -4125 3476 63 -4124 grass_block
+setblock 3473 63 -4124 cobblestone
+setblock 3474 63 -4124 mossy_cobblestone
+fill 3475 63 -4124 3475 63 -4122 dirt_path
+fill 3470 63 -4123 3470 63 -4122 dirt_path
+setblock 3471 63 -4123 grass_block
+setblock 3472 63 -4123 cobblestone
+setblock 3473 63 -4123 mossy_cobblestone
+setblock 3474 63 -4123 dirt_path
+setblock 3476 63 -4123 podzol
+setblock 3489 63 -4123 dirt_path
+setblock 3490 63 -4123 cobblestone
+fill 3491 63 -4123 3492 63 -4123 dirt_path
+fill 3493 63 -4123 3494 63 -4123 cobblestone
+fill 3495 63 -4123 3496 63 -4122 dirt_path
+setblock 3497 63 -4123 podzol
+setblock 3498 63 -4123 dirt_path
+setblock 3471 63 -4122 mossy_cobblestone
+fill 3472 63 -4122 3473 63 -4122 dirt_path
+setblock 3474 63 -4122 cobblestone
+fill 3489 63 -4122 3489 63 -4121 podzol
+setblock 3490 63 -4122 dirt_path
+fill 3491 63 -4122 3492 63 -4122 cobblestone
+setblock 3493 63 -4122 mossy_cobblestone
+setblock 3494 63 -4122 dirt_path
+setblock 3497 63 -4122 dirt_path
+fill 3461 63 -4121 3464 63 -4120 grass_block
+fill 3466 63 -4121 3475 63 -4121 grass_block
+fill 3476 63 -4121 3481 63 -4120 podzol
+fill 3484 63 -4121 3488 63 -4121 podzol
+fill 3490 63 -4121 3497 63 -4121 podzol
+setblock 3498 63 -4121 mossy_cobblestone
+fill 3465 63 -4120 3468 63 -4120 grass_block
+setblock 3469 63 -4120 cobblestone
+setblock 3471 63 -4120 coarse_dirt
+setblock 3472 63 -4120 mossy_cobblestone
+setblock 3473 63 -4120 cobblestone
+fill 3474 63 -4120 3475 63 -4120 grass_block
+fill 3484 63 -4120 3485 63 -4120 cracked_stone_bricks
+setblock 3486 63 -4120 stone_bricks
+setblock 3487 63 -4120 cobblestone
+setblock 3488 63 -4120 cracked_stone_bricks
+setblock 3489 63 -4120 stone_bricks
+setblock 3490 63 -4120 mossy_stone_bricks
+fill 3491 63 -4120 3492 63 -4120 stone_bricks
+setblock 3493 63 -4120 cracked_stone_bricks
+fill 3494 63 -4120 3497 63 -4120 mossy_stone_bricks
+setblock 3461 63 -4119 stone_bricks
+fill 3462 63 -4119 3463 63 -4119 cracked_stone_bricks
+setblock 3464 63 -4119 mossy_stone_bricks
+setblock 3465 63 -4119 cracked_stone_bricks
+fill 3466 63 -4119 3467 63 -4119 mossy_stone_bricks
+fill 3468 63 -4119 3469 63 -4119 stone_bricks
+setblock 3470 63 -4119 cracked_stone_bricks
+fill 3471 63 -4119 3472 63 -4119 mossy_stone_bricks
+fill 3473 63 -4119 3474 63 -4119 cracked_stone_bricks
+fill 3475 63 -4119 3476 63 -4119 mossy_stone_bricks
+setblock 3477 63 -4119 cracked_stone_bricks
+setblock 3478 63 -4119 stone_bricks
+setblock 3479 63 -4119 cracked_stone_bricks
+fill 3480 63 -4119 3481 63 -4119 stone_bricks
+setblock 3484 63 -4119 mossy_stone_bricks
+fill 3497 63 -4119 3497 63 -4118 stone_bricks
+fill 3461 63 -4118 3461 63 -4116 cracked_stone_bricks
+fill 3462 63 -4118 3480 63 -4111 dirt
+fill 3481 63 -4118 3481 63 -4117 stone_bricks
+fill 3484 63 -4118 3484 63 -4117 stone_bricks
+setblock 3497 63 -4117 cracked_stone_bricks
+setblock 3456 63 -4116 oak_log[axis=y]
+setblock 3481 63 -4116 mossy_stone_bricks
+setblock 3484 63 -4116 cracked_stone_bricks
+setblock 3497 63 -4116 cobblestone
+setblock 3461 63 -4115 stone_bricks
+setblock 3481 63 -4115 cobblestone
+fill 3484 63 -4115 3484 63 -4113 stone_bricks
+fill 3485 63 -4115 3486 63 -4114 dirt
+fill 3493 63 -4115 3496 63 -4114 dirt
+setblock 3497 63 -4115 cracked_stone_bricks
+setblock 3461 63 -4114 mossy_stone_bricks
+fill 3481 63 -4114 3481 63 -4113 cracked_stone_bricks
+fill 3487 63 -4114 3492 63 -4114 dirt
+fill 3497 63 -4114 3497 63 -4113 mossy_stone_bricks
+setblock 3461 63 -4113 cracked_stone_bricks
+setblock 3485 63 -4113 cobblestone
+setblock 3486 63 -4113 cracked_stone_bricks
+setblock 3487 63 -4113 stone_bricks
+setblock 3488 63 -4113 cracked_stone_bricks
+fill 3489 63 -4113 3492 63 -4113 mossy_stone_bricks
+setblock 3493 63 -4113 stone_bricks
+setblock 3494 63 -4113 cracked_stone_bricks
+setblock 3495 63 -4113 cobblestone
+setblock 3496 63 -4113 cracked_stone_bricks
+setblock 3461 63 -4112 mossy_stone_bricks
+fill 3481 63 -4112 3481 63 -4111 mossy_stone_bricks
+fill 3484 63 -4112 3497 63 -4110 dirt
+setblock 3500 63 -4112 regions_unexplored:small_oak_log[axis=y,waterlogged=false]
+setblock 3461 63 -4111 stone_bricks
+setblock 3461 63 -4110 cracked_stone_bricks
+fill 3462 63 -4110 3465 63 -4110 mossy_stone_bricks
+setblock 3466 63 -4110 stone_bricks
+fill 3467 63 -4110 3471 63 -4110 cracked_stone_bricks
+fill 3472 63 -4110 3475 63 -4110 mossy_stone_bricks
+setblock 3476 63 -4110 stone_bricks
+fill 3477 63 -4110 3479 63 -4110 mossy_stone_bricks
+fill 3480 63 -4110 3481 63 -4110 cracked_stone_bricks
+setblock 3461 63 -4109 oak_log
+setblock 3466 63 -4109 oak_log
+setblock 3471 63 -4109 oak_log
+setblock 3476 63 -4109 oak_log
+setblock 3481 63 -4109 oak_log
+fill 3484 63 -4109 3486 63 -4108 dirt
+fill 3488 63 -4109 3497 63 -4108 dirt
+setblock 3487 63 -4108 dirt
+setblock 3503 63 -4108 spruce_log[axis=y]
+fill 3503 63 -4107 3503 63 -4106 oak_fence
+setblock 3461 63 -4106 oak_log
+setblock 3466 63 -4106 oak_log
+setblock 3471 63 -4106 oak_log
+setblock 3476 63 -4106 oak_log
+setblock 3481 63 -4106 oak_log
+setblock 3500 63 -4105 spruce_log[axis=y]
+fill 3501 63 -4105 3502 63 -4105 oak_fence
+setblock 3503 63 -4105 spruce_log[axis=y]
+fill 3500 63 -4104 3500 63 -4097 oak_fence
+setblock 3461 63 -4103 oak_log
+setblock 3466 63 -4103 oak_log
+setblock 3471 63 -4103 oak_log
+setblock 3476 63 -4103 oak_log
+setblock 3481 63 -4103 oak_log
+setblock 3503 63 -4102 coarse_dirt
+fill 3470 63 -4101 3472 63 -4101 spruce_stairs[facing=north]
+setblock 3502 63 -4095 grass_block
+setblock 3464 64 -4128 cracked_stone_bricks
+fill 3465 64 -4128 3470 64 -4128 stone_bricks
+fill 3473 64 -4128 3475 64 -4128 dirt_path
+fill 3476 64 -4128 3478 64 -4127 dirt
+fill 3464 64 -4127 3465 64 -4127 mossy_stone_bricks
+fill 3466 64 -4127 3467 64 -4126 stone_bricks
+fill 3468 64 -4127 3469 64 -4127 cracked_stone_bricks
+setblock 3470 64 -4127 mossy_stone_bricks
+setblock 3472 64 -4127 stone_bricks
+setblock 3473 64 -4127 dirt_path
+fill 3474 64 -4127 3474 64 -4126 mossy_cobblestone
+fill 3475 64 -4127 3475 64 -4125 dirt_path
+fill 3479 64 -4127 3479 64 -4125 dirt
+setblock 3461 64 -4126 regions_unexplored:small_oak_log[axis=y,waterlogged=false]
+fill 3464 64 -4126 3465 64 -4126 cracked_stone_bricks
+setblock 3468 64 -4126 cracked_stone_bricks
+setblock 3469 64 -4126 stone_bricks
+setblock 3470 64 -4126 cracked_stone_bricks
+fill 3478 64 -4126 3478 64 -4125 dirt
+setblock 3464 64 -4125 oak_log[axis=y]
+setblock 3465 64 -4125 cracked_stone_bricks
+setblock 3466 64 -4125 mossy_stone_bricks
+setblock 3467 64 -4125 cracked_stone_bricks
+setblock 3468 64 -4125 mossy_stone_bricks
+setblock 3469 64 -4125 cracked_stone_bricks
+setblock 3470 64 -4125 oak_log[axis=y]
+setblock 3476 64 -4125 barrel[facing=up]
+setblock 3480 64 -4125 dirt
+setblock 3457 64 -4124 regions_unexplored:small_oak_log[axis=y,waterlogged=false]
+fill 3476 64 -4124 3476 64 -4123 spruce_stairs[facing=east]
+setblock 3476 64 -4122 barrel[facing=up]
+fill 3484 64 -4122 3488 64 -4122 podzol
+setblock 3498 64 -4122 dirt_path
+setblock 3490 64 -4121 stone_brick_stairs[facing=south]
+setblock 3457 64 -4120 spruce_log[axis=y]
+setblock 3468 64 -4120 oak_log[axis=y]
+fill 3469 64 -4120 3473 64 -4120 stone_brick_slab[type=bottom]
+setblock 3474 64 -4120 oak_log[axis=y]
+setblock 3484 64 -4120 cracked_stone_bricks
+setblock 3485 64 -4120 stone_bricks
+setblock 3486 64 -4120 cracked_stone_bricks
+setblock 3487 64 -4120 mossy_stone_bricks
+setblock 3488 64 -4120 cracked_stone_bricks
+setblock 3489 64 -4120 mossy_stone_bricks
+fill 3490 64 -4120 3491 64 -4120 cracked_stone_bricks
+setblock 3492 64 -4120 mossy_stone_bricks
+setblock 3493 64 -4120 cracked_stone_bricks
+fill 3494 64 -4120 3495 64 -4120 mossy_stone_bricks
+setblock 3496 64 -4120 stone_bricks
+setblock 3497 64 -4120 mossy_stone_bricks
+setblock 3498 64 -4120 podzol
+setblock 3461 64 -4119 stone_bricks
+setblock 3462 64 -4119 cracked_stone_bricks
+setblock 3463 64 -4119 mossy_stone_bricks
+setblock 3464 64 -4119 stone_bricks
+setblock 3465 64 -4119 cracked_stone_bricks
+setblock 3466 64 -4119 mossy_stone_bricks
+fill 3467 64 -4119 3469 64 -4119 cracked_stone_bricks
+fill 3470 64 -4119 3471 64 -4119 mossy_stone_bricks
+setblock 3472 64 -4119 cracked_stone_bricks
+setblock 3473 64 -4119 mossy_stone_bricks
+setblock 3474 64 -4119 stone_bricks
+fill 3475 64 -4119 3476 64 -4119 cracked_stone_bricks
+setblock 3477 64 -4119 cobblestone
+setblock 3478 64 -4119 stone_bricks
+setblock 3479 64 -4119 cracked_stone_bricks
+setblock 3480 64 -4119 mossy_stone_bricks
+setblock 3481 64 -4119 stone_bricks
+setblock 3484 64 -4119 stone_bricks
+fill 3485 64 -4119 3496 64 -4114 spruce_planks
+setblock 3497 64 -4119 stone_bricks
+setblock 3461 64 -4118 cobblestone
+fill 3462 64 -4118 3480 64 -4111 spruce_planks
+fill 3481 64 -4118 3481 64 -4115 cracked_stone_bricks
+setblock 3484 64 -4118 cobblestone
+setblock 3497 64 -4118 cracked_stone_bricks
+setblock 3461 64 -4117 mossy_stone_bricks
+setblock 3484 64 -4117 mossy_stone_bricks
+fill 3497 64 -4117 3497 64 -4115 stone_bricks
+setblock 3501 64 -4117 regions_unexplored:small_oak_log[axis=y,waterlogged=false]
+setblock 3456 64 -4116 oak_log[axis=y]
+setblock 3461 64 -4116 stone_bricks
+setblock 3484 64 -4116 cracked_stone_bricks
+fill 3461 64 -4115 3461 64 -4112 mossy_stone_bricks
+fill 3484 64 -4115 3484 64 -4114 mossy_stone_bricks
+setblock 3481 64 -4114 stone_bricks
+setblock 3497 64 -4114 mossy_stone_bricks
+fill 3481 64 -4113 3481 64 -4112 mossy_stone_bricks
+setblock 3484 64 -4113 stone_bricks
+setblock 3485 64 -4113 cracked_stone_bricks
+fill 3486 64 -4113 3489 64 -4113 stone_bricks
+fill 3490 64 -4113 3490 64 -4112 cracked_stone_bricks
+setblock 3491 64 -4113 mossy_stone_bricks
+fill 3492 64 -4113 3492 64 -4112 stone_bricks
+fill 3493 64 -4113 3493 64 -4112 cracked_stone_bricks
+setblock 3494 64 -4113 stone_bricks
+setblock 3495 64 -4113 mossy_stone_bricks
+setblock 3496 64 -4113 stone_bricks
+setblock 3497 64 -4113 cracked_stone_bricks
+fill 3484 64 -4112 3484 64 -4111 mossy_stone_bricks
+setblock 3485 64 -4112 cobblestone
+fill 3486 64 -4112 3486 64 -4109 cracked_stone_bricks
+fill 3487 64 -4112 3488 64 -4112 stone_bricks
+setblock 3489 64 -4112 mossy_stone_bricks
+fill 3491 64 -4112 3491 64 -4111 cracked_stone_bricks
+setblock 3494 64 -4112 cracked_stone_bricks
+fill 3495 64 -4112 3495 64 -4109 stone_bricks
+setblock 3496 64 -4112 cracked_stone_bricks
+setblock 3497 64 -4112 stone_bricks
+setblock 3500 64 -4112 regions_unexplored:small_oak_log[axis=y,waterlogged=false]
+setblock 3461 64 -4111 stone_bricks
+setblock 3481 64 -4111 cracked_stone_bricks
+setblock 3485 64 -4111 stone_bricks
+fill 3487 64 -4111 3487 64 -4110 cobblestone
+fill 3488 64 -4111 3490 64 -4111 stone_bricks
+setblock 3492 64 -4111 cracked_stone_bricks
+setblock 3493 64 -4111 stone_bricks
+setblock 3494 64 -4111 cobblestone
+setblock 3496 64 -4111 stone_bricks
+setblock 3497 64 -4111 mossy_stone_bricks
+fill 3461 64 -4110 3463 64 -4110 cracked_stone_bricks
+setblock 3464 64 -4110 cobblestone
+setblock 3465 64 -4110 stone_bricks
+setblock 3466 64 -4110 cracked_stone_bricks
+setblock 3467 64 -4110 mossy_stone_bricks
+setblock 3468 64 -4110 stone_bricks
+setblock 3469 64 -4110 cobblestone
+setblock 3470 64 -4110 stone_bricks
+setblock 3471 64 -4110 mossy_stone_bricks
+setblock 3472 64 -4110 stone_bricks
+fill 3473 64 -4110 3475 64 -4110 cracked_stone_bricks
+setblock 3476 64 -4110 stone_bricks
+setblock 3477 64 -4110 cracked_stone_bricks
+setblock 3478 64 -4110 mossy_stone_bricks
+fill 3479 64 -4110 3480 64 -4110 cracked_stone_bricks
+setblock 3481 64 -4110 mossy_stone_bricks
+fill 3484 64 -4110 3485 64 -4110 cracked_stone_bricks
+fill 3488 64 -4110 3489 64 -4110 stone_bricks
+fill 3490 64 -4110 3490 64 -4109 mossy_stone_bricks
+setblock 3491 64 -4110 stone_bricks
+setblock 3492 64 -4110 cobblestone
+setblock 3493 64 -4110 cracked_stone_bricks
+setblock 3494 64 -4110 mossy_stone_bricks
+fill 3496 64 -4110 3496 64 -4109 cracked_stone_bricks
+setblock 3497 64 -4110 stone_bricks
+fill 3461 64 -4109 3461 64 -4104 stripped_spruce_log[axis=z]
+fill 3462 64 -4109 3480 64 -4104 spruce_planks
+fill 3481 64 -4109 3481 64 -4104 stripped_spruce_log[axis=z]
+setblock 3484 64 -4109 cracked_stone_bricks
+setblock 3485 64 -4109 stone_bricks
+fill 3487 64 -4109 3488 64 -4109 mossy_stone_bricks
+setblock 3489 64 -4109 cobblestone
+setblock 3491 64 -4109 mossy_stone_bricks
+setblock 3492 64 -4109 cracked_stone_bricks
+setblock 3493 64 -4109 stone_bricks
+setblock 3494 64 -4109 cobblestone
+setblock 3497 64 -4109 cobblestone
+fill 3487 64 -4108 3494 64 -4108 stone_brick_stairs[facing=north]
+setblock 3503 64 -4108 spruce_log[axis=y]
+setblock 3500 64 -4105 spruce_log[axis=y]
+setblock 3503 64 -4105 spruce_log[axis=y]
+fill 3461 64 -4103 3481 64 -4103 stripped_spruce_log[axis=x]
+fill 3470 64 -4102 3472 64 -4102 spruce_stairs[facing=north]
+fill 3500 64 -4100 3500 64 -4095 oak_fence
+setblock 3500 64 -4094 spruce_log[axis=y]
+fill 3501 64 -4094 3502 64 -4094 oak_fence
+setblock 3503 64 -4094 spruce_log[axis=y]
+fill 3503 64 -4093 3503 64 -4092 oak_fence
+setblock 3503 64 -4091 spruce_log[axis=y]
+fill 3464 65 -4128 3464 65 -4126 white_terracotta
+fill 3470 65 -4128 3470 65 -4126 white_terracotta
+setblock 3476 65 -4128 cobblestone
+setblock 3477 65 -4128 dirt_path
+fill 3478 65 -4128 3484 65 -4125 podzol
+setblock 3503 65 -4128 cracked_stone_bricks
+setblock 3465 65 -4127 chest[facing=east,type=left,waterlogged=false]
+fill 3469 65 -4127 3469 65 -4126 water_cauldron[level=3]
+setblock 3472 65 -4127 stone_brick_wall
+setblock 3476 65 -4127 dirt_path
+setblock 3477 65 -4127 podzol
+setblock 3503 65 -4127 stone_bricks
+setblock 3461 65 -4126 regions_unexplored:small_oak_log[axis=y,waterlogged=false]
+setblock 3465 65 -4126 chest[facing=east,type=right,waterlogged=false]
+setblock 3503 65 -4126 mossy_stone_bricks
+setblock 3464 65 -4125 oak_log[axis=y]
+fill 3465 65 -4125 3469 65 -4125 white_terracotta
+setblock 3470 65 -4125 oak_log[axis=y]
+setblock 3457 65 -4124 regions_unexplored:small_oak_log[axis=y,waterlogged=false]
+setblock 3480 65 -4123 oak_log[axis=y]
+setblock 3499 65 -4123 mossy_cobblestone
+setblock 3500 65 -4123 cobblestone
+fill 3501 65 -4123 3502 65 -4123 podzol
+setblock 3503 65 -4123 mossy_cobblestone
+fill 3499 65 -4122 3500 65 -4122 dirt_path
+setblock 3501 65 -4122 mossy_cobblestone
+fill 3502 65 -4122 3503 65 -4122 dirt_path
+setblock 3456 65 -4121 biomesoplenty:cypress_leaves[distance=2,persistent=false,waterlogged=false]
+setblock 3457 65 -4121 biomesoplenty:cypress_leaves[distance=1,persistent=false,waterlogged=false]
+setblock 3458 65 -4121 biomesoplenty:cypress_leaves[distance=2,persistent=false,waterlogged=false]
+setblock 3499 65 -4121 dirt_path
+setblock 3500 65 -4121 cobblestone
+setblock 3501 65 -4121 dirt_path
+setblock 3502 65 -4121 cobblestone
+setblock 3503 65 -4121 dirt_path
+setblock 3456 65 -4120 biomesoplenty:cypress_leaves[distance=1,persistent=false,waterlogged=false]
+setblock 3457 65 -4120 spruce_log[axis=y]
+setblock 3458 65 -4120 biomesoplenty:cypress_leaves[distance=1,persistent=false,waterlogged=false]
+setblock 3468 65 -4120 oak_log[axis=y]
+setblock 3474 65 -4120 oak_log[axis=y]
+setblock 3484 65 -4120 stripped_spruce_log[axis=y]
+setblock 3485 65 -4120 quartz_block
+setblock 3486 65 -4120 smooth_quartz
+setblock 3487 65 -4120 quartz_bricks
+setblock 3488 65 -4120 stripped_spruce_log[axis=y]
+setblock 3489 65 -4120 quartz_block
+setblock 3491 65 -4120 quartz_bricks
+setblock 3492 65 -4120 smooth_quartz
+setblock 3493 65 -4120 stripped_spruce_log[axis=y]
+setblock 3494 65 -4120 smooth_quartz
+setblock 3495 65 -4120 quartz_bricks
+setblock 3496 65 -4120 smooth_quartz
+setblock 3497 65 -4120 stripped_spruce_log[axis=y]
+setblock 3456 65 -4119 biomesoplenty:cypress_leaves[distance=2,persistent=false,waterlogged=false]
+setblock 3457 65 -4119 biomesoplenty:cypress_leaves[distance=1,persistent=false,waterlogged=false]
+setblock 3458 65 -4119 biomesoplenty:cypress_leaves[distance=2,persistent=false,waterlogged=false]
+setblock 3461 65 -4119 oak_log[axis=y]
+setblock 3462 65 -4119 cobblestone
+fill 3463 65 -4119 3465 65 -4119 cracked_stone_bricks
+setblock 3466 65 -4119 oak_log[axis=y]
+setblock 3467 65 -4119 stone_bricks
+setblock 3468 65 -4119 cobblestone
+setblock 3469 65 -4119 stone_bricks
+setblock 3472 65 -4119 cracked_stone_bricks
+setblock 3473 65 -4119 mossy_stone_bricks
+fill 3474 65 -4119 3475 65 -4119 cracked_stone_bricks
+setblock 3476 65 -4119 oak_log[axis=y]
+setblock 3477 65 -4119 stone_bricks
+setblock 3478 65 -4119 cracked_stone_bricks
+setblock 3479 65 -4119 mossy_stone_bricks
+setblock 3480 65 -4119 cracked_stone_bricks
+setblock 3481 65 -4119 oak_log[axis=y]
+setblock 3484 65 -4119 smooth_quartz
+setblock 3485 65 -4119 smoker[facing=south]
+setblock 3486 65 -4119 crafting_table
+setblock 3496 65 -4119 bookshelf
+setblock 3497 65 -4119 smooth_quartz
+setblock 3461 65 -4118 cracked_stone_bricks
+fill 3463 65 -4118 3465 65 -4118 barrel[facing=south]
+fill 3466 65 -4118 3466 65 -4112 spruce_slab[type=top]
+setblock 3474 65 -4118 spruce_stairs[facing=north]
+fill 3481 65 -4118 3481 65 -4117 mossy_stone_bricks
+setblock 3484 65 -4118 quartz_block
+setblock 3497 65 -4118 quartz_block
+setblock 3461 65 -4117 stone_bricks
+fill 3462 65 -4117 3462 65 -4113 barrel[facing=east]
+setblock 3467 65 -4117 spruce_stairs[facing=east]
+setblock 3474 65 -4117 spruce_fence
+setblock 3484 65 -4117 stripped_spruce_log[axis=y]
+setblock 3485 65 -4117 barrel[facing=east]
+setblock 3492 65 -4117 oak_stairs[facing=west]
+setblock 3493 65 -4117 oak_fence
+setblock 3494 65 -4117 oak_stairs[facing=east]
+setblock 3497 65 -4117 cobblestone
+setblock 3501 65 -4117 regions_unexplored:small_oak_log[axis=y,waterlogged=false]
+setblock 3456 65 -4116 oak_log[axis=y]
+setblock 3461 65 -4116 cracked_stone_bricks
+setblock 3469 65 -4116 spruce_stairs[facing=west]
+setblock 3470 65 -4116 spruce_fence
+setblock 3471 65 -4116 spruce_stairs[facing=east]
+setblock 3474 65 -4116 spruce_stairs[facing=south]
+setblock 3476 65 -4116 spruce_stairs[facing=west]
+setblock 3477 65 -4116 spruce_fence
+setblock 3478 65 -4116 spruce_stairs[facing=east]
+fill 3480 65 -4116 3481 65 -4116 bricks
+setblock 3484 65 -4116 quartz_block
+setblock 3497 65 -4116 quartz_block
+setblock 3461 65 -4115 oak_log[axis=y]
+setblock 3467 65 -4115 spruce_stairs[facing=east]
+fill 3480 65 -4115 3480 65 -4114 campfire[lit=true]
+fill 3481 65 -4115 3481 65 -4113 bricks
+setblock 3484 65 -4115 smooth_quartz
+setblock 3497 65 -4115 smooth_quartz
+setblock 3461 65 -4114 mossy_stone_bricks
+setblock 3474 65 -4114 spruce_stairs[facing=north]
+setblock 3484 65 -4114 quartz_block
+setblock 3497 65 -4114 quartz_block
+fill 3461 65 -4113 3461 65 -4112 cracked_stone_bricks
+setblock 3467 65 -4113 spruce_stairs[facing=east]
+setblock 3469 65 -4113 spruce_stairs[facing=west]
+setblock 3470 65 -4113 spruce_fence
+setblock 3471 65 -4113 spruce_stairs[facing=east]
+setblock 3474 65 -4113 spruce_fence
+setblock 3480 65 -4113 bricks
+setblock 3484 65 -4113 stripped_spruce_log[axis=y]
+setblock 3485 65 -4113 quartz_bricks
+setblock 3486 65 -4113 smooth_quartz
+setblock 3487 65 -4113 quartz_bricks
+setblock 3488 65 -4113 stripped_spruce_log[axis=y]
+setblock 3489 65 -4113 stone_bricks
+setblock 3491 65 -4113 mossy_stone_bricks
+setblock 3492 65 -4113 glass_pane
+setblock 3493 65 -4113 stripped_spruce_log[axis=y]
+setblock 3494 65 -4113 quartz_bricks
+setblock 3495 65 -4113 smooth_quartz
+setblock 3496 65 -4113 quartz_bricks
+setblock 3497 65 -4113 stripped_spruce_log[axis=y]
+setblock 3462 65 -4112 smoker[facing=east]
+setblock 3474 65 -4112 spruce_stairs[facing=south]
+setblock 3476 65 -4112 spruce_stairs[facing=west]
+setblock 3477 65 -4112 spruce_fence
+setblock 3478 65 -4112 spruce_stairs[facing=east]
+setblock 3481 65 -4112 cobblestone
+setblock 3500 65 -4112 regions_unexplored:small_oak_log[axis=y,waterlogged=false]
+setblock 3461 65 -4111 mossy_stone_bricks
+setblock 3462 65 -4111 furnace[facing=east]
+setblock 3463 65 -4111 crafting_table
+setblock 3466 65 -4111 spruce_fence_gate[facing=south]
+setblock 3481 65 -4111 stone_bricks
+setblock 3485 65 -4111 oak_stairs[facing=west]
+setblock 3486 65 -4111 oak_fence
+setblock 3487 65 -4111 oak_stairs[facing=east]
+setblock 3496 65 -4111 spruce_stairs[facing=east]
+setblock 3461 65 -4110 oak_log[axis=y]
+fill 3462 65 -4110 3464 65 -4110 mossy_stone_bricks
+setblock 3465 65 -4110 cracked_stone_bricks
+setblock 3466 65 -4110 oak_log[axis=y]
+setblock 3467 65 -4110 cracked_stone_bricks
+setblock 3468 65 -4110 cobblestone
+fill 3469 65 -4110 3470 65 -4110 cracked_stone_bricks
+setblock 3473 65 -4110 stone_bricks
+setblock 3474 65 -4110 cracked_stone_bricks
+setblock 3475 65 -4110 cobblestone
+setblock 3476 65 -4110 oak_log[axis=y]
+setblock 3477 65 -4110 mossy_stone_bricks
+fill 3478 65 -4110 3479 65 -4110 cracked_stone_bricks
+setblock 3480 65 -4110 mossy_stone_bricks
+setblock 3481 65 -4110 oak_log[axis=y]
+setblock 3484 65 -4110 oak_log[axis=y]
+setblock 3488 65 -4110 oak_log[axis=y]
+setblock 3493 65 -4110 oak_log[axis=y]
+setblock 3497 65 -4110 oak_log[axis=y]
+setblock 3461 65 -4109 oak_log
+setblock 3481 65 -4109 oak_log
+fill 3461 65 -4108 3461 65 -4107 spruce_fence
+setblock 3462 65 -4108 barrel[facing=up]
+setblock 3480 65 -4108 barrel[facing=up]
+fill 3481 65 -4108 3481 65 -4107 spruce_fence
+setblock 3467 65 -4107 spruce_stairs[facing=west]
+setblock 3468 65 -4107 oak_fence
+setblock 3469 65 -4107 spruce_stairs[facing=east]
+setblock 3477 65 -4107 spruce_stairs[facing=west]
+setblock 3478 65 -4107 oak_fence
+setblock 3479 65 -4107 spruce_stairs[facing=east]
+setblock 3461 65 -4106 oak_log
+setblock 3463 65 -4106 spruce_stairs[facing=west]
+setblock 3464 65 -4106 oak_fence
+setblock 3465 65 -4106 spruce_stairs[facing=east]
+setblock 3473 65 -4106 spruce_stairs[facing=west]
+setblock 3474 65 -4106 oak_fence
+setblock 3475 65 -4106 spruce_stairs[facing=east]
+setblock 3481 65 -4106 oak_log
+fill 3461 65 -4105 3461 65 -4104 spruce_fence
+fill 3481 65 -4105 3481 65 -4104 spruce_fence
+setblock 3461 65 -4103 oak_log
+fill 3462 65 -4103 3465 65 -4103 spruce_fence
+setblock 3466 65 -4103 oak_log
+fill 3467 65 -4103 3469 65 -4103 spruce_fence
+fill 3473 65 -4103 3475 65 -4103 spruce_fence
+setblock 3476 65 -4103 oak_log
+fill 3477 65 -4103 3480 65 -4103 spruce_fence
+setblock 3481 65 -4103 oak_log
+setblock 3500 65 -4094 spruce_log[axis=y]
+setblock 3503 65 -4094 spruce_log[axis=y]
+fill 3503 65 -4093 3503 65 -4092 oak_fence
+setblock 3503 65 -4091 spruce_log[axis=y]
+setblock 3464 66 -4128 white_terracotta
+setblock 3470 66 -4128 white_terracotta
+setblock 3478 66 -4128 stone_brick_stairs[facing=east]
+fill 3479 66 -4128 3479 66 -4127 stone_bricks
+fill 3480 66 -4128 3481 66 -4128 mossy_stone_bricks
+setblock 3482 66 -4128 stone_bricks
+setblock 3483 66 -4128 mossy_stone_bricks
+fill 3503 66 -4128 3503 66 -4127 stone_bricks
+setblock 3464 66 -4127 glass_pane[east=false,north=true,south=true,waterlogged=false,west=false]
+setblock 3470 66 -4127 glass_pane[east=false,north=true,south=true,waterlogged=false,west=false]
+setblock 3472 66 -4127 oak_fence
+fill 3480 66 -4127 3481 66 -4127 stone_bricks
+setblock 3482 66 -4127 cracked_stone_bricks
+setblock 3483 66 -4127 stone_bricks
+setblock 3461 66 -4126 regions_unexplored:small_oak_log[axis=y,waterlogged=false]
+setblock 3464 66 -4126 white_terracotta
+setblock 3470 66 -4126 white_terracotta
+setblock 3479 66 -4126 oak_log[axis=y]
+setblock 3480 66 -4126 stone_bricks
+setblock 3481 66 -4126 cracked_stone_bricks
+setblock 3482 66 -4126 stone_bricks
+setblock 3483 66 -4126 oak_log[axis=y]
+fill 3499 66 -4126 3499 66 -4125 dirt_path
+fill 3500 66 -4126 3501 66 -4126 mossy_cobblestone
+setblock 3503 66 -4126 cracked_stone_bricks
+setblock 3464 66 -4125 oak_log[axis=y]
+setblock 3465 66 -4125 white_terracotta
+setblock 3466 66 -4125 glass_pane[east=true,north=false,south=false,waterlogged=false,west=true]
+setblock 3467 66 -4125 white_terracotta
+setblock 3468 66 -4125 glass_pane[east=true,north=false,south=false,waterlogged=false,west=true]
+setblock 3469 66 -4125 white_terracotta
+setblock 3470 66 -4125 oak_log[axis=y]
+fill 3500 66 -4125 3500 66 -4124 cobblestone
+setblock 3501 66 -4125 mossy_cobblestone
+setblock 3503 66 -4125 dirt
+setblock 3457 66 -4124 regions_unexplored:small_oak_log[axis=y,waterlogged=false]
+setblock 3499 66 -4124 mossy_cobblestone
+setblock 3501 66 -4124 dirt_path
+setblock 3502 66 -4124 stone_bricks
+setblock 3480 66 -4123 oak_log[axis=y]
+setblock 3486 66 -4123 oak_log[axis=y]
+setblock 3456 66 -4122 biomesoplenty:cypress_leaves[distance=3,persistent=false,waterlogged=false]
+setblock 3457 66 -4122 biomesoplenty:cypress_leaves[distance=2,persistent=false,waterlogged=false]
+setblock 3456 66 -4121 biomesoplenty:cypress_leaves[distance=2,persistent=false,waterlogged=false]
+setblock 3457 66 -4121 biomesoplenty:cypress_leaves[distance=1,persistent=false,waterlogged=false]
+setblock 3458 66 -4121 biomesoplenty:cypress_leaves[distance=2,persistent=false,waterlogged=false]
+setblock 3456 66 -4120 biomesoplenty:cypress_leaves[distance=1,persistent=false,waterlogged=false]
+setblock 3457 66 -4120 spruce_log[axis=y]
+setblock 3458 66 -4120 biomesoplenty:cypress_leaves[distance=1,persistent=false,waterlogged=false]
+setblock 3459 66 -4120 biomesoplenty:cypress_leaves[distance=2,persistent=false,waterlogged=false]
+setblock 3468 66 -4120 oak_log[axis=y]
+setblock 3474 66 -4120 oak_log[axis=y]
+setblock 3484 66 -4120 stripped_spruce_log[axis=y]
+setblock 3485 66 -4120 smooth_quartz
+setblock 3486 66 -4120 glass_pane
+setblock 3487 66 -4120 smooth_quartz
+setblock 3488 66 -4120 stripped_spruce_log[axis=y]
+setblock 3489 66 -4120 quartz_bricks
+setblock 3491 66 -4120 quartz_bricks
+setblock 3492 66 -4120 smooth_quartz
+setblock 3493 66 -4120 stripped_spruce_log[axis=y]
+setblock 3494 66 -4120 quartz_block
+setblock 3495 66 -4120 glass_pane
+setblock 3496 66 -4120 smooth_quartz
+setblock 3497 66 -4120 stripped_spruce_log[axis=y]
+setblock 3456 66 -4119 biomesoplenty:cypress_leaves[distance=2,persistent=false,waterlogged=false]
+setblock 3457 66 -4119 biomesoplenty:cypress_leaves[distance=1,persistent=false,waterlogged=false]
+setblock 3458 66 -4119 biomesoplenty:cypress_leaves[distance=2,persistent=false,waterlogged=false]
+setblock 3459 66 -4119 biomesoplenty:cypress_leaves[distance=3,persistent=false,waterlogged=false]
+setblock 3461 66 -4119 oak_log[axis=y]
+setblock 3462 66 -4119 cracked_stone_bricks
+fill 3463 66 -4119 3464 66 -4119 glass_pane
+setblock 3465 66 -4119 mossy_stone_bricks
+setblock 3466 66 -4119 oak_log[axis=y]
+fill 3467 66 -4119 3468 66 -4119 cracked_stone_bricks
+setblock 3469 66 -4119 stone_bricks
+setblock 3472 66 -4119 cracked_stone_bricks
+setblock 3473 66 -4119 glass_pane
+setblock 3474 66 -4119 stone_bricks
+setblock 3475 66 -4119 mossy_stone_bricks
+setblock 3476 66 -4119 oak_log[axis=y]
+setblock 3477 66 -4119 mossy_stone_bricks
+setblock 3478 66 -4119 glass_pane
+setblock 3479 66 -4119 spruce_planks
+setblock 3480 66 -4119 cracked_stone_bricks
+setblock 3481 66 -4119 oak_log[axis=y]
+fill 3484 66 -4119 3484 66 -4118 glass_pane
+fill 3497 66 -4119 3497 66 -4118 glass_pane
+setblock 3457 66 -4118 biomesoplenty:cypress_leaves[distance=2,persistent=false,waterlogged=false]
+setblock 3461 66 -4118 cobblestone
+setblock 3481 66 -4118 cracked_stone_bricks
+setblock 3501 66 -4118 regions_unexplored:small_oak_leaves[distance=1,persistent=false,waterlogged=false]
+setblock 3461 66 -4117 glass_pane
+setblock 3481 66 -4117 mossy_stone_bricks
+setblock 3484 66 -4117 stripped_spruce_log[axis=y]
+setblock 3497 66 -4117 bricks
+setblock 3500 66 -4117 regions_unexplored:small_oak_leaves[distance=1,persistent=false,waterlogged=false]
+setblock 3501 66 -4117 regions_unexplored:small_oak_log[axis=y,waterlogged=false]
+setblock 3502 66 -4117 regions_unexplored:small_oak_leaves[distance=1,persistent=false,waterlogged=false]
+setblock 3456 66 -4116 oak_log[axis=y]
+setblock 3461 66 -4116 mossy_stone_bricks
+fill 3462 66 -4116 3462 66 -4114 barrel[facing=east]
+fill 3480 66 -4116 3481 66 -4116 bricks
+setblock 3484 66 -4116 smooth_quartz
+setblock 3497 66 -4116 smooth_quartz
+setblock 3501 66 -4116 regions_unexplored:small_oak_leaves[distance=1,persistent=false,waterlogged=false]
+setblock 3461 66 -4115 oak_log[axis=y]
+fill 3481 66 -4115 3481 66 -4113 bricks
+setblock 3484 66 -4115 glass_pane
+setblock 3497 66 -4115 glass_pane
+setblock 3461 66 -4114 cracked_stone_bricks
+setblock 3466 66 -4114 candle[candles=4,lit=true]
+setblock 3484 66 -4114 smooth_quartz
+setblock 3497 66 -4114 quartz_block
+fill 3461 66 -4113 3461 66 -4112 glass_pane
+setblock 3480 66 -4113 bricks
+setblock 3484 66 -4113 stripped_spruce_log[axis=y]
+setblock 3485 66 -4113 quartz_block
+setblock 3486 66 -4113 smooth_quartz
+setblock 3487 66 -4113 quartz_block
+setblock 3488 66 -4113 stripped_spruce_log[axis=y]
+setblock 3489 66 -4113 stone_bricks
+setblock 3491 66 -4113 mossy_stone_bricks
+setblock 3492 66 -4113 glass_pane
+setblock 3493 66 -4113 stripped_spruce_log[axis=y]
+setblock 3494 66 -4113 quartz_block
+fill 3495 66 -4113 3496 66 -4113 smooth_quartz
+setblock 3497 66 -4113 stripped_spruce_log[axis=y]
+setblock 3500 66 -4113 regions_unexplored:small_oak_leaves[distance=1,persistent=false,waterlogged=false]
+setblock 3481 66 -4112 cobblestone
+setblock 3499 66 -4112 regions_unexplored:small_oak_leaves[distance=1,persistent=false,waterlogged=false]
+setblock 3500 66 -4112 regions_unexplored:small_oak_log[axis=y,waterlogged=false]
+setblock 3501 66 -4112 regions_unexplored:small_oak_leaves[distance=1,persistent=false,waterlogged=false]
+setblock 3461 66 -4111 cobblestone
+setblock 3481 66 -4111 mossy_stone_bricks
+setblock 3461 66 -4110 oak_log[axis=y]
+setblock 3462 66 -4110 mossy_stone_bricks
+fill 3463 66 -4110 3464 66 -4110 glass_pane
+setblock 3465 66 -4110 cracked_stone_bricks
+setblock 3466 66 -4110 oak_log[axis=y]
+setblock 3467 66 -4110 cracked_stone_bricks
+fill 3468 66 -4110 3469 66 -4110 glass_pane
+setblock 3470 66 -4110 cracked_stone_bricks
+setblock 3473 66 -4110 stone_bricks
+setblock 3474 66 -4110 glass_pane
+setblock 3475 66 -4110 cracked_stone_bricks
+setblock 3476 66 -4110 oak_log[axis=y]
+setblock 3477 66 -4110 mossy_stone_bricks
+fill 3478 66 -4110 3479 66 -4110 glass_pane
+setblock 3480 66 -4110 mossy_stone_bricks
+setblock 3481 66 -4110 oak_log[axis=y]
+setblock 3484 66 -4110 oak_log[axis=y]
+setblock 3488 66 -4110 oak_log[axis=y]
+setblock 3493 66 -4110 oak_log[axis=y]
+setblock 3497 66 -4110 oak_log[axis=y]
+setblock 3461 66 -4109 oak_fence
+setblock 3481 66 -4109 oak_fence
+setblock 3461 66 -4106 oak_fence
+setblock 3481 66 -4106 oak_fence
+setblock 3461 66 -4103 oak_fence
+setblock 3466 66 -4103 oak_fence
+setblock 3476 66 -4103 oak_fence
+setblock 3481 66 -4103 oak_fence
+setblock 3503 66 -4094 spruce_log[axis=y]
+setblock 3503 66 -4091 spruce_log[axis=y]
+setblock 3464 67 -4128 white_terracotta
+setblock 3470 67 -4128 white_terracotta
+fill 3483 67 -4128 3483 67 -4127 pink_terracotta
+fill 3499 67 -4128 3501 67 -4128 dirt_path
+setblock 3503 67 -4128 stone_bricks
+setblock 3464 67 -4127 glass_pane[east=false,north=true,south=true,waterlogged=false,west=false]
+setblock 3470 67 -4127 glass_pane[east=false,north=true,south=true,waterlogged=false,west=false]
+setblock 3472 67 -4127 oak_fence
+setblock 3479 67 -4127 pink_terracotta
+setblock 3480 67 -4127 cracked_stone_bricks
+setblock 3481 67 -4127 crafting_table
+setblock 3482 67 -4127 chest[facing=north,type=single,waterlogged=false]
+setblock 3488 67 -4127 oak_log[axis=y]
+setblock 3499 67 -4127 mossy_cobblestone
+setblock 3500 67 -4127 dirt_path
+setblock 3501 67 -4127 mossy_cobblestone
+setblock 3503 67 -4127 cracked_stone_bricks
+setblock 3461 67 -4126 regions_unexplored:small_oak_log[axis=y,waterlogged=false]
+setblock 3464 67 -4126 white_terracotta
+setblock 3470 67 -4126 white_terracotta
+setblock 3479 67 -4126 oak_log[axis=y]
+fill 3480 67 -4126 3482 67 -4126 pink_terracotta
+setblock 3483 67 -4126 oak_log[axis=y]
+setblock 3503 67 -4126 mossy_stone_bricks
+setblock 3464 67 -4125 oak_log[axis=y]
+setblock 3465 67 -4125 white_terracotta
+setblock 3466 67 -4125 glass_pane[east=true,north=false,south=false,waterlogged=false,west=true]
+setblock 3467 67 -4125 white_terracotta
+setblock 3468 67 -4125 glass_pane[east=true,north=false,south=false,waterlogged=false,west=true]
+setblock 3469 67 -4125 white_terracotta
+setblock 3470 67 -4125 oak_log[axis=y]
+setblock 3503 67 -4125 podzol
+setblock 3456 67 -4124 regions_unexplored:small_oak_leaves[distance=1,persistent=false,waterlogged=false]
+setblock 3457 67 -4124 regions_unexplored:small_oak_log[axis=y,waterlogged=false]
+setblock 3458 67 -4124 regions_unexplored:small_oak_leaves[distance=1,persistent=false,waterlogged=false]
+setblock 3502 67 -4124 stone_brick_wall
+setblock 3480 67 -4123 oak_log[axis=y]
+setblock 3486 67 -4123 oak_log[axis=y]
+setblock 3456 67 -4122 biomesoplenty:cypress_leaves[distance=3,persistent=false,waterlogged=false]
+setblock 3457 67 -4122 biomesoplenty:cypress_leaves[distance=2,persistent=false,waterlogged=false]
+setblock 3456 67 -4121 biomesoplenty:cypress_leaves[distance=2,persistent=false,waterlogged=false]
+setblock 3457 67 -4121 biomesoplenty:cypress_leaves[distance=1,persistent=false,waterlogged=false]
+setblock 3458 67 -4121 biomesoplenty:cypress_leaves[distance=2,persistent=false,waterlogged=false]
+setblock 3459 67 -4121 biomesoplenty:cypress_leaves[distance=3,persistent=false,waterlogged=false]
+setblock 3456 67 -4120 biomesoplenty:cypress_leaves[distance=1,persistent=false,waterlogged=false]
+setblock 3457 67 -4120 spruce_log[axis=y]
+setblock 3458 67 -4120 biomesoplenty:cypress_leaves[distance=1,persistent=false,waterlogged=false]
+setblock 3459 67 -4120 biomesoplenty:cypress_leaves[distance=2,persistent=false,waterlogged=false]
+setblock 3468 67 -4120 oak_log[axis=y]
+setblock 3474 67 -4120 oak_log[axis=y]
+setblock 3484 67 -4120 stripped_spruce_log[axis=y]
+setblock 3485 67 -4120 quartz_block
+setblock 3486 67 -4120 glass_pane
+setblock 3487 67 -4120 quartz_bricks
+setblock 3488 67 -4120 stripped_spruce_log[axis=y]
+fill 3489 67 -4120 3490 67 -4120 smooth_quartz
+fill 3491 67 -4120 3492 67 -4120 quartz_block
+setblock 3493 67 -4120 stripped_spruce_log[axis=y]
+setblock 3494 67 -4120 smooth_quartz
+setblock 3495 67 -4120 glass_pane
+setblock 3496 67 -4120 quartz_bricks
+setblock 3497 67 -4120 stripped_spruce_log[axis=y]
+setblock 3456 67 -4119 biomesoplenty:cypress_leaves[distance=2,persistent=false,waterlogged=false]
+setblock 3457 67 -4119 biomesoplenty:cypress_leaves[distance=1,persistent=false,waterlogged=false]
+setblock 3458 67 -4119 biomesoplenty:cypress_leaves[distance=2,persistent=false,waterlogged=false]
+setblock 3459 67 -4119 biomesoplenty:cypress_leaves[distance=3,persistent=false,waterlogged=false]
+setblock 3461 67 -4119 oak_log[axis=y]
+setblock 3462 67 -4119 stone_bricks
+fill 3463 67 -4119 3464 67 -4119 glass_pane
+setblock 3465 67 -4119 cracked_stone_bricks
+setblock 3466 67 -4119 oak_log[axis=y]
+fill 3467 67 -4119 3468 67 -4119 cracked_stone_bricks
+setblock 3469 67 -4119 glass_pane
+setblock 3470 67 -4119 mossy_stone_bricks
+setblock 3471 67 -4119 oak_log[axis=y]
+setblock 3472 67 -4119 stone_bricks
+setblock 3473 67 -4119 glass_pane
+fill 3474 67 -4119 3475 67 -4119 cracked_stone_bricks
+setblock 3476 67 -4119 oak_log[axis=y]
+setblock 3477 67 -4119 mossy_stone_bricks
+setblock 3478 67 -4119 glass_pane
+setblock 3479 67 -4119 spruce_planks
+setblock 3480 67 -4119 stone_bricks
+setblock 3481 67 -4119 oak_log[axis=y]
+fill 3484 67 -4119 3484 67 -4118 glass_pane
+fill 3497 67 -4119 3497 67 -4118 glass_pane
+setblock 3501 67 -4119 regions_unexplored:small_oak_leaves[distance=1,persistent=true,waterlogged=false]
+setblock 3457 67 -4118 biomesoplenty:cypress_leaves[distance=2,persistent=false,waterlogged=false]
+setblock 3458 67 -4118 biomesoplenty:cypress_leaves[distance=3,persistent=false,waterlogged=false]
+setblock 3461 67 -4118 mossy_stone_bricks
+fill 3481 67 -4118 3481 67 -4117 mossy_stone_bricks
+setblock 3500 67 -4118 regions_unexplored:small_oak_leaves[distance=1,persistent=false,waterlogged=false]
+setblock 3502 67 -4118 regions_unexplored:small_oak_leaves[distance=1,persistent=false,waterlogged=false]
+setblock 3461 67 -4117 glass_pane
+setblock 3484 67 -4117 stripped_spruce_log[axis=y]
+setblock 3497 67 -4117 cobblestone
+setblock 3499 67 -4117 regions_unexplored:small_oak_leaves[distance=1,persistent=true,waterlogged=false]
+setblock 3501 67 -4117 regions_unexplored:small_oak_log[axis=y,waterlogged=false]
+setblock 3503 67 -4117 regions_unexplored:small_oak_leaves[distance=1,persistent=true,waterlogged=false]
+setblock 3456 67 -4116 oak_log[axis=y]
+setblock 3461 67 -4116 stone_bricks
+fill 3480 67 -4116 3481 67 -4113 bricks
+setblock 3484 67 -4116 smooth_quartz
+setblock 3497 67 -4116 quartz_block
+setblock 3500 67 -4116 regions_unexplored:small_oak_leaves[distance=1,persistent=false,waterlogged=false]
+setblock 3502 67 -4116 regions_unexplored:small_oak_leaves[distance=1,persistent=false,waterlogged=false]
+setblock 3461 67 -4115 oak_log[axis=y]
+setblock 3484 67 -4115 glass_pane
+setblock 3497 67 -4115 glass_pane
+setblock 3461 67 -4114 mossy_stone_bricks
+setblock 3484 67 -4114 smooth_quartz
+setblock 3497 67 -4114 smooth_quartz
+setblock 3500 67 -4114 regions_unexplored:small_oak_leaves[distance=1,persistent=true,waterlogged=false]
+fill 3461 67 -4113 3461 67 -4112 glass_pane
+setblock 3484 67 -4113 stripped_spruce_log[axis=y]
+setblock 3485 67 -4113 quartz_block
+fill 3486 67 -4113 3487 67 -4113 smooth_quartz
+setblock 3488 67 -4113 stripped_spruce_log[axis=y]
+fill 3489 67 -4113 3492 67 -4113 glass_pane
+setblock 3493 67 -4113 stripped_spruce_log[axis=y]
+setblock 3494 67 -4113 quartz_block
+setblock 3495 67 -4113 smooth_quartz
+setblock 3496 67 -4113 quartz_bricks
+setblock 3497 67 -4113 stripped_spruce_log[axis=y]
+setblock 3499 67 -4113 regions_unexplored:small_oak_leaves[distance=1,persistent=false,waterlogged=false]
+setblock 3501 67 -4113 regions_unexplored:small_oak_leaves[distance=1,persistent=false,waterlogged=false]
+setblock 3481 67 -4112 stone_bricks
+setblock 3498 67 -4112 regions_unexplored:small_oak_leaves[distance=1,persistent=true,waterlogged=false]
+setblock 3500 67 -4112 regions_unexplored:small_oak_log[axis=y,waterlogged=false]
+setblock 3502 67 -4112 regions_unexplored:small_oak_leaves[distance=1,persistent=true,waterlogged=false]
+setblock 3461 67 -4111 cracked_stone_bricks
+setblock 3481 67 -4111 mossy_stone_bricks
+fill 3499 67 -4111 3501 67 -4111 regions_unexplored:small_oak_leaves[distance=1,persistent=false,waterlogged=false]
+setblock 3461 67 -4110 oak_log[axis=y]
+setblock 3462 67 -4110 cobblestone
+fill 3463 67 -4110 3464 67 -4110 glass_pane
+setblock 3465 67 -4110 cracked_stone_bricks
+setblock 3466 67 -4110 oak_log[axis=y]
+setblock 3467 67 -4110 stone_bricks
+fill 3468 67 -4110 3469 67 -4110 glass_pane
+setblock 3470 67 -4110 cracked_stone_bricks
+setblock 3471 67 -4110 oak_log[axis=y]
+setblock 3472 67 -4110 cracked_stone_bricks
+fill 3473 67 -4110 3474 67 -4110 glass_pane
+setblock 3475 67 -4110 stone_bricks
+setblock 3476 67 -4110 oak_log[axis=y]
+setblock 3477 67 -4110 stone_bricks
+fill 3478 67 -4110 3479 67 -4110 glass_pane
+setblock 3480 67 -4110 mossy_stone_bricks
+setblock 3481 67 -4110 oak_log[axis=y]
+setblock 3484 67 -4110 oak_log[axis=y]
+setblock 3488 67 -4110 oak_log[axis=y]
+setblock 3493 67 -4110 oak_log[axis=y]
+setblock 3497 67 -4110 oak_log[axis=y]
+setblock 3461 67 -4109 oak_fence
+setblock 3481 67 -4109 oak_fence
+setblock 3461 67 -4106 oak_fence
+setblock 3481 67 -4106 oak_fence
+setblock 3461 67 -4103 oak_fence
+setblock 3466 67 -4103 oak_fence
+setblock 3476 67 -4103 oak_fence
+setblock 3481 67 -4103 oak_fence
+fill 3464 68 -4128 3464 68 -4126 white_terracotta
+fill 3470 68 -4128 3470 68 -4126 white_terracotta
+setblock 3483 68 -4128 glass_pane[east=false,north=true,south=true,waterlogged=false,west=false]
+setblock 3497 68 -4128 barrel[facing=up]
+setblock 3498 68 -4128 spruce_slab[type=bottom]
+fill 3503 68 -4128 3503 68 -4126 stone_brick_stairs[facing=east,half=bottom,shape=straight,waterlogged=false]
+setblock 3472 68 -4127 oak_fence
+setblock 3479 68 -4127 pink_terracotta
+setblock 3480 68 -4127 furnace[facing=north,lit=false]
+setblock 3483 68 -4127 pink_terracotta
+setblock 3488 68 -4127 oak_log[axis=y]
+setblock 3494 68 -4127 regions_unexplored:small_oak_log[axis=y,waterlogged=false]
+setblock 3461 68 -4126 regions_unexplored:small_oak_log[axis=y,waterlogged=false]
+setblock 3479 68 -4126 oak_log[axis=y]
+setblock 3480 68 -4126 pink_terracotta
+setblock 3481 68 -4126 glass_pane[east=true,north=false,south=false,waterlogged=false,west=true]
+setblock 3482 68 -4126 pink_terracotta
+setblock 3483 68 -4126 oak_log[axis=y]
+fill 3456 68 -4125 3458 68 -4125 regions_unexplored:small_oak_leaves[distance=1,persistent=false,waterlogged=false]
+setblock 3464 68 -4125 oak_log[axis=y]
+fill 3465 68 -4125 3469 68 -4125 white_terracotta
+setblock 3470 68 -4125 oak_log[axis=y]
+setblock 3503 68 -4125 cracked_stone_bricks
+setblock 3457 68 -4124 regions_unexplored:small_oak_log[axis=y,waterlogged=false]
+setblock 3459 68 -4124 regions_unexplored:small_oak_leaves[distance=1,persistent=true,waterlogged=false]
+setblock 3502 68 -4124 oak_fence
+fill 3456 68 -4123 3458 68 -4123 regions_unexplored:small_oak_leaves[distance=1,persistent=false,waterlogged=false]
+setblock 3480 68 -4123 oak_log[axis=y]
+setblock 3486 68 -4123 oak_log[axis=y]
+setblock 3456 68 -4122 biomesoplenty:cypress_leaves[distance=3,persistent=false,waterlogged=false]
+setblock 3457 68 -4122 biomesoplenty:cypress_leaves[distance=2,persistent=false,waterlogged=false]
+setblock 3456 68 -4121 biomesoplenty:cypress_leaves[distance=2,persistent=false,waterlogged=false]
+setblock 3457 68 -4121 biomesoplenty:cypress_leaves[distance=1,persistent=false,waterlogged=false]
+setblock 3458 68 -4121 biomesoplenty:cypress_leaves[distance=2,persistent=false,waterlogged=false]
+setblock 3459 68 -4121 biomesoplenty:cypress_leaves[distance=3,persistent=false,waterlogged=false]
+setblock 3456 68 -4120 biomesoplenty:cypress_leaves[distance=1,persistent=false,waterlogged=false]
+setblock 3457 68 -4120 spruce_log[axis=y]
+setblock 3458 68 -4120 biomesoplenty:cypress_leaves[distance=1,persistent=false,waterlogged=false]
+setblock 3468 68 -4120 oak_log[axis=y]
+setblock 3474 68 -4120 oak_log[axis=y]
+setblock 3484 68 -4120 stripped_spruce_log[axis=y]
+setblock 3485 68 -4120 smooth_quartz
+setblock 3486 68 -4120 quartz_bricks
+setblock 3487 68 -4120 smooth_quartz
+setblock 3488 68 -4120 stripped_spruce_log[axis=y]
+setblock 3489 68 -4120 quartz_block
+setblock 3490 68 -4120 quartz_bricks
+setblock 3491 68 -4120 smooth_quartz
+setblock 3492 68 -4120 quartz_block
+setblock 3493 68 -4120 stripped_spruce_log[axis=y]
+setblock 3494 68 -4120 smooth_quartz
+setblock 3495 68 -4120 quartz_block
+setblock 3496 68 -4120 quartz_bricks
+setblock 3497 68 -4120 stripped_spruce_log[axis=y]
+setblock 3456 68 -4119 biomesoplenty:cypress_leaves[distance=2,persistent=false,waterlogged=false]
+setblock 3457 68 -4119 biomesoplenty:cypress_leaves[distance=1,persistent=false,waterlogged=false]
+setblock 3458 68 -4119 biomesoplenty:cypress_leaves[distance=2,persistent=false,waterlogged=false]
+setblock 3459 68 -4119 biomesoplenty:cypress_leaves[distance=3,persistent=false,waterlogged=false]
+setblock 3461 68 -4119 oak_log[axis=y]
+fill 3462 68 -4119 3463 68 -4119 stone_bricks
+setblock 3464 68 -4119 cracked_stone_bricks
+setblock 3465 68 -4119 mossy_stone_bricks
+setblock 3466 68 -4119 oak_log[axis=y]
+setblock 3467 68 -4119 cobblestone
+setblock 3468 68 -4119 mossy_stone_bricks
+setblock 3469 68 -4119 stone_bricks
+setblock 3470 68 -4119 mossy_stone_bricks
+setblock 3471 68 -4119 oak_log[axis=y]
+fill 3472 68 -4119 3473 68 -4119 stone_bricks
+setblock 3474 68 -4119 cracked_stone_bricks
+setblock 3475 68 -4119 mossy_stone_bricks
+setblock 3476 68 -4119 oak_log[axis=y]
+fill 3477 68 -4119 3480 68 -4119 cracked_stone_bricks
+setblock 3481 68 -4119 oak_log[axis=y]
+fill 3484 68 -4119 3484 68 -4118 smooth_quartz
+fill 3497 68 -4119 3497 68 -4118 smooth_quartz
+setblock 3456 68 -4118 biomesoplenty:cypress_leaves[distance=3,persistent=false,waterlogged=false]
+setblock 3457 68 -4118 biomesoplenty:cypress_leaves[distance=2,persistent=false,waterlogged=false]
+setblock 3458 68 -4118 biomesoplenty:cypress_leaves[distance=3,persistent=false,waterlogged=false]
+setblock 3461 68 -4118 stone_bricks
+fill 3481 68 -4118 3481 68 -4117 mossy_stone_bricks
+fill 3500 68 -4118 3502 68 -4118 regions_unexplored:small_oak_leaves[distance=1,persistent=false,waterlogged=false]
+setblock 3461 68 -4117 glass_pane
+setblock 3484 68 -4117 stripped_spruce_log[axis=y]
+setblock 3497 68 -4117 cobblestone
+fill 3500 68 -4117 3500 68 -4116 regions_unexplored:small_oak_leaves[distance=1,persistent=false,waterlogged=false]
+setblock 3501 68 -4117 regions_unexplored:small_oak_log[axis=y,waterlogged=false]
+fill 3502 68 -4117 3502 68 -4116 regions_unexplored:small_oak_leaves[distance=1,persistent=false,waterlogged=false]
+setblock 3456 68 -4116 oak_log[axis=y]
+setblock 3461 68 -4116 stone_bricks
+fill 3481 68 -4116 3481 68 -4113 bricks
+fill 3484 68 -4116 3484 68 -4115 quartz_block
+setblock 3497 68 -4116 smooth_quartz
+setblock 3501 68 -4116 regions_unexplored:small_oak_leaves[distance=1,persistent=false,waterlogged=false]
+setblock 3456 68 -4115 oak_log[axis=z]
+setblock 3461 68 -4115 oak_log[axis=y]
+fill 3497 68 -4115 3497 68 -4114 quartz_bricks
+setblock 3461 68 -4114 cracked_stone_bricks
+setblock 3484 68 -4114 smooth_quartz
+fill 3461 68 -4113 3461 68 -4112 glass_pane
+setblock 3484 68 -4113 stripped_spruce_log[axis=y]
+setblock 3485 68 -4113 smooth_quartz
+setblock 3486 68 -4113 quartz_bricks
+setblock 3487 68 -4113 smooth_quartz
+setblock 3488 68 -4113 stripped_spruce_log[axis=y]
+setblock 3489 68 -4113 quartz_block
+setblock 3490 68 -4113 quartz_bricks
+setblock 3491 68 -4113 smooth_quartz
+setblock 3492 68 -4113 quartz_block
+setblock 3493 68 -4113 stripped_spruce_log[axis=y]
+fill 3494 68 -4113 3495 68 -4113 smooth_quartz
+setblock 3496 68 -4113 quartz_bricks
+setblock 3497 68 -4113 stripped_spruce_log[axis=y]
+fill 3499 68 -4113 3501 68 -4113 regions_unexplored:small_oak_leaves[distance=1,persistent=false,waterlogged=false]
+setblock 3481 68 -4112 stone_bricks
+fill 3484 68 -4112 3497 68 -4111 spruce_slab[type=bottom]
+fill 3499 68 -4112 3499 68 -4111 regions_unexplored:small_oak_leaves[distance=1,persistent=false,waterlogged=false]
+setblock 3500 68 -4112 regions_unexplored:small_oak_log[axis=y,waterlogged=false]
+fill 3501 68 -4112 3501 68 -4111 regions_unexplored:small_oak_leaves[distance=1,persistent=false,waterlogged=false]
+setblock 3461 68 -4111 mossy_stone_bricks
+setblock 3481 68 -4111 mossy_stone_bricks
+setblock 3461 68 -4110 oak_log[axis=y]
+setblock 3462 68 -4110 stone_bricks
+fill 3463 68 -4110 3464 68 -4110 glass_pane
+setblock 3465 68 -4110 stone_bricks
+setblock 3466 68 -4110 oak_log[axis=y]
+setblock 3467 68 -4110 mossy_stone_bricks
+fill 3468 68 -4110 3469 68 -4110 glass_pane
+setblock 3470 68 -4110 mossy_stone_bricks
+setblock 3471 68 -4110 oak_log[axis=y]
+setblock 3472 68 -4110 cracked_stone_bricks
+fill 3473 68 -4110 3474 68 -4110 glass_pane
+setblock 3475 68 -4110 mossy_stone_bricks
+setblock 3476 68 -4110 oak_log[axis=y]
+setblock 3477 68 -4110 mossy_stone_bricks
+fill 3478 68 -4110 3479 68 -4110 glass_pane
+setblock 3480 68 -4110 mossy_stone_bricks
+setblock 3481 68 -4110 oak_log[axis=y]
+fill 3484 68 -4110 3497 68 -4110 stripped_spruce_log[axis=x]
+setblock 3500 68 -4110 regions_unexplored:small_oak_leaves[distance=1,persistent=true,waterlogged=false]
+fill 3461 68 -4109 3461 68 -4104 stripped_spruce_log[axis=z]
+fill 3481 68 -4109 3481 68 -4104 stripped_spruce_log[axis=z]
+fill 3484 68 -4109 3497 68 -4109 spruce_slab[type=bottom]
+setblock 3468 68 -4108 spruce_slab[type=top]
+setblock 3469 68 -4108 brick_slab[type=top]
+setblock 3470 68 -4108 spruce_slab[type=top]
+setblock 3471 68 -4108 brick_slab[type=top]
+setblock 3472 68 -4108 spruce_slab[type=top]
+setblock 3473 68 -4108 brick_slab[type=top]
+setblock 3474 68 -4108 spruce_slab[type=top]
+setblock 3475 68 -4108 brick_slab[type=top]
+fill 3461 68 -4103 3481 68 -4103 stripped_spruce_log[axis=x]
+setblock 3458 69 -4128 spruce_stairs[facing=east,half=top,shape=straight,waterlogged=false]
+setblock 3459 69 -4128 spruce_stairs[facing=west,half=bottom,shape=straight,waterlogged=false]
+fill 3464 69 -4128 3464 69 -4126 white_terracotta
+fill 3470 69 -4128 3470 69 -4126 white_terracotta
+fill 3479 69 -4128 3479 69 -4127 pink_terracotta
+setblock 3483 69 -4128 glass_pane[east=false,north=true,south=true,waterlogged=false,west=false]
+setblock 3497 69 -4128 barrel[facing=north]
+fill 3472 69 -4127 3473 69 -4127 oak_fence
+setblock 3480 69 -4127 stone_brick_wall[east=none,north=none,south=tall,up=true,waterlogged=false,west=tall]
+setblock 3483 69 -4127 pink_terracotta
+setblock 3488 69 -4127 oak_log[axis=y]
+setblock 3494 69 -4127 regions_unexplored:small_oak_log[axis=y,waterlogged=false]
+setblock 3457 69 -4126 regions_unexplored:small_oak_leaves[distance=1,persistent=true,waterlogged=false]
+setblock 3461 69 -4126 regions_unexplored:small_oak_log[axis=y,waterlogged=false]
+setblock 3479 69 -4126 oak_log[axis=y]
+setblock 3480 69 -4126 pink_terracotta
+setblock 3481 69 -4126 glass_pane[east=true,north=false,south=false,waterlogged=false,west=true]
+setblock 3482 69 -4126 pink_terracotta
+setblock 3483 69 -4126 oak_log[axis=y]
+fill 3456 69 -4125 3456 69 -4123 regions_unexplored:small_oak_leaves[distance=1,persistent=false,waterlogged=false]
+fill 3458 69 -4125 3458 69 -4123 regions_unexplored:small_oak_leaves[distance=1,persistent=false,waterlogged=false]
+setblock 3463 69 -4125 spruce_stairs[facing=south,half=top,shape=straight,waterlogged=false]
+setblock 3464 69 -4125 oak_log[axis=y]
+fill 3465 69 -4125 3469 69 -4125 white_terracotta
+setblock 3470 69 -4125 oak_log[axis=y]
+setblock 3471 69 -4125 spruce_stairs[facing=south,half=top,shape=straight,waterlogged=false]
+setblock 3503 69 -4125 stone_brick_wall[east=none,north=none,south=none,up=true,waterlogged=false,west=none]
+setblock 3457 69 -4124 regions_unexplored:small_oak_log[axis=y,waterlogged=false]
+fill 3463 69 -4124 3471 69 -4124 spruce_stairs[facing=north,half=bottom,shape=straight,waterlogged=false]
+setblock 3502 69 -4124 supplementaries:sign_post{Mimic:{Name:"minecraft:oak_fence"},Waxed:1b,SignUp:{Active:1b,Left:1b,Yaw:0.0f,WoodType:"minecraft:spruce",TextHolder:{color:"black",message:['{"text":"Lakeside"}']}}}
+setblock 3480 69 -4123 oak_log[axis=y]
+setblock 3486 69 -4123 oak_log[axis=y]
+setblock 3456 69 -4122 biomesoplenty:cypress_leaves[distance=3,persistent=false,waterlogged=false]
+setblock 3458 69 -4122 biomesoplenty:cypress_leaves[distance=3,persistent=false,waterlogged=false]
+setblock 3456 69 -4121 biomesoplenty:cypress_leaves[distance=2,persistent=false,waterlogged=false]
+setblock 3457 69 -4121 biomesoplenty:cypress_leaves[distance=1,persistent=false,waterlogged=false]
+setblock 3458 69 -4121 biomesoplenty:cypress_leaves[distance=2,persistent=false,waterlogged=false]
+setblock 3459 69 -4121 biomesoplenty:cypress_leaves[distance=3,persistent=false,waterlogged=false]
+setblock 3456 69 -4120 biomesoplenty:cypress_leaves[distance=1,persistent=false,waterlogged=false]
+setblock 3457 69 -4120 spruce_log[axis=y]
+setblock 3458 69 -4120 biomesoplenty:cypress_leaves[distance=1,persistent=false,waterlogged=false]
+setblock 3459 69 -4120 biomesoplenty:cypress_leaves[distance=2,persistent=false,waterlogged=false]
+fill 3468 69 -4120 3474 69 -4120 oak_log[axis=x]
+fill 3484 69 -4120 3486 69 -4113 spruce_planks
+fill 3487 69 -4120 3497 69 -4120 stripped_spruce_log[axis=x]
+setblock 3456 69 -4119 biomesoplenty:cypress_leaves[distance=2,persistent=false,waterlogged=false]
+setblock 3457 69 -4119 biomesoplenty:cypress_leaves[distance=1,persistent=false,waterlogged=false]
+setblock 3458 69 -4119 biomesoplenty:cypress_leaves[distance=2,persistent=false,waterlogged=false]
+fill 3461 69 -4119 3468 69 -4119 oak_log[axis=x]
+fill 3469 69 -4119 3473 69 -4111 spruce_planks
+fill 3474 69 -4119 3481 69 -4119 oak_log[axis=x]
+fill 3487 69 -4119 3496 69 -4115 spruce_planks
+fill 3497 69 -4119 3497 69 -4118 stripped_spruce_log[axis=z]
+setblock 3457 69 -4118 biomesoplenty:cypress_leaves[distance=2,persistent=false,waterlogged=false]
+setblock 3458 69 -4118 biomesoplenty:cypress_leaves[distance=3,persistent=false,waterlogged=false]
+fill 3461 69 -4118 3461 69 -4111 oak_log[axis=z]
+fill 3462 69 -4118 3468 69 -4111 spruce_planks
+fill 3474 69 -4118 3478 69 -4111 spruce_planks
+fill 3480 69 -4118 3480 69 -4111 spruce_planks
+fill 3481 69 -4118 3481 69 -4117 oak_log[axis=z]
+setblock 3501 69 -4118 regions_unexplored:small_oak_leaves[distance=1,persistent=false,waterlogged=false]
+fill 3479 69 -4117 3479 69 -4111 spruce_planks
+setblock 3497 69 -4117 bricks
+setblock 3500 69 -4117 regions_unexplored:small_oak_leaves[distance=1,persistent=false,waterlogged=false]
+setblock 3501 69 -4117 regions_unexplored:small_oak_log[axis=y,waterlogged=false]
+setblock 3502 69 -4117 regions_unexplored:small_oak_leaves[distance=1,persistent=false,waterlogged=false]
+setblock 3456 69 -4116 oak_log[axis=y]
+fill 3481 69 -4116 3481 69 -4113 bricks
+fill 3497 69 -4116 3497 69 -4114 stripped_spruce_log[axis=z]
+setblock 3501 69 -4116 regions_unexplored:small_oak_leaves[distance=1,persistent=false,waterlogged=false]
+setblock 3456 69 -4114 oak_log[axis=z]
+fill 3487 69 -4114 3495 69 -4114 spruce_planks
+setblock 3457 69 -4113 oak_log[axis=z]
+fill 3487 69 -4113 3497 69 -4113 stripped_spruce_log[axis=x]
+setblock 3500 69 -4113 regions_unexplored:small_oak_leaves[distance=1,persistent=false,waterlogged=false]
+fill 3481 69 -4112 3481 69 -4111 oak_log[axis=z]
+setblock 3499 69 -4112 regions_unexplored:small_oak_leaves[distance=1,persistent=false,waterlogged=false]
+setblock 3500 69 -4112 regions_unexplored:small_oak_log[axis=y,waterlogged=false]
+setblock 3501 69 -4112 regions_unexplored:small_oak_leaves[distance=1,persistent=false,waterlogged=false]
+setblock 3500 69 -4111 regions_unexplored:small_oak_leaves[distance=1,persistent=false,waterlogged=false]
+fill 3461 69 -4110 3481 69 -4110 oak_log[axis=x]
+setblock 3468 69 -4109 spruce_slab[type=bottom]
+setblock 3469 69 -4109 brick_slab[type=bottom]
+setblock 3470 69 -4109 spruce_slab[type=bottom]
+setblock 3471 69 -4109 brick_slab[type=bottom]
+setblock 3472 69 -4109 spruce_slab[type=bottom]
+setblock 3473 69 -4109 brick_slab[type=bottom]
+setblock 3474 69 -4109 spruce_slab[type=bottom]
+setblock 3475 69 -4109 brick_slab[type=bottom]
+setblock 3457 70 -4128 spruce_stairs[facing=east,half=top,shape=straight,waterlogged=false]
+setblock 3458 70 -4128 spruce_stairs[facing=west,half=bottom,shape=straight,waterlogged=false]
+setblock 3463 70 -4128 spruce_stairs[facing=north,half=top,shape=straight,waterlogged=false]
+fill 3464 70 -4128 3470 70 -4126 white_terracotta
+setblock 3471 70 -4128 spruce_stairs[facing=north,half=top,shape=straight,waterlogged=false]
+fill 3479 70 -4128 3479 70 -4127 pink_terracotta
+fill 3483 70 -4128 3483 70 -4127 pink_terracotta
+setblock 3480 70 -4127 stone_brick_wall[east=none,north=none,south=tall,up=true,waterlogged=false,west=tall]
+setblock 3488 70 -4127 oak_log[axis=y]
+setblock 3494 70 -4127 regions_unexplored:small_oak_log[axis=y,waterlogged=false]
+setblock 3461 70 -4126 regions_unexplored:small_oak_log[axis=y,waterlogged=false]
+setblock 3463 70 -4126 spruce_stairs[facing=south,half=top,shape=straight,waterlogged=false]
+setblock 3471 70 -4126 spruce_stairs[facing=south,half=top,shape=straight,waterlogged=false]
+setblock 3479 70 -4126 oak_log[axis=y]
+fill 3480 70 -4126 3482 70 -4126 pink_terracotta
+setblock 3483 70 -4126 oak_log[axis=y]
+setblock 3457 70 -4125 regions_unexplored:small_oak_leaves[distance=1,persistent=false,waterlogged=false]
+setblock 3463 70 -4125 spruce_stairs[facing=north,half=bottom,shape=straight,waterlogged=false]
+fill 3464 70 -4125 3470 70 -4125 brick_stairs[facing=north,half=bottom,shape=straight,waterlogged=false]
+setblock 3471 70 -4125 spruce_stairs[facing=north,half=bottom,shape=straight,waterlogged=false]
+setblock 3503 70 -4125 oak_fence[east=false,north=false,south=false,waterlogged=false,west=false]
+setblock 3456 70 -4124 regions_unexplored:small_oak_leaves[distance=1,persistent=false,waterlogged=false]
+setblock 3457 70 -4124 regions_unexplored:small_oak_log[axis=y,waterlogged=false]
+setblock 3458 70 -4124 regions_unexplored:small_oak_leaves[distance=1,persistent=false,waterlogged=false]
+setblock 3502 70 -4124 oak_fence
+setblock 3457 70 -4123 regions_unexplored:small_oak_leaves[distance=1,persistent=false,waterlogged=false]
+setblock 3480 70 -4123 oak_log[axis=y]
+setblock 3486 70 -4123 oak_log[axis=y]
+setblock 3456 70 -4121 biomesoplenty:cypress_leaves[distance=2,persistent=false,waterlogged=false]
+setblock 3457 70 -4121 biomesoplenty:cypress_leaves[distance=1,persistent=false,waterlogged=false]
+setblock 3458 70 -4121 biomesoplenty:cypress_leaves[distance=2,persistent=false,waterlogged=false]
+setblock 3459 70 -4121 biomesoplenty:cypress_leaves[distance=3,persistent=false,waterlogged=false]
+setblock 3456 70 -4120 biomesoplenty:cypress_leaves[distance=1,persistent=false,waterlogged=false]
+setblock 3457 70 -4120 spruce_log[axis=y]
+setblock 3458 70 -4120 biomesoplenty:cypress_leaves[distance=1,persistent=false,waterlogged=false]
+setblock 3459 70 -4120 biomesoplenty:cypress_leaves[distance=2,persistent=false,waterlogged=false]
+setblock 3468 70 -4120 oak_log[axis=y]
+fill 3469 70 -4120 3470 70 -4120 white_terracotta
+setblock 3471 70 -4120 oak_log[axis=y]
+fill 3472 70 -4120 3473 70 -4120 white_terracotta
+setblock 3474 70 -4120 oak_log[axis=y]
+fill 3484 70 -4120 3486 70 -4120 spruce_fence
+setblock 3487 70 -4120 stripped_spruce_log[axis=y]
+setblock 3488 70 -4120 smooth_quartz
+setblock 3489 70 -4120 quartz_block
+fill 3490 70 -4120 3491 70 -4120 smooth_quartz
+setblock 3492 70 -4120 stripped_spruce_log[axis=y]
+setblock 3493 70 -4120 quartz_block
+fill 3494 70 -4120 3496 70 -4120 smooth_quartz
+setblock 3497 70 -4120 stripped_spruce_log[axis=y]
+setblock 3456 70 -4119 biomesoplenty:cypress_leaves[distance=2,persistent=false,waterlogged=false]
+setblock 3457 70 -4119 biomesoplenty:cypress_leaves[distance=1,persistent=false,waterlogged=false]
+setblock 3458 70 -4119 biomesoplenty:cypress_leaves[distance=2,persistent=false,waterlogged=false]
+setblock 3459 70 -4119 biomesoplenty:cypress_leaves[distance=3,persistent=false,waterlogged=false]
+setblock 3461 70 -4119 oak_log[axis=y]
+fill 3462 70 -4119 3465 70 -4119 pink_terracotta
+setblock 3466 70 -4119 oak_log[axis=y]
+setblock 3467 70 -4119 pink_terracotta
+fill 3468 70 -4119 3468 70 -4118 white_terracotta
+fill 3474 70 -4119 3474 70 -4118 white_terracotta
+setblock 3475 70 -4119 pink_terracotta
+setblock 3476 70 -4119 oak_log[axis=y]
+fill 3477 70 -4119 3480 70 -4119 pink_terracotta
+setblock 3481 70 -4119 oak_log[axis=y]
+fill 3484 70 -4119 3484 70 -4113 spruce_fence
+fill 3486 70 -4119 3486 70 -4118 spruce_fence
+fill 3487 70 -4119 3487 70 -4118 quartz_bricks
+setblock 3491 70 -4119 chest[facing=south]
+setblock 3497 70 -4119 smooth_quartz
+setblock 3457 70 -4118 biomesoplenty:cypress_leaves[distance=2,persistent=false,waterlogged=false]
+fill 3461 70 -4118 3461 70 -4116 pink_terracotta
+fill 3466 70 -4118 3466 70 -4116 spruce_planks
+fill 3476 70 -4118 3476 70 -4116 spruce_planks
+fill 3481 70 -4118 3481 70 -4117 pink_terracotta
+setblock 3485 70 -4118 spruce_stairs[facing=west]
+setblock 3497 70 -4118 quartz_block
+fill 3501 70 -4118 3501 70 -4116 regions_unexplored:small_oak_leaves[distance=1,persistent=false,waterlogged=false]
+setblock 3456 70 -4117 oak_leaves[distance=1,persistent=false,waterlogged=false]
+setblock 3468 70 -4117 oak_log[axis=y]
+setblock 3474 70 -4117 oak_log[axis=y]
+setblock 3497 70 -4117 bricks
+setblock 3500 70 -4117 regions_unexplored:small_oak_leaves[distance=1,persistent=false,waterlogged=false]
+setblock 3502 70 -4117 regions_unexplored:small_oak_leaves[distance=1,persistent=false,waterlogged=false]
+setblock 3456 70 -4116 oak_log[axis=y]
+fill 3481 70 -4116 3481 70 -4113 bricks
+fill 3486 70 -4116 3486 70 -4113 spruce_fence
+fill 3487 70 -4116 3487 70 -4115 smooth_quartz
+setblock 3497 70 -4116 smooth_quartz
+setblock 3456 70 -4115 oak_leaves[distance=1,persistent=false,waterlogged=false]
+setblock 3461 70 -4115 oak_log[axis=y]
+setblock 3497 70 -4115 quartz_block
+fill 3461 70 -4114 3461 70 -4111 pink_terracotta
+fill 3466 70 -4114 3466 70 -4111 spruce_planks
+fill 3476 70 -4114 3476 70 -4111 spruce_planks
+setblock 3487 70 -4114 quartz_bricks
+setblock 3488 70 -4114 bookshelf
+setblock 3497 70 -4114 smooth_quartz
+setblock 3485 70 -4113 spruce_fence
+setblock 3487 70 -4113 stripped_spruce_log[axis=y]
+setblock 3488 70 -4113 smooth_quartz
+setblock 3489 70 -4113 quartz_block
+fill 3490 70 -4113 3491 70 -4113 smooth_quartz
+setblock 3492 70 -4113 stripped_spruce_log[axis=y]
+fill 3493 70 -4113 3496 70 -4113 smooth_quartz
+setblock 3497 70 -4113 stripped_spruce_log[axis=y]
+fill 3500 70 -4113 3500 70 -4111 regions_unexplored:small_oak_leaves[distance=1,persistent=false,waterlogged=false]
+fill 3457 70 -4112 3457 70 -4111 oak_log[axis=z]
+setblock 3469 70 -4112 chest[facing=north]
+setblock 3470 70 -4112 bookshelf
+fill 3481 70 -4112 3481 70 -4111 pink_terracotta
+setblock 3499 70 -4112 regions_unexplored:small_oak_leaves[distance=1,persistent=false,waterlogged=false]
+setblock 3501 70 -4112 regions_unexplored:small_oak_leaves[distance=1,persistent=false,waterlogged=false]
+setblock 3456 70 -4111 oak_leaves[distance=1,persistent=false,waterlogged=false]
+setblock 3458 70 -4111 oak_leaves[distance=1,persistent=false,waterlogged=false]
+setblock 3457 70 -4110 oak_leaves[distance=1,persistent=false,waterlogged=false]
+setblock 3461 70 -4110 oak_log[axis=y]
+fill 3462 70 -4110 3465 70 -4110 pink_terracotta
+setblock 3466 70 -4110 oak_log[axis=y]
+fill 3467 70 -4110 3470 70 -4110 pink_terracotta
+setblock 3471 70 -4110 oak_log[axis=y]
+fill 3472 70 -4110 3475 70 -4110 pink_terracotta
+setblock 3476 70 -4110 oak_log[axis=y]
+fill 3477 70 -4110 3480 70 -4110 pink_terracotta
+setblock 3481 70 -4110 oak_log[axis=y]
+setblock 3456 71 -4128 spruce_planks
+setblock 3457 71 -4128 spruce_stairs[facing=west,half=bottom,shape=straight,waterlogged=false]
+setblock 3463 71 -4128 spruce_stairs[facing=south,half=bottom,shape=straight,waterlogged=false]
+setblock 3464 71 -4128 brick_stairs[facing=south,half=bottom,shape=straight,waterlogged=false]
+setblock 3465 71 -4128 bricks
+fill 3466 71 -4128 3470 71 -4128 brick_stairs[facing=south,half=bottom,shape=straight,waterlogged=false]
+setblock 3471 71 -4128 spruce_stairs[facing=south,half=bottom,shape=straight,waterlogged=false]
+fill 3479 71 -4128 3483 71 -4127 pink_terracotta
+setblock 3494 71 -4128 regions_unexplored:small_oak_leaves[distance=1,persistent=false,waterlogged=false]
+fill 3463 71 -4127 3471 71 -4127 spruce_planks
+setblock 3488 71 -4127 oak_log[axis=y]
+setblock 3493 71 -4127 regions_unexplored:small_oak_leaves[distance=1,persistent=false,waterlogged=false]
+setblock 3494 71 -4127 regions_unexplored:small_oak_log[axis=y,waterlogged=false]
+setblock 3495 71 -4127 regions_unexplored:small_oak_leaves[distance=1,persistent=false,waterlogged=false]
+setblock 3461 71 -4126 regions_unexplored:small_oak_log[axis=y,waterlogged=false]
+setblock 3463 71 -4126 spruce_stairs[facing=north,half=bottom,shape=straight,waterlogged=false]
+fill 3464 71 -4126 3470 71 -4126 brick_stairs[facing=north,half=bottom,shape=straight,waterlogged=false]
+setblock 3471 71 -4126 spruce_stairs[facing=north,half=bottom,shape=straight,waterlogged=false]
+setblock 3478 71 -4126 spruce_stairs[facing=south,half=top,shape=straight,waterlogged=false]
+setblock 3479 71 -4126 oak_log[axis=y]
+fill 3480 71 -4126 3482 71 -4126 pink_terracotta
+setblock 3483 71 -4126 oak_log[axis=y]
+setblock 3484 71 -4126 spruce_stairs[facing=south,half=top,shape=straight,waterlogged=false]
+setblock 3494 71 -4126 regions_unexplored:small_oak_leaves[distance=1,persistent=false,waterlogged=false]
+fill 3457 71 -4125 3457 71 -4123 regions_unexplored:small_oak_leaves[distance=1,persistent=false,waterlogged=false]
+fill 3478 71 -4125 3484 71 -4125 spruce_stairs[facing=north,half=bottom,shape=straight,waterlogged=false]
+setblock 3503 71 -4125 oak_fence[east=false,north=false,south=false,waterlogged=false,west=false]
+setblock 3456 71 -4124 regions_unexplored:small_oak_leaves[distance=1,persistent=false,waterlogged=false]
+setblock 3458 71 -4124 regions_unexplored:small_oak_leaves[distance=1,persistent=false,waterlogged=false]
+fill 3501 71 -4124 3502 71 -4124 oak_fence
+setblock 3480 71 -4123 oak_log[axis=y]
+setblock 3486 71 -4123 oak_log[axis=y]
+setblock 3502 71 -4123 oak_fence
+setblock 3456 71 -4121 biomesoplenty:cypress_leaves[distance=2,persistent=false,waterlogged=false]
+setblock 3457 71 -4121 biomesoplenty:cypress_leaves[distance=1,persistent=false,waterlogged=false]
+setblock 3458 71 -4121 biomesoplenty:cypress_leaves[distance=2,persistent=false,waterlogged=false]
+setblock 3459 71 -4121 biomesoplenty:cypress_leaves[distance=3,persistent=false,waterlogged=false]
+setblock 3456 71 -4120 biomesoplenty:cypress_leaves[distance=1,persistent=false,waterlogged=false]
+setblock 3457 71 -4120 spruce_log[axis=y]
+setblock 3458 71 -4120 biomesoplenty:cypress_leaves[distance=1,persistent=false,waterlogged=false]
+setblock 3459 71 -4120 biomesoplenty:cypress_leaves[distance=2,persistent=false,waterlogged=false]
+setblock 3468 71 -4120 oak_log[axis=y]
+setblock 3469 71 -4120 white_terracotta
+fill 3470 71 -4120 3472 71 -4120 glass_pane
+setblock 3473 71 -4120 white_terracotta
+setblock 3474 71 -4120 oak_log[axis=y]
+setblock 3487 71 -4120 stripped_spruce_log[axis=y]
+setblock 3488 71 -4120 quartz_bricks
+fill 3489 71 -4120 3490 71 -4120 glass_pane
+setblock 3491 71 -4120 smooth_quartz
+setblock 3492 71 -4120 stripped_spruce_log[axis=y]
+setblock 3493 71 -4120 smooth_quartz
+fill 3494 71 -4120 3495 71 -4120 glass_pane
+setblock 3496 71 -4120 smooth_quartz
+setblock 3497 71 -4120 stripped_spruce_log[axis=y]
+setblock 3456 71 -4119 biomesoplenty:cypress_leaves[distance=2,persistent=false,waterlogged=false]
+setblock 3457 71 -4119 biomesoplenty:cypress_leaves[distance=1,persistent=false,waterlogged=false]
+setblock 3458 71 -4119 biomesoplenty:cypress_leaves[distance=2,persistent=false,waterlogged=false]
+setblock 3459 71 -4119 biomesoplenty:cypress_leaves[distance=3,persistent=false,waterlogged=false]
+setblock 3461 71 -4119 oak_log[axis=y]
+setblock 3462 71 -4119 pink_terracotta
+fill 3463 71 -4119 3464 71 -4119 glass_pane
+setblock 3465 71 -4119 pink_terracotta
+setblock 3466 71 -4119 oak_log[axis=y]
+setblock 3467 71 -4119 pink_terracotta
+fill 3468 71 -4119 3468 71 -4118 white_terracotta
+fill 3474 71 -4119 3474 71 -4118 white_terracotta
+setblock 3475 71 -4119 pink_terracotta
+setblock 3476 71 -4119 oak_log[axis=y]
+setblock 3477 71 -4119 pink_terracotta
+fill 3478 71 -4119 3479 71 -4119 glass_pane
+setblock 3480 71 -4119 pink_terracotta
+setblock 3481 71 -4119 oak_log[axis=y]
+fill 3487 71 -4119 3487 71 -4118 quartz_block
+fill 3497 71 -4119 3497 71 -4118 glass_pane
+setblock 3456 71 -4118 oak_leaves[distance=2,persistent=false,waterlogged=false]
+setblock 3457 71 -4118 biomesoplenty:cypress_leaves[distance=2,persistent=false,waterlogged=false]
+setblock 3461 71 -4118 pink_terracotta
+fill 3466 71 -4118 3466 71 -4116 spruce_planks
+fill 3476 71 -4118 3476 71 -4116 spruce_planks
+setblock 3481 71 -4118 pink_terracotta
+setblock 3456 71 -4117 oak_leaves[distance=1,persistent=false,waterlogged=false]
+setblock 3457 71 -4117 oak_leaves[distance=2,persistent=false,waterlogged=false]
+setblock 3461 71 -4117 glass_pane
+setblock 3468 71 -4117 oak_log[axis=y]
+setblock 3474 71 -4117 oak_log[axis=y]
+setblock 3481 71 -4117 glass_pane
+setblock 3497 71 -4117 bricks
+setblock 3501 71 -4117 regions_unexplored:small_oak_leaves[distance=1,persistent=false,waterlogged=false]
+setblock 3456 71 -4116 oak_log[axis=y]
+setblock 3461 71 -4116 pink_terracotta
+fill 3481 71 -4116 3481 71 -4113 bricks
+setblock 3487 71 -4116 smooth_quartz
+setblock 3497 71 -4116 smooth_quartz
+setblock 3456 71 -4115 oak_leaves[distance=1,persistent=false,waterlogged=false]
+setblock 3461 71 -4115 oak_log[axis=y]
+fill 3487 71 -4115 3487 71 -4114 quartz_block
+setblock 3497 71 -4115 glass_pane
+setblock 3461 71 -4114 pink_terracotta
+fill 3466 71 -4114 3466 71 -4111 spruce_planks
+fill 3476 71 -4114 3476 71 -4111 spruce_planks
+setblock 3497 71 -4114 quartz_block
+setblock 3456 71 -4113 oak_leaves[distance=3,persistent=false,waterlogged=false]
+setblock 3457 71 -4113 oak_leaves[distance=2,persistent=false,waterlogged=false]
+setblock 3458 71 -4113 oak_leaves[distance=3,persistent=false,waterlogged=false]
+fill 3461 71 -4113 3461 71 -4112 glass_pane
+setblock 3487 71 -4113 stripped_spruce_log[axis=y]
+setblock 3488 71 -4113 quartz_block
+fill 3489 71 -4113 3490 71 -4113 glass_pane
+setblock 3491 71 -4113 smooth_quartz
+setblock 3492 71 -4113 stripped_spruce_log[axis=y]
+setblock 3493 71 -4113 quartz_block
+fill 3494 71 -4113 3495 71 -4113 glass_pane
+setblock 3496 71 -4113 smooth_quartz
+setblock 3497 71 -4113 stripped_spruce_log[axis=y]
+fill 3456 71 -4112 3456 71 -4111 oak_leaves[distance=2,persistent=false,waterlogged=false]
+fill 3457 71 -4112 3457 71 -4111 oak_leaves[distance=1,persistent=false,waterlogged=false]
+fill 3458 71 -4112 3458 71 -4111 oak_leaves[distance=2,persistent=false,waterlogged=false]
+fill 3459 71 -4112 3459 71 -4111 oak_leaves[distance=3,persistent=false,waterlogged=false]
+setblock 3481 71 -4112 glass_pane
+setblock 3500 71 -4112 regions_unexplored:small_oak_leaves[distance=1,persistent=false,waterlogged=false]
+setblock 3461 71 -4111 pink_terracotta
+setblock 3481 71 -4111 pink_terracotta
+setblock 3456 71 -4110 oak_leaves[distance=3,persistent=false,waterlogged=false]
+setblock 3457 71 -4110 oak_leaves[distance=2,persistent=false,waterlogged=false]
+setblock 3458 71 -4110 oak_leaves[distance=3,persistent=false,waterlogged=false]
+setblock 3459 71 -4110 oak_leaves[distance=4,persistent=false,waterlogged=false]
+setblock 3461 71 -4110 oak_log[axis=y]
+setblock 3462 71 -4110 pink_terracotta
+fill 3463 71 -4110 3464 71 -4110 glass_pane
+setblock 3465 71 -4110 pink_terracotta
+setblock 3466 71 -4110 oak_log[axis=y]
+setblock 3467 71 -4110 pink_terracotta
+fill 3468 71 -4110 3469 71 -4110 glass_pane
+setblock 3470 71 -4110 pink_terracotta
+setblock 3471 71 -4110 oak_log[axis=y]
+setblock 3472 71 -4110 pink_terracotta
+fill 3473 71 -4110 3474 71 -4110 glass_pane
+setblock 3475 71 -4110 pink_terracotta
+setblock 3476 71 -4110 oak_log[axis=y]
+setblock 3477 71 -4110 pink_terracotta
+fill 3478 71 -4110 3479 71 -4110 glass_pane
+setblock 3480 71 -4110 pink_terracotta
+setblock 3481 71 -4110 oak_log[axis=y]
+setblock 3458 71 -4109 oak_leaves[distance=4,persistent=false,waterlogged=false]
+setblock 3456 72 -4128 spruce_slab[type=bottom,waterlogged=false]
+fill 3464 72 -4128 3466 72 -4128 bricks
+fill 3479 72 -4128 3483 72 -4127 pink_terracotta
+setblock 3486 72 -4128 oak_leaves[distance=3,persistent=false,waterlogged=false]
+setblock 3487 72 -4128 oak_leaves[distance=2,persistent=false,waterlogged=false]
+setblock 3488 72 -4128 oak_leaves[distance=1,persistent=false,waterlogged=false]
+setblock 3489 72 -4128 oak_leaves[distance=2,persistent=false,waterlogged=false]
+setblock 3490 72 -4128 oak_leaves[distance=3,persistent=false,waterlogged=false]
+setblock 3493 72 -4128 regions_unexplored:small_oak_leaves[distance=1,persistent=false,waterlogged=false]
+setblock 3495 72 -4128 regions_unexplored:small_oak_leaves[distance=1,persistent=false,waterlogged=false]
+setblock 3463 72 -4127 spruce_slab[type=bottom,waterlogged=false]
+setblock 3465 72 -4127 spruce_slab[type=bottom,waterlogged=false]
+setblock 3467 72 -4127 spruce_slab[type=bottom,waterlogged=false]
+setblock 3469 72 -4127 spruce_slab[type=bottom,waterlogged=false]
+setblock 3471 72 -4127 spruce_slab[type=bottom,waterlogged=false]
+setblock 3478 72 -4127 spruce_stairs[facing=south,half=top,shape=straight,waterlogged=false]
+setblock 3484 72 -4127 spruce_stairs[facing=south,half=top,shape=straight,waterlogged=false]
+setblock 3486 72 -4127 oak_leaves[distance=2,persistent=false,waterlogged=false]
+setblock 3487 72 -4127 oak_leaves[distance=1,persistent=false,waterlogged=false]
+setblock 3488 72 -4127 oak_log[axis=y]
+setblock 3489 72 -4127 oak_leaves[distance=1,persistent=false,waterlogged=false]
+setblock 3490 72 -4127 oak_leaves[distance=2,persistent=false,waterlogged=false]
+setblock 3492 72 -4127 regions_unexplored:small_oak_leaves[distance=1,persistent=true,waterlogged=false]
+setblock 3494 72 -4127 regions_unexplored:small_oak_log[axis=y,waterlogged=false]
+setblock 3496 72 -4127 regions_unexplored:small_oak_leaves[distance=1,persistent=true,waterlogged=false]
+setblock 3461 72 -4126 regions_unexplored:small_oak_log[axis=y,waterlogged=false]
+setblock 3478 72 -4126 spruce_stairs[facing=north,half=bottom,shape=straight,waterlogged=false]
+setblock 3479 72 -4126 brick_stairs[facing=north,half=bottom,shape=straight,waterlogged=false]
+setblock 3480 72 -4126 bricks
+fill 3481 72 -4126 3483 72 -4126 brick_stairs[facing=north,half=bottom,shape=straight,waterlogged=false]
+setblock 3484 72 -4126 spruce_stairs[facing=north,half=bottom,shape=straight,waterlogged=false]
+setblock 3486 72 -4126 oak_leaves[distance=3,persistent=false,waterlogged=false]
+setblock 3487 72 -4126 oak_leaves[distance=2,persistent=false,waterlogged=false]
+setblock 3488 72 -4126 oak_leaves[distance=1,persistent=false,waterlogged=false]
+setblock 3489 72 -4126 oak_leaves[distance=2,persistent=false,waterlogged=false]
+setblock 3490 72 -4126 oak_leaves[distance=3,persistent=false,waterlogged=false]
+setblock 3493 72 -4126 regions_unexplored:small_oak_leaves[distance=1,persistent=false,waterlogged=false]
+setblock 3495 72 -4126 regions_unexplored:small_oak_leaves[distance=1,persistent=false,waterlogged=false]
+setblock 3487 72 -4125 oak_leaves[distance=3,persistent=false,waterlogged=false]
+setblock 3488 72 -4125 oak_leaves[distance=2,persistent=false,waterlogged=false]
+setblock 3489 72 -4125 oak_leaves[distance=3,persistent=false,waterlogged=false]
+setblock 3494 72 -4125 regions_unexplored:small_oak_leaves[distance=1,persistent=true,waterlogged=false]
+setblock 3457 72 -4124 regions_unexplored:small_oak_leaves[distance=1,persistent=false,waterlogged=false]
+setblock 3480 72 -4123 oak_log[axis=y]
+setblock 3486 72 -4123 oak_log[axis=y]
+setblock 3456 72 -4121 biomesoplenty:cypress_leaves[distance=2,persistent=false,waterlogged=false]
+setblock 3457 72 -4121 biomesoplenty:cypress_leaves[distance=1,persistent=false,waterlogged=false]
+setblock 3458 72 -4121 biomesoplenty:cypress_leaves[distance=2,persistent=false,waterlogged=false]
+setblock 3459 72 -4121 biomesoplenty:cypress_leaves[distance=3,persistent=false,waterlogged=false]
+setblock 3456 72 -4120 biomesoplenty:cypress_leaves[distance=1,persistent=false,waterlogged=false]
+setblock 3457 72 -4120 spruce_log[axis=y]
+setblock 3458 72 -4120 biomesoplenty:cypress_leaves[distance=1,persistent=false,waterlogged=false]
+setblock 3459 72 -4120 biomesoplenty:cypress_leaves[distance=2,persistent=false,waterlogged=false]
+setblock 3468 72 -4120 oak_log[axis=y]
+setblock 3469 72 -4120 white_terracotta
+fill 3470 72 -4120 3472 72 -4120 glass_pane
+setblock 3473 72 -4120 white_terracotta
+setblock 3474 72 -4120 oak_log[axis=y]
+setblock 3487 72 -4120 stripped_spruce_log[axis=y]
+setblock 3488 72 -4120 smooth_quartz
+fill 3489 72 -4120 3490 72 -4120 glass_pane
+setblock 3491 72 -4120 quartz_bricks
+setblock 3492 72 -4120 stripped_spruce_log[axis=y]
+setblock 3493 72 -4120 smooth_quartz
+fill 3494 72 -4120 3495 72 -4120 glass_pane
+setblock 3496 72 -4120 smooth_quartz
+setblock 3497 72 -4120 stripped_spruce_log[axis=y]
+setblock 3456 72 -4119 biomesoplenty:cypress_leaves[distance=2,persistent=false,waterlogged=false]
+setblock 3457 72 -4119 biomesoplenty:cypress_leaves[distance=1,persistent=false,waterlogged=false]
+setblock 3458 72 -4119 biomesoplenty:cypress_leaves[distance=2,persistent=false,waterlogged=false]
+setblock 3459 72 -4119 biomesoplenty:cypress_leaves[distance=3,persistent=false,waterlogged=false]
+setblock 3461 72 -4119 oak_log[axis=y]
+setblock 3462 72 -4119 pink_terracotta
+fill 3463 72 -4119 3464 72 -4119 glass_pane
+setblock 3465 72 -4119 pink_terracotta
+setblock 3466 72 -4119 oak_log[axis=y]
+setblock 3467 72 -4119 pink_terracotta
+fill 3468 72 -4119 3468 72 -4118 white_terracotta
+fill 3474 72 -4119 3474 72 -4118 white_terracotta
+setblock 3475 72 -4119 pink_terracotta
+setblock 3476 72 -4119 oak_log[axis=y]
+setblock 3477 72 -4119 pink_terracotta
+fill 3478 72 -4119 3479 72 -4119 glass_pane
+setblock 3480 72 -4119 pink_terracotta
+setblock 3481 72 -4119 oak_log[axis=y]
+fill 3487 72 -4119 3487 72 -4118 quartz_bricks
+fill 3497 72 -4119 3497 72 -4118 glass_pane
+setblock 3457 72 -4118 biomesoplenty:cypress_leaves[distance=2,persistent=false,waterlogged=false]
+setblock 3461 72 -4118 pink_terracotta
+fill 3466 72 -4118 3466 72 -4111 spruce_planks
+fill 3476 72 -4118 3476 72 -4111 spruce_planks
+setblock 3481 72 -4118 pink_terracotta
+setblock 3456 72 -4117 oak_leaves[distance=1,persistent=false,waterlogged=false]
+setblock 3457 72 -4117 oak_leaves[distance=2,persistent=false,waterlogged=false]
+setblock 3461 72 -4117 glass_pane
+setblock 3468 72 -4117 oak_log[axis=y]
+setblock 3474 72 -4117 oak_log[axis=y]
+setblock 3481 72 -4117 glass_pane
+setblock 3487 72 -4117 stripped_spruce_log[axis=y]
+setblock 3497 72 -4117 bricks
+setblock 3501 72 -4117 regions_unexplored:small_oak_leaves[distance=1,persistent=false,waterlogged=false]
+setblock 3456 72 -4116 oak_log[axis=y]
+setblock 3461 72 -4116 pink_terracotta
+fill 3481 72 -4116 3481 72 -4113 bricks
+fill 3487 72 -4116 3487 72 -4114 quartz_block
+setblock 3497 72 -4116 quartz_bricks
+setblock 3456 72 -4115 oak_leaves[distance=1,persistent=false,waterlogged=false]
+setblock 3461 72 -4115 oak_log[axis=y]
+setblock 3497 72 -4115 glass_pane
+setblock 3456 72 -4114 oak_leaves[distance=2,persistent=false,waterlogged=false]
+setblock 3461 72 -4114 pink_terracotta
+setblock 3497 72 -4114 quartz_block
+fill 3456 72 -4113 3457 72 -4113 oak_leaves[distance=3,persistent=false,waterlogged=false]
+setblock 3458 72 -4113 oak_leaves[distance=4,persistent=false,waterlogged=false]
+fill 3461 72 -4113 3461 72 -4112 glass_pane
+setblock 3487 72 -4113 stripped_spruce_log[axis=y]
+setblock 3488 72 -4113 smooth_quartz
+fill 3489 72 -4113 3490 72 -4113 glass_pane
+setblock 3491 72 -4113 smooth_quartz
+setblock 3492 72 -4113 stripped_spruce_log[axis=y]
+setblock 3493 72 -4113 smooth_quartz
+fill 3494 72 -4113 3495 72 -4113 glass_pane
+setblock 3496 72 -4113 smooth_quartz
+setblock 3497 72 -4113 stripped_spruce_log[axis=y]
+fill 3456 72 -4112 3456 72 -4111 oak_leaves[distance=3,persistent=false,waterlogged=false]
+fill 3457 72 -4112 3457 72 -4111 oak_leaves[distance=2,persistent=false,waterlogged=false]
+fill 3458 72 -4112 3458 72 -4111 oak_leaves[distance=3,persistent=false,waterlogged=false]
+fill 3459 72 -4112 3459 72 -4111 oak_leaves[distance=4,persistent=false,waterlogged=false]
+setblock 3481 72 -4112 glass_pane
+setblock 3500 72 -4112 regions_unexplored:small_oak_leaves[distance=1,persistent=false,waterlogged=false]
+setblock 3461 72 -4111 pink_terracotta
+setblock 3481 72 -4111 pink_terracotta
+setblock 3456 72 -4110 oak_leaves[distance=4,persistent=false,waterlogged=false]
+setblock 3457 72 -4110 oak_leaves[distance=3,persistent=false,waterlogged=false]
+setblock 3458 72 -4110 oak_leaves[distance=4,persistent=false,waterlogged=false]
+setblock 3459 72 -4110 oak_leaves[distance=5,persistent=false,waterlogged=false]
+setblock 3461 72 -4110 oak_log[axis=y]
+setblock 3462 72 -4110 pink_terracotta
+fill 3463 72 -4110 3464 72 -4110 glass_pane
+setblock 3465 72 -4110 pink_terracotta
+setblock 3466 72 -4110 oak_log[axis=y]
+setblock 3467 72 -4110 pink_terracotta
+fill 3468 72 -4110 3469 72 -4110 glass_pane
+setblock 3470 72 -4110 pink_terracotta
+setblock 3471 72 -4110 oak_log[axis=y]
+setblock 3472 72 -4110 pink_terracotta
+fill 3473 72 -4110 3474 72 -4110 glass_pane
+setblock 3475 72 -4110 pink_terracotta
+setblock 3476 72 -4110 oak_log[axis=y]
+setblock 3477 72 -4110 pink_terracotta
+fill 3478 72 -4110 3479 72 -4110 glass_pane
+setblock 3480 72 -4110 pink_terracotta
+setblock 3481 72 -4110 oak_log[axis=y]
+setblock 3458 72 -4109 oak_leaves[distance=5,persistent=false,waterlogged=false]
+fill 3464 73 -4128 3466 73 -4128 bricks
+fill 3478 73 -4128 3479 73 -4128 spruce_planks
+setblock 3480 73 -4128 bricks
+fill 3481 73 -4128 3484 73 -4128 spruce_planks
+setblock 3486 73 -4128 oak_leaves[distance=3,persistent=false,waterlogged=false]
+setblock 3487 73 -4128 oak_leaves[distance=2,persistent=false,waterlogged=false]
+setblock 3488 73 -4128 oak_leaves[distance=1,persistent=false,waterlogged=false]
+setblock 3489 73 -4128 oak_leaves[distance=2,persistent=false,waterlogged=false]
+setblock 3490 73 -4128 oak_leaves[distance=3,persistent=false,waterlogged=false]
+fill 3493 73 -4128 3495 73 -4128 regions_unexplored:small_oak_leaves[distance=1,persistent=false,waterlogged=false]
+setblock 3465 73 -4127 bricks
+setblock 3478 73 -4127 spruce_stairs[facing=north,half=bottom,shape=straight,waterlogged=false]
+setblock 3479 73 -4127 bricks
+setblock 3480 73 -4127 pink_terracotta
+setblock 3481 73 -4127 bricks
+fill 3482 73 -4127 3483 73 -4127 brick_stairs[facing=north,half=bottom,shape=straight,waterlogged=false]
+setblock 3484 73 -4127 spruce_stairs[facing=north,half=bottom,shape=straight,waterlogged=false]
+setblock 3486 73 -4127 oak_leaves[distance=2,persistent=false,waterlogged=false]
+setblock 3487 73 -4127 oak_leaves[distance=1,persistent=false,waterlogged=false]
+setblock 3488 73 -4127 oak_log[axis=y]
+setblock 3489 73 -4127 oak_leaves[distance=1,persistent=false,waterlogged=false]
+setblock 3490 73 -4127 oak_leaves[distance=2,persistent=false,waterlogged=false]
+fill 3493 73 -4127 3493 73 -4126 regions_unexplored:small_oak_leaves[distance=1,persistent=false,waterlogged=false]
+setblock 3494 73 -4127 regions_unexplored:small_oak_log[axis=y,waterlogged=false]
+fill 3495 73 -4127 3495 73 -4126 regions_unexplored:small_oak_leaves[distance=1,persistent=false,waterlogged=false]
+setblock 3461 73 -4126 regions_unexplored:small_oak_log[axis=y,waterlogged=false]
+setblock 3480 73 -4126 bricks
+setblock 3486 73 -4126 oak_leaves[distance=3,persistent=false,waterlogged=false]
+setblock 3487 73 -4126 oak_leaves[distance=2,persistent=false,waterlogged=false]
+setblock 3488 73 -4126 oak_leaves[distance=1,persistent=false,waterlogged=false]
+setblock 3489 73 -4126 oak_leaves[distance=2,persistent=false,waterlogged=false]
+setblock 3490 73 -4126 oak_leaves[distance=3,persistent=false,waterlogged=false]
+setblock 3494 73 -4126 regions_unexplored:small_oak_leaves[distance=1,persistent=false,waterlogged=false]
+setblock 3461 73 -4125 regions_unexplored:small_oak_leaves[distance=1,persistent=false,waterlogged=false]
+setblock 3486 73 -4125 oak_leaves[distance=4,persistent=false,waterlogged=false]
+setblock 3487 73 -4125 oak_leaves[distance=3,persistent=false,waterlogged=false]
+setblock 3488 73 -4125 oak_leaves[distance=2,persistent=false,waterlogged=false]
+setblock 3489 73 -4125 oak_leaves[distance=3,persistent=false,waterlogged=false]
+setblock 3457 73 -4124 regions_unexplored:small_oak_leaves[distance=1,persistent=false,waterlogged=false]
+setblock 3480 73 -4123 oak_log[axis=y]
+setblock 3486 73 -4123 oak_log[axis=y]
+setblock 3456 73 -4121 biomesoplenty:cypress_leaves[distance=2,persistent=false,waterlogged=false]
+setblock 3457 73 -4121 biomesoplenty:cypress_leaves[distance=1,persistent=false,waterlogged=false]
+setblock 3458 73 -4121 biomesoplenty:cypress_leaves[distance=2,persistent=false,waterlogged=false]
+setblock 3459 73 -4121 biomesoplenty:cypress_leaves[distance=3,persistent=false,waterlogged=false]
+setblock 3456 73 -4120 biomesoplenty:cypress_leaves[distance=1,persistent=false,waterlogged=false]
+setblock 3457 73 -4120 spruce_log[axis=y]
+setblock 3458 73 -4120 biomesoplenty:cypress_leaves[distance=1,persistent=false,waterlogged=false]
+setblock 3459 73 -4120 biomesoplenty:cypress_leaves[distance=2,persistent=false,waterlogged=false]
+fill 3468 73 -4120 3474 73 -4120 oak_log[axis=x]
+fill 3487 73 -4120 3497 73 -4120 stripped_spruce_log[axis=x]
+setblock 3456 73 -4119 biomesoplenty:cypress_leaves[distance=2,persistent=false,waterlogged=false]
+setblock 3457 73 -4119 biomesoplenty:cypress_leaves[distance=1,persistent=false,waterlogged=false]
+setblock 3458 73 -4119 biomesoplenty:cypress_leaves[distance=2,persistent=false,waterlogged=false]
+setblock 3459 73 -4119 biomesoplenty:cypress_leaves[distance=3,persistent=false,waterlogged=false]
+fill 3461 73 -4119 3467 73 -4119 oak_log[axis=x]
+fill 3468 73 -4119 3468 73 -4118 oak_log[axis=z]
+fill 3474 73 -4119 3474 73 -4118 oak_log[axis=z]
+fill 3475 73 -4119 3481 73 -4119 oak_log[axis=x]
+fill 3487 73 -4119 3487 73 -4114 stripped_spruce_log[axis=z]
+fill 3497 73 -4119 3497 73 -4118 stripped_spruce_log[axis=z]
+setblock 3457 73 -4118 biomesoplenty:cypress_leaves[distance=2,persistent=false,waterlogged=false]
+fill 3461 73 -4118 3461 73 -4111 oak_log[axis=z]
+fill 3481 73 -4118 3481 73 -4117 oak_log[axis=z]
+setblock 3468 73 -4117 oak_log[axis=x]
+setblock 3474 73 -4117 oak_log[axis=x]
+setblock 3497 73 -4117 bricks
+setblock 3456 73 -4116 oak_log[axis=y]
+fill 3481 73 -4116 3481 73 -4113 bricks
+fill 3497 73 -4116 3497 73 -4114 stripped_spruce_log[axis=z]
+setblock 3456 73 -4115 oak_leaves[distance=1,persistent=false,waterlogged=false]
+setblock 3456 73 -4114 oak_leaves[distance=2,persistent=false,waterlogged=false]
+setblock 3456 73 -4113 oak_leaves[distance=3,persistent=false,waterlogged=false]
+setblock 3457 73 -4113 oak_leaves[distance=4,persistent=false,waterlogged=false]
+setblock 3458 73 -4113 oak_leaves[distance=5,persistent=false,waterlogged=false]
+fill 3487 73 -4113 3497 73 -4113 stripped_spruce_log[axis=x]
+fill 3456 73 -4112 3456 73 -4111 oak_leaves[distance=4,persistent=false,waterlogged=false]
+fill 3457 73 -4112 3457 73 -4111 oak_leaves[distance=3,persistent=false,waterlogged=false]
+fill 3458 73 -4112 3458 73 -4111 oak_leaves[distance=4,persistent=false,waterlogged=false]
+fill 3459 73 -4112 3459 73 -4111 oak_leaves[distance=5,persistent=false,waterlogged=false]
+fill 3481 73 -4112 3481 73 -4111 oak_log[axis=z]
+setblock 3456 73 -4110 oak_leaves[distance=5,persistent=false,waterlogged=false]
+setblock 3457 73 -4110 oak_leaves[distance=4,persistent=false,waterlogged=false]
+setblock 3458 73 -4110 oak_leaves[distance=5,persistent=false,waterlogged=false]
+setblock 3459 73 -4110 oak_leaves[distance=6,persistent=false,waterlogged=false]
+fill 3461 73 -4110 3481 73 -4110 oak_log[axis=x]
+setblock 3458 73 -4109 oak_leaves[distance=6,persistent=false,waterlogged=false]
+fill 3464 74 -4128 3466 74 -4128 bricks
+setblock 3478 74 -4128 spruce_slab[type=bottom,waterlogged=false]
+setblock 3480 74 -4128 bricks
+setblock 3482 74 -4128 spruce_slab[type=bottom,waterlogged=false]
+setblock 3484 74 -4128 spruce_slab[type=bottom,waterlogged=false]
+setblock 3487 74 -4128 oak_leaves[distance=2,persistent=false,waterlogged=false]
+setblock 3488 74 -4128 oak_leaves[distance=1,persistent=false,waterlogged=false]
+setblock 3489 74 -4128 oak_leaves[distance=2,persistent=false,waterlogged=false]
+setblock 3494 74 -4128 regions_unexplored:small_oak_leaves[distance=1,persistent=false,waterlogged=false]
+setblock 3461 74 -4127 regions_unexplored:small_oak_leaves[distance=1,persistent=false,waterlogged=false]
+setblock 3465 74 -4127 bricks
+setblock 3479 74 -4127 bricks
+setblock 3480 74 -4127 campfire[facing=east,lit=true,signal_fire=false,waterlogged=false]
+setblock 3481 74 -4127 bricks
+setblock 3487 74 -4127 oak_leaves[distance=1,persistent=false,waterlogged=false]
+setblock 3488 74 -4127 oak_log[axis=y]
+setblock 3489 74 -4127 oak_leaves[distance=1,persistent=false,waterlogged=false]
+setblock 3493 74 -4127 regions_unexplored:small_oak_leaves[distance=1,persistent=false,waterlogged=false]
+setblock 3494 74 -4127 regions_unexplored:small_oak_log[axis=y,waterlogged=false]
+setblock 3495 74 -4127 regions_unexplored:small_oak_leaves[distance=1,persistent=false,waterlogged=false]
+fill 3460 74 -4126 3460 74 -4125 regions_unexplored:small_oak_leaves[distance=1,persistent=false,waterlogged=false]
+setblock 3461 74 -4126 regions_unexplored:small_oak_log[axis=y,waterlogged=false]
+fill 3462 74 -4126 3462 74 -4125 regions_unexplored:small_oak_leaves[distance=1,persistent=false,waterlogged=false]
+setblock 3480 74 -4126 bricks
+setblock 3487 74 -4126 oak_leaves[distance=2,persistent=false,waterlogged=false]
+setblock 3488 74 -4126 oak_leaves[distance=1,persistent=false,waterlogged=false]
+setblock 3489 74 -4126 oak_leaves[distance=2,persistent=false,waterlogged=false]
+setblock 3494 74 -4126 regions_unexplored:small_oak_leaves[distance=1,persistent=false,waterlogged=false]
+setblock 3461 74 -4124 regions_unexplored:small_oak_leaves[distance=1,persistent=true,waterlogged=false]
+setblock 3480 74 -4123 oak_log[axis=y]
+setblock 3486 74 -4123 oak_log[axis=y]
+setblock 3456 74 -4121 biomesoplenty:cypress_leaves[distance=2,persistent=false,waterlogged=false]
+setblock 3457 74 -4121 biomesoplenty:cypress_leaves[distance=1,persistent=false,waterlogged=false]
+setblock 3458 74 -4121 biomesoplenty:cypress_leaves[distance=2,persistent=false,waterlogged=false]
+fill 3467 74 -4121 3467 74 -4115 spruce_stairs[facing=east]
+fill 3475 74 -4121 3475 74 -4115 spruce_stairs[facing=west]
+fill 3486 74 -4121 3497 74 -4121 spruce_stairs[facing=south]
+setblock 3456 74 -4120 biomesoplenty:cypress_leaves[distance=1,persistent=false,waterlogged=false]
+setblock 3457 74 -4120 spruce_log[axis=y]
+setblock 3458 74 -4120 biomesoplenty:cypress_leaves[distance=1,persistent=false,waterlogged=false]
+fill 3461 74 -4120 3466 74 -4120 spruce_stairs[facing=south]
+fill 3468 74 -4120 3474 74 -4120 white_terracotta
+fill 3476 74 -4120 3481 74 -4120 spruce_stairs[facing=south]
+fill 3487 74 -4120 3489 74 -4120 quartz_block
+setblock 3490 74 -4120 smooth_quartz
+fill 3491 74 -4120 3492 74 -4120 quartz_block
+setblock 3493 74 -4120 smooth_quartz
+fill 3494 74 -4120 3495 74 -4120 quartz_block
+setblock 3496 74 -4120 smooth_quartz
+setblock 3497 74 -4120 quartz_bricks
+setblock 3456 74 -4119 biomesoplenty:cypress_leaves[distance=2,persistent=false,waterlogged=false]
+setblock 3457 74 -4119 biomesoplenty:cypress_leaves[distance=1,persistent=false,waterlogged=false]
+setblock 3458 74 -4119 biomesoplenty:cypress_leaves[distance=2,persistent=false,waterlogged=false]
+fill 3461 74 -4119 3466 74 -4119 pink_terracotta
+setblock 3468 74 -4119 pink_terracotta
+setblock 3474 74 -4119 pink_terracotta
+fill 3476 74 -4119 3481 74 -4119 pink_terracotta
+setblock 3487 74 -4119 quartz_bricks
+fill 3497 74 -4119 3497 74 -4118 smooth_quartz
+fill 3461 74 -4118 3461 74 -4110 pink_terracotta
+fill 3481 74 -4118 3481 74 -4117 pink_terracotta
+fill 3487 74 -4118 3487 74 -4116 quartz_block
+setblock 3456 74 -4117 oak_leaves[distance=1,persistent=false,waterlogged=false]
+setblock 3497 74 -4117 bricks
+setblock 3456 74 -4116 oak_log[axis=y]
+setblock 3457 74 -4116 oak_leaves[distance=1,persistent=false,waterlogged=false]
+fill 3481 74 -4116 3481 74 -4113 bricks
+setblock 3491 74 -4116 chain[axis=y]
+fill 3497 74 -4116 3497 74 -4115 quartz_block
+setblock 3456 74 -4115 oak_leaves[distance=1,persistent=false,waterlogged=false]
+setblock 3464 74 -4115 chain[axis=y]
+setblock 3471 74 -4115 chain[axis=y]
+setblock 3478 74 -4115 chain[axis=y]
+fill 3487 74 -4115 3487 74 -4113 smooth_quartz
+setblock 3456 74 -4114 oak_leaves[distance=2,persistent=false,waterlogged=false]
+setblock 3497 74 -4114 quartz_bricks
+fill 3488 74 -4113 3489 74 -4113 quartz_bricks
+fill 3490 74 -4113 3492 74 -4113 quartz_block
+fill 3493 74 -4113 3494 74 -4113 smooth_quartz
+setblock 3495 74 -4113 quartz_block
+setblock 3496 74 -4113 smooth_quartz
+setblock 3497 74 -4113 quartz_block
+fill 3457 74 -4112 3457 74 -4111 oak_leaves[distance=4,persistent=false,waterlogged=false]
+fill 3481 74 -4112 3481 74 -4110 pink_terracotta
+fill 3486 74 -4112 3497 74 -4112 spruce_stairs[facing=north]
+setblock 3456 74 -4111 oak_leaves[distance=5,persistent=false,waterlogged=false]
+setblock 3458 74 -4111 oak_leaves[distance=5,persistent=false,waterlogged=false]
+setblock 3457 74 -4110 oak_leaves[distance=5,persistent=false,waterlogged=false]
+fill 3462 74 -4110 3480 74 -4110 pink_terracotta
+setblock 3461 75 -4128 regions_unexplored:small_oak_leaves[distance=1,persistent=true,waterlogged=false]
+setblock 3464 75 -4128 bricks
+setblock 3465 75 -4128 campfire[lit=true]
+setblock 3466 75 -4128 bricks
+setblock 3480 75 -4128 spruce_slab[type=bottom,waterlogged=false]
+setblock 3488 75 -4128 oak_leaves[distance=2,persistent=false,waterlogged=false]
+fill 3494 75 -4128 3494 75 -4126 regions_unexplored:small_oak_leaves[distance=1,persistent=false,waterlogged=false]
+setblock 3460 75 -4127 regions_unexplored:small_oak_leaves[distance=1,persistent=true,waterlogged=false]
+setblock 3462 75 -4127 regions_unexplored:small_oak_leaves[distance=1,persistent=true,waterlogged=false]
+setblock 3465 75 -4127 bricks
+setblock 3479 75 -4127 spruce_slab[type=bottom,waterlogged=false]
+setblock 3481 75 -4127 spruce_slab[type=bottom,waterlogged=false]
+setblock 3487 75 -4127 oak_leaves[distance=2,persistent=false,waterlogged=false]
+setblock 3488 75 -4127 oak_leaves[distance=1,persistent=false,waterlogged=false]
+setblock 3489 75 -4127 oak_leaves[distance=2,persistent=false,waterlogged=false]
+setblock 3493 75 -4127 regions_unexplored:small_oak_leaves[distance=1,persistent=false,waterlogged=false]
+setblock 3495 75 -4127 regions_unexplored:small_oak_leaves[distance=1,persistent=false,waterlogged=false]
+setblock 3459 75 -4126 regions_unexplored:small_oak_leaves[distance=1,persistent=true,waterlogged=false]
+setblock 3461 75 -4126 regions_unexplored:small_oak_log[axis=y,waterlogged=false]
+setblock 3463 75 -4126 regions_unexplored:small_oak_leaves[distance=1,persistent=true,waterlogged=false]
+setblock 3480 75 -4126 spruce_slab[type=bottom,waterlogged=false]
+setblock 3488 75 -4126 oak_leaves[distance=2,persistent=false,waterlogged=false]
+fill 3460 75 -4125 3462 75 -4125 regions_unexplored:small_oak_leaves[distance=1,persistent=false,waterlogged=false]
+setblock 3480 75 -4123 oak_log[axis=y]
+setblock 3481 75 -4123 oak_leaves[distance=1,persistent=false,waterlogged=false]
+setblock 3486 75 -4123 oak_log[axis=y]
+setblock 3480 75 -4122 oak_leaves[distance=1,persistent=false,waterlogged=false]
+setblock 3481 75 -4122 oak_log[axis=x]
+setblock 3482 75 -4122 oak_leaves[distance=1,persistent=false,waterlogged=false]
+setblock 3456 75 -4121 biomesoplenty:cypress_leaves[distance=2,persistent=false,waterlogged=false]
+setblock 3457 75 -4121 biomesoplenty:cypress_leaves[distance=1,persistent=false,waterlogged=false]
+setblock 3458 75 -4121 biomesoplenty:cypress_leaves[distance=2,persistent=false,waterlogged=false]
+setblock 3468 75 -4121 spruce_stairs[facing=east]
+setblock 3474 75 -4121 spruce_stairs[facing=west]
+setblock 3481 75 -4121 oak_leaves[distance=1,persistent=false,waterlogged=false]
+setblock 3456 75 -4120 biomesoplenty:cypress_leaves[distance=1,persistent=false,waterlogged=false]
+setblock 3457 75 -4120 spruce_log[axis=y]
+setblock 3458 75 -4120 biomesoplenty:cypress_leaves[distance=1,persistent=false,waterlogged=false]
+fill 3468 75 -4120 3468 75 -4115 brick_stairs[facing=east]
+fill 3469 75 -4120 3473 75 -4120 white_terracotta
+fill 3474 75 -4120 3474 75 -4115 brick_stairs[facing=west]
+setblock 3486 75 -4120 spruce_stairs[facing=south]
+fill 3487 75 -4120 3497 75 -4120 brick_stairs[facing=south]
+setblock 3456 75 -4119 biomesoplenty:cypress_leaves[distance=2,persistent=false,waterlogged=false]
+setblock 3457 75 -4119 biomesoplenty:cypress_leaves[distance=1,persistent=false,waterlogged=false]
+setblock 3458 75 -4119 biomesoplenty:cypress_leaves[distance=2,persistent=false,waterlogged=false]
+fill 3461 75 -4119 3467 75 -4119 brick_stairs[facing=south]
+fill 3469 75 -4119 3473 75 -4119 brick_stairs[facing=south]
+fill 3475 75 -4119 3481 75 -4119 brick_stairs[facing=south]
+setblock 3487 75 -4119 quartz_block
+setblock 3497 75 -4119 quartz_bricks
+setblock 3456 75 -4118 oak_leaves[distance=3,persistent=false,waterlogged=false]
+setblock 3457 75 -4118 oak_leaves[distance=4,persistent=false,waterlogged=false]
+fill 3461 75 -4118 3461 75 -4111 pink_terracotta
+fill 3481 75 -4118 3481 75 -4117 pink_terracotta
+setblock 3487 75 -4118 quartz_bricks
+setblock 3497 75 -4118 smooth_quartz
+setblock 3456 75 -4117 oak_leaves[distance=2,persistent=false,waterlogged=false]
+setblock 3457 75 -4117 oak_leaves[distance=3,persistent=false,waterlogged=false]
+setblock 3458 75 -4117 oak_leaves[distance=4,persistent=false,waterlogged=false]
+fill 3487 75 -4117 3487 75 -4116 smooth_quartz
+setblock 3497 75 -4117 cobblestone
+setblock 3456 75 -4116 oak_leaves[distance=1,persistent=false,waterlogged=false]
+setblock 3457 75 -4116 oak_leaves[distance=2,persistent=false,waterlogged=false]
+setblock 3458 75 -4116 oak_leaves[distance=3,persistent=false,waterlogged=false]
+fill 3481 75 -4116 3481 75 -4113 bricks
+setblock 3491 75 -4116 chain[axis=y]
+setblock 3497 75 -4116 quartz_bricks
+setblock 3456 75 -4115 oak_leaves[distance=2,persistent=false,waterlogged=false]
+setblock 3457 75 -4115 oak_leaves[distance=3,persistent=false,waterlogged=false]
+setblock 3458 75 -4115 oak_leaves[distance=4,persistent=false,waterlogged=false]
+setblock 3464 75 -4115 chain[axis=y]
+setblock 3471 75 -4115 chain[axis=y]
+setblock 3478 75 -4115 chain[axis=y]
+setblock 3487 75 -4115 quartz_bricks
+fill 3497 75 -4115 3497 75 -4114 smooth_quartz
+setblock 3456 75 -4114 oak_leaves[distance=3,persistent=false,waterlogged=false]
+setblock 3457 75 -4114 oak_leaves[distance=4,persistent=false,waterlogged=false]
+setblock 3487 75 -4114 smooth_quartz
+setblock 3486 75 -4113 spruce_stairs[facing=north]
+fill 3487 75 -4113 3497 75 -4113 brick_stairs[facing=north]
+fill 3481 75 -4112 3481 75 -4111 pink_terracotta
+fill 3461 75 -4110 3481 75 -4110 brick_stairs[facing=north]
+setblock 3464 76 -4128 spruce_slab[type=bottom]
+setblock 3466 76 -4128 spruce_slab[type=bottom]
+setblock 3461 76 -4127 regions_unexplored:small_oak_leaves[distance=1,persistent=false,waterlogged=false]
+setblock 3465 76 -4127 spruce_slab[type=bottom]
+setblock 3494 76 -4127 regions_unexplored:small_oak_leaves[distance=1,persistent=false,waterlogged=false]
+setblock 3460 76 -4126 regions_unexplored:small_oak_leaves[distance=1,persistent=false,waterlogged=false]
+setblock 3461 76 -4126 regions_unexplored:small_oak_log[axis=y,waterlogged=false]
+setblock 3462 76 -4126 regions_unexplored:small_oak_leaves[distance=1,persistent=false,waterlogged=false]
+setblock 3461 76 -4125 regions_unexplored:small_oak_leaves[distance=1,persistent=false,waterlogged=false]
+setblock 3480 76 -4124 oak_leaves[distance=1,persistent=false,waterlogged=false]
+setblock 3481 76 -4124 oak_leaves[distance=2,persistent=false,waterlogged=false]
+setblock 3482 76 -4124 oak_leaves[distance=3,persistent=false,waterlogged=false]
+setblock 3479 76 -4123 oak_leaves[distance=1,persistent=false,waterlogged=false]
+setblock 3480 76 -4123 oak_log[axis=y]
+fill 3481 76 -4123 3481 76 -4122 oak_leaves[distance=1,persistent=false,waterlogged=false]
+fill 3482 76 -4123 3482 76 -4122 oak_leaves[distance=2,persistent=false,waterlogged=false]
+fill 3483 76 -4123 3483 76 -4122 oak_leaves[distance=3,persistent=false,waterlogged=false]
+setblock 3486 76 -4123 oak_log[axis=y]
+setblock 3479 76 -4122 oak_leaves[distance=2,persistent=false,waterlogged=false]
+setblock 3480 76 -4122 oak_leaves[distance=1,persistent=false,waterlogged=false]
+setblock 3456 76 -4121 biomesoplenty:cypress_leaves[distance=2,persistent=false,waterlogged=false]
+setblock 3457 76 -4121 biomesoplenty:cypress_leaves[distance=1,persistent=false,waterlogged=false]
+setblock 3458 76 -4121 biomesoplenty:cypress_leaves[distance=2,persistent=false,waterlogged=false]
+setblock 3469 76 -4121 spruce_stairs[facing=east]
+setblock 3473 76 -4121 spruce_stairs[facing=west]
+setblock 3479 76 -4121 oak_leaves[distance=3,persistent=false,waterlogged=false]
+fill 3480 76 -4121 3481 76 -4121 oak_leaves[distance=2,persistent=false,waterlogged=false]
+setblock 3482 76 -4121 oak_leaves[distance=3,persistent=false,waterlogged=false]
+setblock 3483 76 -4121 oak_leaves[distance=4,persistent=false,waterlogged=false]
+setblock 3456 76 -4120 biomesoplenty:cypress_leaves[distance=1,persistent=false,waterlogged=false]
+setblock 3457 76 -4120 spruce_log[axis=y]
+setblock 3458 76 -4120 biomesoplenty:cypress_leaves[distance=1,persistent=false,waterlogged=false]
+fill 3469 76 -4120 3469 76 -4115 brick_stairs[facing=east]
+fill 3470 76 -4120 3472 76 -4120 white_terracotta
+fill 3473 76 -4120 3473 76 -4115 brick_stairs[facing=west]
+fill 3480 76 -4120 3481 76 -4120 oak_leaves[distance=3,persistent=false,waterlogged=false]
+setblock 3482 76 -4120 oak_leaves[distance=4,persistent=false,waterlogged=false]
+setblock 3456 76 -4119 biomesoplenty:cypress_leaves[distance=2,persistent=false,waterlogged=false]
+setblock 3457 76 -4119 biomesoplenty:cypress_leaves[distance=1,persistent=false,waterlogged=false]
+setblock 3458 76 -4119 biomesoplenty:cypress_leaves[distance=2,persistent=false,waterlogged=false]
+setblock 3486 76 -4119 spruce_stairs[facing=south]
+fill 3487 76 -4119 3497 76 -4119 brick_stairs[facing=south]
+setblock 3456 76 -4118 oak_leaves[distance=4,persistent=false,waterlogged=false]
+setblock 3457 76 -4118 oak_leaves[distance=5,persistent=false,waterlogged=false]
+fill 3461 76 -4118 3468 76 -4118 brick_stairs[facing=south]
+fill 3470 76 -4118 3472 76 -4118 brick_stairs[facing=south]
+fill 3474 76 -4118 3481 76 -4118 brick_stairs[facing=south]
+fill 3487 76 -4118 3487 76 -4117 quartz_block
+setblock 3497 76 -4118 smooth_quartz
+setblock 3456 76 -4117 oak_leaves[distance=3,persistent=false,waterlogged=false]
+setblock 3457 76 -4117 oak_leaves[distance=4,persistent=false,waterlogged=false]
+setblock 3458 76 -4117 oak_leaves[distance=5,persistent=false,waterlogged=false]
+fill 3461 76 -4117 3461 76 -4112 pink_terracotta
+setblock 3481 76 -4117 pink_terracotta
+setblock 3497 76 -4117 bricks
+setblock 3456 76 -4116 oak_leaves[distance=2,persistent=false,waterlogged=false]
+setblock 3457 76 -4116 oak_leaves[distance=3,persistent=false,waterlogged=false]
+setblock 3458 76 -4116 oak_leaves[distance=4,persistent=false,waterlogged=false]
+fill 3481 76 -4116 3481 76 -4113 bricks
+fill 3487 76 -4116 3487 76 -4115 smooth_quartz
+setblock 3491 76 -4116 chain[axis=y]
+fill 3497 76 -4116 3497 76 -4115 quartz_block
+setblock 3456 76 -4115 oak_leaves[distance=3,persistent=false,waterlogged=false]
+setblock 3457 76 -4115 oak_leaves[distance=4,persistent=false,waterlogged=false]
+setblock 3458 76 -4115 oak_leaves[distance=5,persistent=false,waterlogged=false]
+setblock 3464 76 -4115 chain[axis=y]
+setblock 3471 76 -4115 chain[axis=y]
+setblock 3478 76 -4115 chain[axis=y]
+setblock 3456 76 -4114 oak_leaves[distance=4,persistent=false,waterlogged=false]
+setblock 3457 76 -4114 oak_leaves[distance=5,persistent=false,waterlogged=false]
+setblock 3486 76 -4114 spruce_stairs[facing=north]
+fill 3487 76 -4114 3497 76 -4114 brick_stairs[facing=north]
+setblock 3481 76 -4112 pink_terracotta
+fill 3461 76 -4111 3481 76 -4111 brick_stairs[facing=north]
+setblock 3494 77 -4127 regions_unexplored:small_oak_leaves[distance=1,persistent=false,waterlogged=false]
+setblock 3479 77 -4125 oak_leaves[distance=4,persistent=false,waterlogged=false]
+setblock 3480 77 -4125 oak_leaves[distance=3,persistent=false,waterlogged=false]
+setblock 3481 77 -4125 oak_leaves[distance=4,persistent=false,waterlogged=false]
+setblock 3478 77 -4124 oak_leaves[distance=4,persistent=false,waterlogged=false]
+setblock 3479 77 -4124 oak_leaves[distance=3,persistent=false,waterlogged=false]
+setblock 3480 77 -4124 oak_leaves[distance=2,persistent=false,waterlogged=false]
+setblock 3481 77 -4124 oak_leaves[distance=3,persistent=false,waterlogged=false]
+setblock 3482 77 -4124 oak_leaves[distance=4,persistent=false,waterlogged=false]
+setblock 3478 77 -4123 oak_leaves[distance=3,persistent=false,waterlogged=false]
+setblock 3479 77 -4123 oak_leaves[distance=2,persistent=false,waterlogged=false]
+setblock 3480 77 -4123 oak_leaves[distance=1,persistent=false,waterlogged=false]
+fill 3481 77 -4123 3481 77 -4122 oak_leaves[distance=2,persistent=false,waterlogged=false]
+fill 3482 77 -4123 3482 77 -4122 oak_leaves[distance=3,persistent=false,waterlogged=false]
+fill 3483 77 -4123 3483 77 -4122 oak_leaves[distance=4,persistent=false,waterlogged=false]
+setblock 3486 77 -4123 oak_log[axis=y]
+setblock 3478 77 -4122 oak_leaves[distance=4,persistent=false,waterlogged=false]
+setblock 3479 77 -4122 oak_leaves[distance=3,persistent=false,waterlogged=false]
+setblock 3480 77 -4122 oak_leaves[distance=2,persistent=false,waterlogged=false]
+setblock 3457 77 -4121 biomesoplenty:cypress_leaves[distance=1,persistent=false,waterlogged=false]
+setblock 3470 77 -4121 spruce_stairs[facing=east]
+setblock 3472 77 -4121 spruce_stairs[facing=west]
+setblock 3479 77 -4121 oak_leaves[distance=4,persistent=false,waterlogged=false]
+fill 3480 77 -4121 3481 77 -4121 oak_leaves[distance=3,persistent=false,waterlogged=false]
+setblock 3482 77 -4121 oak_leaves[distance=4,persistent=false,waterlogged=false]
+setblock 3483 77 -4121 oak_leaves[distance=5,persistent=false,waterlogged=false]
+setblock 3456 77 -4120 biomesoplenty:cypress_leaves[distance=1,persistent=false,waterlogged=false]
+setblock 3457 77 -4120 spruce_log[axis=y]
+setblock 3458 77 -4120 biomesoplenty:cypress_leaves[distance=1,persistent=false,waterlogged=false]
+fill 3470 77 -4120 3470 77 -4115 brick_stairs[facing=east]
+setblock 3471 77 -4120 white_terracotta
+fill 3472 77 -4120 3472 77 -4115 brick_stairs[facing=west]
+fill 3480 77 -4120 3481 77 -4120 oak_leaves[distance=4,persistent=false,waterlogged=false]
+setblock 3482 77 -4120 oak_leaves[distance=5,persistent=false,waterlogged=false]
+setblock 3457 77 -4119 biomesoplenty:cypress_leaves[distance=1,persistent=false,waterlogged=false]
+setblock 3456 77 -4118 oak_leaves[distance=5,persistent=false,waterlogged=false]
+setblock 3457 77 -4118 oak_leaves[distance=6,persistent=false,waterlogged=false]
+setblock 3486 77 -4118 spruce_stairs[facing=south]
+fill 3487 77 -4118 3497 77 -4118 brick_stairs[facing=south]
+setblock 3456 77 -4117 oak_leaves[distance=4,persistent=false,waterlogged=false]
+setblock 3457 77 -4117 oak_leaves[distance=5,persistent=false,waterlogged=false]
+setblock 3458 77 -4117 oak_leaves[distance=6,persistent=false,waterlogged=false]
+fill 3461 77 -4117 3469 77 -4117 brick_stairs[facing=south]
+setblock 3471 77 -4117 brick_stairs[facing=south]
+fill 3473 77 -4117 3481 77 -4117 brick_stairs[facing=south]
+setblock 3487 77 -4117 quartz_block
+setblock 3497 77 -4117 cobblestone
+setblock 3498 77 -4117 brick_stairs[facing=west,half=top]
+setblock 3456 77 -4116 oak_leaves[distance=3,persistent=false,waterlogged=false]
+setblock 3457 77 -4116 oak_leaves[distance=4,persistent=false,waterlogged=false]
+setblock 3458 77 -4116 oak_leaves[distance=5,persistent=false,waterlogged=false]
+fill 3461 77 -4116 3461 77 -4113 pink_terracotta
+fill 3481 77 -4116 3481 77 -4113 bricks
+setblock 3487 77 -4116 smooth_quartz
+setblock 3491 77 -4116 chain[axis=y]
+setblock 3497 77 -4116 smooth_quartz
+setblock 3456 77 -4115 oak_leaves[distance=4,persistent=false,waterlogged=false]
+setblock 3457 77 -4115 oak_leaves[distance=5,persistent=false,waterlogged=false]
+setblock 3458 77 -4115 oak_leaves[distance=6,persistent=false,waterlogged=false]
+setblock 3464 77 -4115 chain[axis=y]
+setblock 3471 77 -4115 chain[axis=y]
+setblock 3478 77 -4115 chain[axis=y]
+setblock 3486 77 -4115 spruce_stairs[facing=north]
+fill 3487 77 -4115 3497 77 -4115 brick_stairs[facing=north]
+setblock 3456 77 -4114 oak_leaves[distance=5,persistent=false,waterlogged=false]
+setblock 3457 77 -4114 oak_leaves[distance=6,persistent=false,waterlogged=false]
+fill 3461 77 -4112 3481 77 -4112 brick_stairs[facing=north]
+setblock 3479 78 -4125 oak_leaves[distance=5,persistent=false,waterlogged=false]
+setblock 3480 78 -4125 oak_leaves[distance=4,persistent=false,waterlogged=false]
+setblock 3481 78 -4125 oak_leaves[distance=5,persistent=false,waterlogged=false]
+setblock 3478 78 -4124 oak_leaves[distance=5,persistent=false,waterlogged=false]
+setblock 3479 78 -4124 oak_leaves[distance=4,persistent=false,waterlogged=false]
+setblock 3480 78 -4124 oak_leaves[distance=3,persistent=false,waterlogged=false]
+setblock 3481 78 -4124 oak_leaves[distance=4,persistent=false,waterlogged=false]
+setblock 3482 78 -4124 oak_leaves[distance=5,persistent=false,waterlogged=false]
+setblock 3478 78 -4123 oak_leaves[distance=4,persistent=false,waterlogged=false]
+setblock 3479 78 -4123 oak_leaves[distance=3,persistent=false,waterlogged=false]
+setblock 3480 78 -4123 oak_leaves[distance=2,persistent=false,waterlogged=false]
+fill 3481 78 -4123 3481 78 -4122 oak_leaves[distance=3,persistent=false,waterlogged=false]
+fill 3482 78 -4123 3482 78 -4122 oak_leaves[distance=4,persistent=false,waterlogged=false]
+fill 3483 78 -4123 3483 78 -4122 oak_leaves[distance=5,persistent=false,waterlogged=false]
+setblock 3486 78 -4123 oak_log[axis=y]
+setblock 3478 78 -4122 oak_leaves[distance=5,persistent=false,waterlogged=false]
+setblock 3479 78 -4122 oak_leaves[distance=4,persistent=false,waterlogged=false]
+setblock 3480 78 -4122 oak_leaves[distance=3,persistent=false,waterlogged=false]
+fill 3471 78 -4121 3471 78 -4115 spruce_planks
+setblock 3479 78 -4121 oak_leaves[distance=5,persistent=false,waterlogged=false]
+fill 3480 78 -4121 3481 78 -4121 oak_leaves[distance=4,persistent=false,waterlogged=false]
+setblock 3482 78 -4121 oak_leaves[distance=5,persistent=false,waterlogged=false]
+setblock 3483 78 -4121 oak_leaves[distance=6,persistent=false,waterlogged=false]
+setblock 3457 78 -4120 biomesoplenty:cypress_leaves[distance=1,persistent=false,waterlogged=false]
+fill 3480 78 -4120 3481 78 -4120 oak_leaves[distance=5,persistent=false,waterlogged=false]
+setblock 3482 78 -4120 oak_leaves[distance=6,persistent=false,waterlogged=false]
+fill 3497 78 -4118 3497 78 -4117 bricks
+setblock 3456 78 -4117 oak_leaves[distance=5,persistent=false,waterlogged=false]
+setblock 3486 78 -4117 spruce_stairs[facing=south]
+fill 3487 78 -4117 3496 78 -4117 brick_stairs[facing=south]
+setblock 3498 78 -4117 bricks
+setblock 3456 78 -4116 oak_leaves[distance=4,persistent=false,waterlogged=false]
+setblock 3457 78 -4116 oak_leaves[distance=5,persistent=false,waterlogged=false]
+fill 3461 78 -4116 3470 78 -4116 brick_stairs[facing=south]
+fill 3472 78 -4116 3481 78 -4116 brick_stairs[facing=south]
+setblock 3486 78 -4116 spruce_stairs[facing=north]
+fill 3487 78 -4116 3497 78 -4116 brick_stairs[facing=north]
+setblock 3456 78 -4115 oak_leaves[distance=5,persistent=false,waterlogged=false]
+fill 3461 78 -4115 3461 78 -4114 pink_terracotta
+setblock 3464 78 -4115 chain[axis=y]
+setblock 3478 78 -4115 chain[axis=y]
+setblock 3481 78 -4115 bricks
+setblock 3482 78 -4115 brick_stairs[facing=west,half=top]
+setblock 3481 78 -4114 pink_terracotta
+fill 3461 78 -4113 3481 78 -4113 brick_stairs[facing=north]
+setblock 3479 79 -4125 oak_leaves[distance=6,persistent=false,waterlogged=false]
+setblock 3480 79 -4125 oak_leaves[distance=5,persistent=false,waterlogged=false]
+setblock 3481 79 -4125 oak_leaves[distance=6,persistent=false,waterlogged=false]
+setblock 3485 79 -4125 oak_leaves[distance=3,persistent=false,waterlogged=false]
+setblock 3486 79 -4125 oak_leaves[distance=2,persistent=false,waterlogged=false]
+setblock 3487 79 -4125 oak_leaves[distance=3,persistent=false,waterlogged=false]
+setblock 3488 79 -4125 oak_leaves[distance=4,persistent=false,waterlogged=false]
+setblock 3478 79 -4124 oak_leaves[distance=6,persistent=false,waterlogged=false]
+setblock 3479 79 -4124 oak_leaves[distance=5,persistent=false,waterlogged=false]
+setblock 3480 79 -4124 oak_leaves[distance=4,persistent=false,waterlogged=false]
+setblock 3481 79 -4124 oak_leaves[distance=5,persistent=false,waterlogged=false]
+setblock 3482 79 -4124 oak_leaves[distance=6,persistent=false,waterlogged=false]
+setblock 3484 79 -4124 oak_leaves[distance=3,persistent=false,waterlogged=false]
+setblock 3485 79 -4124 oak_leaves[distance=2,persistent=false,waterlogged=false]
+setblock 3486 79 -4124 oak_leaves[distance=1,persistent=false,waterlogged=false]
+setblock 3487 79 -4124 oak_leaves[distance=2,persistent=false,waterlogged=false]
+setblock 3488 79 -4124 oak_leaves[distance=3,persistent=false,waterlogged=false]
+setblock 3478 79 -4123 oak_leaves[distance=5,persistent=false,waterlogged=false]
+setblock 3479 79 -4123 oak_leaves[distance=4,persistent=false,waterlogged=false]
+setblock 3480 79 -4123 oak_leaves[distance=3,persistent=false,waterlogged=false]
+fill 3481 79 -4123 3481 79 -4122 oak_leaves[distance=4,persistent=false,waterlogged=false]
+fill 3482 79 -4123 3482 79 -4122 oak_leaves[distance=5,persistent=false,waterlogged=false]
+setblock 3484 79 -4123 oak_leaves[distance=2,persistent=false,waterlogged=false]
+setblock 3485 79 -4123 oak_leaves[distance=1,persistent=false,waterlogged=false]
+setblock 3486 79 -4123 oak_log[axis=y]
+setblock 3487 79 -4123 oak_leaves[distance=1,persistent=false,waterlogged=false]
+setblock 3488 79 -4123 oak_leaves[distance=2,persistent=false,waterlogged=false]
+setblock 3478 79 -4122 oak_leaves[distance=6,persistent=false,waterlogged=false]
+setblock 3479 79 -4122 oak_leaves[distance=5,persistent=false,waterlogged=false]
+setblock 3480 79 -4122 oak_leaves[distance=4,persistent=false,waterlogged=false]
+setblock 3484 79 -4122 oak_leaves[distance=3,persistent=false,waterlogged=false]
+setblock 3485 79 -4122 oak_leaves[distance=2,persistent=false,waterlogged=false]
+setblock 3486 79 -4122 oak_leaves[distance=1,persistent=false,waterlogged=false]
+setblock 3487 79 -4122 oak_leaves[distance=2,persistent=false,waterlogged=false]
+setblock 3488 79 -4122 oak_leaves[distance=3,persistent=false,waterlogged=false]
+fill 3471 79 -4121 3471 79 -4115 spruce_slab[type=bottom]
+setblock 3479 79 -4121 oak_leaves[distance=6,persistent=false,waterlogged=false]
+fill 3480 79 -4121 3481 79 -4121 oak_leaves[distance=5,persistent=false,waterlogged=false]
+setblock 3484 79 -4121 oak_leaves[distance=4,persistent=false,waterlogged=false]
+setblock 3485 79 -4121 oak_leaves[distance=3,persistent=false,waterlogged=false]
+setblock 3486 79 -4121 oak_leaves[distance=2,persistent=false,waterlogged=false]
+setblock 3487 79 -4121 oak_leaves[distance=3,persistent=false,waterlogged=false]
+setblock 3457 79 -4120 biomesoplenty:cypress_leaves[distance=2,persistent=false,waterlogged=false]
+setblock 3497 79 -4118 bricks
+setblock 3496 79 -4117 bricks
+setblock 3497 79 -4117 campfire[lit=true]
+setblock 3498 79 -4117 bricks
+fill 3481 79 -4116 3481 79 -4115 bricks
+setblock 3497 79 -4116 bricks
+fill 3461 79 -4115 3470 79 -4115 brick_stairs[facing=south]
+fill 3472 79 -4115 3480 79 -4115 brick_stairs[facing=south]
+setblock 3482 79 -4115 bricks
+fill 3461 79 -4114 3481 79 -4114 brick_stairs[facing=north]
+setblock 3484 80 -4125 oak_leaves[distance=5,persistent=false,waterlogged=false]
+setblock 3485 80 -4125 oak_leaves[distance=4,persistent=false,waterlogged=false]
+setblock 3486 80 -4125 oak_leaves[distance=3,persistent=false,waterlogged=false]
+setblock 3487 80 -4125 oak_leaves[distance=4,persistent=false,waterlogged=false]
+setblock 3488 80 -4125 oak_leaves[distance=5,persistent=false,waterlogged=false]
+setblock 3480 80 -4124 oak_leaves[distance=5,persistent=false,waterlogged=false]
+setblock 3484 80 -4124 oak_leaves[distance=4,persistent=false,waterlogged=false]
+setblock 3485 80 -4124 oak_leaves[distance=3,persistent=false,waterlogged=false]
+setblock 3486 80 -4124 oak_leaves[distance=2,persistent=false,waterlogged=false]
+setblock 3487 80 -4124 oak_leaves[distance=3,persistent=false,waterlogged=false]
+setblock 3488 80 -4124 oak_leaves[distance=4,persistent=false,waterlogged=false]
+setblock 3479 80 -4123 oak_leaves[distance=5,persistent=false,waterlogged=false]
+setblock 3480 80 -4123 oak_leaves[distance=4,persistent=false,waterlogged=false]
+setblock 3481 80 -4123 oak_leaves[distance=5,persistent=false,waterlogged=false]
+setblock 3484 80 -4123 oak_leaves[distance=3,persistent=false,waterlogged=false]
+setblock 3485 80 -4123 oak_leaves[distance=2,persistent=false,waterlogged=false]
+setblock 3486 80 -4123 oak_log[axis=y]
+setblock 3487 80 -4123 oak_leaves[distance=2,persistent=false,waterlogged=false]
+setblock 3488 80 -4123 oak_leaves[distance=3,persistent=false,waterlogged=false]
+setblock 3480 80 -4122 oak_leaves[distance=5,persistent=false,waterlogged=false]
+setblock 3484 80 -4122 oak_leaves[distance=4,persistent=false,waterlogged=false]
+setblock 3485 80 -4122 oak_leaves[distance=3,persistent=false,waterlogged=false]
+setblock 3486 80 -4122 oak_leaves[distance=2,persistent=false,waterlogged=false]
+setblock 3487 80 -4122 oak_leaves[distance=3,persistent=false,waterlogged=false]
+setblock 3488 80 -4122 oak_leaves[distance=4,persistent=false,waterlogged=false]
+setblock 3485 80 -4121 oak_leaves[distance=4,persistent=false,waterlogged=false]
+setblock 3486 80 -4121 oak_leaves[distance=3,persistent=false,waterlogged=false]
+setblock 3487 80 -4121 oak_leaves[distance=4,persistent=false,waterlogged=false]
+setblock 3488 80 -4121 oak_leaves[distance=5,persistent=false,waterlogged=false]
+setblock 3497 80 -4118 spruce_slab[type=bottom]
+setblock 3496 80 -4117 spruce_slab[type=bottom]
+setblock 3498 80 -4117 spruce_slab[type=bottom]
+fill 3481 80 -4116 3481 80 -4114 bricks
+setblock 3497 80 -4116 spruce_slab[type=bottom]
+setblock 3480 80 -4115 bricks
+setblock 3482 80 -4115 bricks
+setblock 3485 81 -4124 oak_leaves[distance=2,persistent=false,waterlogged=false]
+setblock 3486 81 -4124 oak_leaves[distance=1,persistent=false,waterlogged=false]
+setblock 3487 81 -4124 oak_leaves[distance=2,persistent=false,waterlogged=false]
+setblock 3485 81 -4123 oak_leaves[distance=1,persistent=false,waterlogged=false]
+setblock 3486 81 -4123 oak_log[axis=y]
+setblock 3487 81 -4123 oak_leaves[distance=1,persistent=false,waterlogged=false]
+setblock 3485 81 -4122 oak_leaves[distance=2,persistent=false,waterlogged=false]
+setblock 3486 81 -4122 oak_leaves[distance=1,persistent=false,waterlogged=false]
+setblock 3481 81 -4116 bricks
+setblock 3480 81 -4115 bricks
+setblock 3481 81 -4115 campfire[lit=true]
+setblock 3482 81 -4115 bricks
+setblock 3481 81 -4114 bricks
+setblock 3486 82 -4124 oak_leaves[distance=2,persistent=false,waterlogged=false]
+setblock 3485 82 -4123 oak_leaves[distance=2,persistent=false,waterlogged=false]
+setblock 3486 82 -4123 oak_leaves[distance=1,persistent=false,waterlogged=false]
+setblock 3487 82 -4123 oak_leaves[distance=2,persistent=false,waterlogged=false]
+setblock 3486 82 -4122 oak_leaves[distance=2,persistent=false,waterlogged=false]
+setblock 3481 82 -4116 spruce_slab[type=bottom]
+setblock 3480 82 -4115 spruce_slab[type=bottom]
+setblock 3482 82 -4115 spruce_slab[type=bottom]
+setblock 3481 82 -4114 spruce_slab[type=bottom]
+setblock 3465 65 -4128 oak_trapdoor[facing=east,half=top,open=false,powered=false,waterlogged=false]
+setblock 3476 65 -4125 potted_red_tulip
+setblock 3476 65 -4122 potted_cornflower
+setblock 3486 65 -4121 spruce_trapdoor[facing=north,half=top]
+setblock 3495 65 -4121 spruce_trapdoor[facing=north,half=top]
+setblock 3490 65 -4120 oak_door[facing=south,half=lower,hinge=left,open=false]
+setblock 3470 65 -4119 oak_door[facing=south,half=lower,hinge=left,open=false]
+setblock 3471 65 -4119 oak_door[facing=south,half=lower,hinge=right,open=false]
+setblock 3479 65 -4118 ladder[facing=south]
+fill 3489 65 -4117 3491 65 -4115 light_blue_carpet
+setblock 3496 65 -4114 ladder[facing=north]
+setblock 3490 65 -4113 spruce_door[facing=north,half=lower]
+setblock 3495 65 -4111 potted_azalea_bush
+setblock 3471 65 -4110 oak_door[facing=north,half=lower,hinge=right,open=false]
+setblock 3472 65 -4110 oak_door[facing=north,half=lower,hinge=left,open=false]
+setblock 3503 65 -4108 lantern
+setblock 3465 66 -4128 lantern[hanging=false,waterlogged=false]
+setblock 3486 66 -4121 potted_red_tulip
+setblock 3495 66 -4121 potted_red_tulip
+setblock 3462 66 -4120 spruce_trapdoor[facing=north,open=true,half=bottom]
+setblock 3465 66 -4120 spruce_trapdoor[facing=north,open=true,half=bottom]
+setblock 3477 66 -4120 spruce_trapdoor[facing=north,open=true,half=bottom]
+setblock 3490 66 -4120 oak_door[facing=south,half=upper,hinge=left,open=false]
+setblock 3470 66 -4119 oak_door[facing=south,half=upper,hinge=left,open=false]
+setblock 3471 66 -4119 oak_door[facing=south,half=upper,hinge=right,open=false]
+setblock 3479 66 -4118 ladder[facing=south]
+setblock 3466 66 -4117 lantern
+setblock 3474 66 -4117 green_carpet
+setblock 3493 66 -4117 green_carpet
+setblock 3470 66 -4116 yellow_carpet
+setblock 3477 66 -4116 red_carpet
+setblock 3496 66 -4114 ladder[facing=north]
+setblock 3470 66 -4113 red_carpet
+setblock 3474 66 -4113 green_carpet
+setblock 3490 66 -4113 spruce_door[facing=north,half=upper]
+setblock 3477 66 -4112 green_carpet
+setblock 3486 66 -4111 yellow_carpet
+setblock 3471 66 -4110 oak_door[facing=north,half=upper,hinge=right,open=false]
+setblock 3472 66 -4110 oak_door[facing=north,half=upper,hinge=left,open=false]
+setblock 3462 66 -4108 potted_red_tulip
+setblock 3480 66 -4108 potted_red_tulip
+setblock 3468 66 -4107 red_carpet
+setblock 3478 66 -4107 red_carpet
+setblock 3464 66 -4106 white_carpet
+setblock 3474 66 -4106 white_carpet
+setblock 3479 67 -4128 oak_door[facing=east,half=lower,hinge=left,open=false,powered=false]
+setblock 3474 67 -4121 spruce_wall_sign[facing=north]{front_text:{messages:['{"text": ""}','{"text": "The Copperpot"}','{"text": "Tavern & Inn"}','{"text": ""}']},back_text:{messages:['{"text": ""}','{"text": "The Copperpot"}','{"text": "Tavern & Inn"}','{"text": ""}']}}
+setblock 3462 67 -4120 spruce_trapdoor[facing=north,open=true,half=bottom]
+setblock 3465 67 -4120 spruce_trapdoor[facing=north,open=true,half=bottom]
+setblock 3470 67 -4120 spruce_trapdoor[facing=north,open=true,half=bottom]
+setblock 3472 67 -4120 spruce_trapdoor[facing=north,open=true,half=bottom]
+setblock 3477 67 -4120 spruce_trapdoor[facing=north,open=true,half=bottom]
+setblock 3479 67 -4118 ladder[facing=south]
+setblock 3501 67 -4118 regions_unexplored:oak_branch[facing=north]
+setblock 3500 67 -4117 regions_unexplored:oak_branch[facing=west]
+setblock 3502 67 -4117 regions_unexplored:oak_branch[facing=east]
+setblock 3501 67 -4116 regions_unexplored:oak_branch[facing=south]
+setblock 3496 67 -4114 ladder[facing=north]
+setblock 3500 67 -4113 regions_unexplored:oak_branch[facing=north]
+setblock 3499 67 -4112 regions_unexplored:oak_branch[facing=west]
+setblock 3501 67 -4112 regions_unexplored:oak_branch[facing=east]
+setblock 3490 67 -4111 lantern[hanging=true]
+setblock 3495 67 -4111 lantern[hanging=true]
+setblock 3463 67 -4103 lantern[hanging=true]
+setblock 3468 67 -4103 lantern[hanging=true]
+setblock 3473 67 -4103 lantern[hanging=true]
+setblock 3478 67 -4103 lantern[hanging=true]
+setblock 3503 67 -4094 lantern
+setblock 3503 67 -4091 lantern
+setblock 3479 68 -4128 oak_door[facing=east,half=upper,hinge=left,open=false,powered=false]
+setblock 3473 68 -4127 lantern[hanging=true]
+setblock 3456 68 -4124 regions_unexplored:oak_branch[facing=west]
+setblock 3458 68 -4124 regions_unexplored:oak_branch[facing=east]
+setblock 3469 68 -4120 lantern[hanging=true]
+setblock 3473 68 -4120 lantern[hanging=true]
+setblock 3479 68 -4118 ladder[facing=south]
+setblock 3492 68 -4117 lantern[hanging=true]
+setblock 3464 68 -4115 lantern[hanging=true]
+setblock 3469 68 -4115 lantern[hanging=true]
+setblock 3474 68 -4115 lantern[hanging=true]
+setblock 3478 68 -4114 lantern[hanging=true]
+setblock 3496 68 -4114 ladder[facing=north]
+setblock 3500 68 -4111 regions_unexplored:oak_branch[facing=south]
+setblock 3457 69 -4125 regions_unexplored:oak_branch[facing=north]
+setblock 3457 69 -4123 regions_unexplored:oak_branch[facing=south]
+setblock 3479 69 -4118 ladder[facing=south]
+setblock 3496 69 -4114 ladder[facing=north]
+fill 3472 70 -4127 3473 70 -4127 spruce_trapdoor[half=bottom]
+setblock 3501 70 -4124 lantern[hanging=true]
+setblock 3502 70 -4123 lantern[hanging=true]
+fill 3470 70 -4121 3472 70 -4121 spruce_trapdoor[facing=north,half=top]
+fill 3489 70 -4121 3490 70 -4121 spruce_trapdoor[facing=north,half=top]
+fill 3494 70 -4121 3495 70 -4121 spruce_trapdoor[facing=north,half=top]
+fill 3463 70 -4120 3464 70 -4120 spruce_trapdoor[facing=north,half=top]
+fill 3478 70 -4120 3479 70 -4120 spruce_trapdoor[facing=north,half=top]
+setblock 3489 70 -4119 light_blue_bed[facing=north,part=head]
+setblock 3494 70 -4119 cyan_bed[facing=north,part=head]
+setblock 3463 70 -4118 red_bed[facing=north,part=head]
+setblock 3489 70 -4118 light_blue_bed[facing=north,part=foot]
+setblock 3494 70 -4118 cyan_bed[facing=north,part=foot]
+setblock 3463 70 -4117 red_bed[facing=north,part=foot]
+setblock 3487 70 -4117 spruce_door[facing=east,half=lower]
+fill 3470 70 -4116 3472 70 -4114 red_carpet
+setblock 3466 70 -4115 spruce_door[facing=west,half=lower]
+setblock 3476 70 -4115 spruce_door[facing=west,half=lower]
+setblock 3485 70 -4115 potted_bamboo
+setblock 3463 70 -4112 yellow_bed[facing=south,part=foot]
+setblock 3473 70 -4112 green_bed[facing=south,part=foot]
+setblock 3478 70 -4112 blue_bed[facing=south,part=foot]
+fill 3489 70 -4112 3490 70 -4112 spruce_trapdoor[facing=south,half=top]
+fill 3494 70 -4112 3495 70 -4112 spruce_trapdoor[facing=south,half=top]
+setblock 3463 70 -4111 yellow_bed[facing=south,part=head]
+setblock 3473 70 -4111 green_bed[facing=south,part=head]
+setblock 3478 70 -4111 blue_bed[facing=south,part=head]
+setblock 3469 71 -4121 spruce_trapdoor[facing=north,open=true,half=bottom]
+setblock 3470 71 -4121 potted_poppy
+setblock 3471 71 -4121 potted_red_tulip
+setblock 3472 71 -4121 potted_cornflower
+setblock 3473 71 -4121 spruce_trapdoor[facing=north,open=true,half=bottom]
+setblock 3489 71 -4121 potted_oxeye_daisy
+setblock 3490 71 -4121 potted_fern
+setblock 3494 71 -4121 potted_red_tulip
+setblock 3495 71 -4121 potted_cornflower
+setblock 3462 71 -4120 spruce_trapdoor[facing=north,open=true,half=bottom]
+setblock 3463 71 -4120 potted_poppy
+setblock 3464 71 -4120 potted_cornflower
+setblock 3465 71 -4120 spruce_trapdoor[facing=north,open=true,half=bottom]
+setblock 3477 71 -4120 spruce_trapdoor[facing=north,open=true,half=bottom]
+setblock 3478 71 -4120 potted_allium
+setblock 3479 71 -4120 potted_fern
+setblock 3480 71 -4120 spruce_trapdoor[facing=north,open=true,half=bottom]
+setblock 3484 71 -4120 lantern
+setblock 3487 71 -4117 spruce_door[facing=east,half=upper]
+setblock 3466 71 -4115 spruce_door[facing=west,half=upper]
+setblock 3476 71 -4115 spruce_door[facing=west,half=upper]
+setblock 3484 71 -4113 lantern
+setblock 3489 71 -4112 potted_oxeye_daisy
+setblock 3490 71 -4112 potted_allium
+setblock 3494 71 -4112 potted_red_tulip
+setblock 3495 71 -4112 potted_allium
+setblock 3494 72 -4128 regions_unexplored:oak_branch[facing=north]
+fill 3503 72 -4128 3503 72 -4125 oak_trapdoor[facing=south,half=bottom,open=false,powered=false,waterlogged=false]
+setblock 3493 72 -4127 regions_unexplored:oak_branch[facing=west]
+setblock 3495 72 -4127 regions_unexplored:oak_branch[facing=east]
+setblock 3494 72 -4126 regions_unexplored:oak_branch[facing=south]
+fill 3501 72 -4124 3502 72 -4124 spruce_trapdoor[half=bottom]
+setblock 3502 72 -4123 spruce_trapdoor[half=bottom]
+setblock 3469 72 -4121 spruce_trapdoor[facing=north,open=true,half=bottom]
+setblock 3473 72 -4121 spruce_trapdoor[facing=north,open=true,half=bottom]
+setblock 3462 72 -4120 spruce_trapdoor[facing=north,open=true,half=bottom]
+setblock 3465 72 -4120 spruce_trapdoor[facing=north,open=true,half=bottom]
+setblock 3477 72 -4120 spruce_trapdoor[facing=north,open=true,half=bottom]
+setblock 3480 72 -4120 spruce_trapdoor[facing=north,open=true,half=bottom]
+setblock 3491 73 -4116 lantern[hanging=true]
+setblock 3464 73 -4115 lantern[hanging=true]
+setblock 3471 73 -4115 lantern[hanging=true]
+setblock 3478 73 -4115 lantern[hanging=true]
+setblock 3461 74 -4125 regions_unexplored:oak_branch[facing=south]
+setblock 3461 75 -4127 regions_unexplored:oak_branch[facing=north]
+setblock 3460 75 -4126 regions_unexplored:oak_branch[facing=west]
+setblock 3462 75 -4126 regions_unexplored:oak_branch[facing=east]

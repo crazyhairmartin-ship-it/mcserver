@@ -1,4 +1,4 @@
-{"files":50,"sites":[
+{"files":67,"sites":[
 {"name":"Castle","kind":"castle","box":[3360,-4096,17,17],"npcs":{"hale":{"pos":[3366.26,63,-4086.1],"yaw":80.5}}},
 {"name":"Cook's bakery","kind":"house","template":"jobsite/bakery","box":[3422,-4149,9,9],"floor":65,"ground":63,"door":[3426,-4140,"south"],"steps":1,"chests":[[3426,65,-4147],[3427,65,-4147]],"area":{"pos":[3428,65,-4147],"size":[5,3,5]}},
 {"name":"Wood store","kind":"store","template":"jobsite/warehouse","box":[3318,-4176,9,9],"floor":72,"ground":70,"door":[3322,-4167,"south"],"steps":4,"chests":[[3320,72,-4174],[3321,72,-4174],[3323,72,-4174],[3324,72,-4174],[3320,72,-4172],[3320,72,-4171],[3324,72,-4172],[3324,72,-4171]],"area":{"pos":[3324,72,-4174],"size":[5,2,5]}},

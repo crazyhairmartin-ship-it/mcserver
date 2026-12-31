@@ -280,7 +280,7 @@ def main():
             near = min(herders, key=lambda h: apart(middle(named[h[2]]), middle(s)))
             pens[near[0]].append({"type": "workers:animalpenarea", "pos": s["area"]["pos"], "size": s["area"]["size"],
                                   "animal": PENS[s["animal"]][0], "entity": PENS[s["animal"]][1], "spots": s["spots"], "gate": s["gate"],
-                                  "rows": s["rows"], "most": min(max(s["cells"] // 60, 5), 10)})
+                                  "rows": s["rows"], "most": min(max(round(s["cells"] / 45), 5), 14)})
     for wid, home, where in herders:
         hire(wid, "animal_farmer", home, where, pens[wid])
     # the docks
