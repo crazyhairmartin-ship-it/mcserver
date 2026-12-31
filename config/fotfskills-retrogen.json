@@ -5,7 +5,10 @@
     "realmrpg_skeletons:*",
     "artifacts:underground_campsite",
     "fotf:forest_fireflies_dense",
-    "fotf:forest_fireflies_sparse"
+    "fotf:forest_fireflies_sparse",
+    "naturalist:ant_hill_*",
+    "adorablehamsterpets:wild_cucumber_bush_placed",
+    "adorablehamsterpets:wild_green_bean_bush_placed"
   ],
   "excludeFeatures": [],
   "structures": [],
