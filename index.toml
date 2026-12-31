@@ -82,7 +82,7 @@ hash = "7e4a94b234a117972dc6cc2dbd10db5074d2ea01d23faf50f4d2e29888a12e75"
 
 [[files]]
 file = "config/defaultoptions/keybindings.txt"
-hash = "01fd7fd6e7486fbb3ece679a037f0ba15ba103dd8f919c84f6639f2aefc13942"
+hash = "2690593496bea1164f7840f0cea2dc169d83cc5f2d3bb5a7257f81b18f33c084"
 
 [[files]]
 file = "config/domestication-innovation.toml"
@@ -609,7 +609,7 @@ hash = "66b4050c68989cb51d80beb6ae0c152c559f8d21387cb60dfbda10dea00b2277"
 
 [[files]]
 file = "config/puffish_skills/categories/taming/definitions.json"
-hash = "a7b804ef44b3994af79c2f5189746deebff62ad2062da2976eb10929bfcd362c"
+hash = "7972f3e951899708b59977630a300edf12b5603d327c5ca930379d3018c57425"
 
 [[files]]
 file = "config/puffish_skills/categories/taming/experience.json"
@@ -2072,6 +2072,10 @@ file = "kubejs/data/butterflies/forge/biome_modifier/wetlands_butterflies.json"
 hash = "8c307ef8ef240e4f2aa097c715f7e30499299db75d77cbe232927751bd18b6ce"
 
 [[files]]
+file = "kubejs/data/carryon/tags/entity_types/entity_blacklist.json"
+hash = "d921638a92c449237aeb516564720c50c3fe2c5341353373c1fa506998b49ab4"
+
+[[files]]
 file = "kubejs/data/cataclysm/curios/entities/slots.json"
 hash = "5b83e637c8c6f5f860d1a38d938450a3645aceae320b9856a14e6a18abafd959"
 
@@ -3304,6 +3308,10 @@ file = "kubejs/server_scripts/otter_numbers.js"
 hash = "20849cc6fc2b49e64b6597463412fe91cf1d4008fbd562912bfe0717b6b740fa"
 
 [[files]]
+file = "kubejs/server_scripts/pet_foods.js"
+hash = "3db2c4cc35abf3ba0d581c10f21e30f9595607cea45f62a75df20e519afa8a32"
+
+[[files]]
 file = "kubejs/server_scripts/pots_cook_everything.js"
 hash = "fc69406c3439b23cae2b68b1d72380214852087708631569712fee63cbef1b63"
 
@@ -3344,6 +3352,10 @@ file = "kubejs/server_scripts/reece_cats.js"
 hash = "5bf92e164d9b660b16f3e4d4ea152b1142523bd5c23a0e5c15dfa3db2fa553e0"
 
 [[files]]
+file = "kubejs/server_scripts/reece_days.js"
+hash = "6aa1d8cf4f318442887d0fdde757ffabb7fef9b950c8a13857dfe94e28280546"
+
+[[files]]
 file = "kubejs/server_scripts/reece_hiring.js"
 hash = "cace3d601c99353bdc941061eca07643edbdb9d46300b38c7dd22c35f2de2101"
 
@@ -3361,7 +3373,7 @@ hash = "4d4ac90a5817deaf47d536971c20def716be9dedbdc372367bbf05299ce0d4d1"
 
 [[files]]
 file = "kubejs/server_scripts/reece_setup.js"
-hash = "075d44ad3bff2e90107623b32510dee9b16887c58896e2854da43593f355f9b5"
+hash = "41b7f9884497fd35c3763103518de3be63ebdbeba5288ef99b76a12119d08ccd"
 
 [[files]]
 file = "kubejs/server_scripts/reece_town.js"
@@ -3409,7 +3421,7 @@ hash = "9c0de00c70d542caeb2f103f3272d9193121b20ae053d97fc55a199f5280f746"
 
 [[files]]
 file = "kubejs/startup_scripts/duplicate_groups.js"
-hash = "1fbeee35c8df8465acd9ba7ac313aee4a94fe2eaf64658d6cff5f5a294db152e"
+hash = "8ecd47ac60658b5c83af491898b65261f5eb74c01a9e144e32acafdff192a76c"
 
 [[files]]
 file = "kubejs/startup_scripts/food_needs_hunger.js"
@@ -3462,6 +3474,11 @@ hash = "9995e8930d0700dd8f1b3a468fa68788cbaeceb16eede7456da1ed2f8e00c41d"
 [[files]]
 file = "mods/3dskinlayers.pw.toml"
 hash = "2b3c7e76dd2cb2a02486a08a4429aecf51f8721f82a34eb46c8d6b7cb31656a6"
+metafile = true
+
+[[files]]
+file = "mods/adorable-hamster-pets.pw.toml"
+hash = "4bc9058a24bbf5cad62702ee9ce76e3f5a87159d5adec9483a7c83b13de2f7f7"
 metafile = true
 
 [[files]]
@@ -3721,7 +3738,7 @@ metafile = true
 
 [[files]]
 file = "mods/fotfmail.pw.toml"
-hash = "801964b3b5888e92887fd6b29e57aaa119a05f50b7d2bbc3e2fe248e0a68eeb1"
+hash = "13ebbe96942196fa32b3fcd673cc81c76ed37c261ec8c2a7e0ae4f94e76cafff"
 metafile = true
 
 [[files]]
@@ -3731,7 +3748,7 @@ metafile = true
 
 [[files]]
 file = "mods/fotfskills.pw.toml"
-hash = "23398f53ae750f0cd0b334509854d5d5374e4d4fc0db8bc1bcba2311a8bce87a"
+hash = "f159430d8e051749c2bf653f382231dd6dc161e93f93ad6cc49c377c009c5002"
 metafile = true
 
 [[files]]
@@ -3762,6 +3779,11 @@ metafile = true
 [[files]]
 file = "mods/ftb-xmod-compat.pw.toml"
 hash = "39e65bf3c47517cdb2f9b4b49c6632dd56db797744faaf8b1a3726b1b95aacb4"
+metafile = true
+
+[[files]]
+file = "mods/fzzy-config.pw.toml"
+hash = "dd18fd6bae21df582b4fffc3dd18a4972e783a859c0295e5ea8582a6617dceb5"
 metafile = true
 
 [[files]]
@@ -6068,19 +6090,27 @@ hash = "c0d40a446b7a7f84f3f9809397259110be50317062ae1f780c9872a83c459502"
 
 [[files]]
 file = "patchouli_books/fotf_field_guide/en_us/entries/creatures/alexs_mobs.json"
-hash = "5cb4fe5d25742d18504af86de57ab35a942881f468234094bb55e0678955be36"
+hash = "14afcea21eec6a0c58848bd377dfbfc56060f00c0eada65a756b31e1c56f9a4e"
 
 [[files]]
 file = "patchouli_books/fotf_field_guide/en_us/entries/creatures/bugs.json"
-hash = "57e2497a2e3f6c60277032ecf79f6fc07860a55c817dbdc0c7f87f464cf2dc34"
+hash = "c99376a8f02a3aba984b725fe8ea99a3c8a26464ee2998535bdf481cd3d9dc48"
 
 [[files]]
 file = "patchouli_books/fotf_field_guide/en_us/entries/creatures/critters.json"
 hash = "95da92ca931064237584f55fe6213959d5d27ae81836b035ce4bf7761ac9f7dc"
 
 [[files]]
+file = "patchouli_books/fotf_field_guide/en_us/entries/creatures/hamsters.json"
+hash = "54a063f81d5e9c91608143ffc1da9fdd9b5885dff9f88d93153543e6c1ef5a07"
+
+[[files]]
 file = "patchouli_books/fotf_field_guide/en_us/entries/creatures/pets.json"
-hash = "95f0837fe030a727b0b49942f41538555f7dd4eef69178b85ab91ef339c6a8cd"
+hash = "98e5e6d127d3d0217b6fabe396f50b63956cd25bd8ef806f4b7abf5c6bba0cbe"
+
+[[files]]
+file = "patchouli_books/fotf_field_guide/en_us/entries/creatures/raccoons.json"
+hash = "869fca886c9e6d4a99303ba323295013c7b335692e4c167500fa65fa60e9c4d5"
 
 [[files]]
 file = "patchouli_books/fotf_field_guide/en_us/entries/creatures/unicorns.json"
@@ -6088,7 +6118,7 @@ hash = "3fa4af497ca9ccb545f2c83670792c6324b9244ff4c27ba42c22518e49ab2921"
 
 [[files]]
 file = "patchouli_books/fotf_field_guide/en_us/entries/creatures/wildlife.json"
-hash = "371cba1a4d50334a7cba355538a4c35d1c128666ead429c1cab27a6d1217ed20"
+hash = "ec2ad5a03fc63110f8a4d34cc2b9db8b00463cc313177a582881f16aeea55377"
 
 [[files]]
 file = "patchouli_books/fotf_field_guide/en_us/entries/exploring/alexs_caves.json"

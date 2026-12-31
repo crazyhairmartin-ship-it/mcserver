@@ -119,7 +119,7 @@ ENTRIES = [
         craft('fotf:saddle', 'Saddles can be crafted here: 5 leather, 1 iron ingot and 2 string.'),
     ]),
     ('creatures', 'alexs_mobs', 'Alex\'s Mobs', 'alexsmobs:animal_dictionary', [
-        text('Around 90 real and fantasy animals: elephants, raccoons, hummingbirds, whales, crows and many more.$(br2)Some can be tamed, and many drop useful items.'),
+        text('Around 90 real and fantasy animals: elephants, hummingbirds, whales, crows and many more.$(br2)Some can be tamed, and many drop useful items.'),
         craft('alexsmobs:animal_dictionary', 'The $(l)Animal Dictionary$() describes every animal and how to tame it. Craft one or type $(l)/guide animals$().'),
     ]),
     ('creatures', 'critters', 'Critters & Companions', 'crittersandcompanions:dragonfly_wing', [
@@ -127,10 +127,20 @@ ENTRIES = [
         text('$(li)Dragonfly: spider eyes$(li)Stag beetle: sweet berries$(li)Stick bug: leaves$(li)Roly poly: dead bushes$(li)Weevil: acorns$(br2)Otters, koi and sea bunnies can\'t be tamed.', 'More Critters'),
     ]),
     ('creatures', 'wildlife', 'More Wildlife', 'minecraft:lead', [
-        text('$(l)Naturalist$(): deer, bears, snails, birds and fireflies.$(br2)$(l)WilderNature$(): deer, raccoons, owls, penguins, flamingos and more.$(br2)$(l)Friends & Foes$(): mobs from the Minecraft mob votes, like the copper golem.'),
+        text('$(l)Naturalist$(): deer, bears, snails, birds and fireflies.$(br2)$(l)WilderNature$(): deer, owls, penguins, flamingos and more.$(br2)$(l)Friends & Foes$(): mobs from the Minecraft mob votes, like the copper golem.'),
+    ]),
+    ('creatures', 'raccoons', 'Raccoons', 'raccoons:raccoon_guide', [
+        text('Raccoons live in forests, near villages and in the mountains. Tame one with $(l)apples$(); tanukis like $(l)sweet or glow berries$(), pygmy raccoons those or $(l)melon$(), crab-eating ones raw $(l)cod or salmon$().$(br2)Right-click your raccoon to switch between follow, wander and stay. Be careful with food left in chests: wild ones help themselves!'),
+        spot('raccoons:raccoon_raincoat', 'Dress them up: raincoats, scarves, bow ties, hats and a $(l)backpack$() that carries your things. Some coats can only be bred.'),
+        spot('raccoons:raccoon_bell', 'Put down a $(l)food bowl$() and a $(l)hammock$() at home, and ring the $(l)bell$() to call them all.'),
+    ]),
+    ('creatures', 'hamsters', 'Hamsters', 'adorablehamsterpets:hamster_guide_book', [
+        text('Wild hamsters live in most places, in colours that match the land. $(l)Crouch and right-click$() with a $(l)sliced cucumber$() to tame one; it may take a few tries.$(br2)Right-click your hamster to sit or stand. Two well-fed hamsters have a litter, mixing their colours.'),
+        spot('adorablehamsterpets:cheese', 'Hold $(l)cheese$() (Meadow\'s cheeses work too) and right-click to put a hamster on your shoulder, up to three. Up there it squeaks at creepers and sniffs out diamonds.$(br2)Press $(l)Y$() to throw it at a monster. It loves that.'),
+        spot('adorablehamsterpets:hamster_food_mix', '$(l)Hamster Food Mix$() opens its cheek pouches: crouch and right-click with an empty hand to store things. There is armor and a bed for it too.'),
     ]),
     ('creatures', 'pets', 'Pets & Collars', 'domesticationinnovation:collar_tag', [
-        text('Tame an animal by feeding it until hearts appear. Foxes, rabbits, frogs and axolotls can be tamed here too!$(br2)A $(l)name tag$() keeps any animal from despawning.'),
+        text('Tame an animal by feeding it until hearts appear. Foxes, rabbits, frogs and axolotls can be tamed here too!$(br2)A $(l)name tag$() keeps any animal from despawning. Taming and breeding any pet earns $(l)Taming$() skill XP.'),
         spot('domesticationinnovation:collar_tag', 'Rename a $(l)Collar Tag$() at an anvil, add pet enchantments there too, then right-click your tamed pet. Pet beds let pets respawn.'),
     ]),
     ('creatures', 'bugs', 'Butterflies & Bugs', 'butterflies:butterfly_net', [

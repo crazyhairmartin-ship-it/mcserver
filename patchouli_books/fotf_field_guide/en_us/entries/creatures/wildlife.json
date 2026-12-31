@@ -6,7 +6,7 @@
   "pages": [
     {
       "type": "patchouli:text",
-      "text": "$(l)Naturalist$(): deer, bears, snails, birds and fireflies.$(br2)$(l)WilderNature$(): deer, raccoons, owls, penguins, flamingos and more.$(br2)$(l)Friends & Foes$(): mobs from the Minecraft mob votes, like the copper golem."
+      "text": "$(l)Naturalist$(): deer, bears, snails, birds and fireflies.$(br2)$(l)WilderNature$(): deer, owls, penguins, flamingos and more.$(br2)$(l)Friends & Foes$(): mobs from the Minecraft mob votes, like the copper golem."
     }
   ]
 }

@@ -446,7 +446,7 @@ function reeceTeardown(server) {
   })
   reeceTagged(server, 'reece_noble').forEach(noble => noble.discard())
   reeceTagged(server, 'reece_animal').forEach(animal => animal.discard())
-  reeceTagged(server, 'reece_hireling').concat(reeceTagged(server, 'reece_resident'), reeceTagged(server, 'reece_guard')).forEach(villager => {
+  reeceTagged(server, 'reece_hireling').concat(reeceTagged(server, 'reece_resident'), reeceTagged(server, 'reece_child'), reeceTagged(server, 'reece_guard')).forEach(villager => {
     let quest = false
     villager.tags.forEach(tag => { if (String(tag).startsWith('fq_npc.')) quest = true })
     if (!quest) villager.discard()

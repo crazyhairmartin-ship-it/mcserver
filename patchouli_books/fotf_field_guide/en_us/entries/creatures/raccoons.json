@@ -1,0 +1,22 @@
+{
+  "name": "Raccoons",
+  "icon": "raccoons:raccoon_guide",
+  "category": "patchouli:creatures",
+  "sortnum": 4,
+  "pages": [
+    {
+      "type": "patchouli:text",
+      "text": "Raccoons live in forests, near villages and in the mountains. Tame one with $(l)apples$(); tanukis like $(l)sweet or glow berries$(), pygmy raccoons those or $(l)melon$(), crab-eating ones raw $(l)cod or salmon$().$(br2)Right-click your raccoon to switch between follow, wander and stay. Be careful with food left in chests: wild ones help themselves!"
+    },
+    {
+      "type": "patchouli:spotlight",
+      "item": "raccoons:raccoon_raincoat",
+      "text": "Dress them up: raincoats, scarves, bow ties, hats and a $(l)backpack$() that carries your things. Some coats can only be bred."
+    },
+    {
+      "type": "patchouli:spotlight",
+      "item": "raccoons:raccoon_bell",
+      "text": "Put down a $(l)food bowl$() and a $(l)hammock$() at home, and ring the $(l)bell$() to call them all."
+    }
+  ]
+}

@@ -2,7 +2,7 @@
   "name": "Butterflies & Bugs",
   "icon": "butterflies:butterfly_net",
   "category": "patchouli:creatures",
-  "sortnum": 5,
+  "sortnum": 7,
   "pages": [
     {
       "type": "patchouli:spotlight",

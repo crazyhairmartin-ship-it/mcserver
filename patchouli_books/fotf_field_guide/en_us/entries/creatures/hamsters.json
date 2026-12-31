@@ -1,0 +1,22 @@
+{
+  "name": "Hamsters",
+  "icon": "adorablehamsterpets:hamster_guide_book",
+  "category": "patchouli:creatures",
+  "sortnum": 5,
+  "pages": [
+    {
+      "type": "patchouli:text",
+      "text": "Wild hamsters live in most places, in colours that match the land. $(l)Crouch and right-click$() with a $(l)sliced cucumber$() to tame one; it may take a few tries.$(br2)Right-click your hamster to sit or stand. Two well-fed hamsters have a litter, mixing their colours."
+    },
+    {
+      "type": "patchouli:spotlight",
+      "item": "adorablehamsterpets:cheese",
+      "text": "Hold $(l)cheese$() (Meadow's cheeses work too) and right-click to put a hamster on your shoulder, up to three. Up there it squeaks at creepers and sniffs out diamonds.$(br2)Press $(l)Y$() to throw it at a monster. It loves that."
+    },
+    {
+      "type": "patchouli:spotlight",
+      "item": "adorablehamsterpets:hamster_food_mix",
+      "text": "$(l)Hamster Food Mix$() opens its cheek pouches: crouch and right-click with an empty hand to store things. There is armor and a bed for it too."
+    }
+  ]
+}

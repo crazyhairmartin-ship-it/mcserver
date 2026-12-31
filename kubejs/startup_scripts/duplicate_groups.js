@@ -41,6 +41,9 @@ global.DUPLICATE_GROUPS = [
   { name: 'iron_knife', items: ['farmersdelight:iron_knife', 'aquaculture:iron_fillet_knife'], tags: [] },
   { name: 'golden_knife', items: ['farmersdelight:golden_knife', 'aquaculture:gold_fillet_knife'], tags: [] },
   { name: 'diamond_knife', items: ['farmersdelight:diamond_knife', 'aquaculture:diamond_fillet_knife'], tags: [] },
+  // both grow on oaks: hamsters fetch them, weevils eat them
+  { name: 'acorn', items: ['adorablehamsterpets:acorn', 'crittersandcompanions:acorn'],
+    tags: ['crittersandcompanions:weevil_food', 'crittersandcompanions:weevil_tempt_items'] },
   { name: 'canvas', items: ['farmersdelight:canvas', 'furniture:canvas'], tags: [] },
 ]
 

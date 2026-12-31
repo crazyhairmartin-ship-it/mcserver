@@ -6,7 +6,7 @@
   "pages": [
     {
       "type": "patchouli:text",
-      "text": "Around 90 real and fantasy animals: elephants, raccoons, hummingbirds, whales, crows and many more.$(br2)Some can be tamed, and many drop useful items."
+      "text": "Around 90 real and fantasy animals: elephants, hummingbirds, whales, crows and many more.$(br2)Some can be tamed, and many drop useful items."
     },
     {
       "type": "patchouli:crafting",

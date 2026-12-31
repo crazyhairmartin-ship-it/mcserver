@@ -2,11 +2,11 @@
   "name": "Pets & Collars",
   "icon": "domesticationinnovation:collar_tag",
   "category": "patchouli:creatures",
-  "sortnum": 4,
+  "sortnum": 6,
   "pages": [
     {
       "type": "patchouli:text",
-      "text": "Tame an animal by feeding it until hearts appear. Foxes, rabbits, frogs and axolotls can be tamed here too!$(br2)A $(l)name tag$() keeps any animal from despawning."
+      "text": "Tame an animal by feeding it until hearts appear. Foxes, rabbits, frogs and axolotls can be tamed here too!$(br2)A $(l)name tag$() keeps any animal from despawning. Taming and breeding any pet earns $(l)Taming$() skill XP."
     },
     {
       "type": "patchouli:spotlight",

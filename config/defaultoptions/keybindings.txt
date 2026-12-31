@@ -202,3 +202,4 @@ key_cos.key.opencosarmorinventory:key.keyboard.unknown:NONE
 key_gui.xaero_pac_key_open_menu:key.keyboard.apostrophe:NONE
 key_key.camping.open:key.keyboard.unknown:NONE
 key_key.weaponmaster_ydm.opengui:key.keyboard.o:NONE
+key_key.adorablehamsterpets.throw_hamster:key.keyboard.y:NONE
