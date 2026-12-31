@@ -3762,7 +3762,7 @@ metafile = true
 
 [[files]]
 file = "mods/geckolib.pw.toml"
-hash = "b855f143da40d3975a390e76987a55c2ad307b5014208238bded1385bef3268c"
+hash = "853f2039732e29bee9d6a2654df5b3e7d24c65f4a2e036e80016391d7d7cc7b8"
 metafile = true
 
 [[files]]
@@ -4166,8 +4166,8 @@ hash = "940024d6bd348d64bccb44b4af0aca29d375f4842728e8394982754edd0b68d7"
 metafile = true
 
 [[files]]
-file = "mods/raccoonss.pw.toml"
-hash = "0050b201f2703aafffabd30185e1d18be19b474c469d1974a21e6609c7c62962"
+file = "mods/raccoons-tapkamc.pw.toml"
+hash = "9c36fbc6d7f8da98c06ccc7543a2f2be02021dee510894d4e01bdb9ad5bb83e8"
 metafile = true
 
 [[files]]

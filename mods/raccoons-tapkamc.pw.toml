@@ -1,0 +1,13 @@
+name = "RACCOONS!"
+filename = "raccoons-forge-2.1.1+mc1.20.1.jar"
+side = "both"
+
+[download]
+url = "https://cdn.modrinth.com/data/uA5mF0hT/versions/EAXNBTSs/raccoons-forge-2.1.1%2Bmc1.20.1.jar"
+hash-format = "sha512"
+hash = "57d07daef5f9f4709f6f4e753fd6396c6f3fee686797d064d23f9b83e76ec33cb5248fdc8b9f2bb0116b7832f8f858a5339f94abfa93e1e88d5eb3111238ece3"
+
+[update]
+[update.modrinth]
+mod-id = "uA5mF0hT"
+version = "EAXNBTSs"
