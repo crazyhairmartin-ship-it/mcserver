@@ -6,7 +6,8 @@
 // Dylan, 2026-12-31: "can we add dialog between the villagers and overhead text for them?"
 //
 // The text is a text_display (tag reece_speech) riding whoever speaks. {a} and {b} are the first and second speaker's names,
-// {player} the player's. The lines themselves are in reece_talk_lines.js (global.REECE_LINES).
+// {player} the player's. The lines themselves are in reece_talk_lines.js (global.REECE_LINES), those of people with a
+// manner of their own in reece_voices.js.
 
 const REECE_TALK_NEAR = 24 // a player this close, or nobody talks
 const REECE_TALK_REACH = 4 // how close two have to be to start
@@ -17,6 +18,7 @@ const REECE_MUTTER_CHANCE = 0.008 // per person, per second
 const REECE_GREET_REACH = 4.5
 const REECE_GREET_REST = 6000 // the same person to the same player
 const REECE_GREET_GAP = 300 // between any two greetings to one player
+const REECE_TALK_OWN = 0.45 // how often somebody says a thing in their own manner (reece_voices.js) instead of one that everyone says
 const REECE_TALK_FORGET = 70 // what was said this many conversations ago may be said again, if there is choice
 
 const REECE_TALK_PLACES = { // which lines go with a place (REECE_PLACES in reece_days.js)
@@ -34,7 +36,7 @@ let reeceTalking = {} // uuid: the conversation they are in
 let reeceTalks = [] // { pair: [a, b], lines, next, at, hold, start }
 let reeceTalkRest = {} // uuid: tick from which they may start again
 let reeceGreeted = {} // uuid + player: tick
-let reeceTalkBubbles = {} // uuid: { shown, until }
+let reeceTalkBubbles = {} // uuid: { who, shown, seen, until }
 let reeceTalkUsed = [] // what was said lately
 
 // for reece_days.js: they stand still while they talk
@@ -84,19 +86,26 @@ function reeceTalkVoice(p, kind) {
   p.who.server.runCommandSilent(`execute positioned ${p.who.x.toFixed(2)} ${(p.who.y + 0.8).toFixed(2)} ${p.who.z.toFixed(2)} run playsound fotf:reece.child.${kind} neutral @a[distance=..20] ~ ~ ~ 0.7 ${pitch.toFixed(2)}`)
 }
 
+// Blocks would cut into the words (low ceilings, posts, eaves), so they are drawn over everything; but only once a player
+// sees who speaks, or talk indoors would show through the walls.
+function reeceTalkSeen(who) {
+  return who.level.getPlayers().some(player => !player.isSpectator() && player.distanceToEntity(who) < REECE_TALK_NEAR + 4 && who.hasLineOfSight(player))
+}
+
 function reeceTalkSay(p, words, ticks) {
   reeceTalkHush(p.id)
   let who = p.who
+  let seen = reeceTalkSeen(who)
   let small = p.kind === 'child'
   let said = JSON.stringify({ text: words }).replace(/\\/g, '\\\\').replace(/'/g, "\\'")
   let shown = who.level.createEntity('minecraft:text_display')
-  shown.mergeNbt($ReeceTalkParser.parseTag(`{Tags:["reece_speech"],text:'${said}',billboard:"center",line_width:150,view_range:0.4f,background:1711276032,` +
+  shown.mergeNbt($ReeceTalkParser.parseTag(`{Tags:["reece_speech"],text:'${said}',billboard:"center",line_width:150,view_range:0.4f,see_through:${seen ? 1 : 0}b,background:1711276032,` +
     `brightness:{sky:15,block:15},transformation:{left_rotation:[0f,0f,0f,1f],right_rotation:[0f,0f,0f,1f],translation:[0f,${small ? '0.95' : '1.2'}f,0f],scale:[0.8f,0.8f,0.8f]}}`))
   shown.setPosition(who.x, who.y + (small ? 0.73 : 1.46), who.z)
   shown.spawn()
   shown.startRiding(who, true)
   if (small) reeceTalkVoice(p, /!$/.test(words) ? 'happy' : /^(No|Not)\b/.test(words) ? 'no' : /^Yes\b/.test(words) ? 'yes' : 'talk')
-  reeceTalkBubbles[p.id] = { shown: shown, until: reeceTalkTicks + ticks }
+  reeceTalkBubbles[p.id] = { who: who, shown: shown, seen: seen, until: reeceTalkTicks + ticks }
 }
 
 // for reece_beggars.js
@@ -163,6 +172,22 @@ function reeceTalkGoOn(talk) {
   talk.at = reeceTalkTicks + ticks
 }
 
+// how this one speaks, or '' (children and beggars)
+function reeceTalkManner(p) {
+  return p.kind === 'child' || p.kind === 'beggar' ? '' : global.REECE_VOICE_OF(p.name)
+}
+
+// a conversation in the manner of one of them, who begins it; or null
+function reeceTalkOwn(a, b) {
+  let all = global.REECE_VOICES
+  if (Math.random() < 0.5) [a, b] = [b, a]
+  let [mine, yours] = [reeceTalkManner(a), reeceTalkManner(b)]
+  if (!mine || !yours) return null
+  let clash = [[a, b, all.clash[mine + ' ' + yours]], [b, a, all.clash[yours + ' ' + mine]]].filter(way => way[2])[0]
+  if (clash && Math.random() < 0.5) return { pair: [clash[0], clash[1]], lists: [clash[2]] }
+  return { pair: [a, b], lists: [all[mine].talk] }
+}
+
 // What these two would talk about: { pair: who speaks first and second, lists }, or null
 function reeceTalkAbout(a, b, hour, wet) {
   let all = global.REECE_LINES
@@ -178,6 +203,10 @@ function reeceTalkAbout(a, b, hour, wet) {
     if (same) return { pair: [a, b], lists: [kin === 'siblings' && Math.random() < 0.6 ? all.family.young : all.children] }
     let pair = first('child')
     return { pair: pair, lists: [all.child].concat(pair[1].kind === 'guard' ? [all.childGuard] : pair[1].kind === 'resident' ? [] : [all.childWorker]) }
+  }
+  if (!kin && !(has('resident') && has('merchant')) && Math.random() < REECE_TALK_OWN) {
+    let own = reeceTalkOwn(a, b)
+    if (own) return own
   }
   if (has('guard')) return same ? { pair: [a, b], lists: [all.guards] } : { pair: a.kind === 'guard' ? [b, a] : [a, b], lists: [all.guard] }
   let place = has('resident') && same && all.places[REECE_TALK_PLACES[global.REECE_DAYS_OF(a.id).place || global.REECE_DAYS_OF(b.id).place]]
@@ -223,7 +252,11 @@ function reeceTalkRound(server) {
   let players = level.getPlayers().filter(p => !p.isSpectator())
   Object.keys(reeceTalkBubbles).forEach(id => {
     let bubble = reeceTalkBubbles[id]
-    if (reeceTalkTicks >= bubble.until || !bubble.shown.isPassenger()) reeceTalkHush(id)
+    if (reeceTalkTicks >= bubble.until || !bubble.shown.isPassenger()) return reeceTalkHush(id)
+    if (!bubble.seen && reeceTalkSeen(bubble.who)) {
+      bubble.seen = true
+      bubble.shown.mergeNbt($ReeceTalkParser.parseTag('{see_through:1b}'))
+    }
   })
   reeceTalks.slice().forEach(talk => reeceTalkGoOn(talk))
   if (!players.length) return
@@ -244,6 +277,8 @@ function reeceTalkRound(server) {
     if (p.kind === 'resident' && hour < 3000) lines = lines.concat(hello.morning)
     if (p.kind === 'resident' && hour >= 10500) lines = hello.evening
     if (wet && player.isInWaterOrRain() && !player.isInWater()) lines = hello.rain
+    let manner = reeceTalkManner(p)
+    if (manner && !wet && Math.random() < REECE_TALK_OWN + 0.15) lines = global.REECE_VOICES[manner].greet
     let home = global.REECE_KIN_OF(p.name).filter(one => one.kin !== 'elder' && one.kin !== 'grown')
     let asks = home.length && !wet && Math.random() < 0.2
     if (asks) lines = p.kind === 'child' ? hello.kinChild : hello.kin
@@ -293,6 +328,7 @@ function reeceTalkRound(server) {
       let kin = global.REECE_KIN_OF(a.name)
       let theirs = kin.length && a.kind !== 'child' && Math.random() < 0.15
       let words = reeceTalkFresh(theirs ? global.REECE_LINES.mutters.kin : global.REECE_LINES.mutters[a.trade] || global.REECE_LINES.mutters.resident)
+      if (!theirs && reeceTalkManner(a) && Math.random() < REECE_TALK_OWN) words = reeceTalkFresh(global.REECE_VOICES[reeceTalkManner(a)].mutter)
       if (theirs) words = words.replace('{kin}', reeceTalkPick(kin).name)
       reeceTalkSay(a, words, reeceTalkTime(words))
     }

@@ -3953,7 +3953,7 @@ hash = "41b7f9884497fd35c3763103518de3be63ebdbeba5288ef99b76a12119d08ccd"
 
 [[files]]
 file = "kubejs/server_scripts/reece_talk.js"
-hash = "b1828c7f8e2965872232aafd214b069c818d3f482e0ca72bbcc0235d10a10027"
+hash = "eb442cdddbd2270a45691a55f8ba0c2ec77c403471dbc2c9dbee861ea51ecbca"
 
 [[files]]
 file = "kubejs/server_scripts/reece_talk_lines.js"
@@ -3966,6 +3966,10 @@ hash = "e59f4e942ebe0e4b3c3e8b39f0d909e4a7717c93432daa5a87c24656767e5bb8"
 [[files]]
 file = "kubejs/server_scripts/reece_vintner.js"
 hash = "bf1158f36eb4bd4bb0de40a67a9dc20603dcf0a0d2f314a1cef6e12eb095bbc9"
+
+[[files]]
+file = "kubejs/server_scripts/reece_voices.js"
+hash = "c8d0bd80aa09e3b29bbe87e3b3ae96e3170bb62958b738de7198baa8b32fadfa"
 
 [[files]]
 file = "kubejs/server_scripts/saddle_recipe.js"
