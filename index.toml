@@ -1,6 +1,22 @@
 hash-format = "sha256"
 
 [[files]]
+file = "config/adorablehamsterpets/items.toml"
+hash = "e795df19f55183b52ffe79e42c29f40cf37b21d459daa59b7da3ebc7dfa41a41"
+
+[[files]]
+file = "config/adorablehamsterpets/main.toml"
+hash = "a6b657c64f64ad8dc58b9a3507a2f5628ddf53d5fd5a7814efc69cd7de4ea93e"
+
+[[files]]
+file = "config/adorablehamsterpets/ui.toml"
+hash = "83e4586ec3f8017ba082ccd6ccacd28661ccfaed67b77f23c8e17240085114bf"
+
+[[files]]
+file = "config/adorablehamsterpets/worldgen.toml"
+hash = "ff5203c5e5c2b7a02c794e688698c7d88b4e55145280810c34ea8bde2596129c"
+
+[[files]]
 file = "config/alexscaves-general.toml"
 hash = "6588029574999e58617203c013180d0e35f2673900e1cff7d7087fbd05a4d6c3"
 
@@ -3738,7 +3754,7 @@ metafile = true
 
 [[files]]
 file = "mods/fotfmail.pw.toml"
-hash = "13ebbe96942196fa32b3fcd673cc81c76ed37c261ec8c2a7e0ae4f94e76cafff"
+hash = "a6a1c7eb4ea8d77785039a92d9835137d96ab6d39f9db36ee313b802fdf8c552"
 metafile = true
 
 [[files]]
