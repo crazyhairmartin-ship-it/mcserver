@@ -3336,6 +3336,10 @@ file = "kubejs/server_scripts/raccoon_swap.js"
 hash = "3d576cb66277cebff62a3855f08e2710e8785bca74e3b7425234811967e11006"
 
 [[files]]
+file = "kubejs/server_scripts/reece_cats.js"
+hash = "5bf92e164d9b660b16f3e4d4ea152b1142523bd5c23a0e5c15dfa3db2fa553e0"
+
+[[files]]
 file = "kubejs/server_scripts/reece_hiring.js"
 hash = "cace3d601c99353bdc941061eca07643edbdb9d46300b38c7dd22c35f2de2101"
 
