@@ -1,0 +1,19 @@
+{
+ "providers": [
+  {
+   "type": "ttf",
+   "file": "fotf:vt323.ttf",
+   "size": 23.214,
+   "oversample": 1.6154,
+   "shift": [
+    0.0,
+    -4.5
+   ],
+   "skip": ""
+  },
+  {
+   "type": "reference",
+   "id": "minecraft:default"
+  }
+ ]
+}

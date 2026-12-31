@@ -198,8 +198,8 @@ def main():
             print("no wall for", p["says"], p["door"], [(look(c), short(world.name(c[0] - i, c[1], c[2] - k))) for c in spots])
             continue
         a, b, c = spot
-        # the arrow points to the door. Left is the reader's left, who looks against the facing
-        left = (a - x) * -k + (c - z) * i < 0
+        # the arrow points away from the door (Dylan asked). Left is the reader's left, who looks against the facing
+        left = (a - x) * -k + (c - z) * i > 0
         yaw = 90 - {"south": 0, "west": 90, "north": 180, "east": 270}[facing]
         if tuple(p["at"]) != spot and "canvas" in look(tuple(p["at"])):
             put[tuple(p["at"])] = "minecraft:air"

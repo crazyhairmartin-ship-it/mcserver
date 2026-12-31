@@ -13,6 +13,17 @@ from PIL import Image
 
 PACK = Path(__file__).resolve().parents[2]
 ASSETS = PACK / "kubejs/assets"
+# The Villager Variety pack has files of the same names and is loaded above KubeJS, so what it would hide is a pack of its own,
+# last in config/paxi/resourcepack_load_order.json.
+OURS = PACK / "config/paxi/resourcepacks/reece-villagers"
+FIRST = 101  # its textures have the low numbers
+OTHERS = """# everybody else: the faces of Villager Variety, by where they live
+textures.{0}=2 3
+biomes.{0}=taiga snowy_taiga snowy_plains ice_spikes frozen_river snowy_beach grove snowy_slopes jagged_peaks frozen_peaks frozen_ocean deep_frozen_ocean cold_ocean deep_cold_ocean
+textures.{1}=4-7
+biomes.{1}=desert savanna savanna_plateau windswept_savanna badlands wooded_badlands eroded_badlands jungle sparse_jungle bamboo_jungle
+textures.{2}=1 3 4
+"""
 SKIN = {(190, 136, 108), (179, 123, 98), (183, 130, 114), (144, 94, 67), (117, 71, 47), (119, 66, 53)}
 TONES = {"fair": (228, 182, 154), "light": (212, 162, 132), "ruddy": (206, 146, 120), "warm": (188, 136, 106), "tan": (166, 114, 82), "brown": (130, 86, 60), "dark": (98, 64, 46)}
 HAIR = {"black": (38, 32, 32), "dark": (62, 42, 30), "brown": (96, 64, 40), "chestnut": (122, 70, 40), "red": (160, 78, 36), "straw": (190, 150, 84), "fair": (214, 184, 122), "grey": (142, 138, 134), "white": (216, 212, 204)}
@@ -141,7 +152,8 @@ def rules(path, texture, chosen):
     lines = ["# written by tools/skins/villagers.py"]
     for n, (number, names) in enumerate(chosen, 1):
         lines += [f"textures.{n}={number}", f"names.{n}=regex:({'|'.join(names)})"]
-    (path / f"{texture}.properties").write_text("\n".join(lines) + "\n", encoding="utf8", newline="\n")
+    end = OTHERS.format(n + 1, n + 2, n + 3) if texture == "villager" else ""
+    (path / f"{texture}.properties").write_text("\n".join(lines) + "\n" + end, encoding="utf8", newline="\n")
 
 
 def main():
@@ -164,7 +176,9 @@ def main():
             ("minecraft", "optifine/random/entity/villager", "villager", "optifine/random/entity/villager/type", "plains", base, robe, town),
             ("recruits", "optifine/random/entity/villager", "villager_1", "optifine/random/entity/villager/biome", "villager_plains", worker, tunic, crew)):
         shutil.rmtree(ASSETS / mod / folder, ignore_errors=True)
-        out, robes = ASSETS / mod / folder, ASSETS / mod / robe_folder
+        out, robes = (OURS / "assets" if mod == "minecraft" else ASSETS) / mod / folder, ASSETS / mod / robe_folder
+        shutil.rmtree(out, ignore_errors=True)
+        out.mkdir(parents=True)
         robes.mkdir(parents=True)
         dot = "." if name[-1].isdigit() else ""  # villager_1.2.png, not villager_12.png
         colours = {**DYES, **(RAGS if mod == "minecraft" else {})}
@@ -172,7 +186,7 @@ def main():
         for c, number in zip(colours, range(2, 99)):
             dyed(cloth, colours[c]).save(robes / f"{robe_name}{number}.png", optimize=True)
         faces, bag = [], []
-        for number, (full, pattern, first, job) in enumerate(people, 2):
+        for number, (full, pattern, first, job) in enumerate(people, FIRST if mod == "minecraft" else 2):
             rng = random.Random("reece " + full)
             im = face(ground, first, rng)
             im.save(out / f"{name}{dot}{number}.png", optimize=True)
@@ -184,6 +198,9 @@ def main():
             sheet.append((full, im, dyed(cloth, colours[wear]), job))
         rules(out, name, faces)
         rules(robes, robe_name, [(n, wears[c]) for n, c in enumerate(colours, 2) if wears[c]])
+        if mod == "minecraft":  # their model bends its legs on a chair (villager3.jem); 2 is the one-eyed smith of Villager Variety
+            (OURS / "assets/minecraft/optifine/cem/villager.properties").write_text(
+                f"# written by tools/skins/villagers.py\nmodels.1=3\nnames.1=regex:({'|'.join(p[1] for p in people)})\nmodels.2=2\nprofessions.2=weaponsmith\n", encoding="utf8", newline="\n")
         print(mod, len(people), "people")
 
     if len(sys.argv) > 3:

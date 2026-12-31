@@ -1,0 +1,19 @@
+{
+ "providers": [
+  {
+   "type": "ttf",
+   "file": "fotf:pixelify.ttf",
+   "size": 31.726,
+   "oversample": 1.5886,
+   "shift": [
+    0.0,
+    -4.5
+   ],
+   "skip": ""
+  },
+  {
+   "type": "reference",
+   "id": "minecraft:default"
+  }
+ ]
+}

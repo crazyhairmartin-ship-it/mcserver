@@ -73,17 +73,23 @@ function reeceTalkRoll(level) {
     if (!kind || kind === 'quest') return
     if (trade === 'merchant') kind = 'merchant'
     if (kind === 'child' && !e.isSilent()) e.setSilent(true)
+    e.ambientSoundTime = -2000 // no noises of their own accord; hurt and trading sounds stay
     let words = e.getName().getString().split(' ')
     folk.push({ who: e, id: String(e.uuid), kind: kind, trade: trade || kind, name: String(kind === 'resident' || kind === 'child' ? words[0] : words[words.length - 1]) }) // families have a surname
   })
   reeceFolk = folk
 }
 
-// The children have voices of their own (assets/fotf/sounds.json; from Cuter Villager Noises by SappyEddie, CC BY 4.0), each
-// a little higher or lower than the others. The villager's own are switched off in reeceTalkRoll.
-function reeceTalkVoice(p, kind) {
-  let pitch = 0.95 + (p.name.length * 7 + 'abcdefghijklmnopqrstuvwxyz'.indexOf(p.name.substring(1, 2)) * 3) % 30 / 100 + Math.random() * 0.08
-  p.who.server.runCommandSilent(`execute positioned ${p.who.x.toFixed(2)} ${(p.who.y + 0.8).toFixed(2)} ${p.who.z.toFixed(2)} run playsound fotf:reece.child.${kind} neutral @a[distance=..20] ~ ~ ~ 0.7 ${pitch.toFixed(2)}`)
+// Everybody is heard when they say something, and only then: the noises villagers make by themselves are put off in
+// reeceTalkRoll. Grown-ups have the villager's voice, children one of their own (assets/fotf/sounds.json; from Cuter Villager
+// Noises by SappyEddie, CC BY 4.0), lowered; each person always a little higher or deeper than the next.
+// Dylan, 2026-12-31: "make noise less often and always when they say something, also the cute noises [...] too high pitched".
+function reeceTalkVoice(p, words) {
+  let small = p.kind === 'child'
+  let own = global.REECE_CHANCE(p.name.toLowerCase(), 5) % 20 / 100 // 0 to 0.19
+  let mood = /^(No|Not|Nay|Ne'er)\b/.test(words) ? 'no' : /^(Yes|Aye)\b/.test(words) ? 'yes' : small && /!$/.test(words) ? 'happy' : small ? 'talk' : /\?$/.test(words) ? 'trade' : /!$/.test(words) && Math.random() < 0.3 ? 'celebrate' : 'ambient' // Vocal Villagers has more of each
+  let pitch = (small ? 0.72 : 0.86) + own + Math.random() * 0.06
+  p.who.server.runCommandSilent(`execute positioned ${p.who.x.toFixed(2)} ${(p.who.y + (small ? 0.8 : 1.6)).toFixed(2)} ${p.who.z.toFixed(2)} run playsound ${small ? 'fotf:reece.child.' : 'minecraft:entity.villager.'}${mood} neutral @a[distance=..${small ? 20 : 16}] ~ ~ ~ ${small ? 0.6 : 0.5} ${pitch.toFixed(2)}`)
 }
 
 // Blocks would cut into the words (low ceilings, posts, eaves), so they are drawn over everything; but only once a player
@@ -104,7 +110,7 @@ function reeceTalkSay(p, words, ticks) {
   shown.setPosition(who.x, who.y + (small ? 0.73 : 1.46), who.z)
   shown.spawn()
   shown.startRiding(who, true)
-  if (small) reeceTalkVoice(p, /!$/.test(words) ? 'happy' : /^(No|Not)\b/.test(words) ? 'no' : /^Yes\b/.test(words) ? 'yes' : 'talk')
+  reeceTalkVoice(p, words)
   reeceTalkBubbles[p.id] = { who: who, shown: shown, seen: seen, until: reeceTalkTicks + ticks }
 }
 
@@ -263,8 +269,6 @@ function reeceTalkRound(server) {
   let near = reeceFolk.filter(p => p.who.isAlive() && !reeceTalking[p.id] && players.some(player => player.distanceToEntity(p.who) < REECE_TALK_NEAR) && reeceTalkFree(p))
   let hour = Number(level.getDayTime()) % 24000
   let wet = level.isRaining()
-
-  near.forEach(p => { if (p.kind === 'child' && !reeceTalkBubbles[p.id] && Math.random() < (hour >= 2000 && hour < 5600 ? 0.015 : 0.05)) reeceTalkVoice(p, 'talk') })
 
   // someone comes by
   players.forEach(player => {

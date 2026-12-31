@@ -1,0 +1,19 @@
+{
+ "providers": [
+  {
+   "type": "ttf",
+   "file": "fotf:jacquard12.ttf",
+   "size": 14.0,
+   "oversample": 4.5,
+   "shift": [
+    0.0,
+    -0.5
+   ],
+   "skip": ""
+  },
+  {
+   "type": "reference",
+   "id": "minecraft:default"
+  }
+ ]
+}

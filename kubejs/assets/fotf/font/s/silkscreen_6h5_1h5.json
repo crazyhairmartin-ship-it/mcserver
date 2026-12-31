@@ -1,0 +1,19 @@
+{
+ "providers": [
+  {
+   "type": "ttf",
+   "file": "fotf:silkscreen.ttf",
+   "size": 13.312,
+   "oversample": 2.3077,
+   "shift": [
+    0.0,
+    1.5
+   ],
+   "skip": ""
+  },
+  {
+   "type": "reference",
+   "id": "minecraft:default"
+  }
+ ]
+}
