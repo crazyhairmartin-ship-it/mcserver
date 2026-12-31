@@ -44,6 +44,8 @@ PENS = {  # name on the plan: (what the herder treats it as, the animal). No goa
     "Bighorn sheep": ("sheep", "twilightforest:bighorn_sheep")}
 
 GUARDS = ["Guard Aldric", "Guard Berta", "Guard Cuthbert", "Guard Dagmar", "Guard Edric", "Guard Freya", "Guard Godwin", "Guard Hilda"]
+WATCH = ["Guard Ivo", "Guard Johanna", "Guard Konrad", "Guard Lisbeth", "Guard Merrick", "Guard Nora", "Guard Oswald", "Guard Petra", "Guard Quentin",
+         "Guard Rosamund", "Guard Sigmund", "Guard Theda", "Guard Ulric", "Guard Verena", "Guard Walburga", "Guard Xaver"]  # they walk the streets; the others keep the towers
 # villagers who live in the halls, besides whoever works there
 LODGERS = {"Great forge": 1, "School": 1, "Tavern": 3, "Observatory": 1, "Furrow farm": 2, "Sanctuary": 1, "Miners' guild": 2,
            "Weaving house": 2, "Sawmill": 1, "Manor": 4, "Lake villa": 3}
@@ -338,6 +340,33 @@ def main():
             if len(beat) < 3 and all(apart((p[0], p[2]), (q[0], q[2])) > 9 for q in beat):
                 beat.append(list(p))
         guards.append({"name": name, "post": [x, y, z], "beat": beat})
+
+    # The towers are too far out to see the houses (a guard notices monsters within 20 blocks), so a watch walks the streets:
+    # each one goes where most of what is not yet looked after lies within reach of a short round. A leg has to stay
+    # under those 20 blocks too, or they don't find the way.
+    feet = sorted(p for p in streets if walk.stand(*p) and p[0] % 2 == 0 and p[2] % 2 == 0)
+    lonely = [(h[0], h[2]) for h in residents] + [(w["home"][0], w["home"][2]) for w in workers] + [(s["door"][0], s["door"][2]) for s in stores if s["pos"][1] > 0]
+    lonely += [(s["door"][0], s["door"][1]) for s in sites if s["kind"] == "home" and "door" in s]
+    lonely = [c for c in lonely if min(apart(c, (p[0], p[2])) for p in feet) < 22]
+    for name in WATCH:
+        near = lambda p: sum(apart(c, (p[0], p[2])) < 22 for c in lonely)
+        posts = sorted((p for p in feet if all(apart((p[0], p[2]), (g["post"][0], g["post"][2])) > 24 for g in guards)), key=near, reverse=True)
+        for post in posts:
+            round_ = [list(post)]
+            for p in sorted((p for p in feet if 9 < apart((post[0], post[2]), (p[0], p[2])) < 16), key=lambda p: -apart((post[0], post[2]), (p[0], p[2]))):
+                if len(round_) == 4:
+                    break
+                if all(apart((p[0], p[2]), (q[0], q[2])) > 9 for q in round_) and all(len(walk.path(p, tuple(q)) or [0] * 99) < 30 for q in (round_[0], round_[-1])):
+                    round_.append(list(p))
+            if len(round_) > 2:
+                break
+        else:
+            break
+        if not near(post):
+            break
+        guards.append({"name": name, "post": round_[0], "beat": round_[1:]})
+        lonely = [c for c in lonely if min(apart(c, (q[0], q[2])) for q in round_) > 20]
+        print(name, round_, "left alone:", len(lonely), lonely if len(lonely) < 12 else "")
 
     source = PACK / "tools/quests/src/npc_positions.json"
     positions = json.loads(source.read_text(encoding="utf-8"))

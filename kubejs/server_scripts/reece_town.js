@@ -423,14 +423,29 @@ global.REECE_UPKEEP = server => {
   if (brought) console.info(`[reece] animals +${brought}`)
 }
 
+function reeceOverTown(level, x, z) {
+  return String(level.dimension) === 'minecraft:overworld' && global.REECE_GROUND().some(([low, high]) =>
+    x >= low[0] - 16 && x <= high[0] + 17 && z >= low[1] - 16 && z <= high[1] + 17)
+}
+
+// Creepers don't turn up in the town, and one that walks in and goes off only fizzles: no holes, and nobody hurt.
+// Guards leave creepers alone (Guard Villagers' own list), so this is all that stands between them and the houses.
+EntityEvents.checkSpawn('minecraft:creeper', event => {
+  if (reeceOverTown(event.level, event.x, event.z)) event.cancel()
+})
+
+LevelEvents.beforeExplosion(event => {
+  let who = event.exploder
+  if (!who || String(who.type) !== 'minecraft:creeper' || !reeceOverTown(event.level, event.x, event.z)) return
+  console.info(`[reece] creeper fizzled at ${Math.floor(event.x)} ${Math.floor(event.y)} ${Math.floor(event.z)}`)
+  event.cancel()
+})
+
 // Reece is mostly wood, and big enough now for lightning to find it in most storms with someone around. Over the town it
 // only flashes.
 EntityEvents.spawned('minecraft:lightning_bolt', event => {
   let bolt = event.entity
-  if (bolt.level.clientSide || String(bolt.level.dimension) !== 'minecraft:overworld') return
-  let inTown = global.REECE_GROUND().some(([low, high]) =>
-    bolt.x >= low[0] - 16 && bolt.x <= high[0] + 17 && bolt.z >= low[1] - 16 && bolt.z <= high[1] + 17)
-  if (!inTown) return
+  if (bolt.level.clientSide || !reeceOverTown(bolt.level, bolt.x, bolt.z)) return
   bolt.setVisualOnly(true)
   console.info(`[reece] lightning over the town at ${Math.floor(bolt.x)} ${Math.floor(bolt.y)} ${Math.floor(bolt.z)}`)
 })

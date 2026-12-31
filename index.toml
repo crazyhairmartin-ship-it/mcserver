@@ -2605,7 +2605,7 @@ hash = "7ba24e1a11f678a1dc981e68a3fbbe08386d07eace56cc0c735de873334e2a30"
 
 [[files]]
 file = "kubejs/data/fotf/reece/roster.json"
-hash = "83938263284ac8b4dfe5e5e2260d113ba37aacc0305cc773eef47f12a00a00de"
+hash = "2740bdc9b4001827902ea0a921e89d1bff0e06d2ba8788f4e90e5b35348529f3"
 
 [[files]]
 file = "kubejs/data/fotf/tags/items/lantern_backpacks.json"
@@ -3361,7 +3361,7 @@ hash = "075d44ad3bff2e90107623b32510dee9b16887c58896e2854da43593f355f9b5"
 
 [[files]]
 file = "kubejs/server_scripts/reece_town.js"
-hash = "532bc133b7dc960887c44b148e9dc2a645b0f004f16ce97d134c94cbe80a9575"
+hash = "b72c0ab6ef9627c34dbc62451fa5719d56b2390b3a0ba4efe57f753199448482"
 
 [[files]]
 file = "kubejs/server_scripts/saddle_recipe.js"
