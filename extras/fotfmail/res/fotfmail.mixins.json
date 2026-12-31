@@ -34,6 +34,7 @@
   "client": [
     "LayerPetOverlaysMixin",
     "ChimneyBlockMixin",
+    "RainbowTextureMixin",
     "BookEditScreenMixin",
     "PackageScreenMixin",
     "ScreenWrapperMixin",

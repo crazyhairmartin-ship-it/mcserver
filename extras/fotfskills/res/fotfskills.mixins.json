@@ -14,7 +14,7 @@
     "AbstractArrowAccessor",
     "ServerPlayerGameModeMixin",
     "AnimalTreatMixin",
-    "ServerLevelTameMixin",
+    "ServerLevelTameMixin","TameAnimalTriggerMixin","AnimalLoveAccessor","HamsterMateGoalMixin","HamsterTreatMixin",
     "PlayerExhaustionMixin",
     "LivingEntityBlockMixin",
     "AbstractHorseTameMixin",

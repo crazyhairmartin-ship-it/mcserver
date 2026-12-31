@@ -95,6 +95,16 @@ public final class BreedingPerks {
                 tag.m_128344_(key, b);
             } else if (value instanceof Boolean b) {
                 tag.m_128379_(key, b);
+            } else if (value instanceof java.util.Map<?, ?> map) {
+                net.minecraft.nbt.CompoundTag inner = new net.minecraft.nbt.CompoundTag();
+                map.forEach((k, v) -> {
+                    if (v instanceof Integer i) {
+                        inner.m_128405_(k.toString(), i);
+                    } else {
+                        inner.m_128359_(k.toString(), v.toString());
+                    }
+                });
+                tag.m_128365_(key, inner);
             } else {
                 tag.m_128359_(key, value.toString());
             }
@@ -103,7 +113,7 @@ public final class BreedingPerks {
     }
 
     /** Faster growth for every baby; better-parent stats (and bonuses) for foals. */
-    private static void shape(ServerPlayer player, AgeableMob child, AgeableMob a, AgeableMob b) {
+    public static void shape(ServerPlayer player, AgeableMob child, AgeableMob a, AgeableMob b) {
         double rareChance = Perks.get(player, "bloodlines") * (child instanceof net.minecraft.world.entity.animal.Sheep ? 2 : 1);
         if (Perks.random() < rareChance) {           // sheep have so many colours they get twice the chance
             rare(child);

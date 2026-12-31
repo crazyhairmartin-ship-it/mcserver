@@ -1,6 +1,6 @@
 package fotfskills.perk;
 
-import fotfskills.xp.AmountSource;
+import fotfskills.xp.TamingXp;
 import java.util.ArrayList;
 import java.util.HashMap;
 import java.util.List;
@@ -215,6 +215,7 @@ public final class PetPerks {
         if (!(event.getEntity() instanceof ServerPlayer player) || !(event.getTarget() instanceof Animal animal)) {
             return;
         }
+        TamingXp.touched(player, animal);
         ItemStack held = player.m_21120_(event.getHand());
         if (held.m_41619_()) {
             return;
@@ -252,10 +253,26 @@ public final class PetPerks {
                 t.animal.m_21828_(t.player);
                 t.animal.m_21839_(true);
                 t.animal.m_9236_().m_7605_(t.animal, (byte) 7);     // hearts
-                AmountSource.award(t.player, "tame", 1);
+                sit(t.animal);
+                TamingXp.pay(t.player, t.animal);
             }
         }
         TAMES.clear();
+    }
+
+    /** RACCOONS! keeps its own follow / wander / sit mode beside vanilla's sitting; set that too, as its own taming does. */
+    @SuppressWarnings({"unchecked", "rawtypes"})
+    private static void sit(TamableAnimal animal) {
+        for (java.lang.reflect.Method m : animal.getClass().getMethods()) {
+            if (m.getName().equals("setBehaviorMode") && m.getParameterCount() == 1 && m.getParameterTypes()[0].isEnum()) {
+                try {
+                    m.invoke(animal, Enum.valueOf((Class) m.getParameterTypes()[0], "SIT"));
+                } catch (ReflectiveOperationException | IllegalArgumentException e) {
+                    // another mod's mode of the same name: vanilla's sitting is set already
+                }
+                return;
+            }
+        }
     }
 
     /** Nature's Mend: called when the player casts a healing spell. */
