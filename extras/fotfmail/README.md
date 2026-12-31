@@ -41,6 +41,8 @@ Small Forge add-on for Ender Mail and Domestication Innovation (both sides).
   (hotbar included) via `pullStack`. IPN's buttons are hidden on the lectern (config/inventoryprofilesnext/
   integrationHints/endermail.json), since they can't reach its virtual slots.
 - **White chimney smoke that shows from far away.** [Let's Do] Furniture's chimney pots puffed near-black smoke, seen only from close by. `ChimneyBlockMixin` (client) turns that off and ticks the pot like a campfire; `ChimneySmoke` is the smoke, see-through because shaders only thin out dark smoke. Heavy smoke rises higher, no smoke gives none. Sprites: `draw_smoke.py`. Pots get sooty after about a day of normal smoke or six hours of heavy, never without smoke (`ChimneySootMixin`; it was ten minutes for all).
+- **Fairer trades** (`FairTrade`): every trader asks 40% less of what you hand over, so buying is cheaper and selling pays better. A price difference put on when the trade screen opens; saved trades are untouched. Inks, glass panes, sticks and greater healing potions keep their price, or they could be bought and sold back at a profit.
+- **Mob sizes** (`MobSizes`, Pehkui): each mob gets its own size once, most close to normal, a few up to 15% off. Body only, not speed, health or damage, and never so large that it needs another whole block. Owned pets, named mobs, bosses, quest characters, hired people and slimes are left alone.
 - **Water one block below farmland hydrates it** (`FarmBlockMixin` lowers `isNearWater`'s scan box by one).
 
 The wood list comes from `tools/mailbox/woods.json`; `tools/mailbox/make_mailbox.py` regenerates

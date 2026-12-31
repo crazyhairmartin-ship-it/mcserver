@@ -66,6 +66,8 @@ public class FotfMail {
         MinecraftForge.EVENT_BUS.addListener(FotfMail::onRightClickBlock);
         MinecraftForge.EVENT_BUS.addListener(Mail::onServerTick);
         MinecraftForge.EVENT_BUS.addListener(HandTackleBox::onRightClickItem);
+        MinecraftForge.EVENT_BUS.addListener(FairTrade::onOpen);
+        MinecraftForge.EVENT_BUS.addListener(MobSizes::onJoin);
         MinecraftForge.EVENT_BUS.addListener(EventPriority.HIGHEST, true, PlayerInteractEvent.EntityInteractSpecific.class,
                 SpiderSnacks::onInteractAt);
         MinecraftForge.EVENT_BUS.addListener(EventPriority.HIGHEST, true, PlayerInteractEvent.EntityInteract.class,
