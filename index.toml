@@ -61,6 +61,10 @@ file = "config/bookoffamiliars-common.toml"
 hash = "e47c4aab90e7edd54ecde67547cc0f9841351efc77e04b66c22800b24633c66b"
 
 [[files]]
+file = "config/bountiful/bountiful.json"
+hash = "390ce3a357ca7ed65ef2ac52ae834f02841e82f53051563c0dd93bc0f713362f"
+
+[[files]]
 file = "config/butterflies-common.toml"
 hash = "8bf7bb99c6689bbf6cf9c3a140d000475f64090263b1b10a4bf56c7d59e28fda"
 
@@ -3717,7 +3721,7 @@ metafile = true
 
 [[files]]
 file = "mods/fotfmail.pw.toml"
-hash = "095ce8aa9fe87e7388c1d6405d974950071f06f4c95f4c14570ae66a54a6fc15"
+hash = "801964b3b5888e92887fd6b29e57aaa119a05f50b7d2bbc3e2fe248e0a68eeb1"
 metafile = true
 
 [[files]]
