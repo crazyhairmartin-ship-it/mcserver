@@ -40,7 +40,7 @@ Small Forge add-on for Ender Mail and Domestication Innovation (both sides).
   main-inventory stacks whose item is already stored in via `pushStack`; down arrow tops up every partial stack
   (hotbar included) via `pullStack`. IPN's buttons are hidden on the lectern (config/inventoryprofilesnext/
   integrationHints/endermail.json), since they can't reach its virtual slots.
-- **White chimney smoke that shows from far away.** [Let's Do] Furniture's chimney pots puffed near-black smoke, seen only from close by. `ChimneyBlockMixin` (client) turns that off and ticks the pot like a campfire; `ChimneySmoke` is the smoke, see-through because shaders only thin out dark smoke. Heavy smoke rises higher, no smoke gives none. Sprites: `draw_smoke.py`.
+- **White chimney smoke that shows from far away.** [Let's Do] Furniture's chimney pots puffed near-black smoke, seen only from close by. `ChimneyBlockMixin` (client) turns that off and ticks the pot like a campfire; `ChimneySmoke` is the smoke, see-through because shaders only thin out dark smoke. Heavy smoke rises higher, no smoke gives none. Sprites: `draw_smoke.py`. Pots get sooty after about a day of normal smoke or six hours of heavy, never without smoke (`ChimneySootMixin`; it was ten minutes for all).
 - **Water one block below farmland hydrates it** (`FarmBlockMixin` lowers `isNearWater`'s scan box by one).
 
 The wood list comes from `tools/mailbox/woods.json`; `tools/mailbox/make_mailbox.py` regenerates

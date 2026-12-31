@@ -22,6 +22,7 @@
     "HeatableStoveMixin",
     "AnglersHatAquaRodMixin",
     "BakersStoveLitMixin",
+    "ChimneySootMixin",
     "InterfaceSearchMixin",
     "InventoryConnectorAccessor",
     "CableConnectorRelinkMixin"
