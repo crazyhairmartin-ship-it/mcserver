@@ -14,6 +14,7 @@ const REECE_PEN_OVER = 3 // herders cull a pen, but breeding can outrun them: th
 const REECE_CROWD = 3 // this many of a kind within two blocks of each other spread out
 const REECE_GUARD_REACH = 40 // a guard further than this from their tower is put back
 const REECE_PEN_LOW = 2 // fewer grown ones than this can't breed: bring in more at once
+const REECE_EMPTY_ROUNDS = 3 // rounds without a resident before a newcomer moves in
 const REECE_PEN_THIN = 0.6 // a herd smaller than this share of its number gets one more each round
 
 let $ReeceTownUUID = Java.loadClass('java.util.UUID')
@@ -143,6 +144,25 @@ global.REECE_POPULATE = server => {
 }
 
 // ---- upkeep ----
+
+// Residents can die in the night like any villager. One who is gone for a few rounds is followed by a newcomer.
+let reeceEmptyHouse = 0
+function reeceNewcomer(server, roster) {
+  let level = server.overworld()
+  if (!server.persistentData.getBoolean('reeceResidents')) return
+  if (roster.residents.some(home => !level.isLoaded(new BlockPos(home[0], home[1], home[2])))) return
+  let here = 0
+  level.getEntities().forEach(e => { if (e.isAlive() && e.tags.contains('reece_resident')) here++ })
+  if (here >= roster.residents.length) {
+    reeceEmptyHouse = 0
+    return
+  }
+  if (++reeceEmptyHouse < REECE_EMPTY_ROUNDS) return
+  reeceEmptyHouse = 0
+  let spot = global.REECE_HOME_SPOT(server, roster.residents[Math.floor(Math.random() * roster.residents.length)])
+  reeceTownSpawn(server, 'minecraft:villager', [Math.floor(spot[0]), spot[1], Math.floor(spot[2])], '{PersistenceRequired:1b,Tags:["reece_resident"]}')
+  console.info(`[reece] newcomer, residents ${here + 1}`)
+}
 
 // One guard for each tower. They walk between it and the streets near it, a new leg every minute, and go after monsters
 // by themselves (Guard Villagers); a tower without one gets a new one.
@@ -399,6 +419,7 @@ global.REECE_UPKEEP = server => {
     reeceSpread(server, pen)
   })
   reeceGuards(server, roster)
+  reeceNewcomer(server, roster)
   if (brought) console.info(`[reece] animals +${brought}`)
 }
 

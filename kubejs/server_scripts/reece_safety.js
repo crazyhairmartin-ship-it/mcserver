@@ -36,6 +36,8 @@ const REECE_BREAD_NUTRITION = 5
 const REECE_TOPUP_FOOD = 'minecraft:baked_potato'
 const REECE_HUNGRY = 40 // below 50 the mod sends them for a meal; this low they aren't getting one
 const REECE_PECKISH = 52
+const REECE_SOON = 54 // about to go for a meal
+const REECE_AT_TABLE = 2 // so many of one store's people may go at a time; the rest are served where they stand
 const REECE_FULL = 90
 const REECE_EMERALD_FLOOR = 8
 const REECE_STORE_CAP = 256 // of any one item; the rest of a glut goes
@@ -141,9 +143,10 @@ function reeceSendHome(server, entry, worker) {
 }
 
 // Couriers with their bags full of goods, and anyone whose store is out of their reach, can't fetch a meal themselves.
-function reeceFeed(server, roster, entry, worker) {
+// Neither can those in a crowd: people who ate together get hungry together, and would all push through one door.
+function reeceFeed(server, roster, entry, worker, crowded) {
   // at bedtime sooner: hungry, they would walk to and fro between the store and their bed all night
-  if (worker.getHunger() > (worker.needsToSleep() ? REECE_PECKISH : REECE_HUNGRY)) return
+  if (worker.getHunger() > (crowded ? REECE_SOON : worker.needsToSleep() ? REECE_PECKISH : REECE_HUNGRY)) return
   let refused = []
   $ReeceRecruitsConfig.FoodBlackList.get().forEach(id => refused.push(String(id)))
   let store = roster.stores.filter(s => s.id === entry.store)[0]
@@ -171,6 +174,7 @@ function reeceWorkers(server, roster, state) {
   let missing = state.getCompound('missing')
   let away = state.getCompound('away')
   let uuids = state.getCompound('uuid')
+  let peckish = {} // per store
   let limit = reeceFastLeft > 0 ? REECE_AWAY_FAST_TICKS : REECE_AWAY_TICKS
 
   roster.workers.forEach(entry => {
@@ -195,7 +199,8 @@ function reeceWorkers(server, roster, state) {
       missing.remove(id)
       let worker = copies.length > 1 ? reeceDedupe(server, entry, copies) : copies[0]
       uuids.putString(id, String(worker.uuid))
-      reeceFeed(server, roster, entry, worker)
+      if (worker.getHunger() <= REECE_SOON) peckish[entry.store] = (peckish[entry.store] || 0) + 1
+      reeceFeed(server, roster, entry, worker, (peckish[entry.store] || 0) > REECE_AT_TABLE)
 
       if (!reeceAway(worker, entry)) {
         away.remove(id)
