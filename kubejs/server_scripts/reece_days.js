@@ -173,9 +173,10 @@ function reeceDaysWalk(who, at, speed, near) {
   }
   if (route.gate && reeceDaysFar(who, route.leg) < 1.2) { // through the gate
     who.getNavigation().stop()
+    who.getBrain().eraseMemory($ReeceMemory.WALK_TARGET) // that was the inside: they would go right back
     who.setPosition(route.gate[0] + 0.5, route.gate[1], route.gate[2] + 0.5)
     delete reeceRoutes[id]
-    return true
+    return reeceDaysWalk(who, at, speed, near)
   }
   route.who = who
   route.speed = speed

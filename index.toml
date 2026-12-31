@@ -3369,7 +3369,7 @@ hash = "5bf92e164d9b660b16f3e4d4ea152b1142523bd5c23a0e5c15dfa3db2fa553e0"
 
 [[files]]
 file = "kubejs/server_scripts/reece_days.js"
-hash = "24f77159197e6ff6062d77f80b46cb315c522c63cb7eea8a608e4fd7090e69d9"
+hash = "bb0db0cb9982147a0b1b4c77302a4fc0540a2afb7ab48a90b6879109a2137281"
 
 [[files]]
 file = "kubejs/server_scripts/reece_hiring.js"
