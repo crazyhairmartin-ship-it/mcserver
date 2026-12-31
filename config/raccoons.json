@@ -1,0 +1,49 @@
+{
+  "theft": {
+    "enabled": true,
+    "chestStealChance": 400,
+    "nightGangStealChance": 200,
+    "raidCooldownTicks": 2400,
+    "raidOtherContainers": false,
+    "raidCrops": true,
+    "pickpocketChance": 4000
+  },
+  "stashing": {
+    "enabled": true,
+    "stashChance": 600
+  },
+  "spawning": {
+    "forestTaigaWeight": 10,
+    "forestTaigaMinGroupSize": 2,
+    "forestTaigaMaxGroupSize": 3,
+    "villageBiomeWeight": 4,
+    "villageBiomeMinGroupSize": 2,
+    "villageBiomeMaxGroupSize": 3,
+    "mountainBadlandsWeight": 4,
+    "mountainBadlandsMinGroupSize": 2,
+    "mountainBadlandsMaxGroupSize": 3,
+    "chunkySpawnChance": 0.1,
+    "jimothySpawnChance": 0.03,
+    "albinoSpawnChance": 0.02,
+    "melanisticSpawnChance": 0.02,
+    "leucisticSpawnChance": 0.01,
+    "silverSpawnChance": 0.01,
+    "biomeCoatChance": 0.6,
+    "traderChance": 0.25
+  },
+  "behavior": {
+    "overfeedThreshold": 32,
+    "tamedRaccoonsAchievementThreshold": 50,
+    "giftChance": 0.4,
+    "digChance": 2400,
+    "playChance": 2400,
+    "fishChance": 3000,
+    "dens": true,
+    "buildDens": true,
+    "wildDaySleepChance": 0.75,
+    "weatherReactions": true
+  },
+  "breeding": {
+    "specialCoatChance": 0.5
+  }
+}

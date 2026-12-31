@@ -14,7 +14,7 @@ hash = "7086586cb931640cbe7f612a912f3600a03176f038ee8aa794eacbb709c609f1"
 
 [[files]]
 file = "config/alexsmobs.toml"
-hash = "5ee675c88237125784bf161a0b75daa1cc5c046f61ad874bc33b6f774e66fa88"
+hash = "02a0b88fd6f42d264423b5509c9c8ff6939f06201ee86fc4be383768cbb5ffee"
 
 [[files]]
 file = "config/alexsmobs/bald_eagle_spawns.json"
@@ -620,6 +620,10 @@ file = "config/puffish_skills/config.json"
 hash = "48ee22c33683c5ec4dd6f48eb2d0cb0830d1fadf6c170dd0416f00e8601bcde7"
 
 [[files]]
+file = "config/raccoons.json"
+hash = "5a2925835f26fa2391b10578c1ee2b3ed584754763168262be7cb2cdf058b4cf"
+
+[[files]]
 file = "config/sidebar_buttons.json"
 hash = "8c94be0e1e893d3af099f0221ff93cf2a205a69bab1ce5a97d9689083ec299ae"
 
@@ -649,7 +653,7 @@ hash = "b1697ebdec89868605e22a5949843253ae0fd6efea80f232f49dd7de1b6afed7"
 
 [[files]]
 file = "config/wildernature.toml"
-hash = "56a921cffefdd805104589a136f1739d55aefbd04c552213906d01a5b0ce7c76"
+hash = "61395a68cac160ad7d82c8273e2e54cac52c84a03b3d2967a8305e92771f2352"
 
 [[files]]
 file = "config/xaero/minimap/profiles/default.cfg"
@@ -3020,6 +3024,10 @@ file = "kubejs/data/player_mobs/forge/biome_modifier/add_player_mobs_spawns.json
 hash = "a75d5d611e58e3c80bbf0244f82a8a8351c4e8c4aa0f3a1c56da5343aa6d5ae5"
 
 [[files]]
+file = "kubejs/data/raccoons/loot_tables/entities/raccoon.json"
+hash = "a13e166960db33c5b9480a8158315b8b6981a928f2c2e57981a611e8693a5fbf"
+
+[[files]]
 file = "kubejs/data/skyvillages/structures/waystones/waystone_0_fabric.nbt"
 hash = "e4d473c52dc7f21e798c17afb2ca0878403db4e607af689a3f022bb9883f25b8"
 
@@ -3224,6 +3232,10 @@ file = "kubejs/data/wildernature/tags/worldgen/biome/spawns_squirrel.json"
 hash = "a3c4b3f21824be8a277f02433bfddb79944c1f2ff1a9914ed144a70baf0ef537"
 
 [[files]]
+file = "kubejs/data/wildernature/wildernature_contracts/tier2_contract_raccoon.json"
+hash = "0f3f59ba877dd23df1d64e853320d1b0c7ae74e367fd4292f432da2613428c03"
+
+[[files]]
 file = "kubejs/server_scripts/butterfly_sightings.js"
 hash = "609540b7f3b4dbf43834eb700f17dae92a0fb6757f56f51e19f2b2bbe86f850e"
 
@@ -3297,7 +3309,7 @@ hash = "4a222ca42cf774949f3641073c499c97a656cdd5de894773e4ba548c0565ab0d"
 
 [[files]]
 file = "kubejs/server_scripts/quest_givers.generated.js"
-hash = "9497d2e7a03d3ab8a111e3dd52a99b2e60883f26d977c474b3b0f922e4c8d501"
+hash = "1d08066fd2465506f39e0f75da8329a51adf800a56acdcafc3db7efb0bd609c1"
 
 [[files]]
 file = "kubejs/server_scripts/quest_givers.js"
@@ -3314,6 +3326,10 @@ hash = "2d6cae6ec47ffffb9f22ccb6a0fadc74d775c6f7662da1c809b677f81530d28f"
 [[files]]
 file = "kubejs/server_scripts/quest_shops.js"
 hash = "8e217cd37f136f07e0229950605abcaef240ffcbaf197baa837bfa3d36327929"
+
+[[files]]
+file = "kubejs/server_scripts/raccoon_swap.js"
+hash = "3d576cb66277cebff62a3855f08e2710e8785bca74e3b7425234811967e11006"
 
 [[files]]
 file = "kubejs/server_scripts/reece_hiring.js"
@@ -3381,7 +3397,7 @@ hash = "9c0de00c70d542caeb2f103f3272d9193121b20ae053d97fc55a199f5280f746"
 
 [[files]]
 file = "kubejs/startup_scripts/duplicate_groups.js"
-hash = "c91d1b4e228c3dd5b5b10a56cc45ce80924883ca6f82af2fb79c4efeba4040b1"
+hash = "1fbeee35c8df8465acd9ba7ac313aee4a94fe2eaf64658d6cff5f5a294db152e"
 
 [[files]]
 file = "kubejs/startup_scripts/food_needs_hunger.js"
@@ -4135,6 +4151,11 @@ metafile = true
 [[files]]
 file = "mods/puzzles-lib.pw.toml"
 hash = "940024d6bd348d64bccb44b4af0aca29d375f4842728e8394982754edd0b68d7"
+metafile = true
+
+[[files]]
+file = "mods/raccoonss.pw.toml"
+hash = "0050b201f2703aafffabd30185e1d18be19b474c469d1974a21e6609c7c62962"
 metafile = true
 
 [[files]]

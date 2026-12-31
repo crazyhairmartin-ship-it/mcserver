@@ -48,4 +48,6 @@ global.DUPLICATE_GROUPS = [
 global.HIDDEN_ITEMS = [
   // (naturalist:bug_net was here; Naturalist 2.0 replaced it with the Capture Net, which catches snails, crabs, ants and
   // more, so it stays visible, 2026-10-25)
+  // RACCOONS! replaced these two raccoons (server_scripts/raccoon_swap.js), 2026-12-30
+  'alexsmobs:spawn_egg_raccoon', 'wildernature:raccoon_spawn_egg',
 ]

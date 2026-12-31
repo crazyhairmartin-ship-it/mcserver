@@ -30,7 +30,7 @@ deerMinGroupSize = 2
 deerMaxGroupSize = 4
 #Raccoon Spawn Weight
 #Range: 0 ~ 1000
-raccoonSpawnWeight = 8
+raccoonSpawnWeight = 0
 #Raccoon Min Group Size
 #Range: 1 ~ 10
 raccoonMinGroupSize = 2

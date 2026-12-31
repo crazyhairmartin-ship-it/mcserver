@@ -146,7 +146,7 @@ ACT2 = [
           tasks=[enc(["*A flash of fur, and a stall is bare.*"], entity="alexsmobs:capuchin_monkey", name="Market Thief",
                      title="Spot the thief at the market"),
                  {"tame": "alexsmobs:capuchin_monkey", "title": "Tame the capuchin that robs the stalls"},
-                 {"tame": "alexsmobs:raccoon", "title": "Tame the raccoon that raids the bins"},
+                 {"tame": ["raccoons:raccoon", "alexsmobs:raccoon"], "title": "Tame the raccoon that raids the bins"},
                  {"tame": "alexsmobs:crow", "title": "Tame the crow that steals shiny things"}],
           rewards=[reward_item("alexsmobs:banana", 16), skill("taming", 270)]),
 

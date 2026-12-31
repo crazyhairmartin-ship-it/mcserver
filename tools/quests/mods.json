@@ -3117,6 +3117,25 @@
   "entities": [],
   "structures": []
  },
+ "raccoons": {
+  "name": "RACCOONS!",
+  "slug": "raccoonss",
+  "side": "both",
+  "mod_ids": [
+   "raccoons"
+  ],
+  "counts": {
+   "items": 42,
+   "entities": 4
+  },
+  "entities": [
+   "raccoons:crab_eating_raccoon",
+   "raccoons:pygmy_raccoon",
+   "raccoons:raccoon",
+   "raccoons:tanuki"
+  ],
+  "structures": []
+ },
  "rainbows": {
   "name": "Rainbows",
   "slug": "rainboows",

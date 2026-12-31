@@ -651,7 +651,10 @@
           "title": "Tame the capuchin that robs the stalls"
         },
         {
-          "tame": "alexsmobs:raccoon",
+          "tame": [
+            "raccoons:raccoon",
+            "alexsmobs:raccoon"
+          ],
           "title": "Tame the raccoon that raids the bins"
         },
         {

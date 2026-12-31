@@ -1,0 +1,13 @@
+name = "RACCOONS!"
+filename = "raccoons-forge-2.1.1-mc1.20.1.jar"
+side = "both"
+
+[download]
+hash-format = "sha1"
+hash = "54010b4471e3f2dbfe5a1fe9afe9e0be06762447"
+mode = "metadata:curseforge"
+
+[update]
+[update.curseforge]
+file-id = 10714727
+project-id = 1617319

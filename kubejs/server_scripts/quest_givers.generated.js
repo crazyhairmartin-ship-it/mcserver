@@ -20692,6 +20692,7 @@ global.QUEST_GIVERS = [
     "stage": "fq.skill_taming.monkey_business.tame2",
     "type": "tame",
     "entities": [
+      "raccoons:raccoon",
       "alexsmobs:raccoon"
     ],
     "count": 1,
