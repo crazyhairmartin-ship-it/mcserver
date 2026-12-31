@@ -3333,7 +3333,7 @@ hash = "8e217cd37f136f07e0229950605abcaef240ffcbaf197baa837bfa3d36327929"
 
 [[files]]
 file = "kubejs/server_scripts/raccoon_swap.js"
-hash = "3d576cb66277cebff62a3855f08e2710e8785bca74e3b7425234811967e11006"
+hash = "62e87243aeedc78eb8647a7b0c3abfdc6fad43c1f0e1dba6ad94002f16931df5"
 
 [[files]]
 file = "kubejs/server_scripts/reece_cats.js"

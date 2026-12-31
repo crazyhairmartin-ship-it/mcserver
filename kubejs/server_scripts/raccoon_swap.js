@@ -12,7 +12,7 @@ function raccoonSwap(old) {
   if (!old.isAlive() || old.isRemoved() || raccoonIsPet(old)) return
   let level = old.level
   let fresh = level.createEntity('raccoons:raccoon')
-  fresh.moveTo(old.x, old.y, old.z, old.yRot, 0)
+  fresh.setPositionAndRotation(old.x, old.y, old.z, old.yaw, 0)
   fresh.finalizeSpawn(level, level.getCurrentDifficultyAt(old.blockPosition()), 'conversion', null, null)
   if (old.isBaby()) fresh.setBaby(true)
   if (level.addFreshEntity(fresh)) old.discard()
