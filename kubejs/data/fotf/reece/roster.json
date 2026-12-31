@@ -1896,18 +1896,6 @@
     },
     {
      "type": "workers:croparea",
-     "pos": [3465, 69, -4207],
-     "size": [9, 2, 9],
-     "seed": "herbalbrews:tea_blossom"
-    },
-    {
-     "type": "workers:croparea",
-     "pos": [3465, 68, -4198],
-     "size": [9, 2, 9],
-     "seed": "herbalbrews:coffee_beans"
-    },
-    {
-     "type": "workers:croparea",
      "pos": [3474, 69, -4198],
      "size": [9, 2, 9],
      "seed": "herbalbrews:coffee_beans"

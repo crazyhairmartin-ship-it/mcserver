@@ -56,7 +56,7 @@ const REECE_PLACES = {
   forge: { at: [3378, 69, -4173], around: 3, hours: [2000, 10500], crowd: 2, stay: [300, 700] },
   sawmill: { at: [3343, 69, -4164], around: 3, hours: [2000, 10500], crowd: 2, stay: [300, 700] },
   orchard: { at: [3301, 70, -4144], around: 6, hours: [1500, 11000], crowd: 3, stay: [400, 1200] },
-  vineyard: { at: [3441, 68, -4197], around: 5, hours: [1500, 11000], crowd: 3, stay: [400, 1200] },
+  vineyard: { at: [3459, 68, -4197], around: 5, hours: [1500, 11000], crowd: 3, stay: [400, 1200] },
   terraces: { at: [3470, 69, -4189], around: 4, hours: [1500, 11000], crowd: 3, stay: [400, 1000] },
   barn: { at: [3528, 72, -4214], around: 4, hours: [1500, 11000], crowd: 3, stay: [400, 1000] },
 }
