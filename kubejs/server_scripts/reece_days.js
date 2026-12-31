@@ -3,7 +3,7 @@
 // Residents (ordinary villagers, tag reece_resident) go to the market or a well now and then: they walk there, stand at it
 // for a moment, and carry home what they came for. Or they visit a place for a while, or rest on a bench (reece_seats.js). Every
 // day of the week has something people do more of (REECE_WEEK), and in the evening some go to the tavern, the guild or the
-// observatory before they go home. Five children (tag reece_child, made and kept up here) have lessons in the
+// observatory before they go home. Those with kin at work bring them something to eat (REECE_VISIT). Nine children (tag reece_child, made and kept up here) have lessons in the
 // schoolhouse in the morning with one of the residents teaching, play on the picnic lawn or by the fountain afterwards,
 // and go home for the evening, or when it rains. Towards nightfall everybody walks home.
 //
@@ -38,6 +38,7 @@ const REECE_OUT_CHANCE = 0.02 // per resident, every two seconds
 const REECE_AT_STALL = 160 // ticks
 const REECE_TRIP_TICKS = 3600 // then they give up, or put away what they carry
 const REECE_BENCH_REACH = 48
+const REECE_VISIT = { hours: [3000, 9500], weight: 4, stay: [300, 700], food: ['minecraft:bread', 'minecraft:apple', 'minecraft:pumpkin_pie', 'minecraft:baked_potato'] }
 
 // Places to spend a while: where they come in, the building (x, z, how far in x, in z) or how far around, when, how many at
 // a time, how long (ticks).
@@ -81,6 +82,10 @@ const REECE_CHILDREN = [ // the resident home each sleeps at if need be; the spo
   { name: 'Robin', home: 14, desk: [3399, 64, -4131], seat: [3399, 64, -4130] },
   { name: 'Hazel', home: 12, desk: [3401, 64, -4132], seat: [3401, 64, -4134] },
   { name: 'Tam', home: 17, desk: [3401, 64, -4131], seat: [3401, 64, -4129] },
+  { name: 'Bryn', home: 19, desk: [3399, 64, -4132], seat: [3399, 64, -4133] },
+  { name: 'Edlin', home: 20, desk: [3399, 64, -4132], seat: [3399, 64, -4134] },
+  { name: 'Posy', home: 21, desk: [3399, 64, -4131], seat: [3399, 64, -4129] },
+  { name: 'Colm', home: 22, desk: [3397, 64, -4131], seat: [3397, 64, -4130] },
 ]
 const REECE_LESSONS = [2000, 5600]
 const REECE_PLAYTIME = [5600, 10800]
@@ -99,6 +104,8 @@ const REECE_LADDERS = [
 const REECE_UPSTAIRS_REACH = 10 // from the ladder to the furthest corner of its upstairs
 const REECE_CLIMB = 0.12 // blocks per tick
 const REECE_FARSIGHT = 260 // how far they plan a way, instead of 48
+const REECE_SEARCH = 8 // times the usual effort, for a way that isn't found otherwise. Not for everyone all the time: a spot nobody
+// can reach then costs 25 ms each time they think of it, half of what the server has for a tick
 
 let $ReeceMemory = Java.loadClass('net.minecraft.world.entity.ai.memory.MemoryModuleType')
 let $ReeceWalk = Java.loadClass('net.minecraft.world.entity.ai.memory.WalkTarget')['(net.minecraft.core.BlockPos,float,int)'] // scripts can't tell its constructors apart
@@ -107,7 +114,7 @@ let $ReeceActivity = Java.loadClass('net.minecraft.world.entity.schedule.Activit
 let $ReecePathTypes = Java.loadClass('net.minecraft.world.level.pathfinder.BlockPathTypes')
 let $ReeceDaysParser = Java.loadClass('net.minecraft.nbt.TagParser')
 
-let reeceDaysPeople = { residents: [], children: {} }
+let reeceDaysPeople = { residents: [], children: {}, workers: {} }
 let reeceTrips = {} // per resident: { stall or place or bench, at, step: 'going' | 'buying' | 'staying' | 'home', since }
 let reeceEvened = {} // per resident: the last day they thought about going out in the evening
 let reeceStuck = {} // per person with no way home: since when
@@ -144,12 +151,13 @@ global.REECE_DAYS_AWAY = who => reeceDaysAway(who)
 global.REECE_DAYS_LOOK = (who, other) => reeceDaysLook(who, [Math.floor(other.x), Math.floor(other.y + other.getEyeHeight()), Math.floor(other.z)])
 global.REECE_DAYS_OF = id => {
   let trip = reeceTrips[id] || {}
-  return { step: trip.step || '', stall: trip.stall || '', place: trip.step === 'staying' && trip.place || '', teacher: id === reeceTeacher, seated: global.REECE_SEATED(id) }
+  return { step: trip.step || '', stall: trip.stall || '', place: trip.step === 'staying' && trip.place || '', visit: trip.step === 'staying' && trip.visit || '', teacher: id === reeceTeacher, seated: global.REECE_SEATED(id) }
 }
 global.REECE_TODAY = () => reeceToday.name
 // for reece_people.js
 global.REECE_DAYS_WALK = (who, at, speed, near) => reeceDaysWalk(who, at, speed, near)
 global.REECE_DAYS_REST = who => reeceDaysRest(who)
+global.REECE_DAYS_HOLD = (who, item) => reeceDaysHold(who, item) // for reece_vintner.js
 global.REECE_DAYS_FAR = (who, at) => reeceDaysFar(who, at)
 global.REECE_DAYS_CAN = (who, at, near) => {
   let can = reeceDaysRoute(who, at, near || 0) != null
@@ -157,9 +165,9 @@ global.REECE_DAYS_CAN = (who, at, near) => {
   return can
 }
 
-function reeceDaysSight(who, far) {
+function reeceDaysSight(who, far, harder) {
   who.setAttributeBaseValue('minecraft:generic.follow_range', far ? REECE_FARSIGHT : 48)
-  who.getNavigation().setMaxVisitedNodesMultiplier(far ? 8 : 1)
+  who.getNavigation().setMaxVisitedNodesMultiplier(harder ? REECE_SEARCH : 1)
 }
 
 function reeceDaysReaches(who, at, near) {
@@ -192,6 +200,15 @@ function reeceDaysGate(who, at) {
 // The way to a place, or null: straight there, or to the ladder or the gate they need first.
 function reeceDaysRoute(who, at, near) {
   reeceDaysSight(who, true)
+  let route = reeceDaysPlan(who, at, near)
+  if (route) return route
+  reeceDaysSight(who, true, true)
+  route = reeceDaysPlan(who, at, near)
+  if (!route) reeceDaysSight(who, true)
+  return route
+}
+
+function reeceDaysPlan(who, at, near) {
   if (reeceDaysReaches(who, at, near)) return { leg: at, near: near }
   let me = [who.x, who.y, who.z]
   let up = REECE_LADDERS.filter(l => reeceDaysUpstairs(at, l) && reeceDaysReaches(who, [l[0], l[2], l[1]], 0))[0]
@@ -361,8 +378,9 @@ function reeceDaysLoaded(level, at) {
 
 // everyone this script steers, looked up afresh now and then
 function reeceDaysRoll(level) {
-  let people = { residents: [], children: {} }
+  let people = { residents: [], children: {}, workers: {} }
   level.getEntities().forEach(e => {
+    if (e.isAlive() && e.tags.contains('reece_worker')) people.workers[String(e.getName().getString()).split(' ').pop()] = e
     if (!e.isAlive() || String(e.type) !== 'minecraft:villager') return
     let child = e.tags.contains('reece_child')
     if (!child && !e.tags.contains('reece_resident')) return
@@ -447,6 +465,14 @@ function reeceDaysOuting(who, hour, dry, now) {
       return found ? { bench: true, seat: found.seat, at: found.stand, step: 'going', since: now, stay: reeceDaysBetween([600, 1800]) } : null
     }])
   }
+  if (dry && hour >= REECE_VISIT.hours[0] && hour < REECE_VISIT.hours[1]) {
+    let visited = Object.keys(reeceTrips).map(key => reeceTrips[key].visit)
+    global.REECE_KIN_OF(String(who.getName().getString()).split(' ')[0]).forEach(kin => {
+      let there = reeceDaysPeople.workers[kin.name]
+      if (!there || !there.isAlive() || visited.indexOf(kin.name) >= 0 || there.y < 56 || reeceDaysFar(who, reeceDaysAt(there)) > REECE_ERRAND_REACH) return // not down the mine
+      choice.push([REECE_VISIT.weight, () => ({ visit: kin.name, at: reeceDaysAt(there), step: 'going', since: now, stay: reeceDaysBetween(REECE_VISIT.stay) })])
+    })
+  }
   reeceDaysOpen(who, hour, dry, REECE_ERRAND_REACH, Object.keys(REECE_PLACES)).forEach(name => choice.push([reeceDaysWeight(name), () => reeceDaysVisit(name, now)]))
   let all = choice.reduce((sum, c) => sum + c[0], 0)
   let at = Math.random() * all
@@ -500,11 +526,40 @@ function reeceDaysStay(who, trip, p, now) {
   if (!reeceDaysWalk(who, trip.spot, 0.4)) trip.spot = null // no way there: somewhere else
 }
 
+function reeceDaysAt(who) {
+  return [Math.floor(who.x), Math.floor(who.y + 0.2), Math.floor(who.z)]
+}
+
+// To someone of theirs who is at work, with something to eat. False when it is time to go home.
+function reeceDaysCall(who, trip, now) {
+  let kin = reeceDaysPeople.workers[trip.visit]
+  if (!kin || !kin.isAlive() || kin.isRemoved() || kin.isSleeping()) return false
+  let far = reeceDaysFar(who, reeceDaysAt(kin))
+  if (trip.step === 'going') {
+    if (far > 3.2) {
+      if (reeceDaysFar(kin, trip.at) > 5) trip.at = reeceDaysAt(kin) // they are about their work
+      return reeceDaysWalk(who, trip.at, 0.5, 2)
+    }
+    trip.step = 'staying'
+    trip.since = now
+    trip.spot = reeceDaysAt(who)
+  }
+  if (now - trip.since >= trip.stay || far > 9) return false
+  reeceDaysWalk(who, trip.spot, 0.4) // stays put
+  global.REECE_DAYS_LOOK(who, kin)
+  return true
+}
+
 function reeceDaysOut(server, now, day, hour, dry) {
   let level = server.overworld()
   let open = hour >= REECE_SHOP_HOURS[0] && hour < REECE_SHOP_HOURS[1]
   let out = Object.keys(reeceTrips).length
   let there = {}
+  if (!Object.keys(reeceTrips).some(id => reeceTrips[id].grapes)) { // the grape harvest (reece_vintner.js)
+    let free = reeceDaysPeople.residents.filter(who => who.isAlive() && !who.isBaby() && !reeceTrips[String(who.uuid)] && String(who.uuid) !== reeceTeacher && !reeceDaysBusy(who))
+    let harvest = global.REECE_GRAPES_TRIP(server, free, day, hour, dry, now)
+    if (harvest) reeceTrips[String(harvest.who.uuid)] = harvest.trip
+  }
   reeceDaysPeople.residents.forEach(who => {
     let id = String(who.uuid)
     there[id] = true
@@ -524,14 +579,24 @@ function reeceDaysOut(server, now, day, hour, dry) {
       trip = reeceDaysOuting(who, hour, dry, now)
       if (!trip) return
       reeceTrips[id] = trip
+      if (trip.visit) reeceDaysHold(who, REECE_VISIT.food[Math.floor(Math.random() * REECE_VISIT.food.length)])
       out++
       return
     }
     if (hour >= REECE_DARK) who.potionEffects.add('minecraft:resistance', 100, 4, true, false)
+    if (trip.grapes && trip.step !== 'home') {
+      if (!reeceDaysBusy(who) && !global.REECE_GRAPES_STEP(server, who, trip, hour, dry, now)) reeceDaysLeave(server, who, trip, now)
+      return
+    }
     if (now - trip.since > REECE_TRIP_TICKS) return reeceDaysDone(who, trip)
     let p = trip.place ? REECE_PLACES[trip.place] : null
     if (trip.step !== 'home' && (!dry && !(p && p.indoor) || p && hour >= p.hours[1] || !p && !open)) return reeceDaysLeave(server, who, trip, now)
     if (reeceDaysBusy(who)) return
+    if (trip.visit && trip.step !== 'home') {
+      if (reeceDaysCall(who, trip, now)) return
+      if (trip.step === 'staying') reeceDaysHold(who, null) // it was for them
+      return reeceDaysLeave(server, who, trip, now)
+    }
     if (trip.step === 'going') {
       if (p ? !reeceDaysThere(who, p) : reeceDaysFar(who, trip.at) > 1.6) {
         if (!reeceDaysWalk(who, trip.at, 0.5)) reeceDaysDone(who, trip) // no way there
@@ -726,7 +791,7 @@ global.REECE_DAYS_DEBUG = () => {
   let lines = [`${reeceToday.name} day, ${global.REECE_SEATS_DEBUG()}`].concat(Object.keys(reeceDaysPeople.children).map(name => 'child ' + say(reeceDaysPeople.children[name])))
   reeceDaysPeople.residents.forEach(who => {
     let trip = reeceTrips[String(who.uuid)]
-    if (trip) lines.push(`${trip.step} ${trip.stall || trip.place || 'bench'}: ${say(who)}`)
+    if (trip) lines.push(`${trip.step} ${trip.stall || trip.place || (trip.grapes ? 'grapes' : trip.visit ? 'visit to ' + trip.visit : 'bench')}: ${say(who)}`)
     else if (String(who.uuid) === reeceTeacher) lines.push('teacher ' + say(who))
     else if (reeceRoutes[String(who.uuid)]) lines.push('resident ' + say(who))
   })

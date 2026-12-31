@@ -1801,7 +1801,7 @@ hash = "aaa6b5beca8b78b772a9fe23477deef791bc41de396e9ea045e89727324cc064"
 
 [[files]]
 file = "kubejs/assets/minecraft/optifine/random/entity/villager/type/plains.properties"
-hash = "9d3503fe9d6fbb3357c4d0209747c5d5d7ca648b9a8df52904d6c9a2ae5571bd"
+hash = "bb6e4130c1e8f1d156d793294e3a9cb7a33667a3f54e7e938bd23e980bdbcea4"
 
 [[files]]
 file = "kubejs/assets/minecraft/optifine/random/entity/villager/type/plains10.png"
@@ -1857,7 +1857,7 @@ hash = "1b79160cc53cd8b308930bf1394c22dfc81b92f9a15d15b2b40a572126f0ad52"
 
 [[files]]
 file = "kubejs/assets/minecraft/optifine/random/entity/villager/villager.properties"
-hash = "e44a154a0995ab20880ace096bfaa04910946bd13c060303bedcccfe0c476196"
+hash = "499c52d676dd6aa24f3282011216539cbe74cdef80bfc00b608027ad2188509a"
 
 [[files]]
 file = "kubejs/assets/minecraft/optifine/random/entity/villager/villager10.png"
@@ -1917,15 +1917,15 @@ hash = "ca503e00de749c15bc8da12d169d4ca40fdda46868b2e1100577e12f22a8463f"
 
 [[files]]
 file = "kubejs/assets/minecraft/optifine/random/entity/villager/villager23.png"
-hash = "e1ae3322b40de4f861caa61614a67755abe9005dadd6822def9f72e6d3f5e45b"
-
-[[files]]
-file = "kubejs/assets/minecraft/optifine/random/entity/villager/villager24.png"
 hash = "35f93494a1685148f53d12fb4e5ad94c760cb12df5ceb635f1cdaae9d4e55c0a"
 
 [[files]]
-file = "kubejs/assets/minecraft/optifine/random/entity/villager/villager25.png"
+file = "kubejs/assets/minecraft/optifine/random/entity/villager/villager24.png"
 hash = "87c70a32bd4bdb055c8466604a0f49cdb34f69531b8910ee1841fe62c2c198bb"
+
+[[files]]
+file = "kubejs/assets/minecraft/optifine/random/entity/villager/villager25.png"
+hash = "e1ae3322b40de4f861caa61614a67755abe9005dadd6822def9f72e6d3f5e45b"
 
 [[files]]
 file = "kubejs/assets/minecraft/optifine/random/entity/villager/villager26.png"
@@ -2064,8 +2064,24 @@ file = "kubejs/assets/minecraft/optifine/random/entity/villager/villager56.png"
 hash = "937a54340165812d13b91a7332e2c8a81a9623df73fb19c706442c92620e16d7"
 
 [[files]]
+file = "kubejs/assets/minecraft/optifine/random/entity/villager/villager57.png"
+hash = "5c93442fee3af1b4ab9f1a9541635799cce67a36ae556b97fb5d368a3f92f496"
+
+[[files]]
+file = "kubejs/assets/minecraft/optifine/random/entity/villager/villager58.png"
+hash = "657f6a6d210b2f903c5d4ad9e7b6923bc5f06db86629aea486434647960cd3fe"
+
+[[files]]
+file = "kubejs/assets/minecraft/optifine/random/entity/villager/villager59.png"
+hash = "03c24de8fb29c60fb64771f5387e2203ae4fa789c388a78659a042e70bb2706a"
+
+[[files]]
 file = "kubejs/assets/minecraft/optifine/random/entity/villager/villager6.png"
 hash = "b12c0c4e7adec8e90fc78b578b3fbf030f808580034be69637c2508af8fe7078"
+
+[[files]]
+file = "kubejs/assets/minecraft/optifine/random/entity/villager/villager60.png"
+hash = "0290694c762b18fbd833be31f7a23106f95e7c595fae80709a91bb19531e8233"
 
 [[files]]
 file = "kubejs/assets/minecraft/optifine/random/entity/villager/villager7.png"
@@ -3137,7 +3153,7 @@ hash = "7ba24e1a11f678a1dc981e68a3fbbe08386d07eace56cc0c735de873334e2a30"
 
 [[files]]
 file = "kubejs/data/fotf/reece/roster.json"
-hash = "81ca7ff808e03be187fea07022da47316ff6b7c056ef8590f1066da4423f32b4"
+hash = "390bece4daec728ecf23ee09316e545b1c92dce3296f681936ef246ab9bc7a64"
 
 [[files]]
 file = "kubejs/data/fotf/tags/items/lantern_backpacks.json"
@@ -3885,11 +3901,11 @@ hash = "e0beb1d22f30d941f368fd76ed81827f6b1a03134da459bcc14d131c9f5ad7c1"
 
 [[files]]
 file = "kubejs/server_scripts/reece_days.js"
-hash = "1b8f8050eca5b4b2f400e2665f6c48a0e996eea2f75c11fee2cef5b81e5536d0"
+hash = "d96f24642e730e2a7586b66b6a1dfd85d7bd7c2e77557960a36d2ad77b1845ad"
 
 [[files]]
 file = "kubejs/server_scripts/reece_families.js"
-hash = "c9424fabbba0f7a215f8fc68d127c8b115009c061afd1942f6ea4775580f941a"
+hash = "fa2c18d310391c46da834a02a16abc686f3da9b6581d35b0e8aef5347706e5dc"
 
 [[files]]
 file = "kubejs/server_scripts/reece_hiring.js"
@@ -3908,6 +3924,10 @@ file = "kubejs/server_scripts/reece_mines.js"
 hash = "284b357493f61aeb8d00ebb10c39433691009e536078178e53e69c44b1fa1aae"
 
 [[files]]
+file = "kubejs/server_scripts/reece_pets.js"
+hash = "0c4bafe993047913e86974c54fb98866054f9a344531909c96534b860cc87832"
+
+[[files]]
 file = "kubejs/server_scripts/reece_safety.js"
 hash = "4d4ac90a5817deaf47d536971c20def716be9dedbdc372367bbf05299ce0d4d1"
 
@@ -3921,15 +3941,19 @@ hash = "41b7f9884497fd35c3763103518de3be63ebdbeba5288ef99b76a12119d08ccd"
 
 [[files]]
 file = "kubejs/server_scripts/reece_talk.js"
-hash = "937173b681db63bd5611f498c425784697239b3cf73727904426419f24ab1dae"
+hash = "b1828c7f8e2965872232aafd214b069c818d3f482e0ca72bbcc0235d10a10027"
 
 [[files]]
 file = "kubejs/server_scripts/reece_talk_lines.js"
-hash = "e1919ae7f75e40c342563ace05aae4c258bbb143c49acc38ae19cf2e6c85f874"
+hash = "15b3ad8125d8831308366285e3dd13c059aec80756d22205739bf45894cb666a"
 
 [[files]]
 file = "kubejs/server_scripts/reece_town.js"
 hash = "e59f4e942ebe0e4b3c3e8b39f0d909e4a7717c93432daa5a87c24656767e5bb8"
+
+[[files]]
+file = "kubejs/server_scripts/reece_vintner.js"
+hash = "bf1158f36eb4bd4bb0de40a67a9dc20603dcf0a0d2f314a1cef6e12eb095bbc9"
 
 [[files]]
 file = "kubejs/server_scripts/saddle_recipe.js"

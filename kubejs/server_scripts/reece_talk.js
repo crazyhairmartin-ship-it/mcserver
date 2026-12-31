@@ -131,7 +131,8 @@ function reeceTalkEnd(talk) {
   reeceTalks = reeceTalks.filter(t => t !== talk)
 }
 
-function reeceTalkStart(a, b, said, hold) {
+function reeceTalkStart(a, b, said, hold, about) {
+  if (about) said = said.replace(/\{kin\}/g, about.kin || '').replace(/\{pet\}/g, about.pet || '')
   let talk = { pair: [a, b], lines: said.split(' / '), next: 0, at: reeceTalkTicks, hold: hold }
   reeceTalking[a.id] = talk
   reeceTalking[b.id] = talk
@@ -170,24 +171,36 @@ function reeceTalkAbout(a, b, hour, wet) {
   let has = kind => a.kind === kind || b.kind === kind
   let by = (table, trade) => table[trade] ? [table[trade]] : []
   let kin = global.REECE_KIN(a.name, b.name)
-  if (kin === 'child' || kin === 'grandchild') return reeceTalkAbout(b, a, hour, wet) // the elder one starts
+  if (kin === 'child' || kin === 'grandchild' || kin === 'grown') return reeceTalkAbout(b, a, hour, wet) // the elder one starts
   if (has('beggar')) return same ? { pair: [a, b], lists: [all.beggars] } : { pair: a.kind === 'beggar' ? [b, a] : [a, b], lists: [all.beggar] }
   if (has('child')) {
     if (kin === 'parent' || kin === 'grandparent') return { pair: [a, b], lists: [all.family[kin]] }
-    if (same) return { pair: [a, b], lists: [all.children] }
+    if (same) return { pair: [a, b], lists: [kin === 'siblings' && Math.random() < 0.6 ? all.family.young : all.children] }
     let pair = first('child')
     return { pair: pair, lists: [all.child].concat(pair[1].kind === 'guard' ? [all.childGuard] : pair[1].kind === 'resident' ? [] : [all.childWorker]) }
   }
   if (has('guard')) return same ? { pair: [a, b], lists: [all.guards] } : { pair: a.kind === 'guard' ? [b, a] : [a, b], lists: [all.guard] }
+  let place = has('resident') && same && all.places[REECE_TALK_PLACES[global.REECE_DAYS_OF(a.id).place || global.REECE_DAYS_OF(b.id).place]]
+  if (place && Math.random() < 0.6) return { pair: [a, b], lists: [place] }
+  if (kin) {
+    let ours = kin === 'couple' && global.REECE_KIN_OF(a.name).filter(one => one.kin === 'child')[0]
+    if (ours && Math.random() < 0.35) return { pair: [a, b], lists: [all.about.ours], kin: ours.name }
+    if (Math.random() < 0.8) return { pair: [a, b], lists: [all.family[kin]] }
+  } else if (Math.random() < 0.3) { // a asks after somebody of b's
+    let theirs = global.REECE_KIN_OF(b.name).filter(one => all.about[one.kin])
+    let pet = global.REECE_PET_OF(b.name)
+    if (pet && Math.random() < 0.3) return { pair: [a, b], lists: [all.about.pet], pet: pet }
+    if (theirs.length) {
+      let one = reeceTalkPick(theirs)
+      return { pair: [a, b], lists: [all.about[one.kin]], kin: one.name }
+    }
+  }
   if (has('resident') && !same) {
     let pair = first('resident')
     return pair[1].kind === 'merchant' ? null : { pair: pair, lists: [all.worker].concat(by(all.workerBy, pair[1].trade)) } // customers: at the stall
   }
   if (!has('resident')) return { pair: [a, b], lists: [all.workmates].concat(a.trade === b.trade ? by(all.matesBy, a.trade) : []) }
   let [mine, yours] = [global.REECE_DAYS_OF(a.id), global.REECE_DAYS_OF(b.id)]
-  let place = all.places[REECE_TALK_PLACES[mine.place || yours.place]]
-  if (place && Math.random() < 0.7) return { pair: [a, b], lists: [place] }
-  if (kin && all.family[kin] && Math.random() < 0.7) return { pair: [a, b], lists: [all.family[kin]] }
   if (mine.seated && yours.seated && Math.random() < 0.4) return { pair: [a, b], lists: [all.seated] }
   return { pair: [a, b], lists: [all.neighbours].concat(hour < 9000 ? by(all.days, global.REECE_TODAY()) : [], wet ? [all.rain] : hour < 3000 ? [all.morning] : hour >= 10500 ? [all.evening] : []) }
 }
@@ -231,7 +244,11 @@ function reeceTalkRound(server) {
     if (p.kind === 'resident' && hour < 3000) lines = lines.concat(hello.morning)
     if (p.kind === 'resident' && hour >= 10500) lines = hello.evening
     if (wet && player.isInWaterOrRain() && !player.isInWater()) lines = hello.rain
+    let home = global.REECE_KIN_OF(p.name).filter(one => one.kin !== 'elder' && one.kin !== 'grown')
+    let asks = home.length && !wet && Math.random() < 0.2
+    if (asks) lines = p.kind === 'child' ? hello.kinChild : hello.kin
     let words = reeceTalkFresh(lines).replace('{player}', name)
+    if (asks) words = words.replace('{kin}', reeceTalkPick(home).name)
     reeceTalkSay(p, words, reeceTalkTime(words))
     if (String(p.who.type) === 'minecraft:villager') global.REECE_DAYS_LOOK(p.who, player)
     reeceGreeted[name] = reeceTalkTicks + REECE_GREET_GAP
@@ -249,6 +266,11 @@ function reeceTalkRound(server) {
       if (keeper) reeceTalkStart(a, keeper, reeceTalkFresh((global.REECE_LINES.stalls[doing.stall] || []).concat(global.REECE_LINES.stalls.any)), true)
       continue
     }
+    if (doing.visit) { // something to eat for one of theirs
+      let kin = near.filter(p => p.name === doing.visit && !reeceTalking[p.id] && p.who.distanceToEntity(a.who) < 7)[0]
+      if (kin) reeceTalkStart(a, kin, reeceTalkFresh(global.REECE_LINES.family.visit), true)
+      continue
+    }
     if (doing.teacher) {
       let pupils = ready.filter(p => p.kind === 'child' && !reeceTalking[p.id] && p.who.distanceToEntity(a.who) < 12)
       if (pupils.length > 1 && Math.random() < REECE_TALK_CHANCE) {
@@ -263,12 +285,15 @@ function reeceTalkRound(server) {
     if (b && Math.random() < REECE_TALK_CHANCE && a.who.hasLineOfSight(b.who)) {
       let about = reeceTalkAbout(a, b, hour, wet)
       if (about) {
-        reeceTalkStart(about.pair[0], about.pair[1], reeceTalkFresh(reeceTalkPick(about.lists)), true)
+        reeceTalkStart(about.pair[0], about.pair[1], reeceTalkFresh(reeceTalkPick(about.lists)), true, about)
         continue
       }
     }
     if (hour < 12500 && Math.random() < REECE_MUTTER_CHANCE) {
-      let words = reeceTalkFresh(global.REECE_LINES.mutters[a.trade] || global.REECE_LINES.mutters.resident)
+      let kin = global.REECE_KIN_OF(a.name)
+      let theirs = kin.length && a.kind !== 'child' && Math.random() < 0.15
+      let words = reeceTalkFresh(theirs ? global.REECE_LINES.mutters.kin : global.REECE_LINES.mutters[a.trade] || global.REECE_LINES.mutters.resident)
+      if (theirs) words = words.replace('{kin}', reeceTalkPick(kin).name)
       reeceTalkSay(a, words, reeceTalkTime(words))
     }
   }

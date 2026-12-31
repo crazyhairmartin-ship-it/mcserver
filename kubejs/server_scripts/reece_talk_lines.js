@@ -1,7 +1,7 @@
 // What people in Reece say (reece_talk.js decides who says it, and when).
 //
 // A conversation is one string, its turns separated by " / "; the first speaker is {a}, the second {b}. {player} is the
-// player spoken to. The voice is that of an old tale: country folk, craftsmen and watchmen of a small free town, warm and a
+// player spoken to, {kin} someone of the family of whoever is asked, {pet} their cat or dog. The voice is that of an old tale: country folk, craftsmen and watchmen of a small free town, warm and a
 // little solemn, as in Tolkien (Dylan, 2026-12-31: "i want it to be medival lotr style"). So: "well met", "folk", "aye",
 // hearth and road and harvest; no modern phrases, no contractions, no "thee" and "thou", no names from the books. Every line
 // has to sound natural when it is read aloud. True to the town as it is; nothing about quests, and nobody's "he" or "she".
@@ -103,7 +103,7 @@ global.REECE_LINES = {
       'Were you kind to the others today? / I gave away half my apple. / Then you have made me proud.',
       'Will you tell me a tale tonight? / Which one? / The one with the ship and the storm. / Again? Then so be it.',
       'Stay close to me in the crowd. / I am right here. / Good. Hold on to my cloak.',
-      'May we have a dog? / We shall see. / You always say that. / And we always do see.',
+      'May we have a pony? / We shall see. / You always say that. / And we always do see.',
       'There are dumplings for supper. / Dumplings! / I thought that would bring you home.',
     ],
     grandparent: [
@@ -113,6 +113,102 @@ global.REECE_LINES = {
       'What is the fairest thing you ever saw? / This harbour, on the day we first came here. / But I see it every day! / Then you are richer than most kings.',
       'Give me your arm on the steps. / Are you tired? / No. I like the company.',
       'Do you still have the shell I gave you? / It is under my pillow. / Then you will always hear the sea.',
+    ],
+    elder: [ // a parent first, then their grown son or daughter
+      'You work too hard, {b}. / I had a hard-working teacher. / Then the blame is mine.',
+      'There is a place laid for you tonight. / Is it barley soup? / It is always barley soup. / Then I shall run.',
+      'I still see you with mud up to your ears. / I still have mud up to my ears. / So you have.',
+      'Have you eaten today? / I am full grown, you know. / That was no answer.',
+      'Your grandfather had those same hands. / And the same trade? / The same trade, and the same temper.',
+      'Take my good cloak. The wind is turning. / And what will you wear? / My old one. It knows me.',
+      'When you were small, you hid under this very cart. / I remember. You looked everywhere else first. / I saw your feet at once.',
+      'Do you need anything mended? / Only my left boot. / Leave it by the door. I will see to it.',
+      'You need not carry that for me. / You carried me long enough. / Well said. Then take the other one, too.',
+      'I never tell you that I am proud of you. / You tell the whole market. / So you do hear of it.',
+    ],
+    young: [ // two small ones of one house
+      'I am the elder. / By one winter! / One winter is a great deal.',
+      'That is my blanket. / It was on my bed. / It walked there.',
+      'I will tell that you climbed the wall. / You climbed it first! / Then we shall both say nothing.',
+      'Race you home! / You always start before you say it. / I said it, did I not?',
+      'You may have my crust. / You never eat the crust. / That is why you may have it.',
+      'Are you asleep yet? / It is the middle of the day. / I was only asking.',
+    ],
+    visit: [ // brought to someone at work
+      'You left without your bread. / Did I? Then I am twice glad to see you.',
+      'I have brought you something warm. / You walked all this way? / It is not so far, for you.',
+      'Sit down and eat, {b}. / I have work to finish. / It will wait. The pie will not.',
+      'Here. There is cheese in it. / You know me too well. / I ought to, by now.',
+      'I was passing by. / Nobody passes by here. / Then I came to see you. Eat.',
+      'How goes the work? / Slowly. But better, now that you are here.',
+      'The house is quiet without you. / Enjoy it while it lasts. / I would rather have the noise.',
+      'Will you be home before dark? / I will. Keep the fire in. / It is laid already.',
+      'You have sawdust in your hair. / Is it so? / Leave it. It suits you.',
+      'Eat it while it is warm. / Share it with me. / I hoped you would say so.',
+    ],
+  },
+  about: { // {a} asks {b} about somebody of theirs: by what {kin} is to {b}
+    couple: [
+      'How fares {kin}? / Well, and busy. We hardly meet before supper.',
+      'Give my greetings to {kin}. / I will, and gladly. Come by one evening.',
+      'How did you and {kin} meet? / At the harvest dance. I trod on every toe. / And yet here you are.',
+      'Is {kin} at home? / If not, look for the longest talk in the market.',
+      'You two seem merry of late. / {kin} has learned to laugh at my jests. / After so many years!',
+      'You have flour on your sleeve. / {kin} did the baking. I did the eating.',
+      'I heard {kin} singing this morning. / The whole street did. I would not have it otherwise.',
+      'What is the secret of a happy house? / Ask {kin}. I only do as I am told.',
+    ],
+    child: [
+      '{kin} has grown again. / Every week. I let out the sleeves only last night.',
+      'I saw {kin} by the fountain. / Wet? / To the knees. / Of course.',
+      'What does {kin} want to be one day? / A knight, a baker and an owl. / In that order?',
+      '{kin} greeted me so kindly today. / Did you have apples with you? / Now that you say it...',
+      'Is {kin} doing well at school? / The letters go well. The sitting still does not.',
+      'How do you get {kin} to bed? / With one more tale. And then with one more.',
+      'You look weary. / {kin} saw a moth last night. We all had to see it.',
+    ],
+    grown: [
+      '{kin} does fine work. / So I tell everyone who will listen.',
+      'You must be proud of {kin}. / I am. But do not say so, or there will be no living with either of us.',
+      'Does {kin} still come home to eat? / Every evening. The boots I hear first, then the stomach.',
+      '{kin} has your way of standing. / Poor {kin}. With my back, too, one day.',
+      'I met {kin} on the road this morning. / In haste? / Always. That comes from the other side of the family.',
+    ],
+    siblings: [
+      'I took you for {kin} from afar. / It is the walk. We both have it.',
+      'Do you and {kin} never quarrel? / Only over the last piece of pie.',
+      'Who is the better cook, you or {kin}? / I am. Ask me again when {kin} is near, and I shall say the same, but softly.',
+      'How is {kin}? / As stubborn as ever. / It is said of you, too. / By {kin}, no doubt.',
+      'Did you grow up here, you and {kin}? / In one small room, with one blanket. We are still arguing over it.',
+      '{kin} speaks well of you. / Truly? What was it that {kin} wanted?',
+    ],
+    elder: [
+      'How is {kin} keeping? / Up before the birds, as ever. There is no holding {kin} back.',
+      'Did {kin} teach you all that? / All that I know. And half of it twice.',
+      'I miss the tales {kin} used to tell. / Come and sit with us. They have only grown longer.',
+      'You sound just like {kin}. / I heard it too, as I said it. It frightened me.',
+    ],
+    grandchild: [
+      'Does {kin} still ask you for tales? / Every evening. I have come to the ones I must invent.',
+      '{kin} runs faster every day. / And I slower. We meet in the middle.',
+      'Where is {kin}? / Behind that wall. I am not supposed to know.',
+    ],
+    ours: [ // the two of them, about their own child
+      'Did {kin} eat this morning? / Two bowls, and looked about for a third.',
+      '{kin} asked me where the wind sleeps. / What did you say? / That I would ask you.',
+      'Is that a frog in the wash tub? / Ask {kin}. / I did. It has a name already.',
+      '{kin} can write the whole name now. / I saw. It is on the wall, by the stairs.',
+      'Whose nose does {kin} have? / Yours. / And whose stubbornness? / Yours.',
+      'It is so quiet. Where is {kin}? / Oh dear.',
+      '{kin} fell asleep at the table. / I will do the carrying. You take the spoon.',
+    ],
+    pet: [
+      'How fares {pet}? / Asleep in my chair, as always. I sit on the floor.',
+      '{pet} followed me halfway to the market. / You had cheese with you. / I had cheese with me.',
+      'Is {pet} yours? / So we thought. By now it is rather the other way about.',
+      'I heard {pet} last night. / A leaf fell. We were warned in good time.',
+      'What does {pet} eat? / Whatever I was about to eat.',
+      '{pet} looked at me most sternly. / You were standing in the sunny spot.',
     ],
   },
   places: {
@@ -616,6 +712,8 @@ global.REECE_LINES = {
     ],
     morning: ['Good morning, {player}.', 'You are abroad early, {player}.', 'A fair morning to you, {player}.', 'Have you broken your fast, {player}?', 'Good morning, {player}! Did you sleep well?', 'The sun is up, and so are you, {player}.'],
     evening: ['Good evening, {player}.', 'Be home before dark, {player}.', 'Still on the road, {player}?', 'Rest well tonight, {player}.', 'Night is coming on, {player}. Stay near the lamps.', 'Sleep soundly, {player}.', 'May your fire burn until morning, {player}.'],
+    kin: ['Have you seen {kin} on your way, {player}?', 'If you meet {kin}, say that supper is at dusk.', '{kin} was asking after you, {player}.', 'Well met, {player}. {kin} sends greetings.', 'I am looking for {kin}. Did you come by the market?', 'You must sup with us one evening, {player}. {kin} would be glad.'],
+    kinChild: ['Have you seen {kin}, {player}?', '{kin} says I may stay out until the first lamp!', 'Do not tell {kin} that I am here!', '{kin} can lift a whole barrel!', 'I am bigger than {kin} was, when {kin} was small!'],
     rain: ['A foul day to be on the road, {player}.', 'You are soaked to the bone, {player}!', 'Find yourself a warm hearth, {player}.', 'The sky has opened, {player}!', 'Pull up your hood, {player}. It will get worse yet.'],
     child: [
       'Hello, {player}!', 'Look, it is {player}!', 'Are you going on a journey?', 'Will you play with us?', 'Watch this, {player}!', '{player}! I lost a tooth!',
@@ -635,6 +733,7 @@ global.REECE_LINES = {
     ],
   },
   mutters: { // to themselves, by trade or kind of person
+    kin: ['I must not forget to ask {kin} about the lamp oil.', 'What would {kin} say to this?', 'I promised {kin} I would be home in good time.', 'This would please {kin}.', 'Where has {kin} got to?', '{kin} was right. As ever.', 'Something sweet for {kin}, perhaps.'],
     lookout: ['All is quiet on the hills.', 'I can see clear to the far shore.', 'Smoke from every chimney. All is well.', 'What moves there? Ah. Only a deer.', 'The wind is rising.', 'Nothing shall pass while I stand here.', 'One lamp, two lamps... all of them lit.', 'That ladder grows longer every year.', 'A fair view, for cold feet.'],
     beggar: ['A little bread, if you can spare it?', 'A kind word costs nothing.', 'There are good folk in this town.', 'Ah, the baker is at work.', 'Oh, my old knees.', 'Anything helps, friends.', 'That is a noble cat.', 'The road goes on, but I may sit a while...'],
     resident: [

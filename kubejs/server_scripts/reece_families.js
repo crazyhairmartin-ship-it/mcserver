@@ -9,8 +9,13 @@
 // left in the house they look for one elsewhere, and come back once there is one again. A worker's bed is the worker's: whoever
 // of a family was given the same one takes the next bed that is put in that house.
 //
+// People with a trade belong to families too: some share a house with theirs, some have a brother or a daughter across the town
+// (REECE_TIES). Their own bed is the one in their home area, so they have none here (null, or left out).
+// Dylan, 2026-12-31: "can people with jobs be part of families?"
+//
 // global.REECE_KIN('Agnes', 'Tansy') is what the first is to the second: 'couple', 'siblings', 'parent', 'grandparent',
-// 'child', 'grandchild', or ''.
+// 'child', 'grandchild', 'elder' (parent of someone grown), 'grown' (the grown child), or ''.
+// global.REECE_KIN_OF('Agnes') is all of Agnes's kin: [{ name, kin: what they are to Agnes }].
 
 const REECE_HOUSEHOLDS = [ // beds in the order: parents, children
   { name: 'Thatcher', couple: ['Benedict', 'Agnes'], children: ['Tansy'], beds: [[3524, 75, -4152], [3524, 75, -4150], [3524, 75, -4148]] },
@@ -18,13 +23,23 @@ const REECE_HOUSEHOLDS = [ // beds in the order: parents, children
   { name: 'Alder', couple: ['Doran', 'Sunniva'], children: ['Hazel'], beds: [[3353, 73, -4113], [3355, 73, -4113], [3357, 73, -4113]] },
   { name: 'Fenn', parent: 'Gytha', children: ['Robin', 'Tam'], beds: [[3332, 75, -4084], [3334, 75, -4084], [3336, 75, -4084]] },
   { name: 'Fenn', grandparent: 'Harding', beds: [[3332, 71, -4075]] }, // Gytha's father, next door
-  { name: 'Lindley', couple: ['Leofric', 'Aldith'], beds: [[3428, 68, -4159], [3428, 68, -4157]] },
-  { name: 'Barrow', couple: ['Radulf', 'Mabel'], beds: [[3445, 69, -4159], [3445, 69, -4157]] },
-  { name: 'Moss', couple: ['Halden', 'Ivy'], beds: [[3511, 70, -4147], [3511, 70, -4145]] },
-  { name: 'Reed', siblings: ['Ottilie', 'Quenna'], beds: [[3472, 69, -4161], [3472, 69, -4159]] },
-  { name: 'Wickham', siblings: ['Wystan', 'Perkin'], beds: [[3469, 68, -4147], [3469, 68, -4145]] },
-  { name: 'Marsh', parent: 'Eloise', beds: [[3435, 64, -4129]] },
+  { name: 'Lindley', couple: ['Leofric', 'Aldith'], grown: ['Hawise'], beds: [[3428, 68, -4159], [3428, 68, -4157]] },
+  { name: 'Barrow', couple: ['Radulf', 'Mabel'], grown: ['Elswyth'], beds: [[3445, 69, -4159], [3445, 69, -4157]] },
+  { name: 'Moss', couple: ['Halden', 'Ivy'], grown: ['Sorrel'], beds: [[3511, 70, -4147], [3511, 70, -4145]] },
+  { name: 'Reed', siblings: ['Ottilie', 'Quenna', 'Linden'], beds: [[3472, 69, -4161], [3472, 69, -4159]] },
+  { name: 'Wickham', siblings: ['Wystan', 'Perkin', 'Isolde'], beds: [[3469, 68, -4147], [3469, 68, -4145]] },
+  { name: 'Marsh', parent: 'Eloise', grown: ['Isemay'], beds: [[3435, 64, -4129]] },
+  { name: 'Flint', couple: ['Garrick', 'Una'], children: ['Bryn'], beds: [null, [3300, 75, -4130], [3300, 75, -4128]] },
+  { name: 'Greenwood', couple: ['Rowan', 'Winifred'], children: ['Edlin'], beds: [null, [3315, 74, -4154], [3317, 74, -4154]] },
+  { name: 'Barley', couple: ['Marjory', 'Thurstan'], children: ['Posy'], beds: [null, [3506, 75, -4158], [3506, 75, -4156]] },
+  { name: 'Appleby', couple: ['Pernel', 'Yorick'], children: ['Colm'], beds: [null, [3424, 69, -4133], [3426, 69, -4133]] },
 ]
+const REECE_TIES = [ // kin who live in different houses: what the first is to the second
+  ['Garrick', 'Tilda', 'siblings'], ['Ansel', 'Birgit', 'siblings'], ['Marjory', 'Tobin', 'siblings'], ['Clover', 'Wynn', 'siblings'], ['Fenwick', 'Morcar', 'siblings'],
+  ['Osric', 'Brunna', 'elder'], ['Barnaby', 'Jory', 'elder'], ['Edmund', 'Nesta', 'elder'], ['Harding', 'Gytha', 'elder'],
+  ['Harding', 'Robin', 'grandparent'], ['Harding', 'Tam', 'grandparent'],
+]
+const REECE_KIN_BACK = { couple: 'couple', siblings: 'siblings', parent: 'child', grandparent: 'grandchild', elder: 'grown' }
 const REECE_HOME_FAR = 130 // villagers forget a bed further than 150 blocks away; reece_days.js still walks them there
 const REECE_BED_REACH = [8, 4] // how far from the old spot a moved bed can be: sideways, up or down
 const REECE_MOVE_HOURS = [200, 10000]
@@ -33,31 +48,34 @@ let $ReeceHomeMemory = Java.loadClass('net.minecraft.world.entity.ai.memory.Memo
 let $ReeceGlobalPos = Java.loadClass('net.minecraft.core.GlobalPos')
 
 let reeceKin = {} // 'Agnes Tansy': 'parent'
+let reeceKinOf = {} // 'Tansy': [{ name: 'Agnes', kin: 'parent' }]
 let reeceBeds = {} // first name: { bed, surname }
 let reeceBedsRead = false
 let reeceWorkerBeds = {} // per home area: where the bed was
 let reeceHomeTicks = 0
 let reeceHomeQuiet = 0
 
-function reeceKinPair(a, b, ab, ba) {
-  reeceKin[a + ' ' + b] = ab
-  reeceKin[b + ' ' + a] = ba
+function reeceKinPair(a, b, kin) {
+  ;[[a, b, kin], [b, a, REECE_KIN_BACK[kin]]].forEach(way => {
+    reeceKin[way[0] + ' ' + way[1]] = way[2]
+    if (!reeceKinOf[way[1]]) reeceKinOf[way[1]] = []
+    reeceKinOf[way[1]].push({ name: way[0], kin: way[2] })
+  })
 }
 
 REECE_HOUSEHOLDS.forEach(h => {
-  let grown = h.couple || h.siblings || [h.parent || h.grandparent]
+  let old = h.couple || h.siblings || [h.parent || h.grandparent]
   let children = h.children || []
-  grown.concat(children).forEach((name, n) => { reeceBeds[name] = { bed: h.beds[n], first: h.beds[n].join(' '), surname: h.name } })
-  if (h.couple) reeceKinPair(h.couple[0], h.couple[1], 'couple', 'couple')
-  if (h.siblings) reeceKinPair(h.siblings[0], h.siblings[1], 'siblings', 'siblings')
-  children.forEach((child, n) => {
-    grown.forEach(one => reeceKinPair(one, child, 'parent', 'child'))
-    children.slice(n + 1).forEach(other => reeceKinPair(child, other, 'siblings', 'siblings'))
+  old.concat(children).forEach((name, n) => { if (h.beds[n]) reeceBeds[name] = { bed: h.beds[n], first: h.beds[n].join(' '), surname: h.name } })
+  if (h.couple) reeceKinPair(old[0], old[1], 'couple')
+  let brood = children.concat(h.grown || [])
+  old.forEach(one => {
+    children.forEach(child => reeceKinPair(one, child, 'parent'))
+    if (h.grown) h.grown.forEach(child => reeceKinPair(one, child, 'elder'))
   })
+  ;[h.siblings || [], brood].forEach(row => row.forEach((one, n) => row.slice(n + 1).forEach(other => reeceKinPair(one, other, 'siblings'))))
 })
-reeceKinPair('Harding', 'Gytha', 'parent', 'child')
-reeceKinPair('Harding', 'Robin', 'grandparent', 'grandchild')
-reeceKinPair('Harding', 'Tam', 'grandparent', 'grandchild')
+REECE_TIES.forEach(tie => reeceKinPair(tie[0], tie[1], tie[2]))
 
 // the family bed of this villager, or null
 global.REECE_BED_OF = who => {
@@ -66,6 +84,7 @@ global.REECE_BED_OF = who => {
 }
 
 global.REECE_KIN = (a, b) => reeceKin[a + ' ' + b] || ''
+global.REECE_KIN_OF = name => reeceKinOf[name] || []
 
 function reeceHomeOf(who) {
   let home = who.getBrain().getMemory($ReeceHomeMemory.HOME)

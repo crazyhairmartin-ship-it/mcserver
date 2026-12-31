@@ -21,9 +21,9 @@ CLOTH = [(214, 204, 184), (150, 66, 52), (88, 106, 74), (78, 96, 122), (176, 138
 DYES = {"russet": (132, 74, 48), "moss": (86, 98, 56), "slate": (82, 96, 112), "ochre": (164, 122, 56), "wine": (108, 46, 52), "linen": (176, 160, 130), "woad": (62, 82, 122), "walnut": (84, 62, 46), "heather": (112, 88, 112), "pine": (52, 80, 68), "ash": (112, 110, 106)}
 RAGS = {"rags1": (112, 98, 78), "rags2": (94, 92, 84)}
 
-WOMEN = set("""Agnes Cecily Eloise Gytha Ivy Aldith Mabel Ottilie Quenna Sunniva Una Winifred Ysolt Tansy Wren Hazel Tilda Brunna Helga Birgit Marjory Clover Wynn
+WOMEN = set("""Agnes Cecily Eloise Gytha Ivy Aldith Mabel Ottilie Quenna Sunniva Una Winifred Ysolt Tansy Wren Hazel Posy Edlin Tilda Brunna Helga Birgit Marjory Clover Wynn
 Linnet Poppy Isemay Hawise Pernel Elswyth Isolde Nesta Sorrel Maud Maren Rue Edda Odile Vesna Juniper Dagna Nell Bess Ilse Marta Fern Orla""".split())
-CHILDREN = set("Tansy Wren Hazel Robin Tam".split())
+CHILDREN = set("Tansy Wren Hazel Robin Tam Bryn Edlin Posy Colm".split())
 OLD = set("Harding Maren Edda Tobiah Orrin Osric Wilf Rue Ottilie Corby".split())
 CAST = {"Elder Maren": "librarian", "Bounty Master Corvin Ash": "weaponsmith", "Mother Rue": "cleric", "Sister Wren": "cleric", "Old Edda": "nitwit", "Bram the Baker": "farmer",
         "Master Joiner Odile Brask": "mason", "Olsen the Carpenter": "mason", "Vesna Ashwalker": "armorer", "Postmistress Juniper Quill": "cartographer", "Guildmaster Dagna Holt": "toolsmith",
@@ -155,7 +155,8 @@ def main():
     source = lambda f: (PACK / "kubejs/server_scripts" / f).read_text(encoding="utf8")
     children = re.findall(r"name: '(\w+)', home:", source("reece_days.js"))
     beggars = re.findall(r"'(\w+)'", re.search(r"const REECE_BEGGARS = (.*)", source("reece_beggars.js"))[1])
-    town = [(f, f + "( .*)?", f, "nitwit") for f in roster["resident_names"] + children + beggars] + [(n, n, next(w for w in n.split() if w not in TITLES), job) for n, job in CAST.items()]
+    town = [(f, f + "( .*)?", f, "nitwit") for f in roster["resident_names"] + children[:5] + beggars] + [(n, n, next(w for w in n.split() if w not in TITLES), job) for n, job in CAST.items()]
+    town += [(f, f + "( .*)?", f, "nitwit") for f in children[5:]]  # last, or everybody after them would change clothes
     crew = [(w["name"], w["name"], w["name"].split()[-1], "") for w in roster["workers"]]
 
     sheet = []
