@@ -220,11 +220,11 @@ def osric():
         d.put(5, 7, z, f"oak_door[facing=west,half=lower,hinge=left,open=false]"), d.put(5, 8, z, f"oak_door[facing=west,half=upper,hinge=left,open=false]")
     d.bed2(3, 7, 9, "south", "red", w, "left"), d.bed2(2, 7, 9, "south", "red", w, "right"), d.put(4, 7, 10, f"handcrafted:{w}_nightstand[facing=north,color=none]"), d.put(4, 8, 10, "supplementaries:candle_holder[face=floor,facing=north,candles=2,lit=true]")
     d.put(2, 7, 7, "furniture:spruce_dresser[facing=south,type=left]"), d.put(3, 7, 7, "furniture:spruce_dresser[facing=south,type=right]"), d.put(2, 8, 7, "candlelight:jewelry_box[facing=south,open=false]"), d.lamp(3, 9, 8)
-    d.bed2(2, 7, 3, "north", "blue", w), d.bed2(4, 7, 3, "north", "blue", w), d.put(3, 7, 2, f"handcrafted:{w}_nightstand[facing=south,color=none]"), d.put(3, 8, 2, "supplementaries:candle_holder[face=floor,facing=south,candles=2,lit=true]"), d.put(2, 7, 5, "furniture:spruce_cabinet[facing=north,open=false]"), d.put(3, 7, 4, "blue_carpet"), d.lamp(3, 9, 4)
+    d.bed2(2, 7, 3, "north", "blue", w), d.bed2(4, 7, 3, "north", "blue", w), d.put(3, 7, 2, f"handcrafted:{w}_nightstand[facing=south,color=none]"), d.put(3, 8, 2, "supplementaries:candle_holder[face=floor,facing=south,candles=2,lit=true]"), d.put(2, 7, 5, "furniture:spruce_cabinet[facing=north,open=false]"), d.put(3, 7, 4, "blue_carpet"), d.lamp(3, 9, 4, 6)
     d.fill(6, 7, 2, 7, 8, 2, "bookshelf"), d.put(6, 9, 2, "supplementaries:hourglass[facing=up]"), d.put(8, 7, 2, "air")
     d.put(6, 7, 5, "furniture:spruce_desk[facing=east,type=none]"), d.put(6, 8, 5, "candlelight:typewriter_copper[facing=east,full=1]"), d.tall(7, 7, 5, "furniture:spruce_desk_chair[facing=west]")
     d.tall(9, 7, 7, "furniture:telescope[facing=east]"), d.put(6, 7, 7, "furniture:coffer[facing=north]")
-    d.fill(8, 7, 3, 8, 7, 5, f"twilightforest:{w}_banister[facing=west,shape=tall,extended=false]"), d.put(9, 7, 6, f"twilightforest:{w}_banister[facing=north,shape=tall,extended=false]"), d.lamp(7, 9, 4)
+    d.fill(8, 7, 3, 8, 7, 5, f"twilightforest:{w}_banister[facing=west,shape=tall,extended=false]"), d.put(9, 7, 6, f"twilightforest:{w}_banister[facing=north,shape=tall,extended=false]"), d.lamp(7, 9, 4, 6)
     d.put(6, 8, 6, "candlelight:painting[facing=east,painting=1]"), d.put(4, 8, 8, "candlelight:painting[facing=west,painting=5]")
     # the front garden behind its wall
     d.fill(0, 0, 12, 11, 0, 14, "grass_block"), d.fill(7, 0, 13, 9, 0, 14, PATH)
@@ -295,8 +295,8 @@ def highstreet(name="highstreet", walls=(WHITE, PINK), rugs=("green", "cyan"), t
             d.bed2(m(x), 6, 5, "south", (rug, "white", "yellow", "yellow")[n], "spruce")
         if not twin:
             d.put(m(4), 6, 6, "handcrafted:spruce_nightstand[facing=north,color=none]"), d.put(m(4), 7, 6, "supplementaries:candle_holder[face=floor,facing=north,candles=1,lit=true]"), d.put(m(6), 6, 6, "handcrafted:spruce_nightstand[facing=north,color=none]"), d.books(m(6), 7, 6, "north", 3)
-        d.fill(m(4), 6, 3, m(5), 6, 3, "twilightforest:spruce_banister[facing=north,shape=tall,extended=false]"), d.put(m(6), 6, 2, "bookshelf"), d.put(m(7), 6, 2, "furniture:spruce_dresser[facing=south,type=none]"), d.put(m(7), 7, 2, "supplementaries:globe[facing=south]" if half else "furniture:boat_in_a_jar[facing=south]")
-        d.fill(m(3), 6, 4, m(6), 6, 4, f"{rug}_carpet"), d.lamp(m(5), 8, 4)
+        d.fill(m(4), 6, 3, m(5), 6, 3, "twilightforest:spruce_banister[facing=north,shape=tall,extended=false]"), d.put(m(7), 6, 2, "furniture:spruce_dresser[facing=south,type=none]"), d.put(m(7), 7, 2, "supplementaries:globe[facing=south]" if half else "furniture:boat_in_a_jar[facing=south]")
+        d.fill(m(3), 6, 4, m(6), 6, 4, f"{rug}_carpet"), d.lamp(m(5), 8, 4, 6)
     # what each family does for a living, by the door
     d.put(8, 2, 2, "bricks"), d.put(9, 2, 2, "bricks")
     d.stack(8, 4, 9, 4, 5, 15)
