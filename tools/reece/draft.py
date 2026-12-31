@@ -46,7 +46,7 @@ class Style:
 class Draft:
     def __init__(self, name, w, h, d, front, side):
         self.name, self.size, self.front, self.sink = name, (w, h, d), (front, side), 1
-        self.blocks, self.signs, self.rooms = {}, [], []
+        self.blocks, self.signs, self.rooms, self.roofs = {}, [], [], []  # roofs: the ground under each gable, x1 z1 x2 z2
 
     def turned(self, r):
         from town import turn
@@ -184,6 +184,20 @@ class Draft:
             if any(r[0] < x < r[3] and r[1] <= h < r[4] and r[2] < z < r[5] for r in self.rooms):
                 return  # inside a room
             self.put(x, h, z, state)
+        # at the height of the eaves the walls go on up to meet the roof, or there is a gap all round above the beam
+        for x in range(x1, x2 + 1):
+            for z in range(z1, z2 + 1):
+                e = z if along == "z" else x
+                through = e == ends[0] and names[0] in into or e == ends[1] and names[1] in into
+                joined = into and any(r[0] <= x <= r[2] and r[1] <= z <= r[3] for r in self.roofs)  # under the roof it runs into
+                rim = x in (x1, x2) or z in (z1, z2)
+                here = self.at(x, y, z)
+                if rim and not through and not joined:
+                    if here == "minecraft:air" or "_stairs" in here:
+                        self.put(x, y, z, wall(x, y, z) if callable(wall) else wall)
+                elif joined and not rim or (x, y, z) not in self.blocks:
+                    self.put(x, y, z, "air")
+        self.roofs.append((x1, z1, x2, z2))
         n = 0
         while True:
             a, b, h = across[0] - 1 + n, across[1] + 1 - n, y + n
@@ -213,8 +227,6 @@ class Draft:
         self.fill(x, y1, z, x, y2, z, block if callable(block) else mix((block, 5), ("cobblestone", 1)))
         if smoke:
             self.put(x, y2 + 1, z, "campfire[lit=true]")
-            for side, (i, k) in DIRS.items():
-                self.put(x + i, y2 + 1, z + k, f"spruce_trapdoor[facing={side},half=bottom,open=true]")
 
     def ladder(self, x, z, y1, y2, facing):
         self.fill(x, y1, z, x, y2, z, f"ladder[facing={facing}]")

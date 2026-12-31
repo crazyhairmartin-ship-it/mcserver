@@ -134,7 +134,7 @@ def ease(town, edge, inside, rings=4):
             continue
         for i, k in DIRS.values():
             n = (c[0] + i, c[1] + k)
-            if n in seen or inside(n) or n in town.streets or n in town.taken or n in land.keep or land.built(*n):
+            if n in seen or inside(n) or n in town.streets or n in town.taken or n in town.open or n in land.keep or land.built(*n):
                 continue
             g = land.ground(*n)
             to = min(max(g, seen[c] - 1), seen[c] + 1)
@@ -146,9 +146,9 @@ def ease(town, edge, inside, rings=4):
             queue.append(n)
 
 
-FIELD_NAMES = {"Wheat": "Golden Acre", "Corn": "Tall Corn", "Tea and coffee": "Morning Rows", "Kitchen garden": "Kitchen Garden", "Barley": "Barley Rise",
-               "Oats": "Oat Bank", "Vegetables": "Long Patch", "Roots": "Root Cellar Lot", "Flax": "Blue Flax", "Oats and barley": "Brewer's Field",
-               "Strawberries": "Strawberry Patch", "Potatoes": "Spud Hill", "Greens": "Green Patch", "Tea": "Tea Corner"}
+FIELD_NAMES = {"Wheat": "Golden Acre", "Corn": "Corn Field", "Tea and coffee": "Tea & Coffee Terraces", "Kitchen garden": "Kitchen Garden", "Barley": "Barley Rise",
+               "Oats": "Oat Bank", "Vegetables": "Long Field", "Roots": "Root Field", "Flax": "Blue Flax", "Oats and barley": "Brewer's Field",
+               "Strawberries": "Strawberry Patch", "Potatoes": "Potato Hill", "Greens": "Green Patch", "Tea": "Tea Garden"}
 
 
 def arch(town, cell, side, way, y, place, edge):
@@ -158,20 +158,20 @@ def arch(town, cell, side, way, y, place, edge):
     a, c = abs(k), abs(i)
     for s in (-1, 0, 1):
         p = (x + s * a, z + s * c)
-        land.level(*p, y, "minecraft:dirt_path", head=6)
+        land.level(*p, y, "minecraft:dirt_path", head=7)
         town.open.add(p)
     for s in (-2, 2):
         p = (x + s * a, z + s * c)
-        land.level(*p, y, "minecraft:cobblestone", head=6)
+        land.level(*p, y, "minecraft:cobblestone", head=7)
         town.open.add(p)
-        for b in (1, 2, 3):
+        for b in (1, 2, 3, 4):
             land.put(p[0], y + b, p[1], "minecraft:spruce_log[axis=y]")
-        land.put(p[0], y + 5, p[1], "minecraft:lantern")
+        land.put(p[0], y + 6, p[1], "minecraft:lantern")
     for s in range(-3, 4):
-        land.put(x + s * a, y + 4, z + s * c, f"minecraft:stripped_spruce_log[axis={'x' if a else 'z'}]" if abs(s) < 3 else
+        land.put(x + s * a, y + 5, z + s * c, f"minecraft:stripped_spruce_log[axis={'x' if a else 'z'}]" if abs(s) < 3 else
                  f"minecraft:spruce_stairs[facing={('west' if a else 'north') if s > 0 else ('east' if a else 'south')},half=top]")
     turned = {"south": 0, "west": 4, "north": 8, "east": 12}[side]
-    land.put(x, y + 3, z, f"minecraft:spruce_hanging_sign[rotation={turned}]" + sign_nbt(("", place.get("title") or FIELD_NAMES.get(place["name"], place["name"]), "", "")))
+    land.put(x, y + 4, z, f"minecraft:spruce_hanging_sign[rotation={turned}]" + sign_nbt(("", place.get("title") or FIELD_NAMES.get(place["name"], place["name"]), "", "")))
     town.doorstep(way, y)
 
 
@@ -260,7 +260,7 @@ def pasture(town, place):
     land = town.land
     mask = shape(town, place)
     around = {(x + i, z + k) for x, z in mask for i in (-2, -1, 0, 1, 2) for k in (-2, -1, 0, 1, 2)}
-    filled = solid(town, [c for c in around if c not in town.streets and c not in town.taken and c not in land.keep and not land.built(*c)])
+    filled = solid(town, [c for c in around if c not in town.streets and c not in town.taken and c not in town.open and c not in land.keep and not land.built(*c)])
     ring = {c for c in mask if any((c[0] + i, c[1] + k) not in mask for i, k in ROUND)}
     inner = mask - ring
     # soften steps of two and more, so nobody jumps from a ledge over the fence
@@ -307,25 +307,25 @@ def pasture(town, place):
         high = max([here] + [min(tops[x + i, z + k], here + 2) for i, k in ROUND if (x + i, z + k) in mask])
         for y in range(here + 1, high + 2):
             land.put(x, y, z, "minecraft:spruce_log[axis=y]" if (x, z) in posts else "minecraft:oak_fence")
-        if (x, z) in posts:
-            land.put(x, high + 2, z, "minecraft:oak_fence")
+        if (x, z) in posts:  # log all the way: an animal hops onto a low post, walks round a rail on top of it and is out
+            land.put(x, high + 2, z, "minecraft:spruce_log[axis=y]")
             if noise(x, 3, z) < .4:
                 land.put(x, high + 3, z, "minecraft:lantern")
     from town import sign_nbt
     for s in (-1, 1):
         p = (gx + s * a, gz + s * c)
-        for b in (1, 2, 3):
+        for b in (1, 2, 3, 4):
             land.put(p[0], g + b, p[1], "minecraft:spruce_log[axis=y]")
-        land.put(p[0], g + 5, p[1], "minecraft:lantern")
+        land.put(p[0], g + 6, p[1], "minecraft:lantern")
     for s in (-2, -1, 0, 1, 2):
-        land.put(gx + s * a, g + 4, gz + s * c, f"minecraft:stripped_spruce_log[axis={'x' if a else 'z'}]" if abs(s) < 2 else
+        land.put(gx + s * a, g + 5, gz + s * c, f"minecraft:stripped_spruce_log[axis={'x' if a else 'z'}]" if abs(s) < 2 else
                  f"minecraft:spruce_stairs[facing={('west' if a else 'north') if s > 0 else ('east' if a else 'south')},half=top]")
-    for b in (1, 2, 3):
+    for b in (1, 2, 3, 4):
         land.put(gx, g + b, gz, AIR)
     land.put(gx, g + 1, gz, f"minecraft:oak_fence_gate[facing={side}]")
     turned = {"south": 0, "west": 4, "north": 8, "east": 12}[side]
-    land.put(gx + i, g + 3, gz + k, AIR)
-    land.put(gx, g + 3, gz, f"minecraft:spruce_hanging_sign[rotation={turned}]" + sign_nbt(("", place["title"], "", "")))
+    land.put(gx + i, g + 3, gz + k, AIR), land.put(gx + i, g + 4, gz + k, AIR)
+    land.put(gx, g + 4, gz, f"minecraft:spruce_hanging_sign[rotation={turned}]" + sign_nbt(("", place["title"], "", "")))
     town.taken |= mask
     town.doorstep(way, g)
     used = furnish(town, place, mask, ring, (gx, gz), side)
@@ -390,7 +390,7 @@ def furnish(town, place, mask, ring, gate, side):
         for a in range(w):
             for b in (1, 2, 3):
                 if 0 < a < w - 1:
-                    p(a, b, 0, f"{wood}_planks" if b < 3 else f"{wood}_trapdoor[facing=south,half=top]" if a % 2 else f"{wood}_planks")
+                    p(a, b, 0, f"{wood}_planks")
             for c, b, s in ((0, 5, "slab[type=top]"), (1, 5, "slab[type=bottom]"), (2, 4, "slab[type=top]"), (3, 4, "slab[type=top]"), (d - 1, 4, "slab[type=bottom]")):
                 p(a, b, c, f"{tile}_{s}")
         for a in (0, w - 1):
@@ -399,7 +399,7 @@ def furnish(town, place, mask, ring, gate, side):
             p(a, 4, 0, f"{wood}_planks")
         for a in range(2, w - 1, 3):
             p(a, 1, 1, "hay_block"), p(a, 1, 2, f"{wood}_fence")
-        p(1, 1, 1, "water_cauldron[level=3]"), p(w - 2, 1, 1, "barrel[facing=up]"), p(w // 2, 3, 2, "lantern[hanging=true]")
+        p(1, 1, 1, "water_cauldron[level=3]"), p(w - 2, 1, 1, "barrel[facing=up]"), p(w // 2, 3, 2, "lantern[hanging=true]"), p(w // 2, 4, 2, f"{tile}_slab[type=double]")
 
     def coop(p):
         for a in (0, 4):
@@ -411,7 +411,7 @@ def furnish(town, place, mask, ring, gate, side):
                 p(a, 2, c, "oak_planks") if (a, c) not in ((0, 0), (4, 0), (0, 3), (4, 3)) else None
                 if a in (0, 4) or c in (0, 3):
                     if (a, c) not in ((0, 0), (4, 0), (0, 3), (4, 3)):
-                        p(a, 3, c, "red_terracotta"), p(a, 4, c, "red_terracotta" if a != 2 else "oak_trapdoor[facing=south,open=true,half=top]" if c == 3 else "red_terracotta")
+                        p(a, 3, c, "red_terracotta"), p(a, 4, c, "red_terracotta" if a != 2 else "air" if c == 3 else "red_terracotta")
         p(2, 3, 3, "air"), p(1, 3, 1, "hay_block"), p(3, 3, 1, "hay_block"), p(2, 3, 1, "barrel[facing=south]")
         for c in range(-1, 5):
             if 0 <= c <= 3:
@@ -516,8 +516,9 @@ def secure(town, site):
     def step(x, z, h):
         for y in range(int(h) + 1, int(h) - 5, -1):
             t = height(x, y, z)
-            if t:
-                return y + t if y + t <= h + 1.01 and not height(x, y + 1, z) else None
+            if t:  # a rail on a block leaves room to stand beside it
+                over = land.at(x, y + 1, z)
+                return y + t if y + t <= h + 1.01 and (not height(x, y + 1, z) or t == 1 and "fence" in over and not height(x, y + 2, z)) else None
         return None
 
     def way_out():
@@ -543,6 +544,6 @@ def secure(town, site):
         y = int(h)
         if "lantern" in land.at(x, y, z):  # the lamp on a post goes one up
             land.put(x, y + 1, z, "minecraft:lantern")
-        land.put(x, y, z, "minecraft:oak_fence")
+        land.put(x, y, z, "minecraft:spruce_log[axis=y]" if "log" in land.at(x, y - 1, z) else "minecraft:oak_fence")
         raised += 1
     return raised

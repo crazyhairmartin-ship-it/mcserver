@@ -22,6 +22,7 @@ def old_pieces(world, x1=3230, z1=-4270, x2=3470, z2=-4030):
 
 def thin_lamps(town, pieces, apart=15):
     """The village set its lamps shoulder to shoulder: keep one every `apart` blocks, the ones with more lanterns first"""
+    from town import natural, soft
     land = town.land
     lamps = sorted((p for p in pieces if "deco/lamp_" in p[0]), key=lambda p: (-int(p[0][-1]) // 2, noise(p[1][0], 0, p[1][2])))
     kept, gone = [], 0
@@ -39,6 +40,10 @@ def thin_lamps(town, pieces, apart=15):
                         continue
                     if y > y1:
                         land.put(a, y, c, AIR)
+                    elif "stone_bricks" in name and sum(natural(land.at(a + i, y1, c + k)) and soft(land.at(a + i, y1, c + k)) for i, k in DIRS.values()) > 2:
+                        land.put(a, y, c, AIR)  # its foot stood on the ground
+                        if short(land.at(a, y - 1, c)) == "dirt":
+                            land.put(a, y - 1, c, land.turf(a, c))
                     elif "stone_bricks" in name:  # its foot, level with the street
                         paved = sum(short(land.at(a + i, y1, c + k)) in ("dirt_path", "cobblestone", "mossy_cobblestone") for i, k in DIRS.values())
                         land.put(a, y, c, PATH(a, 0, c) if paved > 1 else land.turf(a, c))
@@ -74,6 +79,8 @@ def lamps(town):
             if not arms or post in town.streets or post in town.taken or post in town.open or post in land.keep or land.built(*post):
                 continue
             y = town.streets[post[0] + arms[0][0], post[1] + arms[0][1]]
+            if any("fence" in land.at(post[0] + i, y + b, post[1] + k) for i in (-1, 0, 1) for k in (-1, 0, 1) for b in (1, 2, 3)):
+                continue  # hard by a pasture or another lamp
             if abs(land.ground(*post) - y) > 2 or any(abs(post[0] - a) + abs(post[1] - c) < 7 for a, c in done):
                 continue
             land.level(*post, y, "minecraft:stone_bricks", "minecraft:cobblestone", head=7)
@@ -88,20 +95,98 @@ def lamps(town):
                 land.put(a, y + 6, c, "minecraft:spruce_trapdoor[half=bottom]")
                 land.put(a, y + 4, c, "minecraft:lantern[hanging=true]")
             done.append(post)
+            town.lamp_posts[post] = y
             town.taken.add(post)
             break
     return len(done)
 
 
+# where the arrows on the lamp posts lead: (name, the place in the plan, or x, z)
+WAYS = [("Market Square", (3383, -4146)), ("Reece Castle", "Castle"), ("Great Forge", "Great forge"), ("School", "School"), ("The Copperpot", "Tavern"),
+        ("Mother Rue's", "Mother Rue's stump"), ("Observatory", "Observatory"), ("Great Barn", "Great barn"), ("Sanctuary", "Sanctuary"),
+        ("Miners' Guild", "Miners' guild"), ("Weaving House", "Weaving house"), ("Sawmill", "Sawmill"), ("Manor", "Manor"), ("Furrow Farm", "Furrow farm"),
+        ("Vineyard", "Vineyard"), ("Fishing Dock", (3424, -4094)), ("Bakery", "Cook's bakery")]
+DISTRICTS = [("Old Town", (3340, -4100)), ("Eastfield", (3560, -4172)), ("Northwood", (3345, -4190)), ("Westridge", (3292, -4110)), ("Lakeside", (3480, -4118)),
+             ("Highfold", (3625, -4186))]
+
+
+def waymarks(town, apart=26):
+    """arrows on some of the street lamps: the upper one to a landmark, the lower one to another or to a quarter of the
+    town. They point the way the street goes, not through the houses"""
+    land, streets = town.land, town.streets
+    doors = {s["name"]: s["door"][:2] for s in town.sites if s.get("door")}
+    doors["Castle"] = (3368, -4098)
+    ends = [(name, doors[at] if isinstance(at, str) else at, 170, 18) for name, at in WAYS] + [(name, at, 400, 45) for name, at in DISTRICTS]
+    fields = {}
+    for name, at, most, least in ends:  # how far every street block is from it, on foot
+        start = min(streets, key=lambda c: abs(c[0] - at[0]) + abs(c[1] - at[1]))
+        far, queue = {start: 0}, [start]
+        for c in queue:
+            for i, k in DIRS.values():
+                n = (c[0] + i, c[1] + k)
+                if n in streets and n not in far:
+                    far[n] = far[c] + 1
+                    queue.append(n)
+        fields[name] = far
+    middle, used, chosen = set(map(tuple, town.plan["streets"])), {}, []
+
+    def heading(name, c):
+        """which way to set off from here"""
+        far, at = fields[name], c
+        for _ in range(7):
+            at = min(((at[0] + i, at[1] + k) for i, k in DIRS.values() if (at[0] + i, at[1] + k) in far), key=far.get, default=at)
+        i, k = at[0] - c[0], at[1] - c[1]
+        return max(DIRS, key=lambda s: DIRS[s][0] * i + DIRS[s][1] * k)
+
+    def ways(post):
+        near = [c for c in ((post[0] + i, post[1] + k) for i in range(-3, 4) for k in range(-3, 4)) if c in middle]
+        return len({s for c in near for s, (i, k) in DIRS.items() if (c[0] + i, c[1] + k) in middle})
+
+    posts = sorted(town.lamp_posts, key=lambda p: (-ways(p), noise(p[0], 0, p[1], 71)))
+    for post in posts:  # crossings first
+        if any(abs(post[0] - a) + abs(post[1] - b) < apart for a, b in chosen):
+            continue
+        y = town.lamp_posts[post]
+        if short(land.at(post[0], y + 3, post[1])) != "oak_fence":
+            continue
+        c = min((c for c in streets if abs(c[0] - post[0]) + abs(c[1] - post[1]) < 5), key=lambda c: abs(c[0] - post[0]) + abs(c[1] - post[1]))
+        open_to = [(name, fields[name][c]) for name, _, most, least in ends if least <= fields[name].get(c, 999) <= most]
+        # near ones first, but each place gets its arrow before another gets its third
+        rank = lambda e: (e[1] + (0 if e[0] in dict(WAYS) else 30)) * (1 + used.get(e[0], 0) if e[0] in used else .4)
+        open_to.sort(key=rank)
+        if not open_to:
+            continue
+        first = open_to[0][0]
+        second = next((n for n, _ in open_to[1:] if heading(n, c) != heading(first, c)), None)
+        text = lambda name, up: arrow(name, heading(name, c), up)
+        land.put(post[0], y + 3, post[1], 'supplementaries:sign_post{Mimic:{Name:"minecraft:oak_fence"},Waxed:1b,SignUp:' + text(first, True) +
+                 (",SignDown:" + text(second, False) if second else "") + "}")
+        for name in (first, second):
+            if name:
+                used[name] = used.get(name, 0) + 1
+        chosen.append(post)
+    town.waymarks = {p: 1 for p in chosen}
+    print("signposts", len(chosen), used, "without one:", [n for n, *_ in ends if n not in used])
+    return len(chosen)
+
+
+def arrow(name, side, left):
+    i, k = DIRS[side]
+    yaw = {(0, 1): 0, (1, 0): 90, (0, -1): 180, (-1, 0): -90}[i, k] - (180 if left else 0)
+    yaw = yaw + 360 if yaw < -180 else yaw
+    words = name.replace("'", "\\'")
+    return f"{{Active:1b,Left:{int(left)}b,Yaw:{yaw}.0f,WoodType:\"minecraft:spruce\",TextHolder:{{color:\"black\",message:['{{\"text\":\"{words}\"}}']}}}}"
+
+
 # ---- shops and houses ----
 
-SHOP_SIGNS = {"Orchard": ("The Crooked", "Apple"), "Tannery": ("Hide & Seek", "Leather goods"), "Cartographer": ("The Lost Corner", "Maps & charts"),
-              "Alchemist": ("The Bubbling", "Retort"), "Vineyard": ("Old Vine", "Cellars"), "Smith": ("The Whetted", "Knife"),
-              "Cook's bakery": ("Crust & Crumb", "Bakehouse"), "Market store": ("Market", "Storehouse"), "Wood store": ("Timber", "Store"),
-              "Mine store": ("Miners'", "Store"), "North store": ("North", "Store"), "Farm store": ("The Full Sack", "Farm store"), "East barn": ("East Barn", ""),
-              "Shore barn": ("Shore Barn", ""), "Stonemason": ("Chisel & Block", "Stonemason")}
-OLD_SIGNS = {"jobsite/butcher": ("The Marrow Bone", "Butcher"), "jobsite/cartographer": ("Here Be", "Dragons"), "jobsite/chemist": ("Drops & Drams", "Apothecary"),
-             "jobsite/fishing_hut": ("The Old Hook", ""), "jobsite/mason": ("Plumb & Level", "Masons")}
+SHOP_SIGNS = {"Orchard": ("Hillside", "Orchard"), "Tannery": ("Reece", "Tannery"), "Cartographer": ("Northwood", "Map Maker"),
+              "Alchemist": ("Alchemist", "Potions & Salves"), "Vineyard": ("Reece", "Vineyard"), "Smith": ("West Road", "Smithy"),
+              "Cook's bakery": ("Reece", "Bakery"), "Market store": ("Market", "Storehouse"), "Wood store": ("Timber", "Store"),
+              "Mine store": ("Westridge", "Store"), "North store": ("Northwood", "Store"), "Farm store": ("Eastfield", "Store"), "East barn": ("Eastfield", "Barn"),
+              "Shore barn": ("Lakeside", "Barn"), "Stonemason": ("Westridge", "Stonemason")}
+OLD_SIGNS = {"jobsite/butcher": ("Old Town", "Butcher"), "jobsite/cartographer": ("Old Town", "Map Maker"), "jobsite/chemist": ("Old Town", "Apothecary"),
+             "jobsite/fishing_hut": ("Lakeside", "Fish & Tackle"), "jobsite/mason": ("Old Town", "Masons")}
 
 
 def shop_sign(town, front, side, words):
@@ -111,7 +196,7 @@ def shop_sign(town, front, side, words):
     a, c = abs(k), abs(i)
     while land.at(x - i, y, z - k) == AIR and land.at(x - i, y - 1, z - k) == AIR and abs(x - front[0]) + abs(z - front[2]) < 4:
         x, z = x - i, z - k  # up to the wall itself
-    for up in (1, 2, 0):
+    for up in (2, 3, 1, 0):
         for s in (1, -1, 2, -2):
             p = (x + s * a, y + up, z + s * c)
             behind = land.at(p[0] - i, p[1], p[2] - k)
@@ -188,6 +273,64 @@ def dress(town, box, seed, old=False):
                 land.put(x, b, z, "minecraft:bricks")
             land.put(x, top + 1, z, "minecraft:campfire[lit=true]")
             done += 1
+    return done
+
+
+def cap_chimneys(town):
+    """every chimney the way Reece's own are built: a cross of bricks from the roof up, the fire sunk in the top course,
+    spruce slabs on the four bricks round it, so only smoke is to be seen"""
+    land = town.land
+    clear = lambda x, y, z: land.at(x, y, z) == AIR or any(w in land.at(x, y, z) for w in ("trapdoor", "leaves"))
+    fires = [p for p, s in sorted(land.new.items()) if "campfire" in s and land.at(p[0], p[1] - 1, p[2]) != AIR and
+             sum(clear(p[0] + i, p[1] - 1, p[2] + k) for i, k in DIRS.values()) > 1 and "brick" in land.at(p[0], p[1] - 1, p[2]) + land.at(p[0], p[1] - 2, p[2]) + land.at(p[0], p[1] - 3, p[2])
+             or "campfire" in s and "cobblestone" in land.at(p[0], p[1] - 1, p[2]) and "cobblestone" in land.at(p[0], p[1] - 3, p[2])]
+    for x, y, z in fires:
+        deep = {}
+        for side, (i, k) in DIRS.items():
+            n = 0
+            while n < 12 and clear(x + i, y - 1 - n, z + k):
+                n += 1
+            deep[side] = n
+        roof = max([n for n in deep.values() if n <= 6], default=2)  # how far down the roof is
+        for n in range(1, max(roof, 1) + 1):
+            land.put(x, y - n, z, "minecraft:bricks")
+        for side, (i, k) in DIRS.items():
+            a, c = x + i, z + k
+            for n in range(0, min(deep[side], roof) + 1):
+                if clear(a, y - n, c):
+                    land.put(a, y - n, c, "minecraft:bricks")
+            if deep[side] > roof:  # past the eaves: a corbel, not a pillar down to the ground
+                land.put(a, y - roof - 1, c, f"minecraft:brick_stairs[facing={BACK[side]},half=top]")
+            if clear(a, y + 1, c):
+                land.put(a, y + 1, c, "minecraft:spruce_slab[type=bottom]")
+        land.put(x, y, z, "minecraft:campfire[lit=true]")
+        if clear(x, y + 1, z):
+            land.put(x, y + 1, z, AIR)
+    return fires
+
+
+def square_up(town):
+    """a door sits on the edge of its block and a pane in the middle, so the two never line up: Reece has wall between them"""
+    land, done = town.land, 0
+    for (x, y, z), state in sorted(land.new.items()):
+        if short(state) != "glass_pane":
+            continue
+        for i, k in DIRS.values():
+            if not short(land.at(x + i, y, z + k)).endswith("_door"):
+                continue
+            around = [(x, y - n, z) for n in (1, 2, 3)] + [(x - n * i, y, z - n * k) for n in (1, 2, 3)] + [(x, y + n, z) for n in (1, 2)]
+            wall = [land.at(*p) for p in around]
+            wall = [w for w in wall if any(m in w for m in ("terracotta", "planks", "bricks", "smooth_quartz", "quartz_block", "cobblestone")) and
+                    not any(m in w for m in ("stairs", "slab", "wall"))]
+            land.put(x, y, z, wall[0] if wall else "minecraft:spruce_planks")
+            for a, c in DIRS.values():  # its shutter and flower box go with it
+                for h in (y, y - 1):
+                    if "trapdoor" in land.at(x + a, h, z + c) and (a, c) not in ((i, k), (-i, -k)):
+                        land.put(x + a, h, z + c, AIR)
+                        if "potted" in land.at(x + a, h + 1, z + c):
+                            land.put(x + a, h + 1, z + c, AIR)
+            done += 1
+            break
     return done
 
 
@@ -285,9 +428,9 @@ TOWN = [(bench, 4, 1), (planter, 3, 3), (crates, 3, 2), (shrine, 3, 2), (pump, 3
 FARM = [(cart, 6, 3), (scarecrow, 3, 2), (hives, 3, 2), (crates, 3, 2), (sprig, 5, 5), (pump, 3, 2), (logpile, 5, 2)]
 WOODS = [(logpile, 5, 2), (campfire, 5, 4), (cart, 6, 3), (ruin, 5, 2), (hives, 3, 2)]
 ROCKS = [(orecart, 5, 2), (crates, 3, 2), (ruin, 5, 2), (cart, 6, 3), (orecart, 5, 2)]
-POSTS = [((3404, -4152), ("< Market", "Tavern >", "North gate ^")), ((3530, -4167), ("< Reece", "Farmland >", "Great barn ^")), ((3306, -4103), ("Mines <", "Market >", "")),
-         ((3388, -4167), ("Forge", "Miners' Guild ^", "Market v")), ((3574, -4180), ("< Reece", "Furrow Farm v", "Observatory v")), ((3602, -4180), ("Sanctuary v", "High Fold ^", "")),
-         ((3474, -4140), ("Tavern v", "The lake v", "")), ((3440, -4167), ("< Forge", "Fields >", "Manor ^"))]
+# street names: a sign in Reece is a name, never a message to whoever reads it
+POSTS = [((3404, -4152), ("Merchants' Row",)), ((3530, -4167), ("Harvest Road",)), ((3306, -4103), ("Miners' Rise",)), ((3388, -4167), ("Forge Street",)),
+         ((3574, -4180), ("Furrow Road",)), ((3602, -4180), ("Thistle Way",)), ((3474, -4140), ("Copperpot Lane",)), ((3440, -4167), ("Manor Row",))]
 
 
 def wayside(town, apart=15):
@@ -327,7 +470,7 @@ def wayside(town, apart=15):
 
     for at, words in POSTS:
         for c in sorted(middle, key=lambda c: abs(c[0] - at[0]) + abs(c[1] - at[1]))[:16]:
-            if try_at(c, signpost("", *words), 3, 2, "signpost"):
+            if try_at(c, signpost("", *words, "", ""), 3, 2, "signpost"):
                 break
     turn = 0
     for c in middle:
@@ -410,9 +553,10 @@ def portal(town, name, x, y, z, way):
     land.put(p[0], y + 4, p[1], f"minecraft:spruce_hanging_sign[rotation={turned}]" + sign_nbt(("", *MINE_NAMES[name], "")[:4]))
     for s in (-3, 3):
         put(s, 4, 1, "lantern[hanging=true]")
-    # the yard: rails out of the dark, ore, props, a barrel
+    # the yard: rails, ore, props, a barrel. None in the tunnel: nobody on foot steps onto a rail, so where it turns they
+    # would shut the miners off from their store
     rail = "north_south" if a else "east_west"
-    for out in range(-3, 6):
+    for out in range(1, 6):
         p = at(1, out)
         if short(land.at(p[0], y, p[1])) in ("cobblestone", "gravel", "dirt_path", "mossy_cobblestone") and land.at(p[0], y + 1, p[1]) == AIR and p not in town.streets:
             land.put(p[0], y + 1, p[1], f"minecraft:rail[shape={rail}]")
@@ -431,4 +575,4 @@ def portal(town, name, x, y, z, way):
     return [x, z]
 
 
-MINE_NAMES = {"Mine 1": ("The Deep Seam", "Mines 1 & 2"), "Mine 3": ("Old Grumbler", "Mines 3 & 4"), "Mine 5": ("Lantern Hollow", "Mine 5"), "Mine 6": ("The Long Dark", "Mine 6")}
+MINE_NAMES = {"Mine 1": ("Westridge", "Mines"), "Mine 3": ("Northwood", "Mines"), "Mine 5": ("Eastfield", "Mine"), "Mine 6": ("Eastfield", "Deep Mine")}

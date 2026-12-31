@@ -7,6 +7,7 @@
 //   REECE_MINE_AREA(entry)       the mining area a miner is on now (their first, before setup)
 //   REECE_MINE_GROUND(roster)    the ground under those, as forceload corners
 //   REECE_MINES_START(server)    opens the first rooms (setup)
+//   REECE_RIDE(player)           takes a player who sneaks in a lift's cage to its other end
 //   REECE_MINES(server)          one round: opens the next room of every mine that is dug out, sends the deep mines' goods up
 //
 // server.persistentData.reeceMines: {miner_1: how many rooms have been opened}
@@ -315,5 +316,46 @@ ServerEvents.tick(event => {
     })
   } catch (e) {
     if (reeceMinesTicks % 1200 === 0) console.error(`[reece] lifts failed: ${e}`)
+  }
+})
+
+// Players ride along by sneaking in the cage, at either end: one ride each time they press it.
+let reeceRiders = {} // uuid: 'in' a cage, or 'rode' and still sneaking
+global.REECE_RIDE = player => {
+  let id = String(player.uuid)
+  let inside = null
+  if (!player.isSpectator() && String(player.level.dimension) === 'minecraft:overworld') {
+    reeceMiners(global.REECE_ROSTER()).filter(w => w.lift).forEach(entry => {
+      let { top, foot } = entry.lift
+      ;[[top, foot], [foot, top]].forEach(([here, there]) => {
+        if (Math.abs(player.x - here[0] - 0.5) < 1 && Math.abs(player.z - here[2] - 0.5) < 1 && Math.abs(player.y - here[1]) < 1) {
+          inside = { here: here, there: there, down: here === top }
+        }
+      })
+    })
+  }
+  if (!inside) {
+    delete reeceRiders[id]
+    return false
+  }
+  if (!player.isCrouching()) {
+    if (reeceRiders[id] !== 'in') player.setStatusMessage(Text.yellow(`Sneak to ride the lift ${inside.down ? 'down' : 'up'}`))
+    reeceRiders[id] = 'in'
+    return false
+  }
+  if (reeceRiders[id] === 'rode') return false
+  reeceRiders[id] = 'rode'
+  let [x, y, z] = inside.there
+  player.teleportTo(x + 0.5, y, z + 0.5)
+  ;[inside.here, inside.there].forEach(spot => player.server.runCommandSilent(`playsound minecraft:block.chain.place block @a ${spot.join(' ')} 1 0.6`))
+  return true
+}
+
+ServerEvents.tick(event => {
+  if (event.server.tickCount % 4 || !event.server.persistentData.getBoolean('reeceTown')) return
+  try {
+    event.server.players.forEach(player => global.REECE_RIDE(player))
+  } catch (e) {
+    if (event.server.tickCount % 1200 === 0) console.error(`[reece] lift ride failed: ${e}`)
   }
 })

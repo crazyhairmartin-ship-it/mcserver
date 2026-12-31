@@ -190,7 +190,7 @@ class Walk:
             for i, k in ((1, 0), (-1, 0), (0, 1), (0, -1)):
                 for j in (0, 1, -1):
                     n = (p[0] + i, p[1] + j, p[2] + k)
-                    if not (3230 < n[0] < 3700 and -4280 < n[2] < -4020):
+                    if not (3210 < n[0] < 3700 and -4320 < n[2] < -4020):
                         continue
                     cost = self.stand(*n)
                     if cost and best[p] + cost < best.get(n, 1e9):
@@ -330,7 +330,7 @@ def main():
     residents = [live(s) for s in spare] + [bed for hall, count in LODGERS.items() for _ in range(count) if (bed := live(named[hall], must=False))]
 
     # a guard by every tower, walking up and down the streets near it
-    guards, streets = [], [(int(x), h + 1, int(z)) for (x, z), h in ((c.split(","), h) for c, h in data["street"].items())]
+    guards, streets = [], [(int(x), h + 1, int(z)) for (x, z), h in ((c.split(","), h) for c, h in data["street"].items())] + [tuple(c) for s in sites for c in s.get("trail", [])]
     for name, s in zip(GUARDS, (s for s in sites if "guard" in s)):
         x, y, z = s["guard"]
         beat = []

@@ -25,7 +25,7 @@ def main():
         for i, k in ((1, 0), (-1, 0), (0, 1), (0, -1)):
             for j in (0, 1, -1):
                 n = (x + i, y + j, z + k)
-                if n not in seen and 3230 < n[0] < 3700 and -4280 < n[2] < -4020 and walk.stand(*n):
+                if n not in seen and 3210 < n[0] < 3700 and -4320 < n[2] < -4020 and walk.stand(*n):
                     seen.add(n)
                     queue.append(n)
     columns = {(x, z) for x, _, z in seen}

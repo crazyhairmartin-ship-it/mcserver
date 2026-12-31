@@ -1,1801 +1,383 @@
-setblock 3588 91 -4139 air
-setblock 3589 90 -4159 air
-setblock 3588 90 -4139 air
-setblock 3589 89 -4159 air
-fill 3588 89 -4140 3588 89 -4138 air
-setblock 3587 89 -4139 air
-setblock 3589 89 -4139 air
-fill 3589 88 -4160 3589 88 -4158 air
-setblock 3588 88 -4159 air
-setblock 3590 88 -4159 air
-fill 3587 88 -4140 3589 88 -4138 air
-fill 3588 87 -4160 3590 87 -4159 air
-fill 3588 87 -4158 3589 87 -4158 air
-setblock 3592 87 -4155 air
-fill 3587 87 -4140 3588 87 -4138 air
-setblock 3571 86 -4164 air
-fill 3588 86 -4160 3590 86 -4159 air
-fill 3588 86 -4158 3589 86 -4158 air
-setblock 3592 86 -4155 air
-fill 3587 86 -4140 3588 86 -4138 air
-setblock 3571 85 -4164 air
-fill 3588 85 -4160 3590 85 -4159 air
-fill 3588 85 -4158 3589 85 -4158 air
-setblock 3592 85 -4155 air
-fill 3587 85 -4141 3587 85 -4137 air
-fill 3586 85 -4140 3586 85 -4138 air
-fill 3589 85 -4140 3589 85 -4138 air
-setblock 3552 84 -4164 air
-fill 3570 84 -4164 3571 84 -4164 air
-setblock 3571 84 -4163 air
-fill 3589 84 -4161 3589 84 -4158 air
-fill 3588 84 -4160 3588 84 -4158 air
-fill 3590 84 -4160 3590 84 -4159 air
-fill 3587 84 -4159 3587 84 -4158 air
-setblock 3591 84 -4159 air
-fill 3591 84 -4155 3592 84 -4155 air
-setblock 3592 84 -4154 air
-fill 3588 84 -4141 3589 84 -4138 air
-fill 3586 84 -4140 3586 84 -4138 air
-setblock 3590 84 -4140 air
-setblock 3590 84 -4138 air
-setblock 3552 83 -4170 air
-fill 3552 83 -4165 3552 83 -4163 air
-fill 3570 83 -4164 3571 83 -4163 air
-fill 3589 83 -4161 3590 83 -4159 air
-fill 3587 83 -4160 3588 83 -4159 air
-fill 3591 83 -4160 3591 83 -4159 air
-setblock 3592 83 -4155 air
-fill 3553 83 -4144 3554 83 -4144 air
-fill 3587 83 -4141 3588 83 -4138 air
-fill 3589 83 -4140 3589 83 -4138 air
-fill 3590 83 -4139 3590 83 -4138 air
-setblock 3552 82 -4170 air
-fill 3552 82 -4165 3552 82 -4163 air
-fill 3571 82 -4164 3571 82 -4163 air
-fill 3588 82 -4161 3590 82 -4159 air
-fill 3591 82 -4160 3591 82 -4159 air
-setblock 3587 82 -4159 air
-setblock 3591 82 -4155 air
-setblock 3554 82 -4148 air
-setblock 3553 82 -4147 air
-fill 3553 82 -4144 3554 82 -4144 air
-fill 3588 82 -4141 3588 82 -4138 air
-fill 3587 82 -4140 3587 82 -4138 air
-fill 3589 82 -4140 3590 82 -4139 air
-setblock 3589 82 -4138 air
-fill 3552 81 -4171 3552 81 -4169 air
-setblock 3553 81 -4170 air
-fill 3552 81 -4165 3552 81 -4163 air
-setblock 3569 81 -4164 air
-fill 3589 81 -4160 3591 81 -4159 air
-setblock 3588 81 -4159 air
-setblock 3592 81 -4158 air
-setblock 3592 81 -4155 air
-fill 3553 81 -4148 3553 81 -4147 air
-fill 3552 81 -4147 3552 81 -4146 air
-setblock 3554 81 -4144 air
-fill 3587 81 -4141 3589 81 -4141 air
-fill 3587 81 -4140 3588 81 -4138 air
-fill 3590 81 -4140 3590 81 -4138 air
-fill 3589 81 -4139 3589 81 -4138 air
-fill 3552 80 -4171 3553 80 -4169 air
-setblock 3598 80 -4171 air
-fill 3552 80 -4166 3552 80 -4162 air
-setblock 3553 80 -4165 air
-fill 3570 80 -4164 3571 80 -4164 air
-setblock 3571 80 -4163 air
-fill 3589 80 -4161 3590 80 -4158 air
-setblock 3587 80 -4160 air
-fill 3591 80 -4160 3591 80 -4158 air
-setblock 3588 80 -4159 air
-fill 3592 80 -4158 3592 80 -4157 air
-fill 3594 80 -4158 3594 80 -4157 air
-setblock 3593 80 -4157 air
-setblock 3595 80 -4157 air
-fill 3592 80 -4155 3592 80 -4154 air
-setblock 3554 80 -4148 air
-fill 3552 80 -4147 3553 80 -4147 air
-setblock 3552 80 -4146 air
-fill 3553 80 -4144 3554 80 -4144 air
-fill 3587 80 -4140 3587 80 -4138 air
-fill 3589 80 -4140 3589 80 -4138 air
-fill 3588 80 -4139 3588 80 -4138 air
-setblock 3589 80 -4135 air
-setblock 3592 80 -4135 air
-fill 3552 79 -4171 3553 79 -4169 air
-fill 3552 79 -4166 3552 79 -4163 air
-fill 3591 79 -4166 3591 79 -4164 air
-setblock 3590 79 -4165 air
-fill 3592 79 -4165 3592 79 -4164 air
-fill 3553 79 -4164 3553 79 -4163 air
-fill 3570 79 -4164 3571 79 -4164 air
-setblock 3573 79 -4164 air
-fill 3571 79 -4163 3571 79 -4162 air
-fill 3589 79 -4161 3590 79 -4158 air
-fill 3587 79 -4160 3588 79 -4159 air
-fill 3591 79 -4160 3591 79 -4159 air
-fill 3592 79 -4158 3594 79 -4157 air
-fill 3590 79 -4157 3591 79 -4157 air
-setblock 3580 79 -4155 air
-fill 3591 79 -4155 3592 79 -4155 air
-setblock 3592 79 -4154 air
-setblock 3586 79 -4152 air
-fill 3582 79 -4149 3583 79 -4148 air
-setblock 3553 79 -4147 air
-setblock 3583 79 -4147 air
-setblock 3552 79 -4144 air
-setblock 3554 79 -4144 air
-setblock 3590 79 -4141 air
-fill 3580 79 -4140 3581 79 -4139 air
-setblock 3579 79 -4139 air
-fill 3587 79 -4139 3589 79 -4139 air
-setblock 3580 79 -4138 air
-fill 3589 79 -4136 3589 79 -4135 air
-fill 3592 79 -4136 3592 79 -4135 air
-setblock 3588 79 -4135 air
-fill 3590 79 -4135 3591 79 -4135 air
-fill 3552 78 -4172 3552 78 -4168 air
-fill 3553 78 -4171 3554 78 -4171 air
-setblock 3598 78 -4171 air
-fill 3553 78 -4170 3553 78 -4168 air
-setblock 3554 78 -4169 air
-fill 3592 78 -4167 3593 78 -4167 air
-fill 3552 78 -4166 3552 78 -4162 air
-fill 3573 78 -4166 3573 78 -4165 air
-fill 3592 78 -4166 3592 78 -4163 air
-fill 3553 78 -4165 3553 78 -4163 air
-setblock 3586 78 -4165 air
-fill 3589 78 -4165 3591 78 -4164 air
-fill 3570 78 -4164 3571 78 -4164 air
-setblock 3593 78 -4164 air
-fill 3571 78 -4163 3571 78 -4162 air
-setblock 3573 78 -4163 air
-fill 3590 78 -4163 3591 78 -4163 air
-fill 3591 78 -4161 3591 78 -4160 air
-setblock 3593 78 -4161 air
-fill 3588 78 -4160 3590 78 -4159 air
-setblock 3592 78 -4160 air
-fill 3589 78 -4158 3590 78 -4158 air
-fill 3592 78 -4158 3592 78 -4157 air
-fill 3593 78 -4157 3594 78 -4157 air
-setblock 3560 78 -4156 air
-fill 3580 78 -4155 3580 78 -4154 air
-setblock 3587 78 -4155 air
-setblock 3592 78 -4155 air
-setblock 3581 78 -4152 air
-setblock 3581 78 -4150 air
-fill 3552 78 -4144 3554 78 -4144 air
-fill 3580 78 -4144 3581 78 -4144 air
-fill 3554 78 -4143 3554 78 -4142 air
-setblock 3552 78 -4142 air
-fill 3581 78 -4141 3581 78 -4137 air
-fill 3584 78 -4141 3585 78 -4141 air
-setblock 3579 78 -4140 air
-fill 3582 78 -4140 3582 78 -4137 air
-setblock 3552 78 -4137 air
-setblock 3585 78 -4137 air
-fill 3578 78 -4136 3579 78 -4136 air
-fill 3586 78 -4136 3592 78 -4136 air
-fill 3552 77 -4171 3554 77 -4171 air
-setblock 3598 77 -4171 air
-fill 3552 77 -4170 3553 77 -4169 air
-setblock 3552 77 -4168 air
-setblock 3569 77 -4168 air
-fill 3573 77 -4168 3573 77 -4163 air
-fill 3596 77 -4168 3596 77 -4166 air
-fill 3583 77 -4167 3583 77 -4166 air
-fill 3552 77 -4165 3553 77 -4165 air
-setblock 3584 77 -4165 air
-fill 3552 77 -4164 3552 77 -4162 air
-fill 3570 77 -4164 3571 77 -4164 air
-setblock 3575 77 -4164 air
-setblock 3583 77 -4164 air
-setblock 3597 77 -4164 air
-setblock 3553 77 -4163 air
-fill 3571 77 -4163 3571 77 -4162 air
-setblock 3576 77 -4163 air
-fill 3594 77 -4163 3596 77 -4163 air
-setblock 3585 77 -4162 air
-fill 3593 77 -4162 3594 77 -4160 air
-setblock 3596 77 -4162 air
-setblock 3584 77 -4161 air
-fill 3595 77 -4161 3595 77 -4159 air
-fill 3597 77 -4161 3597 77 -4160 air
-fill 3592 77 -4160 3592 77 -4157 air
-setblock 3586 77 -4159 air
-setblock 3589 77 -4159 air
-setblock 3591 77 -4159 air
-setblock 3593 77 -4159 air
-fill 3560 77 -4158 3560 77 -4155 air
-setblock 3571 77 -4158 air
-setblock 3594 77 -4157 air
-setblock 3556 77 -4156 air
-setblock 3558 77 -4156 air
-setblock 3575 77 -4156 air
-setblock 3555 77 -4149 air
-setblock 3554 77 -4148 air
-setblock 3553 77 -4147 air
-setblock 3552 77 -4146 air
-fill 3554 77 -4138 3555 77 -4138 air
-setblock 3557 77 -4138 air
-fill 3552 77 -4137 3552 77 -4136 air
-setblock 3568 76 -4176 air
-fill 3588 76 -4176 3588 76 -4174 air
-fill 3587 76 -4175 3587 76 -4174 air
-fill 3589 76 -4175 3589 76 -4174 air
-fill 3590 76 -4174 3592 76 -4174 air
-fill 3552 76 -4172 3553 76 -4169 air
-fill 3554 76 -4171 3554 76 -4169 air
-setblock 3552 76 -4168 air
-fill 3569 76 -4168 3569 76 -4167 air
-setblock 3573 76 -4168 air
-fill 3552 76 -4166 3552 76 -4163 air
-setblock 3573 76 -4166 air
-fill 3553 76 -4165 3553 76 -4163 air
-fill 3570 76 -4164 3571 76 -4164 air
-setblock 3575 76 -4164 air
-setblock 3571 76 -4163 air
-fill 3571 76 -4161 3572 76 -4161 air
-fill 3572 76 -4160 3572 76 -4159 air
-setblock 3559 76 -4159 air
-setblock 3563 76 -4159 air
-fill 3571 76 -4159 3571 76 -4158 air
-setblock 3598 76 -4159 air
-fill 3560 76 -4158 3561 76 -4157 air
-fill 3558 76 -4157 3559 76 -4156 air
-fill 3556 76 -4156 3557 76 -4156 air
-setblock 3560 76 -4156 air
-setblock 3575 76 -4155 air
-setblock 3577 76 -4153 air
-fill 3554 76 -4151 3554 76 -4149 air
-fill 3553 76 -4150 3553 76 -4148 air
-fill 3552 76 -4148 3552 76 -4147 air
-setblock 3552 76 -4136 air
-setblock 3554 76 -4136 air
-fill 3566 75 -4176 3569 75 -4176 air
-fill 3585 75 -4176 3592 75 -4174 air
-setblock 3568 75 -4175 air
-fill 3582 75 -4175 3582 75 -4174 air
-fill 3584 75 -4175 3584 75 -4174 air
-fill 3593 75 -4175 3593 75 -4174 air
-setblock 3583 75 -4174 air
-setblock 3594 75 -4174 air
-fill 3552 75 -4172 3552 75 -4168 air
-fill 3553 75 -4171 3554 75 -4169 air
-setblock 3573 75 -4168 air
-setblock 3569 75 -4167 air
-fill 3552 75 -4166 3552 75 -4162 air
-setblock 3573 75 -4166 air
-setblock 3599 75 -4166 air
-fill 3553 75 -4165 3553 75 -4163 air
-fill 3558 75 -4160 3559 75 -4157 air
-fill 3561 75 -4160 3561 75 -4158 air
-fill 3557 75 -4159 3557 75 -4157 air
-setblock 3560 75 -4159 air
-setblock 3556 75 -4157 air
-setblock 3560 75 -4157 air
-setblock 3575 75 -4154 air
-setblock 3577 75 -4153 air
-fill 3553 75 -4152 3553 75 -4149 air
-fill 3552 75 -4150 3552 75 -4148 air
-fill 3552 75 -4136 3555 75 -4136 air
-fill 3562 74 -4176 3570 74 -4176 air
-setblock 3574 74 -4176 air
-setblock 3578 74 -4176 air
-fill 3581 74 -4176 3594 74 -4175 air
-fill 3565 74 -4175 3570 74 -4175 air
-setblock 3573 74 -4175 air
-setblock 3595 74 -4175 air
-setblock 3568 74 -4174 air
-fill 3552 74 -4172 3553 74 -4169 air
-setblock 3571 74 -4172 air
-fill 3573 74 -4172 3573 74 -4170 air
-setblock 3575 74 -4172 air
-fill 3554 74 -4171 3554 74 -4169 air
-setblock 3575 74 -4170 air
-setblock 3573 74 -4167 air
-fill 3552 74 -4166 3552 74 -4162 air
-fill 3553 74 -4165 3553 74 -4163 air
-fill 3558 74 -4162 3558 74 -4159 air
-fill 3559 74 -4160 3559 74 -4159 air
-fill 3556 74 -4159 3557 74 -4159 air
-fill 3552 74 -4153 3552 74 -4149 air
-fill 3575 74 -4153 3576 74 -4153 air
-setblock 3577 74 -4152 air
-setblock 3576 74 -4151 air
-fill 3552 74 -4135 3554 74 -4135 air
-fill 3560 73 -4176 3568 73 -4176 air
-fill 3563 73 -4175 3569 73 -4175 air
-fill 3565 73 -4174 3568 73 -4174 air
-fill 3567 73 -4173 3572 73 -4173 air
-setblock 3568 73 -4172 air
-fill 3570 73 -4172 3572 73 -4172 air
-fill 3552 73 -4171 3553 73 -4169 air
-fill 3571 73 -4171 3572 73 -4171 air
-fill 3552 73 -4134 3553 73 -4134 air
-setblock 3555 73 -4134 air
-setblock 3557 73 -4133 air
-setblock 3555 73 -4129 air
-fill 3569 72 -4173 3572 72 -4173 air
-setblock 3555 72 -4172 air
-fill 3569 72 -4172 3571 72 -4171 air
-setblock 3572 72 -4171 air
-fill 3552 70 -4176 3555 70 -4168 dirt
-fill 3558 70 -4176 3568 70 -4170 dirt
-fill 3556 70 -4175 3556 70 -4168 dirt
-fill 3557 70 -4174 3557 70 -4169 dirt
-fill 3558 70 -4169 3559 70 -4168 dirt
-fill 3561 70 -4169 3563 70 -4169 dirt
-fill 3566 70 -4169 3568 70 -4169 dirt
-setblock 3562 70 -4168 dirt
-fill 3567 70 -4168 3568 70 -4168 dirt
-fill 3552 71 -4176 3568 71 -4173 farmland[moisture=7]
-setblock 3599 71 -4176 dirt
-setblock 3569 71 -4174 cobblestone
-fill 3569 71 -4173 3569 71 -4171 dirt_path
-setblock 3570 71 -4173 mossy_cobblestone
-fill 3571 71 -4173 3571 71 -4171 dirt_path
-setblock 3572 71 -4173 cobblestone
-fill 3552 71 -4172 3554 71 -4168 farmland[moisture=7]
-setblock 3555 71 -4172 spruce_slab[type=bottom,waterlogged=true]
-fill 3556 71 -4172 3563 71 -4168 farmland[moisture=7]
-setblock 3564 71 -4172 spruce_slab[type=bottom,waterlogged=true]
-fill 3565 71 -4172 3568 71 -4168 farmland[moisture=7]
-fill 3570 71 -4172 3570 71 -4171 dirt_path
-fill 3555 71 -4171 3555 71 -4168 farmland[moisture=7]
-fill 3564 71 -4171 3564 71 -4168 farmland[moisture=7]
-setblock 3572 71 -4171 grass_block
-setblock 3569 71 -4170 cobblestone
-fill 3552 71 -4167 3559 71 -4166 dirt
-setblock 3560 71 -4167 oak_log[axis=y]
-fill 3561 71 -4167 3563 71 -4167 oak_log[axis=x]
-fill 3560 71 -4166 3560 71 -4164 dirt
-fill 3552 71 -4165 3555 71 -4165 dirt
-fill 3557 71 -4165 3559 71 -4165 dirt
-fill 3552 71 -4164 3553 71 -4163 dirt
-setblock 3552 71 -4162 dirt
-fill 3556 71 -4162 3559 71 -4161 dirt
-fill 3555 71 -4161 3555 71 -4160 dirt
-fill 3556 71 -4160 3556 71 -4159 dirt
-fill 3558 71 -4160 3559 71 -4159 dirt
-setblock 3554 71 -4159 dirt
-setblock 3557 71 -4159 dirt
-setblock 3599 71 -4156 dirt
-fill 3552 71 -4133 3552 71 -4132 coarse_dirt
-fill 3553 71 -4133 3553 71 -4132 grass_block
-setblock 3555 71 -4133 coarse_dirt
-setblock 3569 72 -4176 oak_log[axis=z]
-setblock 3576 72 -4176 oak_log[axis=y]
-fill 3577 72 -4176 3594 72 -4176 oak_log[axis=x]
-setblock 3595 72 -4176 oak_log[axis=y]
-fill 3597 72 -4176 3599 72 -4176 dirt
-setblock 3569 72 -4175 grass_block
-fill 3598 72 -4175 3599 72 -4175 dirt
-setblock 3569 72 -4174 spruce_log[axis=y]
-setblock 3572 72 -4172 dirt_path
-setblock 3569 72 -4170 spruce_log[axis=y]
-setblock 3569 72 -4168 oak_log[axis=z]
-fill 3552 72 -4167 3559 72 -4164 farmland[moisture=7]
-setblock 3560 72 -4167 oak_log[axis=y]
-fill 3561 72 -4167 3563 72 -4167 oak_leaves[persistent=true]
-fill 3564 72 -4167 3568 72 -4167 oak_log[axis=x]
-setblock 3569 72 -4167 oak_log[axis=y]
-fill 3560 72 -4166 3560 72 -4163 oak_log[axis=z]
-fill 3552 72 -4163 3554 72 -4159 farmland[moisture=7]
-setblock 3555 72 -4163 spruce_slab[type=bottom,waterlogged=true]
-fill 3556 72 -4163 3559 72 -4159 farmland[moisture=7]
-fill 3555 72 -4162 3555 72 -4159 farmland[moisture=7]
-setblock 3552 72 -4158 oak_log[axis=x]
-fill 3599 72 -4157 3599 72 -4156 dirt
-setblock 3575 72 -4152 cobblestone
-setblock 3576 72 -4152 mossy_cobblestone
-fill 3552 72 -4134 3553 72 -4134 grass_block
-setblock 3555 72 -4134 coarse_dirt
-setblock 3552 72 -4133 hay_block[axis=x]
-setblock 3553 72 -4133 spruce_fence
-fill 3556 72 -4133 3556 72 -4131 oak_fence
-setblock 3552 72 -4132 hay_block
-setblock 3553 72 -4132 hay_block[axis=x]
-setblock 3555 72 -4132 coarse_dirt
-setblock 3558 72 -4132 dirt
-setblock 3555 72 -4129 grass_block
-setblock 3569 73 -4176 oak_leaves[persistent=true]
-fill 3570 73 -4176 3570 73 -4175 grass_block
-setblock 3573 73 -4176 dirt_path
-setblock 3574 73 -4176 cobblestone
-setblock 3575 73 -4176 grass_block
-setblock 3576 73 -4176 oak_log[axis=y]
-fill 3577 73 -4176 3594 73 -4176 oak_leaves[persistent=true]
-setblock 3595 73 -4176 oak_log[axis=y]
-fill 3597 73 -4176 3599 73 -4176 grass_block
-setblock 3573 73 -4175 grass_block
-fill 3574 73 -4175 3575 73 -4174 dirt_path
-fill 3581 73 -4175 3595 73 -4175 grass_block
-fill 3596 73 -4175 3599 73 -4175 dirt
-setblock 3569 73 -4174 spruce_log[axis=y]
-setblock 3573 73 -4174 dirt_path
-setblock 3576 73 -4174 stone_bricks
-fill 3597 73 -4174 3599 73 -4174 dirt
-fill 3573 73 -4173 3574 73 -4173 mossy_cobblestone
-fill 3575 73 -4173 3575 73 -4172 cobblestone
-setblock 3599 73 -4173 dirt
-fill 3573 73 -4172 3573 73 -4171 dirt_path
-setblock 3574 73 -4172 mossy_cobblestone
-setblock 3574 73 -4171 dirt_path
-setblock 3575 73 -4171 mossy_cobblestone
-setblock 3569 73 -4170 spruce_log[axis=y]
-fill 3573 73 -4170 3574 73 -4170 cobblestone
-fill 3575 73 -4170 3575 73 -4169 grass_block
-fill 3573 73 -4169 3574 73 -4169 mossy_cobblestone
-setblock 3569 73 -4168 oak_leaves[persistent=true]
-fill 3573 73 -4168 3574 73 -4168 dirt_path
-fill 3564 73 -4167 3568 73 -4167 oak_leaves[persistent=true]
-setblock 3569 73 -4167 oak_log[axis=y]
-setblock 3573 73 -4167 cobblestone
-fill 3560 73 -4166 3560 73 -4163 oak_leaves[persistent=true]
-fill 3563 73 -4164 3563 73 -4163 stone_bricks
-fill 3564 73 -4164 3565 73 -4164 cracked_stone_bricks
-fill 3560 73 -4162 3560 73 -4159 oak_log[axis=z]
-setblock 3552 73 -4158 oak_leaves[persistent=true]
-fill 3553 73 -4158 3559 73 -4158 oak_log[axis=x]
-setblock 3560 73 -4158 oak_log[axis=y]
-fill 3599 73 -4158 3599 73 -4157 dirt
-setblock 3599 73 -4156 grass_block
-fill 3552 73 -4153 3552 73 -4149 grass_block
-setblock 3575 73 -4153 cobblestone
-setblock 3576 73 -4153 grass_block
-setblock 3573 73 -4152 cobblestone
-fill 3574 73 -4152 3574 73 -4151 dirt_path
-setblock 3577 73 -4152 dirt_path
-setblock 3573 73 -4151 dirt_path
-setblock 3575 73 -4151 dirt_path
-setblock 3576 73 -4151 mossy_cobblestone
-fill 3575 73 -4150 3576 73 -4150 dirt
-fill 3552 73 -4135 3554 73 -4135 grass_block
-fill 3556 73 -4134 3556 73 -4130 oak_fence
-setblock 3552 73 -4132 hay_block[axis=x]
-setblock 3558 73 -4132 dirt
-setblock 3576 74 -4176 oak_slab[type=bottom]
-fill 3596 74 -4175 3599 74 -4175 grass_block
-setblock 3569 74 -4174 spruce_log[axis=y]
-setblock 3576 74 -4174 stone_brick_wall
-fill 3582 74 -4174 3595 74 -4174 grass_block
-fill 3596 74 -4174 3598 74 -4174 dirt
-fill 3599 74 -4174 3599 74 -4173 grass_block
-setblock 3596 74 -4173 mossy_stone_bricks
-setblock 3597 74 -4173 stone_bricks
-fill 3598 74 -4173 3598 74 -4171 dirt
-setblock 3597 74 -4172 mossy_stone_bricks
-setblock 3569 74 -4170 spruce_log[axis=y]
-setblock 3575 74 -4168 grass_block
-setblock 3569 74 -4167 oak_slab[type=bottom]
-fill 3574 74 -4167 3574 74 -4166 dirt_path
-fill 3575 74 -4167 3575 74 -4166 mossy_cobblestone
-setblock 3573 74 -4166 dirt_path
-fill 3599 74 -4166 3599 74 -4164 grass_block
-fill 3573 74 -4165 3574 74 -4165 cobblestone
-fill 3563 74 -4164 3565 74 -4164 stone_bricks
-fill 3566 74 -4164 3570 74 -4164 dirt
-setblock 3563 74 -4163 stone_bricks
-fill 3564 74 -4163 3568 74 -4163 dirt
-fill 3560 74 -4162 3560 74 -4159 oak_leaves[persistent=true]
-fill 3563 74 -4162 3566 74 -4162 dirt
-setblock 3563 74 -4161 dirt
-fill 3561 74 -4160 3561 74 -4158 grass_block
-setblock 3599 74 -4159 dirt_path
-fill 3553 74 -4158 3559 74 -4158 oak_leaves[persistent=true]
-setblock 3560 74 -4158 oak_log[axis=y]
-fill 3598 74 -4158 3598 74 -4157 dirt
-setblock 3599 74 -4158 grass_block
-fill 3556 74 -4157 3560 74 -4157 grass_block
-fill 3564 74 -4157 3564 74 -4156 dirt
-setblock 3599 74 -4157 dirt_path
-setblock 3565 74 -4156 dirt
-setblock 3573 74 -4154 mossy_cobblestone
-setblock 3575 74 -4154 grass_block
-setblock 3576 74 -4154 stone_bricks
-fill 3573 74 -4153 3574 74 -4153 dirt_path
-setblock 3577 74 -4153 dirt_path
-fill 3553 74 -4152 3553 74 -4149 grass_block
-setblock 3577 74 -4151 mossy_cobblestone
-setblock 3575 74 -4150 grass_block
-fill 3576 74 -4150 3576 74 -4148 dirt
-setblock 3552 74 -4148 grass_block
-fill 3552 74 -4136 3555 74 -4136 grass_block
-fill 3556 74 -4135 3556 74 -4134 oak_fence
-setblock 3558 74 -4132 grass_block
-fill 3556 74 -4130 3556 74 -4129 oak_fence
-setblock 3569 75 -4175 oak_log[axis=z]
-fill 3569 75 -4174 3569 75 -4170 stripped_spruce_log[axis=z]
-setblock 3576 75 -4174 oak_fence
-fill 3596 75 -4174 3598 75 -4174 grass_block
-fill 3583 75 -4173 3586 75 -4173 dirt
-fill 3594 75 -4173 3595 75 -4173 dirt
-fill 3596 75 -4173 3597 75 -4173 cracked_stone_bricks
-fill 3598 75 -4173 3598 75 -4171 grass_block
-fill 3583 75 -4172 3585 75 -4171 dirt
-fill 3595 75 -4172 3596 75 -4172 dirt
-setblock 3597 75 -4172 stone_bricks
-fill 3596 75 -4171 3597 75 -4170 dirt
-fill 3583 75 -4170 3584 75 -4170 dirt
-setblock 3569 75 -4169 oak_log[axis=z]
-setblock 3583 75 -4169 dirt
-setblock 3597 75 -4169 dirt
-fill 3583 75 -4167 3583 75 -4160 dirt
-setblock 3575 75 -4165 dirt_path
-fill 3584 75 -4165 3584 75 -4159 dirt
-setblock 3599 75 -4165 oak_fence
-fill 3563 75 -4164 3571 75 -4156 grass_block
-setblock 3573 75 -4164 dirt_path
-setblock 3574 75 -4164 mossy_cobblestone
-fill 3575 75 -4164 3575 75 -4163 cobblestone
-setblock 3599 75 -4164 hay_block[axis=z]
-setblock 3573 75 -4163 mossy_cobblestone
-setblock 3574 75 -4163 dirt_path
-fill 3576 75 -4163 3577 75 -4163 dirt
-setblock 3573 75 -4162 grass_block
-setblock 3572 75 -4161 cobblestone
-fill 3585 75 -4161 3585 75 -4160 dirt
-fill 3572 75 -4160 3572 75 -4159 dirt_path
-setblock 3598 75 -4159 cobblestone
-setblock 3560 75 -4158 oak_slab[type=bottom]
-setblock 3597 75 -4158 cobblestone
-setblock 3598 75 -4158 grass_block
-setblock 3561 75 -4157 grass_block
-setblock 3597 75 -4157 dirt
-setblock 3598 75 -4157 mossy_cobblestone
-fill 3556 75 -4156 3560 75 -4156 grass_block
-setblock 3573 75 -4155 dirt_path
-setblock 3575 75 -4155 cobblestone
-setblock 3574 75 -4154 mossy_cobblestone
-setblock 3576 75 -4154 stone_brick_wall
-setblock 3593 75 -4152 dirt
-fill 3554 75 -4151 3554 75 -4149 grass_block
-fill 3576 75 -4150 3577 75 -4148 dirt
-setblock 3553 75 -4148 grass_block
-setblock 3552 75 -4147 grass_block
-setblock 3576 75 -4147 dirt
-fill 3556 75 -4136 3556 75 -4135 oak_fence
-setblock 3556 75 -4129 oak_fence
-setblock 3569 76 -4175 oak_leaves[persistent=true]
-setblock 3576 76 -4174 oak_fence
-fill 3583 76 -4173 3587 76 -4173 grass_block
-setblock 3588 76 -4173 mossy_stone_bricks
-setblock 3589 76 -4173 cracked_stone_bricks
-fill 3590 76 -4173 3591 76 -4173 mossy_stone_bricks
-setblock 3592 76 -4173 stone_bricks
-fill 3593 76 -4173 3597 76 -4173 grass_block
-fill 3583 76 -4172 3586 76 -4172 grass_block
-fill 3587 76 -4172 3587 76 -4171 mossy_stone_bricks
-fill 3588 76 -4172 3588 76 -4171 stone_bricks
-setblock 3589 76 -4172 mossy_stone_bricks
-fill 3590 76 -4172 3591 76 -4172 cracked_stone_bricks
-fill 3592 76 -4172 3593 76 -4172 mossy_stone_bricks
-fill 3594 76 -4172 3597 76 -4172 grass_block
-fill 3583 76 -4171 3585 76 -4171 grass_block
-fill 3586 76 -4171 3586 76 -4170 mossy_stone_bricks
-fill 3589 76 -4171 3591 76 -4171 stone_bricks
-fill 3592 76 -4171 3593 76 -4171 cracked_stone_bricks
-setblock 3594 76 -4171 stone_bricks
-fill 3595 76 -4171 3597 76 -4171 grass_block
-fill 3583 76 -4170 3584 76 -4170 grass_block
-setblock 3585 76 -4170 stone_bricks
-fill 3587 76 -4170 3588 76 -4170 cracked_stone_bricks
-setblock 3589 76 -4170 mossy_stone_bricks
-fill 3590 76 -4170 3590 76 -4168 cracked_stone_bricks
-fill 3591 76 -4170 3592 76 -4170 stone_bricks
-setblock 3593 76 -4170 mossy_stone_bricks
-setblock 3594 76 -4170 cracked_stone_bricks
-fill 3595 76 -4170 3595 76 -4168 stone_bricks
-fill 3596 76 -4170 3597 76 -4170 grass_block
-setblock 3569 76 -4169 oak_leaves[persistent=true]
-fill 3583 76 -4169 3583 76 -4159 grass_block
-fill 3584 76 -4169 3585 76 -4169 cracked_stone_bricks
-fill 3586 76 -4169 3588 76 -4168 stone_bricks
-fill 3589 76 -4169 3589 76 -4168 cracked_stone_bricks
-setblock 3591 76 -4169 cracked_stone_bricks
-fill 3592 76 -4169 3594 76 -4168 stone_bricks
-setblock 3596 76 -4169 stone_bricks
-fill 3597 76 -4169 3597 76 -4159 grass_block
-setblock 3584 76 -4168 mossy_stone_bricks
-setblock 3585 76 -4168 stone_bricks
-setblock 3591 76 -4168 stone_bricks
-fill 3596 76 -4168 3596 76 -4165 mossy_stone_bricks
-setblock 3584 76 -4167 stone_bricks
-fill 3585 76 -4167 3586 76 -4167 mossy_stone_bricks
-fill 3587 76 -4167 3590 76 -4167 stone_bricks
-fill 3591 76 -4167 3592 76 -4167 cracked_stone_bricks
-fill 3593 76 -4167 3593 76 -4166 mossy_stone_bricks
-setblock 3594 76 -4167 stone_bricks
-setblock 3595 76 -4167 cracked_stone_bricks
-setblock 3584 76 -4166 cracked_stone_bricks
-setblock 3585 76 -4166 stone_bricks
-setblock 3586 76 -4166 mossy_stone_bricks
-fill 3587 76 -4166 3589 76 -4165 stone_bricks
-fill 3590 76 -4166 3591 76 -4166 mossy_stone_bricks
-setblock 3592 76 -4166 cracked_stone_bricks
-setblock 3595 76 -4166 mossy_stone_bricks
-fill 3599 76 -4166 3599 76 -4164 oak_fence
-fill 3584 76 -4165 3585 76 -4165 mossy_stone_bricks
-fill 3586 76 -4165 3586 76 -4164 stone_bricks
-setblock 3590 76 -4165 cracked_stone_bricks
-fill 3591 76 -4165 3591 76 -4164 mossy_stone_bricks
-fill 3592 76 -4165 3593 76 -4165 stone_bricks
-fill 3594 76 -4165 3595 76 -4164 cracked_stone_bricks
-fill 3584 76 -4164 3584 76 -4159 grass_block
-setblock 3585 76 -4164 cracked_stone_bricks
-setblock 3587 76 -4164 stone_bricks
-setblock 3588 76 -4164 cracked_stone_bricks
-setblock 3589 76 -4164 stone_bricks
-fill 3590 76 -4164 3590 76 -4162 mossy_stone_bricks
-setblock 3592 76 -4164 cracked_stone_bricks
-fill 3593 76 -4164 3593 76 -4162 stone_bricks
-fill 3596 76 -4164 3596 76 -4159 grass_block
-setblock 3564 76 -4163 oak_log[axis=y]
-fill 3565 76 -4163 3565 76 -4162 cracked_stone_bricks
-setblock 3566 76 -4163 stone_bricks
-setblock 3567 76 -4163 mossy_stone_bricks
-fill 3568 76 -4163 3568 76 -4162 stone_bricks
-setblock 3569 76 -4163 cracked_stone_bricks
-setblock 3570 76 -4163 oak_log[axis=y]
-fill 3576 76 -4163 3577 76 -4163 grass_block
-fill 3585 76 -4163 3585 76 -4159 grass_block
-setblock 3586 76 -4163 cracked_stone_bricks
-setblock 3587 76 -4163 mossy_stone_bricks
-fill 3588 76 -4163 3588 76 -4162 stone_bricks
-fill 3589 76 -4163 3589 76 -4161 mossy_stone_bricks
-setblock 3591 76 -4163 cracked_stone_bricks
-fill 3592 76 -4163 3592 76 -4161 stone_bricks
-setblock 3594 76 -4163 mossy_stone_bricks
-fill 3595 76 -4163 3595 76 -4159 grass_block
-fill 3564 76 -4162 3564 76 -4159 stone_bricks
-fill 3566 76 -4162 3566 76 -4161 mossy_stone_bricks
-fill 3567 76 -4162 3567 76 -4161 stone_bricks
-setblock 3569 76 -4162 stone_bricks
-setblock 3570 76 -4162 mossy_stone_bricks
-setblock 3574 76 -4162 mossy_cobblestone
-setblock 3575 76 -4162 cobblestone
-fill 3586 76 -4162 3586 76 -4159 grass_block
-setblock 3587 76 -4162 stone_bricks
-setblock 3591 76 -4162 mossy_stone_bricks
-fill 3594 76 -4162 3594 76 -4159 grass_block
-setblock 3565 76 -4161 mossy_stone_bricks
-fill 3568 76 -4161 3569 76 -4161 cracked_stone_bricks
-fill 3570 76 -4161 3570 76 -4158 stone_bricks
-fill 3573 76 -4161 3574 76 -4161 cobblestone
-setblock 3575 76 -4161 dirt_path
-fill 3587 76 -4161 3587 76 -4159 grass_block
-setblock 3588 76 -4161 mossy_stone_bricks
-setblock 3590 76 -4161 cracked_stone_bricks
-setblock 3591 76 -4161 stone_bricks
-fill 3593 76 -4161 3593 76 -4159 grass_block
-setblock 3565 76 -4160 cracked_stone_bricks
-setblock 3566 76 -4160 stone_bricks
-setblock 3567 76 -4160 mossy_stone_bricks
-fill 3568 76 -4160 3568 76 -4159 stone_bricks
-fill 3569 76 -4160 3569 76 -4157 cracked_stone_bricks
-setblock 3571 76 -4160 stone_brick_stairs[facing=west]
-fill 3573 76 -4160 3573 76 -4157 dirt_path
-fill 3588 76 -4160 3588 76 -4159 grass_block
-fill 3589 76 -4160 3591 76 -4160 coarse_dirt
-fill 3592 76 -4160 3592 76 -4159 grass_block
-setblock 3565 76 -4159 mossy_stone_bricks
-fill 3566 76 -4159 3567 76 -4159 cracked_stone_bricks
-fill 3589 76 -4159 3591 76 -4159 dirt_path
-setblock 3564 76 -4158 mossy_stone_bricks
-setblock 3565 76 -4158 stone_bricks
-fill 3566 76 -4158 3566 76 -4157 mossy_stone_bricks
-setblock 3567 76 -4158 stone_bricks
-setblock 3568 76 -4158 cracked_stone_bricks
-setblock 3574 76 -4158 dirt_path
-fill 3589 76 -4158 3589 76 -4157 dirt_path
-fill 3590 76 -4158 3591 76 -4158 cobblestone
-fill 3592 76 -4158 3592 76 -4157 dirt_path
-fill 3593 76 -4158 3596 76 -4158 cobblestone
-setblock 3564 76 -4157 oak_log[axis=y]
-setblock 3565 76 -4157 mossy_stone_bricks
-setblock 3567 76 -4157 cracked_stone_bricks
-setblock 3568 76 -4157 stone_bricks
-setblock 3570 76 -4157 oak_log[axis=y]
-setblock 3574 76 -4157 mossy_cobblestone
-setblock 3590 76 -4157 dirt_path
-setblock 3591 76 -4157 cobblestone
-fill 3593 76 -4157 3594 76 -4157 grass_block
-setblock 3595 76 -4157 dirt_path
-setblock 3596 76 -4157 cobblestone
-setblock 3597 76 -4157 dirt_path
-setblock 3573 76 -4156 mossy_cobblestone
-fill 3574 76 -4156 3575 76 -4156 dirt_path
-setblock 3560 76 -4155 grass_block
-setblock 3574 76 -4155 dirt_path
-fill 3589 76 -4155 3592 76 -4155 dirt
-setblock 3576 76 -4154 oak_fence
-fill 3591 76 -4154 3592 76 -4147 dirt
-fill 3578 76 -4153 3578 76 -4146 dirt
-setblock 3593 76 -4152 grass_block
-fill 3579 76 -4151 3579 76 -4147 dirt
-fill 3576 76 -4150 3577 76 -4150 grass_block
-setblock 3555 76 -4149 grass_block
-fill 3576 76 -4149 3576 76 -4146 dirt
-setblock 3577 76 -4149 dirt_path
-fill 3580 76 -4149 3580 76 -4148 dirt
-fill 3590 76 -4149 3590 76 -4148 dirt
-setblock 3554 76 -4148 grass_block
-fill 3577 76 -4148 3577 76 -4146 dirt
-setblock 3581 76 -4148 dirt
-setblock 3553 76 -4147 grass_block
-setblock 3552 76 -4146 grass_block
-setblock 3592 76 -4146 dirt
-setblock 3584 76 -4144 dirt
-fill 3554 76 -4137 3555 76 -4137 oak_fence
-setblock 3556 76 -4137 spruce_log[axis=y]
-setblock 3556 76 -4136 oak_fence
-setblock 3576 77 -4174 oak_fence
-setblock 3590 77 -4173 stone_bricks
-setblock 3588 77 -4172 stone_bricks
-fill 3589 77 -4172 3592 77 -4172 cracked_stone_bricks
-setblock 3587 77 -4171 cracked_stone_bricks
-fill 3588 77 -4171 3592 77 -4163 spruce_planks
-setblock 3593 77 -4171 stone_bricks
-setblock 3585 77 -4170 mossy_stone_bricks
-setblock 3586 77 -4170 stone_bricks
-fill 3587 77 -4170 3587 77 -4164 spruce_planks
-fill 3593 77 -4170 3593 77 -4164 spruce_planks
-setblock 3594 77 -4170 stone_bricks
-fill 3595 77 -4170 3595 77 -4168 mossy_stone_bricks
-fill 3585 77 -4169 3585 77 -4168 cracked_stone_bricks
-fill 3586 77 -4169 3586 77 -4165 spruce_planks
-fill 3594 77 -4169 3594 77 -4165 spruce_planks
-setblock 3585 77 -4167 stone_bricks
-fill 3595 77 -4167 3595 77 -4166 cracked_stone_bricks
-setblock 3585 77 -4166 mossy_stone_bricks
-setblock 3585 77 -4165 cracked_stone_bricks
-setblock 3595 77 -4165 mossy_stone_bricks
-setblock 3599 77 -4165 carved_pumpkin[facing=east]
-setblock 3585 77 -4164 stone_bricks
-setblock 3586 77 -4164 cracked_stone_bricks
-fill 3594 77 -4164 3595 77 -4164 stone_bricks
-setblock 3564 77 -4163 oak_log[axis=y]
-fill 3565 77 -4163 3569 77 -4163 pink_terracotta
-setblock 3570 77 -4163 oak_log[axis=y]
-setblock 3577 77 -4163 hay_block[axis=z]
-setblock 3587 77 -4163 cracked_stone_bricks
-setblock 3593 77 -4163 stone_bricks
-fill 3564 77 -4162 3564 77 -4158 pink_terracotta
-setblock 3568 77 -4162 oak_stairs[facing=west,half=bottom,shape=straight,waterlogged=false]
-setblock 3569 77 -4162 scaffolding[bottom=false,distance=0,waterlogged=false]
-fill 3570 77 -4162 3570 77 -4161 pink_terracotta
-setblock 3576 77 -4162 hay_block
-setblock 3577 77 -4162 oak_fence
-fill 3588 77 -4162 3589 77 -4162 cracked_stone_bricks
-fill 3590 77 -4162 3592 77 -4162 stone_bricks
-setblock 3569 77 -4161 oak_stairs[facing=south,half=bottom,shape=straight,waterlogged=false]
-setblock 3588 77 -4161 oak_log[axis=y]
-fill 3589 77 -4161 3590 77 -4161 stone_bricks
-setblock 3591 77 -4161 cracked_stone_bricks
-setblock 3592 77 -4161 oak_log[axis=y]
-setblock 3565 77 -4160 stone_bricks
-fill 3574 77 -4160 3575 77 -4160 cobblestone
-fill 3589 77 -4160 3591 77 -4160 stone_brick_stairs[facing=north]
-setblock 3565 77 -4159 scaffolding[bottom=false,distance=0,waterlogged=false]
-setblock 3569 77 -4159 chest[facing=west,type=right,waterlogged=false]
-fill 3570 77 -4159 3570 77 -4158 pink_terracotta
-fill 3574 77 -4159 3575 77 -4159 dirt_path
-setblock 3565 77 -4158 crafting_table
-setblock 3569 77 -4158 chest[facing=west,type=left,waterlogged=false]
-setblock 3575 77 -4158 cobblestone
-setblock 3564 77 -4157 oak_log[axis=y]
-fill 3565 77 -4157 3569 77 -4157 pink_terracotta
-setblock 3570 77 -4157 oak_log[axis=y]
-setblock 3575 77 -4157 mossy_cobblestone
-fill 3578 77 -4155 3592 77 -4155 grass_block
-setblock 3576 77 -4154 oak_fence
-fill 3578 77 -4154 3581 77 -4150 grass_block
-fill 3582 77 -4154 3583 77 -4149 dirt
-setblock 3584 77 -4154 cobblestone
-setblock 3585 77 -4154 stone_bricks
-setblock 3586 77 -4154 cracked_stone_bricks
-setblock 3587 77 -4154 mossy_stone_bricks
-setblock 3588 77 -4154 cracked_stone_bricks
-setblock 3589 77 -4154 cobblestone
-fill 3590 77 -4154 3591 77 -4154 cracked_stone_bricks
-fill 3592 77 -4154 3592 77 -4143 grass_block
-fill 3584 77 -4153 3584 77 -4152 cracked_stone_bricks
-fill 3585 77 -4153 3590 77 -4153 dirt
-setblock 3591 77 -4153 stone_bricks
-fill 3585 77 -4152 3585 77 -4143 dirt
-fill 3589 77 -4152 3590 77 -4143 dirt
-setblock 3591 77 -4152 cobblestone
-setblock 3584 77 -4151 stone_bricks
-fill 3586 77 -4151 3587 77 -4143 dirt
-setblock 3591 77 -4151 cracked_stone_bricks
-fill 3584 77 -4150 3584 77 -4147 mossy_stone_bricks
-fill 3588 77 -4150 3588 77 -4144 dirt
-fill 3591 77 -4150 3591 77 -4145 stone_bricks
-setblock 3576 77 -4149 dirt_path
-fill 3578 77 -4149 3580 77 -4149 dirt_path
-fill 3581 77 -4149 3581 77 -4136 grass_block
-setblock 3576 77 -4148 grass_block
-fill 3577 77 -4148 3579 77 -4147 dirt_path
-setblock 3580 77 -4148 cobblestone
-fill 3582 77 -4148 3582 77 -4142 dirt
-fill 3576 77 -4147 3576 77 -4146 dirt_path
-setblock 3580 77 -4147 dirt_path
-fill 3583 77 -4147 3583 77 -4142 dirt
-setblock 3577 77 -4146 grass_block
-setblock 3578 77 -4146 cobblestone
-setblock 3579 77 -4146 gravel
-fill 3580 77 -4146 3580 77 -4145 cobblestone
-setblock 3584 77 -4146 stone_bricks
-setblock 3578 77 -4145 mossy_cobblestone
-setblock 3579 77 -4145 cobblestone
-setblock 3584 77 -4145 cracked_stone_bricks
-fill 3578 77 -4144 3580 77 -4144 grass_block
-setblock 3584 77 -4144 cobblestone
-setblock 3591 77 -4144 mossy_stone_bricks
-fill 3578 77 -4143 3580 77 -4141 farmland[moisture=7]
-fill 3584 77 -4143 3584 77 -4142 mossy_stone_bricks
-setblock 3591 77 -4143 stone_bricks
-setblock 3585 77 -4142 mossy_stone_bricks
-setblock 3586 77 -4142 stone_bricks
-setblock 3587 77 -4142 cobblestone
-setblock 3588 77 -4142 stone_bricks
-setblock 3589 77 -4142 mossy_stone_bricks
-setblock 3590 77 -4142 cracked_stone_bricks
-setblock 3591 77 -4142 mossy_stone_bricks
-setblock 3592 77 -4142 stone_bricks
-fill 3582 77 -4141 3585 77 -4136 grass_block
-setblock 3586 77 -4141 mossy_stone_bricks
-fill 3592 77 -4141 3592 77 -4140 cracked_stone_bricks
-fill 3578 77 -4140 3578 77 -4137 farmland[moisture=7]
-setblock 3579 77 -4140 water
-fill 3580 77 -4140 3580 77 -4137 farmland[moisture=7]
-setblock 3586 77 -4140 stone_bricks
-fill 3579 77 -4139 3579 77 -4137 farmland[moisture=7]
-setblock 3586 77 -4139 mossy_stone_bricks
-fill 3592 77 -4139 3592 77 -4138 mossy_stone_bricks
-setblock 3553 77 -4138 oak_fence
-fill 3586 77 -4138 3586 77 -4137 cracked_stone_bricks
-setblock 3553 77 -4137 spruce_log[axis=y]
-setblock 3554 77 -4137 oak_fence
-setblock 3556 77 -4137 oak_fence
-setblock 3587 77 -4137 stone_bricks
-setblock 3588 77 -4137 cracked_stone_bricks
-setblock 3589 77 -4137 mossy_stone_bricks
-setblock 3590 77 -4137 cracked_stone_bricks
-setblock 3591 77 -4137 cobblestone
-setblock 3592 77 -4137 cracked_stone_bricks
-fill 3578 77 -4136 3580 77 -4136 grass_block
-fill 3586 77 -4136 3592 77 -4136 grass_block
-fill 3575 78 -4174 3576 78 -4174 oak_fence
-fill 3590 78 -4173 3590 78 -4172 mossy_stone_bricks
-fill 3588 78 -4172 3589 78 -4172 mossy_stone_bricks
-setblock 3591 78 -4172 mossy_stone_bricks
-setblock 3592 78 -4172 cracked_stone_bricks
-setblock 3587 78 -4171 cracked_stone_bricks
-setblock 3593 78 -4171 stone_bricks
-fill 3585 78 -4170 3585 78 -4169 stone_bricks
-setblock 3586 78 -4170 mossy_stone_bricks
-setblock 3587 78 -4170 cartography_table
-setblock 3593 78 -4170 lectern[facing=south]
-fill 3594 78 -4170 3595 78 -4170 mossy_stone_bricks
-fill 3586 78 -4169 3586 78 -4168 bookshelf
-setblock 3595 78 -4169 stone_bricks
-fill 3585 78 -4168 3585 78 -4166 cracked_stone_bricks
-setblock 3594 78 -4168 chest[facing=west]
-setblock 3595 78 -4168 mossy_stone_bricks
-setblock 3595 78 -4167 stone_bricks
-setblock 3595 78 -4166 cracked_stone_bricks
-setblock 3585 78 -4165 stone_bricks
-setblock 3595 78 -4165 stone_bricks
-setblock 3585 78 -4164 cracked_stone_bricks
-setblock 3586 78 -4164 stone_bricks
-setblock 3587 78 -4164 spruce_stairs[facing=west]
-setblock 3594 78 -4164 mossy_stone_bricks
-setblock 3595 78 -4164 cracked_stone_bricks
-setblock 3564 78 -4163 oak_log[axis=y]
-setblock 3565 78 -4163 pink_terracotta
-setblock 3566 78 -4163 glass_pane[east=true,north=false,south=false,waterlogged=false,west=true]
-setblock 3567 78 -4163 pink_terracotta
-setblock 3568 78 -4163 glass_pane[east=true,north=false,south=false,waterlogged=false,west=true]
-setblock 3569 78 -4163 pink_terracotta
-setblock 3570 78 -4163 oak_log[axis=y]
-fill 3577 78 -4163 3577 78 -4161 oak_fence
-setblock 3587 78 -4163 cracked_stone_bricks
-setblock 3593 78 -4163 mossy_stone_bricks
-setblock 3564 78 -4162 pink_terracotta
-fill 3570 78 -4162 3570 78 -4161 pink_terracotta
-setblock 3588 78 -4162 mossy_stone_bricks
-setblock 3589 78 -4162 cracked_stone_bricks
-fill 3591 78 -4162 3592 78 -4162 stone_bricks
-setblock 3564 78 -4161 glass_pane[east=false,north=true,south=true,waterlogged=false,west=false]
-setblock 3588 78 -4161 oak_log[axis=y]
-setblock 3592 78 -4161 oak_log[axis=y]
-setblock 3564 78 -4160 pink_terracotta
-setblock 3565 78 -4160 furnace[facing=east,lit=false]
-setblock 3564 78 -4159 glass_pane[east=false,north=true,south=true,waterlogged=false,west=false]
-fill 3570 78 -4159 3570 78 -4158 pink_terracotta
-setblock 3564 78 -4158 pink_terracotta
-setblock 3564 78 -4157 oak_log[axis=y]
-setblock 3565 78 -4157 pink_terracotta
-setblock 3566 78 -4157 glass_pane[east=true,north=false,south=false,waterlogged=false,west=true]
-setblock 3567 78 -4157 pink_terracotta
-setblock 3568 78 -4157 glass_pane[east=true,north=false,south=false,waterlogged=false,west=true]
-setblock 3569 78 -4157 pink_terracotta
-setblock 3570 78 -4157 oak_log[axis=y]
-setblock 3579 78 -4155 spruce_fence
-setblock 3581 78 -4155 pumpkin
-setblock 3582 78 -4155 hay_block
-setblock 3576 78 -4154 oak_fence
-setblock 3581 78 -4154 carved_pumpkin[facing=west]
-fill 3582 78 -4154 3583 78 -4142 spruce_planks
-setblock 3584 78 -4154 stone_bricks
-setblock 3585 78 -4154 cobblestone
-setblock 3586 78 -4154 mossy_stone_bricks
-fill 3587 78 -4154 3589 78 -4154 cracked_stone_bricks
-setblock 3590 78 -4154 stone_bricks
-setblock 3591 78 -4154 cracked_stone_bricks
-setblock 3584 78 -4153 cracked_stone_bricks
-fill 3585 78 -4153 3590 78 -4143 oak_planks
-setblock 3591 78 -4153 stone_bricks
-setblock 3584 78 -4152 stone_bricks
-fill 3591 78 -4152 3591 78 -4151 cracked_stone_bricks
-setblock 3579 78 -4151 spruce_fence
-setblock 3584 78 -4151 cracked_stone_bricks
-setblock 3584 78 -4150 stone_bricks
-fill 3591 78 -4150 3591 78 -4149 stone_bricks
-fill 3581 78 -4149 3581 78 -4145 spruce_stairs[facing=east]
-setblock 3584 78 -4149 cracked_stone_bricks
-setblock 3584 78 -4148 mossy_stone_bricks
-fill 3591 78 -4148 3591 78 -4146 cracked_stone_bricks
-fill 3584 78 -4147 3584 78 -4145 cracked_stone_bricks
-fill 3591 78 -4145 3591 78 -4144 stone_bricks
-setblock 3584 78 -4144 mossy_stone_bricks
-setblock 3552 78 -4143 oak_fence
-setblock 3553 78 -4143 spruce_log[axis=y]
-fill 3584 78 -4143 3584 78 -4142 cracked_stone_bricks
-setblock 3591 78 -4143 mossy_stone_bricks
-fill 3553 78 -4142 3553 78 -4137 oak_fence
-fill 3585 78 -4142 3586 78 -4142 stone_bricks
-setblock 3587 78 -4142 mossy_stone_bricks
-setblock 3588 78 -4142 stone_bricks
-fill 3589 78 -4142 3590 78 -4142 cracked_stone_bricks
-setblock 3591 78 -4142 stone_bricks
-setblock 3592 78 -4142 cracked_stone_bricks
-setblock 3586 78 -4141 stone_bricks
-fill 3587 78 -4141 3591 78 -4138 oak_planks
-setblock 3592 78 -4141 mossy_stone_bricks
-setblock 3583 78 -4140 oxeye_daisy
-setblock 3586 78 -4140 cracked_stone_bricks
-fill 3592 78 -4140 3592 78 -4139 cobblestone
-setblock 3584 78 -4139 bee_nest[facing=west,honey_level=3]
-setblock 3586 78 -4139 cobblestone
-setblock 3586 78 -4138 stone_bricks
-setblock 3592 78 -4138 cracked_stone_bricks
-setblock 3583 78 -4137 oxeye_daisy
-setblock 3584 78 -4137 beehive[facing=west]
-setblock 3586 78 -4137 mossy_stone_bricks
-setblock 3587 78 -4137 cobblestone
-setblock 3588 78 -4137 cracked_stone_bricks
-setblock 3589 78 -4137 stone_bricks
-setblock 3590 78 -4137 cracked_stone_bricks
-setblock 3591 78 -4137 stone_bricks
-setblock 3592 78 -4137 mossy_stone_bricks
-fill 3588 78 -4135 3592 78 -4135 grass_block
-setblock 3590 79 -4173 mossy_stone_bricks
-setblock 3588 79 -4172 mossy_stone_bricks
-setblock 3589 79 -4172 stone_bricks
-setblock 3590 79 -4172 spruce_planks
-setblock 3591 79 -4172 stone_bricks
-setblock 3592 79 -4172 cracked_stone_bricks
-setblock 3587 79 -4171 glass_pane
-setblock 3593 79 -4171 glass_pane
-setblock 3585 79 -4170 stone_bricks
-setblock 3586 79 -4170 mossy_stone_bricks
-setblock 3594 79 -4170 mossy_stone_bricks
-setblock 3595 79 -4170 stone_bricks
-setblock 3585 79 -4169 cracked_stone_bricks
-fill 3586 79 -4169 3586 79 -4168 bookshelf
-fill 3595 79 -4169 3595 79 -4168 cracked_stone_bricks
-setblock 3585 79 -4168 stone_bricks
-setblock 3585 79 -4167 glass_pane
-setblock 3595 79 -4167 glass_pane
-fill 3585 79 -4166 3585 79 -4165 mossy_stone_bricks
-fill 3595 79 -4166 3595 79 -4165 cracked_stone_bricks
-setblock 3585 79 -4164 cracked_stone_bricks
-setblock 3586 79 -4164 stone_bricks
-fill 3594 79 -4164 3595 79 -4164 mossy_stone_bricks
-setblock 3564 79 -4163 oak_log[axis=y]
-setblock 3565 79 -4163 pink_terracotta
-setblock 3566 79 -4163 glass_pane[east=true,north=false,south=false,waterlogged=false,west=true]
-setblock 3567 79 -4163 pink_terracotta
-setblock 3568 79 -4163 glass_pane[east=true,north=false,south=false,waterlogged=false,west=true]
-setblock 3569 79 -4163 pink_terracotta
-setblock 3570 79 -4163 oak_log[axis=y]
-setblock 3587 79 -4163 stone_bricks
-setblock 3593 79 -4163 stone_bricks
-setblock 3564 79 -4162 pink_terracotta
-fill 3570 79 -4162 3570 79 -4158 pink_terracotta
-setblock 3577 79 -4162 carved_pumpkin[facing=west]
-fill 3588 79 -4162 3589 79 -4162 cracked_stone_bricks
-setblock 3591 79 -4162 stone_bricks
-setblock 3592 79 -4162 cracked_stone_bricks
-setblock 3564 79 -4161 glass_pane[east=false,north=true,south=true,waterlogged=false,west=false]
-setblock 3588 79 -4161 oak_log[axis=y]
-setblock 3592 79 -4161 oak_log[axis=y]
-setblock 3564 79 -4160 pink_terracotta
-setblock 3565 79 -4160 stone_brick_wall[east=none,north=none,south=none,up=true,waterlogged=false,west=tall]
-setblock 3564 79 -4159 glass_pane[east=false,north=true,south=true,waterlogged=false,west=false]
-setblock 3564 79 -4158 pink_terracotta
-setblock 3564 79 -4157 oak_log[axis=y]
-setblock 3565 79 -4157 pink_terracotta
-setblock 3566 79 -4157 glass_pane[east=true,north=false,south=false,waterlogged=false,west=true]
-setblock 3567 79 -4157 pink_terracotta
-setblock 3568 79 -4157 glass_pane[east=true,north=false,south=false,waterlogged=false,west=true]
-setblock 3569 79 -4157 pink_terracotta
-setblock 3570 79 -4157 oak_log[axis=y]
-fill 3579 79 -4155 3579 79 -4151 spruce_fence
-setblock 3582 79 -4155 melon
-fill 3575 79 -4154 3576 79 -4154 oak_fence
-setblock 3582 79 -4154 stripped_spruce_log[axis=y]
-setblock 3584 79 -4154 oak_log[axis=y]
-setblock 3585 79 -4154 smooth_quartz
-setblock 3586 79 -4154 quartz_block
-setblock 3587 79 -4154 quartz_bricks
-setblock 3588 79 -4154 oak_log[axis=y]
-setblock 3589 79 -4154 smooth_quartz
-setblock 3590 79 -4154 quartz_bricks
-setblock 3591 79 -4154 oak_log[axis=y]
-setblock 3576 79 -4153 oak_fence
-fill 3582 79 -4153 3582 79 -4151 spruce_fence
-fill 3584 79 -4153 3584 79 -4152 smooth_quartz
-setblock 3591 79 -4153 smooth_quartz
-setblock 3583 79 -4152 spruce_stairs[facing=east]
-fill 3591 79 -4152 3591 79 -4151 quartz_block
-setblock 3583 79 -4151 barrel[facing=up]
-setblock 3584 79 -4151 quartz_block
-setblock 3590 79 -4151 chest[facing=west]
-setblock 3582 79 -4150 stripped_spruce_log[axis=y]
-setblock 3584 79 -4150 oak_log[axis=y]
-setblock 3591 79 -4150 oak_log[axis=y]
-setblock 3584 79 -4149 smooth_quartz
-setblock 3590 79 -4149 bookshelf
-setblock 3591 79 -4149 quartz_bricks
-setblock 3584 79 -4148 quartz_block
-fill 3591 79 -4148 3591 79 -4147 smooth_quartz
-setblock 3584 79 -4146 oak_log[axis=y]
-setblock 3588 79 -4146 oak_stairs[facing=north]
-setblock 3591 79 -4146 oak_log[axis=y]
-setblock 3584 79 -4145 quartz_block
-setblock 3588 79 -4145 oak_fence
-setblock 3591 79 -4145 quartz_block
-setblock 3582 79 -4144 stripped_spruce_log[axis=y]
-setblock 3584 79 -4144 smooth_quartz
-setblock 3588 79 -4144 oak_stairs[facing=south]
-setblock 3591 79 -4144 quartz_bricks
-setblock 3553 79 -4143 oak_fence
-setblock 3582 79 -4143 spruce_fence
-setblock 3584 79 -4143 quartz_block
-setblock 3590 79 -4143 loom[facing=west]
-setblock 3591 79 -4143 smooth_quartz
-setblock 3582 79 -4142 stripped_spruce_log[axis=y]
-setblock 3584 79 -4142 oak_log[axis=y]
-setblock 3585 79 -4142 quartz_block
-setblock 3586 79 -4142 oak_log[axis=y]
-setblock 3587 79 -4142 bricks
-setblock 3589 79 -4142 oak_log[axis=y]
-fill 3590 79 -4142 3591 79 -4142 bricks
-setblock 3592 79 -4142 oak_log[axis=y]
-fill 3586 79 -4141 3586 79 -4138 bricks
-setblock 3591 79 -4141 composter[level=4]
-fill 3592 79 -4141 3592 79 -4138 bricks
-setblock 3587 79 -4140 oak_stairs[facing=west]
-setblock 3588 79 -4140 oak_fence
-setblock 3589 79 -4140 oak_stairs[facing=east]
-setblock 3591 79 -4140 barrel[facing=up]
-setblock 3588 79 -4138 crafting_table
-setblock 3589 79 -4138 smoker[facing=north]
-setblock 3590 79 -4138 furnace[facing=north]
-setblock 3586 79 -4137 oak_log[axis=y]
-fill 3587 79 -4137 3591 79 -4137 bricks
-setblock 3592 79 -4137 oak_log[axis=y]
-setblock 3590 80 -4173 mossy_stone_bricks
-setblock 3588 80 -4172 cracked_stone_bricks
-setblock 3589 80 -4172 stone_bricks
-setblock 3590 80 -4172 spruce_planks
-setblock 3591 80 -4172 mossy_stone_bricks
-setblock 3592 80 -4172 cracked_stone_bricks
-setblock 3587 80 -4171 glass_pane
-setblock 3593 80 -4171 glass_pane
-setblock 3585 80 -4170 cracked_stone_bricks
-setblock 3586 80 -4170 stone_bricks
-setblock 3594 80 -4170 cracked_stone_bricks
-setblock 3595 80 -4170 stone_bricks
-setblock 3585 80 -4169 mossy_stone_bricks
-fill 3595 80 -4169 3595 80 -4168 cracked_stone_bricks
-setblock 3585 80 -4168 stone_bricks
-setblock 3585 80 -4167 glass_pane
-setblock 3595 80 -4167 glass_pane
-fill 3585 80 -4166 3585 80 -4165 cracked_stone_bricks
-setblock 3595 80 -4166 cracked_stone_bricks
-setblock 3595 80 -4165 stone_bricks
-setblock 3585 80 -4164 stone_bricks
-setblock 3586 80 -4164 mossy_stone_bricks
-setblock 3594 80 -4164 mossy_stone_bricks
-setblock 3595 80 -4164 cracked_stone_bricks
-setblock 3564 80 -4163 oak_log[axis=y]
-fill 3565 80 -4163 3569 80 -4163 pink_terracotta
-setblock 3570 80 -4163 oak_log[axis=y]
-setblock 3587 80 -4163 cracked_stone_bricks
-setblock 3593 80 -4163 mossy_stone_bricks
-fill 3564 80 -4162 3564 80 -4158 pink_terracotta
-fill 3570 80 -4162 3570 80 -4158 pink_terracotta
-fill 3588 80 -4162 3589 80 -4162 stone_bricks
-setblock 3590 80 -4162 cracked_stone_bricks
-fill 3591 80 -4162 3592 80 -4162 stone_bricks
-setblock 3588 80 -4161 oak_log[axis=y]
-setblock 3592 80 -4161 oak_log[axis=y]
-setblock 3565 80 -4160 stone_brick_wall[east=none,north=none,south=none,up=true,waterlogged=false,west=tall]
-setblock 3564 80 -4157 oak_log[axis=y]
-fill 3565 80 -4157 3569 80 -4157 pink_terracotta
-setblock 3570 80 -4157 oak_log[axis=y]
-setblock 3582 80 -4154 stripped_spruce_log[axis=y]
-setblock 3584 80 -4154 oak_log[axis=y]
-setblock 3585 80 -4154 quartz_block
-setblock 3586 80 -4154 glass_pane
-setblock 3587 80 -4154 smooth_quartz
-setblock 3588 80 -4154 oak_log[axis=y]
-fill 3589 80 -4154 3590 80 -4154 glass_pane
-setblock 3591 80 -4154 oak_log[axis=y]
-setblock 3584 80 -4153 quartz_bricks
-setblock 3591 80 -4153 quartz_block
-setblock 3584 80 -4152 glass_pane
-setblock 3591 80 -4152 glass_pane
-setblock 3584 80 -4151 smooth_quartz
-setblock 3591 80 -4151 smooth_quartz
-setblock 3582 80 -4150 stripped_spruce_log[axis=y]
-setblock 3584 80 -4150 oak_log[axis=y]
-setblock 3591 80 -4150 oak_log[axis=y]
-setblock 3584 80 -4149 smooth_quartz
-setblock 3590 80 -4149 bookshelf
-setblock 3591 80 -4149 smooth_quartz
-setblock 3584 80 -4148 glass_pane
-setblock 3591 80 -4148 glass_pane
-setblock 3591 80 -4147 smooth_quartz
-setblock 3584 80 -4146 oak_log[axis=y]
-setblock 3591 80 -4146 oak_log[axis=y]
-setblock 3584 80 -4145 quartz_bricks
-setblock 3591 80 -4145 quartz_bricks
-setblock 3582 80 -4144 stripped_spruce_log[axis=y]
-setblock 3584 80 -4144 glass_pane
-setblock 3591 80 -4144 glass_pane
-setblock 3584 80 -4143 quartz_block
-setblock 3591 80 -4143 smooth_quartz
-setblock 3582 80 -4142 stripped_spruce_log[axis=y]
-setblock 3584 80 -4142 oak_log[axis=y]
-setblock 3585 80 -4142 smooth_quartz
-setblock 3586 80 -4142 oak_log[axis=y]
-setblock 3587 80 -4142 bricks
-setblock 3589 80 -4142 oak_log[axis=y]
-fill 3590 80 -4142 3591 80 -4142 bricks
-setblock 3592 80 -4142 oak_log[axis=y]
-setblock 3586 80 -4141 bricks
-setblock 3592 80 -4141 bricks
-fill 3586 80 -4140 3586 80 -4139 glass_pane
-fill 3592 80 -4140 3592 80 -4139 glass_pane
-setblock 3586 80 -4138 bricks
-setblock 3592 80 -4138 bricks
-setblock 3586 80 -4137 oak_log[axis=y]
-fill 3587 80 -4137 3588 80 -4137 glass_pane
-setblock 3589 80 -4137 bricks
-fill 3590 80 -4137 3591 80 -4137 glass_pane
-setblock 3592 80 -4137 oak_log[axis=y]
-setblock 3590 81 -4173 stone_brick_slab[type=bottom]
-setblock 3588 81 -4172 cracked_stone_bricks
-fill 3589 81 -4172 3590 81 -4172 mossy_stone_bricks
-setblock 3591 81 -4172 cracked_stone_bricks
-setblock 3592 81 -4172 stone_bricks
-setblock 3587 81 -4171 cracked_stone_bricks
-setblock 3593 81 -4171 cracked_stone_bricks
-setblock 3585 81 -4170 stone_brick_slab[type=bottom]
-setblock 3586 81 -4170 mossy_stone_bricks
-setblock 3594 81 -4170 stone_bricks
-setblock 3595 81 -4170 stone_brick_slab[type=bottom]
-setblock 3585 81 -4169 cracked_stone_bricks
-setblock 3595 81 -4169 mossy_stone_bricks
-setblock 3585 81 -4168 mossy_stone_bricks
-setblock 3595 81 -4168 cracked_stone_bricks
-fill 3585 81 -4167 3585 81 -4166 stone_bricks
-setblock 3595 81 -4167 mossy_stone_bricks
-setblock 3595 81 -4166 cracked_stone_bricks
-setblock 3585 81 -4165 cracked_stone_bricks
-setblock 3595 81 -4165 stone_bricks
-fill 3563 81 -4164 3563 81 -4156 spruce_stairs[facing=east,half=bottom,shape=straight,waterlogged=false]
-setblock 3564 81 -4164 spruce_stairs[facing=west,half=top,shape=straight,waterlogged=false]
-setblock 3570 81 -4164 spruce_stairs[facing=east,half=top,shape=straight,waterlogged=false]
-fill 3571 81 -4164 3571 81 -4156 spruce_stairs[facing=west,half=bottom,shape=straight,waterlogged=false]
-setblock 3585 81 -4164 stone_brick_slab[type=bottom]
-setblock 3586 81 -4164 stone_bricks
-setblock 3594 81 -4164 stone_bricks
-setblock 3595 81 -4164 stone_brick_slab[type=bottom]
-setblock 3564 81 -4163 oak_log[axis=y]
-fill 3565 81 -4163 3569 81 -4157 pink_terracotta
-setblock 3570 81 -4163 oak_log[axis=y]
-setblock 3587 81 -4163 mossy_stone_bricks
-setblock 3593 81 -4163 mossy_stone_bricks
-fill 3564 81 -4162 3564 81 -4158 pink_terracotta
-fill 3570 81 -4162 3570 81 -4158 pink_terracotta
-setblock 3588 81 -4162 stone_bricks
-fill 3589 81 -4162 3590 81 -4162 cracked_stone_bricks
-setblock 3591 81 -4162 stone_bricks
-setblock 3592 81 -4162 mossy_stone_bricks
-fill 3587 81 -4161 3593 81 -4161 brick_slab[type=bottom]
-setblock 3588 81 -4160 brick_slab[type=bottom]
-setblock 3592 81 -4160 brick_slab[type=bottom]
-setblock 3564 81 -4157 oak_log[axis=y]
-setblock 3570 81 -4157 oak_log[axis=y]
-setblock 3564 81 -4156 spruce_stairs[facing=west,half=top,shape=straight,waterlogged=false]
-setblock 3570 81 -4156 spruce_stairs[facing=east,half=top,shape=straight,waterlogged=false]
-setblock 3582 81 -4154 stripped_spruce_log[axis=y]
-setblock 3584 81 -4154 oak_log[axis=y]
-setblock 3585 81 -4154 quartz_block
-setblock 3586 81 -4154 glass_pane
-setblock 3587 81 -4154 smooth_quartz
-setblock 3588 81 -4154 oak_log[axis=y]
-fill 3589 81 -4154 3590 81 -4154 glass_pane
-setblock 3591 81 -4154 oak_log[axis=y]
-setblock 3584 81 -4153 smooth_quartz
-setblock 3591 81 -4153 quartz_bricks
-setblock 3584 81 -4152 glass_pane
-setblock 3591 81 -4152 glass_pane
-setblock 3584 81 -4151 smooth_quartz
-setblock 3591 81 -4151 quartz_bricks
-setblock 3582 81 -4150 stripped_spruce_log[axis=y]
-setblock 3584 81 -4150 oak_log[axis=y]
-setblock 3591 81 -4150 oak_log[axis=y]
-setblock 3584 81 -4149 quartz_bricks
-setblock 3591 81 -4149 smooth_quartz
-setblock 3584 81 -4148 glass_pane
-setblock 3591 81 -4148 glass_pane
-setblock 3584 81 -4147 smooth_quartz
-setblock 3591 81 -4147 smooth_quartz
-setblock 3584 81 -4146 oak_log[axis=y]
-setblock 3591 81 -4146 oak_log[axis=y]
-setblock 3584 81 -4145 smooth_quartz
-setblock 3591 81 -4145 smooth_quartz
-setblock 3582 81 -4144 stripped_spruce_log[axis=y]
-setblock 3584 81 -4144 glass_pane
-setblock 3591 81 -4144 glass_pane
-setblock 3584 81 -4143 smooth_quartz
-setblock 3591 81 -4143 quartz_bricks
-setblock 3582 81 -4142 stripped_spruce_log[axis=y]
-setblock 3584 81 -4142 oak_log[axis=y]
-setblock 3585 81 -4142 quartz_block
-setblock 3586 81 -4142 oak_log[axis=y]
-fill 3587 81 -4142 3588 81 -4142 bricks
-setblock 3589 81 -4142 oak_log[axis=y]
-fill 3590 81 -4142 3591 81 -4142 bricks
-setblock 3592 81 -4142 oak_log[axis=y]
-setblock 3586 81 -4141 bricks
-setblock 3592 81 -4141 bricks
-fill 3586 81 -4140 3586 81 -4139 glass_pane
-fill 3592 81 -4140 3592 81 -4139 glass_pane
-setblock 3586 81 -4138 bricks
-setblock 3592 81 -4138 bricks
-setblock 3586 81 -4137 oak_log[axis=y]
-fill 3587 81 -4137 3588 81 -4137 glass_pane
-setblock 3589 81 -4137 bricks
-fill 3590 81 -4137 3591 81 -4137 glass_pane
-setblock 3592 81 -4137 oak_log[axis=y]
-fill 3588 82 -4172 3592 82 -4172 stripped_oak_log[axis=y]
-setblock 3587 82 -4171 stripped_oak_log[axis=y]
-fill 3588 82 -4171 3589 82 -4163 spruce_planks
-fill 3591 82 -4171 3592 82 -4163 spruce_planks
-setblock 3593 82 -4171 stripped_oak_log[axis=y]
-setblock 3586 82 -4170 stripped_oak_log[axis=y]
-fill 3587 82 -4170 3587 82 -4164 spruce_planks
-fill 3590 82 -4170 3590 82 -4163 spruce_planks
-fill 3593 82 -4170 3593 82 -4164 spruce_planks
-setblock 3594 82 -4170 stripped_oak_log[axis=y]
-fill 3585 82 -4169 3585 82 -4165 stripped_oak_log[axis=y]
-fill 3586 82 -4169 3586 82 -4165 spruce_planks
-fill 3594 82 -4169 3594 82 -4165 spruce_planks
-fill 3595 82 -4169 3595 82 -4165 stripped_oak_log[axis=y]
-setblock 3564 82 -4164 spruce_stairs[facing=east,half=bottom,shape=straight,waterlogged=false]
-setblock 3565 82 -4164 spruce_stairs[facing=west,half=top,shape=straight,waterlogged=false]
-setblock 3569 82 -4164 spruce_stairs[facing=east,half=top,shape=straight,waterlogged=false]
-setblock 3570 82 -4164 spruce_stairs[facing=west,half=bottom,shape=straight,waterlogged=false]
-setblock 3586 82 -4164 stripped_oak_log[axis=y]
-setblock 3594 82 -4164 stripped_oak_log[axis=y]
-fill 3564 82 -4163 3564 82 -4161 brick_stairs[facing=east,half=bottom,shape=straight,waterlogged=false]
-fill 3565 82 -4163 3569 82 -4157 pink_terracotta
-fill 3570 82 -4163 3570 82 -4157 brick_stairs[facing=west,half=bottom,shape=straight,waterlogged=false]
-setblock 3587 82 -4163 stripped_oak_log[axis=y]
-setblock 3593 82 -4163 stripped_oak_log[axis=y]
-fill 3588 82 -4162 3592 82 -4162 stripped_oak_log[axis=y]
-setblock 3564 82 -4160 bricks
-fill 3564 82 -4159 3564 82 -4157 brick_stairs[facing=east,half=bottom,shape=straight,waterlogged=false]
-setblock 3564 82 -4156 spruce_stairs[facing=east,half=bottom,shape=straight,waterlogged=false]
-setblock 3565 82 -4156 spruce_stairs[facing=west,half=top,shape=straight,waterlogged=false]
-setblock 3569 82 -4156 spruce_stairs[facing=east,half=top,shape=straight,waterlogged=false]
-setblock 3570 82 -4156 spruce_stairs[facing=west,half=bottom,shape=straight,waterlogged=false]
-fill 3581 82 -4155 3582 82 -4141 spruce_slab[type=bottom]
-fill 3583 82 -4155 3583 82 -4141 spruce_slab[type=top]
-fill 3592 82 -4155 3592 82 -4143 spruce_stairs[facing=west]
-fill 3584 82 -4154 3584 82 -4142 oak_log[axis=z]
-fill 3585 82 -4154 3590 82 -4154 oak_log[axis=x]
-fill 3591 82 -4154 3591 82 -4143 oak_log[axis=z]
-fill 3585 82 -4142 3585 82 -4136 spruce_stairs[facing=east]
-fill 3586 82 -4142 3586 82 -4137 oak_log[axis=z]
-fill 3587 82 -4142 3591 82 -4142 oak_log[axis=x]
-fill 3592 82 -4142 3592 82 -4137 oak_log[axis=z]
-fill 3587 82 -4137 3588 82 -4137 oak_log[axis=x]
-setblock 3589 82 -4137 bricks
-fill 3590 82 -4137 3591 82 -4137 oak_log[axis=x]
-setblock 3588 83 -4172 cracked_stone_bricks
-fill 3589 83 -4172 3591 83 -4172 stone_bricks
-setblock 3592 83 -4172 cracked_stone_bricks
-setblock 3587 83 -4171 stone_bricks
-setblock 3593 83 -4171 stone_bricks
-setblock 3586 83 -4170 mossy_stone_bricks
-setblock 3594 83 -4170 cracked_stone_bricks
-fill 3585 83 -4169 3585 83 -4167 stone_bricks
-setblock 3595 83 -4169 cracked_stone_bricks
-setblock 3595 83 -4168 stone_bricks
-setblock 3590 83 -4167 spruce_fence
-setblock 3595 83 -4167 cracked_stone_bricks
-setblock 3585 83 -4166 cracked_stone_bricks
-fill 3586 83 -4166 3586 83 -4165 bookshelf
-fill 3594 83 -4166 3594 83 -4165 bookshelf
-fill 3595 83 -4166 3595 83 -4165 stone_bricks
-setblock 3585 83 -4165 stone_bricks
-setblock 3565 83 -4164 spruce_stairs[facing=east,half=bottom,shape=straight,waterlogged=false]
-setblock 3566 83 -4164 spruce_stairs[facing=west,half=top,shape=straight,waterlogged=false]
-setblock 3568 83 -4164 spruce_stairs[facing=east,half=top,shape=straight,waterlogged=false]
-setblock 3569 83 -4164 spruce_stairs[facing=west,half=bottom,shape=straight,waterlogged=false]
-setblock 3586 83 -4164 cracked_stone_bricks
-setblock 3588 83 -4164 bookshelf
-setblock 3592 83 -4164 bookshelf
-setblock 3594 83 -4164 cracked_stone_bricks
-fill 3565 83 -4163 3565 83 -4162 brick_stairs[facing=east,half=bottom,shape=straight,waterlogged=false]
-fill 3566 83 -4163 3568 83 -4157 pink_terracotta
-fill 3569 83 -4163 3569 83 -4157 brick_stairs[facing=west,half=bottom,shape=straight,waterlogged=false]
-setblock 3587 83 -4163 stone_bricks
-setblock 3593 83 -4163 stone_bricks
-setblock 3588 83 -4162 cracked_stone_bricks
-setblock 3589 83 -4162 mossy_stone_bricks
-setblock 3590 83 -4162 cracked_stone_bricks
-setblock 3591 83 -4162 stone_bricks
-setblock 3592 83 -4162 mossy_stone_bricks
-setblock 3565 83 -4161 bricks
-setblock 3564 83 -4160 bricks
-setblock 3565 83 -4160 pink_terracotta
-setblock 3565 83 -4159 bricks
-fill 3565 83 -4158 3565 83 -4157 brick_stairs[facing=east,half=bottom,shape=straight,waterlogged=false]
-setblock 3565 83 -4156 spruce_stairs[facing=east,half=bottom,shape=straight,waterlogged=false]
-setblock 3566 83 -4156 spruce_stairs[facing=west,half=top,shape=straight,waterlogged=false]
-setblock 3568 83 -4156 spruce_stairs[facing=east,half=top,shape=straight,waterlogged=false]
-setblock 3569 83 -4156 spruce_stairs[facing=west,half=bottom,shape=straight,waterlogged=false]
-setblock 3584 83 -4155 spruce_stairs[facing=east]
-setblock 3591 83 -4155 spruce_stairs[facing=west]
-fill 3584 83 -4154 3584 83 -4142 brick_stairs[facing=east]
-setblock 3585 83 -4154 quartz_block
-setblock 3586 83 -4154 quartz_bricks
-setblock 3587 83 -4154 smooth_quartz
-fill 3588 83 -4154 3590 83 -4154 quartz_block
-fill 3591 83 -4154 3591 83 -4142 brick_stairs[facing=west]
-setblock 3585 83 -4142 quartz_bricks
-fill 3586 83 -4142 3586 83 -4137 brick_stairs[facing=east]
-fill 3587 83 -4142 3590 83 -4142 quartz_block
-fill 3592 83 -4142 3592 83 -4137 brick_stairs[facing=west]
-setblock 3584 83 -4141 spruce_stairs[facing=east]
-setblock 3591 83 -4141 spruce_stairs[facing=west]
-fill 3587 83 -4137 3588 83 -4137 spruce_planks
-setblock 3589 83 -4137 bricks
-fill 3590 83 -4137 3591 83 -4137 spruce_planks
-setblock 3586 83 -4136 spruce_stairs[facing=east]
-setblock 3592 83 -4136 spruce_stairs[facing=west]
-fill 3588 84 -4172 3589 84 -4172 cracked_stone_bricks
-setblock 3590 84 -4172 spruce_planks
-fill 3591 84 -4172 3592 84 -4172 cracked_stone_bricks
-setblock 3587 84 -4171 light_blue_stained_glass_pane
-setblock 3593 84 -4171 light_blue_stained_glass_pane
-setblock 3586 84 -4170 stone_bricks
-setblock 3594 84 -4170 stone_bricks
-setblock 3585 84 -4169 cracked_stone_bricks
-setblock 3595 84 -4169 mossy_stone_bricks
-setblock 3585 84 -4168 mossy_stone_bricks
-setblock 3595 84 -4168 stone_bricks
-setblock 3585 84 -4167 light_blue_stained_glass_pane
-setblock 3595 84 -4167 light_blue_stained_glass_pane
-setblock 3585 84 -4166 cracked_stone_bricks
-fill 3586 84 -4166 3586 84 -4165 bookshelf
-fill 3594 84 -4166 3594 84 -4165 bookshelf
-setblock 3595 84 -4166 cracked_stone_bricks
-setblock 3585 84 -4165 stone_bricks
-setblock 3595 84 -4165 stone_bricks
-setblock 3566 84 -4164 spruce_stairs[facing=east,half=bottom,shape=straight,waterlogged=false]
-fill 3567 84 -4164 3567 84 -4156 spruce_planks
-setblock 3568 84 -4164 spruce_stairs[facing=west,half=bottom,shape=straight,waterlogged=false]
-setblock 3586 84 -4164 mossy_stone_bricks
-setblock 3588 84 -4164 bookshelf
-setblock 3592 84 -4164 bookshelf
-setblock 3594 84 -4164 mossy_stone_bricks
-fill 3566 84 -4163 3566 84 -4161 brick_stairs[facing=east,half=bottom,shape=straight,waterlogged=false]
-fill 3568 84 -4163 3568 84 -4157 brick_stairs[facing=west,half=bottom,shape=straight,waterlogged=false]
-setblock 3587 84 -4163 stone_bricks
-setblock 3593 84 -4163 cracked_stone_bricks
-fill 3588 84 -4162 3589 84 -4162 cracked_stone_bricks
-setblock 3590 84 -4162 mossy_stone_bricks
-setblock 3591 84 -4162 stone_bricks
-setblock 3592 84 -4162 cracked_stone_bricks
-setblock 3565 84 -4161 bricks
-setblock 3564 84 -4160 bricks
-setblock 3565 84 -4160 pink_terracotta
-setblock 3566 84 -4160 bricks
-setblock 3565 84 -4159 bricks
-fill 3566 84 -4159 3566 84 -4157 brick_stairs[facing=east,half=bottom,shape=straight,waterlogged=false]
-setblock 3566 84 -4156 spruce_stairs[facing=east,half=bottom,shape=straight,waterlogged=false]
-setblock 3568 84 -4156 spruce_stairs[facing=west,half=bottom,shape=straight,waterlogged=false]
-setblock 3585 84 -4155 spruce_stairs[facing=east]
-setblock 3590 84 -4155 spruce_stairs[facing=west]
-fill 3585 84 -4154 3585 84 -4142 brick_stairs[facing=east]
-setblock 3586 84 -4154 quartz_block
-setblock 3587 84 -4154 smooth_quartz
-setblock 3588 84 -4154 quartz_block
-setblock 3589 84 -4154 smooth_quartz
-fill 3590 84 -4154 3590 84 -4142 brick_stairs[facing=west]
-setblock 3586 84 -4142 smooth_quartz
-fill 3587 84 -4142 3587 84 -4137 brick_stairs[facing=east]
-fill 3588 84 -4142 3589 84 -4142 quartz_block
-fill 3591 84 -4142 3591 84 -4137 brick_stairs[facing=west]
-setblock 3585 84 -4141 spruce_stairs[facing=east]
-setblock 3590 84 -4141 spruce_stairs[facing=west]
-setblock 3588 84 -4137 spruce_planks
-setblock 3589 84 -4137 bricks
-setblock 3590 84 -4137 spruce_planks
-setblock 3587 84 -4136 spruce_stairs[facing=east]
-setblock 3591 84 -4136 spruce_stairs[facing=west]
-setblock 3588 85 -4172 mossy_stone_bricks
-setblock 3589 85 -4172 stone_bricks
-setblock 3590 85 -4172 spruce_planks
-setblock 3591 85 -4172 mossy_stone_bricks
-setblock 3592 85 -4172 cracked_stone_bricks
-setblock 3587 85 -4171 light_blue_stained_glass_pane
-setblock 3593 85 -4171 light_blue_stained_glass_pane
-setblock 3586 85 -4170 cracked_stone_bricks
-setblock 3594 85 -4170 cracked_stone_bricks
-fill 3585 85 -4169 3585 85 -4168 cracked_stone_bricks
-setblock 3595 85 -4169 stone_bricks
-setblock 3595 85 -4168 mossy_stone_bricks
-setblock 3585 85 -4167 light_blue_stained_glass_pane
-setblock 3595 85 -4167 light_blue_stained_glass_pane
-fill 3585 85 -4166 3585 85 -4165 mossy_stone_bricks
-fill 3586 85 -4166 3586 85 -4165 bookshelf
-fill 3594 85 -4166 3594 85 -4165 bookshelf
-setblock 3595 85 -4166 stone_bricks
-setblock 3595 85 -4165 mossy_stone_bricks
-setblock 3567 85 -4164 spruce_slab[type=bottom,waterlogged=false]
-setblock 3586 85 -4164 mossy_stone_bricks
-setblock 3588 85 -4164 bookshelf
-setblock 3592 85 -4164 bookshelf
-setblock 3594 85 -4164 cracked_stone_bricks
-setblock 3587 85 -4163 cracked_stone_bricks
-setblock 3593 85 -4163 stone_bricks
-setblock 3567 85 -4162 spruce_slab[type=bottom,waterlogged=false]
-fill 3588 85 -4162 3589 85 -4162 stone_bricks
-fill 3590 85 -4162 3591 85 -4162 cracked_stone_bricks
-setblock 3592 85 -4162 stone_bricks
-setblock 3565 85 -4161 bricks
-setblock 3564 85 -4160 bricks
-setblock 3565 85 -4160 campfire[facing=east,lit=true,signal_fire=false,waterlogged=false]
-setblock 3566 85 -4160 bricks
-setblock 3567 85 -4160 spruce_slab[type=bottom,waterlogged=false]
-setblock 3565 85 -4159 bricks
-setblock 3567 85 -4158 spruce_slab[type=bottom,waterlogged=false]
-setblock 3567 85 -4156 spruce_slab[type=bottom,waterlogged=false]
-setblock 3586 85 -4155 spruce_stairs[facing=east]
-setblock 3589 85 -4155 spruce_stairs[facing=west]
-fill 3586 85 -4154 3586 85 -4142 brick_stairs[facing=east]
-setblock 3587 85 -4154 smooth_quartz
-setblock 3588 85 -4154 quartz_bricks
-fill 3589 85 -4154 3589 85 -4142 brick_stairs[facing=west]
-setblock 3587 85 -4142 smooth_quartz
-fill 3588 85 -4142 3588 85 -4137 brick_stairs[facing=east]
-fill 3590 85 -4142 3590 85 -4137 brick_stairs[facing=west]
-setblock 3586 85 -4141 spruce_stairs[facing=east]
-setblock 3589 85 -4141 spruce_stairs[facing=west]
-setblock 3589 85 -4137 bricks
-setblock 3588 85 -4136 spruce_stairs[facing=east]
-setblock 3590 85 -4136 spruce_stairs[facing=west]
-setblock 3588 86 -4172 mossy_stone_bricks
-setblock 3589 86 -4172 stone_bricks
-setblock 3590 86 -4172 spruce_planks
-fill 3591 86 -4172 3592 86 -4172 mossy_stone_bricks
-setblock 3587 86 -4171 light_blue_stained_glass_pane
-setblock 3593 86 -4171 light_blue_stained_glass_pane
-setblock 3586 86 -4170 mossy_stone_bricks
-setblock 3594 86 -4170 mossy_stone_bricks
-setblock 3585 86 -4169 cracked_stone_bricks
-fill 3595 86 -4169 3595 86 -4168 stone_bricks
-setblock 3585 86 -4168 mossy_stone_bricks
-setblock 3585 86 -4167 light_blue_stained_glass_pane
-setblock 3595 86 -4167 light_blue_stained_glass_pane
-setblock 3585 86 -4166 mossy_stone_bricks
-fill 3595 86 -4166 3595 86 -4165 stone_bricks
-setblock 3585 86 -4165 stone_bricks
-setblock 3586 86 -4164 mossy_stone_bricks
-setblock 3594 86 -4164 cracked_stone_bricks
-setblock 3587 86 -4163 stone_bricks
-setblock 3593 86 -4163 stone_bricks
-fill 3588 86 -4162 3591 86 -4162 stone_bricks
-setblock 3592 86 -4162 cracked_stone_bricks
-setblock 3565 86 -4161 spruce_slab[type=bottom,waterlogged=false]
-setblock 3564 86 -4160 spruce_slab[type=bottom,waterlogged=false]
-setblock 3566 86 -4160 spruce_slab[type=bottom,waterlogged=false]
-setblock 3565 86 -4159 spruce_slab[type=bottom,waterlogged=false]
-setblock 3587 86 -4155 spruce_stairs[facing=east]
-setblock 3588 86 -4155 spruce_stairs[facing=west]
-fill 3587 86 -4154 3587 86 -4142 brick_stairs[facing=east]
-fill 3588 86 -4154 3588 86 -4142 brick_stairs[facing=west]
-fill 3589 86 -4142 3589 86 -4138 spruce_planks
-setblock 3587 86 -4141 spruce_stairs[facing=east]
-setblock 3588 86 -4141 spruce_stairs[facing=west]
-setblock 3589 86 -4137 cobblestone
-setblock 3589 86 -4136 spruce_planks
-fill 3588 87 -4172 3589 87 -4172 stone_bricks
-setblock 3590 87 -4172 mossy_stone_bricks
-setblock 3591 87 -4172 cracked_stone_bricks
-setblock 3592 87 -4172 stone_bricks
-setblock 3587 87 -4171 stone_bricks
-setblock 3593 87 -4171 cracked_stone_bricks
-setblock 3586 87 -4170 cracked_stone_bricks
-setblock 3594 87 -4170 cracked_stone_bricks
-setblock 3585 87 -4169 stone_bricks
-setblock 3595 87 -4169 cracked_stone_bricks
-setblock 3585 87 -4168 mossy_stone_bricks
-setblock 3595 87 -4168 stone_bricks
-setblock 3585 87 -4167 stone_bricks
-setblock 3595 87 -4167 cracked_stone_bricks
-fill 3585 87 -4166 3585 87 -4165 cracked_stone_bricks
-setblock 3595 87 -4166 stone_bricks
-setblock 3595 87 -4165 cracked_stone_bricks
-setblock 3586 87 -4164 stone_bricks
-setblock 3594 87 -4164 stone_bricks
-setblock 3587 87 -4163 stone_bricks
-setblock 3593 87 -4163 mossy_stone_bricks
-fill 3588 87 -4162 3589 87 -4162 stone_bricks
-setblock 3590 87 -4162 cracked_stone_bricks
-setblock 3591 87 -4162 stone_bricks
-setblock 3592 87 -4162 mossy_stone_bricks
-fill 3589 87 -4142 3589 87 -4138 spruce_slab[type=bottom]
-setblock 3589 87 -4137 bricks
-setblock 3589 87 -4136 spruce_slab[type=bottom]
-fill 3588 88 -4172 3592 88 -4172 stripped_oak_log[axis=y]
-setblock 3587 88 -4171 stripped_oak_log[axis=y]
-fill 3588 88 -4171 3589 88 -4163 spruce_planks
-fill 3591 88 -4171 3592 88 -4163 spruce_planks
-setblock 3593 88 -4171 stripped_oak_log[axis=y]
-setblock 3586 88 -4170 stripped_oak_log[axis=y]
-fill 3587 88 -4170 3587 88 -4164 spruce_planks
-fill 3590 88 -4170 3590 88 -4163 spruce_planks
-fill 3593 88 -4170 3593 88 -4164 spruce_planks
-setblock 3594 88 -4170 stripped_oak_log[axis=y]
-fill 3585 88 -4169 3585 88 -4165 stripped_oak_log[axis=y]
-fill 3586 88 -4169 3586 88 -4165 spruce_planks
-fill 3594 88 -4169 3594 88 -4165 spruce_planks
-fill 3595 88 -4169 3595 88 -4165 stripped_oak_log[axis=y]
-setblock 3586 88 -4164 stripped_oak_log[axis=y]
-setblock 3594 88 -4164 stripped_oak_log[axis=y]
-setblock 3587 88 -4163 stripped_oak_log[axis=y]
-setblock 3593 88 -4163 stripped_oak_log[axis=y]
-fill 3588 88 -4162 3592 88 -4162 stripped_oak_log[axis=y]
-setblock 3589 88 -4137 bricks
-fill 3588 89 -4172 3592 89 -4172 spruce_planks
-fill 3587 89 -4171 3588 89 -4171 spruce_planks
-fill 3592 89 -4171 3593 89 -4171 spruce_planks
-fill 3586 89 -4170 3586 89 -4169 spruce_planks
-fill 3594 89 -4170 3594 89 -4169 spruce_planks
-fill 3585 89 -4169 3585 89 -4165 spruce_planks
-setblock 3589 89 -4169 spruce_stairs[facing=north]
-fill 3595 89 -4169 3595 89 -4165 spruce_planks
-setblock 3590 89 -4167 waxed_copper_block
-setblock 3588 89 -4166 lectern[facing=east]
-fill 3586 89 -4165 3586 89 -4164 spruce_planks
-fill 3594 89 -4165 3594 89 -4164 spruce_planks
-fill 3587 89 -4163 3588 89 -4163 spruce_planks
-fill 3592 89 -4163 3593 89 -4163 spruce_planks
-fill 3588 89 -4162 3592 89 -4162 spruce_planks
-setblock 3589 89 -4137 campfire[lit=true]
-fill 3588 90 -4172 3592 90 -4172 bricks
-fill 3587 90 -4171 3588 90 -4171 bricks
-fill 3592 90 -4171 3593 90 -4171 bricks
-fill 3586 90 -4170 3586 90 -4169 bricks
-fill 3594 90 -4170 3594 90 -4169 bricks
-fill 3585 90 -4169 3585 90 -4165 bricks
-fill 3595 90 -4169 3595 90 -4165 bricks
-setblock 3590 90 -4167 waxed_cut_copper
-fill 3586 90 -4165 3586 90 -4164 bricks
-fill 3594 90 -4165 3594 90 -4164 bricks
-fill 3587 90 -4163 3588 90 -4163 bricks
-fill 3592 90 -4163 3593 90 -4163 bricks
-fill 3588 90 -4162 3589 90 -4162 bricks
-fill 3591 90 -4162 3592 90 -4162 bricks
-fill 3589 91 -4172 3591 91 -4171 bricks
-fill 3587 91 -4171 3588 91 -4171 bricks
-fill 3592 91 -4171 3593 91 -4171 bricks
-fill 3586 91 -4170 3587 91 -4170 bricks
-fill 3593 91 -4170 3594 91 -4170 bricks
-fill 3586 91 -4169 3586 91 -4164 bricks
-fill 3594 91 -4169 3594 91 -4164 bricks
-fill 3585 91 -4168 3585 91 -4166 bricks
-fill 3595 91 -4168 3595 91 -4166 bricks
-setblock 3590 91 -4167 waxed_cut_copper
-setblock 3590 91 -4166 waxed_copper_block
-fill 3587 91 -4164 3587 91 -4163 bricks
-fill 3593 91 -4164 3593 91 -4163 bricks
-fill 3588 91 -4163 3589 91 -4163 bricks
-fill 3591 91 -4163 3592 91 -4163 bricks
-setblock 3589 91 -4162 bricks
-setblock 3591 91 -4162 bricks
-fill 3588 92 -4171 3592 92 -4171 spruce_planks
-fill 3587 92 -4170 3588 92 -4170 spruce_planks
-fill 3592 92 -4170 3593 92 -4170 spruce_planks
-fill 3586 92 -4169 3587 92 -4169 spruce_planks
-fill 3593 92 -4169 3594 92 -4169 spruce_planks
-fill 3586 92 -4168 3586 92 -4165 spruce_planks
-fill 3594 92 -4168 3594 92 -4165 spruce_planks
-fill 3587 92 -4165 3587 92 -4164 spruce_planks
-setblock 3590 92 -4165 waxed_copper_block
-fill 3593 92 -4165 3593 92 -4164 spruce_planks
-fill 3588 92 -4164 3588 92 -4163 spruce_planks
-setblock 3590 92 -4164 end_rod[facing=south]
-fill 3592 92 -4164 3592 92 -4163 spruce_planks
-setblock 3589 92 -4163 spruce_planks
-setblock 3591 92 -4163 spruce_planks
-fill 3588 93 -4170 3592 93 -4169 bricks
-fill 3587 93 -4169 3587 93 -4165 bricks
-fill 3593 93 -4169 3593 93 -4165 bricks
-fill 3588 93 -4168 3588 93 -4164 bricks
-fill 3592 93 -4168 3592 93 -4164 bricks
-fill 3589 93 -4165 3589 93 -4164 bricks
-fill 3591 93 -4165 3591 93 -4164 bricks
-fill 3589 94 -4169 3591 94 -4168 bricks
-fill 3588 94 -4168 3588 94 -4166 bricks
-fill 3592 94 -4168 3592 94 -4166 bricks
-fill 3589 94 -4167 3589 94 -4165 bricks
-fill 3591 94 -4167 3591 94 -4165 bricks
-setblock 3590 95 -4167 lightning_rod[facing=up]
-setblock 3560 73 -4167 lantern
-setblock 3569 74 -4172 spruce_hanging_sign[rotation=12]{front_text:{messages:['{"text": ""}','{"text": "Tea Corner"}','{"text": ""}','{"text": ""}']}}
-setblock 3569 76 -4174 lantern
-setblock 3569 76 -4170 lantern
-setblock 3575 77 -4174 lantern[hanging=true]
-setblock 3565 77 -4162 red_bed[facing=west,occupied=false,part=head]
-setblock 3566 77 -4162 red_bed[facing=west,occupied=false,part=foot]
-setblock 3565 77 -4161 red_bed[facing=west,occupied=false,part=head]
-setblock 3566 77 -4161 red_bed[facing=west,occupied=false,part=foot]
-setblock 3570 77 -4160 oak_door[facing=west,half=lower,hinge=left,open=false,powered=false]
-setblock 3590 78 -4171 ladder[facing=south]
-fill 3589 78 -4168 3591 78 -4166 blue_carpet
-setblock 3593 78 -4166 light_blue_bed[facing=north,part=head]
-setblock 3593 78 -4165 light_blue_bed[facing=north,part=foot]
-setblock 3565 78 -4164 spruce_trapdoor[facing=north,half=bottom,open=true]
-setblock 3567 78 -4164 spruce_trapdoor[facing=north,half=bottom,open=true]
-setblock 3569 78 -4164 spruce_trapdoor[facing=north,half=bottom,open=true]
-setblock 3563 78 -4162 spruce_trapdoor[facing=west,half=bottom,open=true]
-setblock 3569 78 -4162 flower_pot
-setblock 3590 78 -4162 oak_door[facing=north,half=lower,hinge=left,open=false]
-setblock 3563 78 -4160 spruce_trapdoor[facing=west,half=bottom,open=true]
-setblock 3570 78 -4160 oak_door[facing=west,half=upper,hinge=left,open=false,powered=false]
-setblock 3565 78 -4159 lantern[hanging=false,waterlogged=false]
-setblock 3563 78 -4158 spruce_trapdoor[facing=west,half=bottom,open=true]
-setblock 3565 78 -4156 spruce_trapdoor[facing=south,half=bottom,open=true]
-setblock 3567 78 -4156 spruce_trapdoor[facing=south,half=bottom,open=true]
-setblock 3569 78 -4156 spruce_trapdoor[facing=south,half=bottom,open=true]
-setblock 3575 78 -4154 lantern[hanging=true]
-setblock 3579 78 -4154 white_wall_banner[facing=west]
-setblock 3576 78 -4153 lantern[hanging=true]
-setblock 3579 78 -4153 yellow_wall_banner[facing=west]
-setblock 3579 78 -4152 red_wall_banner[facing=west]
-setblock 3583 78 -4141 poppy
-setblock 3583 78 -4139 cornflower
-setblock 3583 78 -4138 poppy
-fill 3575 79 -4174 3576 79 -4174 spruce_trapdoor[half=bottom]
-setblock 3590 79 -4171 ladder[facing=south]
-setblock 3565 79 -4164 spruce_trapdoor[facing=north,half=bottom,open=true]
-setblock 3567 79 -4164 spruce_trapdoor[facing=north,half=bottom,open=true]
-setblock 3569 79 -4164 spruce_trapdoor[facing=north,half=bottom,open=true]
-setblock 3563 79 -4162 spruce_trapdoor[facing=west,half=bottom,open=true]
-setblock 3590 79 -4162 oak_door[facing=north,half=upper,hinge=left,open=false]
-setblock 3587 79 -4161 spruce_wall_sign[facing=south]{front_text:{messages:['{"text": ""}','{"text": "Observatory"}','{"text": "Quiet at dusk"}','{"text": ""}']}}
-setblock 3563 79 -4160 spruce_trapdoor[facing=west,half=bottom,open=true]
-setblock 3563 79 -4158 spruce_trapdoor[facing=west,half=bottom,open=true]
-setblock 3565 79 -4156 spruce_trapdoor[facing=south,half=bottom,open=true]
-setblock 3567 79 -4156 spruce_trapdoor[facing=south,half=bottom,open=true]
-setblock 3569 79 -4156 spruce_trapdoor[facing=south,half=bottom,open=true]
-setblock 3589 79 -4152 yellow_bed[facing=east,part=foot]
-setblock 3590 79 -4152 yellow_bed[facing=east,part=head]
-setblock 3589 79 -4150 orange_bed[facing=east,part=foot]
-setblock 3590 79 -4150 orange_bed[facing=east,part=head]
-fill 3586 79 -4148 3587 79 -4146 orange_carpet
-setblock 3584 79 -4147 oak_door[facing=east,half=lower,hinge=left,open=false]
-setblock 3583 79 -4143 potted_red_tulip
-fill 3585 79 -4140 3585 79 -4139 spruce_trapdoor[facing=west,half=top]
-fill 3587 79 -4136 3588 79 -4136 spruce_trapdoor[facing=south,half=top]
-fill 3590 79 -4136 3591 79 -4136 spruce_trapdoor[facing=south,half=top]
-setblock 3590 80 -4171 ladder[facing=south]
-setblock 3588 80 -4160 lantern[hanging=true]
-setblock 3592 80 -4160 lantern[hanging=true]
-setblock 3585 80 -4155 spruce_trapdoor[facing=north,half=bottom,open=true]
-fill 3587 80 -4155 3588 80 -4155 spruce_trapdoor[facing=north,half=bottom,open=true]
-setblock 3591 80 -4155 spruce_trapdoor[facing=north,half=bottom,open=true]
-fill 3575 80 -4154 3576 80 -4154 spruce_trapdoor[half=bottom]
-setblock 3576 80 -4153 spruce_trapdoor[half=bottom]
-setblock 3583 80 -4153 spruce_trapdoor[facing=west,half=bottom,open=true]
-setblock 3592 80 -4153 spruce_trapdoor[facing=east,half=bottom,open=true]
-setblock 3583 80 -4151 spruce_trapdoor[facing=west,half=bottom,open=true]
-setblock 3592 80 -4151 spruce_trapdoor[facing=east,half=bottom,open=true]
-setblock 3583 80 -4149 spruce_trapdoor[facing=west,half=bottom,open=true]
-setblock 3592 80 -4149 spruce_trapdoor[facing=east,half=bottom,open=true]
-setblock 3583 80 -4147 spruce_trapdoor[facing=west,half=bottom,open=true]
-setblock 3584 80 -4147 oak_door[facing=east,half=upper,hinge=left,open=false]
-setblock 3592 80 -4147 spruce_trapdoor[facing=east,half=bottom,open=true]
-setblock 3583 80 -4146 spruce_wall_sign[facing=west]{front_text:{messages:['{"text": ""}','{"text": "Furrow Farm"}','{"text": "Have you eaten?"}','{"text": ""}']}}
-setblock 3583 80 -4145 spruce_trapdoor[facing=west,half=bottom,open=true]
-setblock 3588 80 -4145 white_carpet
-setblock 3592 80 -4145 spruce_trapdoor[facing=east,half=bottom,open=true]
-setblock 3583 80 -4143 spruce_trapdoor[facing=west,half=bottom,open=true]
-setblock 3592 80 -4143 spruce_trapdoor[facing=east,half=bottom,open=true]
-setblock 3585 80 -4141 spruce_trapdoor[facing=west,half=bottom,open=true]
-setblock 3585 80 -4140 potted_allium
-setblock 3588 80 -4140 white_carpet
-setblock 3585 80 -4139 potted_cornflower
-setblock 3585 80 -4138 spruce_trapdoor[facing=west,half=bottom,open=true]
-setblock 3586 80 -4136 spruce_trapdoor[facing=south,half=bottom,open=true]
-setblock 3587 80 -4136 potted_allium
-setblock 3588 80 -4136 potted_poppy
-setblock 3589 80 -4136 spruce_trapdoor[facing=south,half=bottom,open=true]
-fill 3590 80 -4136 3591 80 -4136 potted_poppy
-setblock 3592 80 -4136 spruce_trapdoor[facing=south,half=bottom,open=true]
-setblock 3590 81 -4171 ladder[facing=south]
-setblock 3590 81 -4167 lantern[hanging=true]
-setblock 3585 81 -4155 spruce_trapdoor[facing=north,half=bottom,open=true]
-fill 3587 81 -4155 3588 81 -4155 spruce_trapdoor[facing=north,half=bottom,open=true]
-setblock 3591 81 -4155 spruce_trapdoor[facing=north,half=bottom,open=true]
-setblock 3583 81 -4153 spruce_trapdoor[facing=west,half=bottom,open=true]
-setblock 3592 81 -4153 spruce_trapdoor[facing=east,half=bottom,open=true]
-setblock 3587 81 -4152 lantern[hanging=true]
-setblock 3583 81 -4151 spruce_trapdoor[facing=west,half=bottom,open=true]
-setblock 3592 81 -4151 spruce_trapdoor[facing=east,half=bottom,open=true]
-setblock 3583 81 -4149 spruce_trapdoor[facing=west,half=bottom,open=true]
-setblock 3592 81 -4149 spruce_trapdoor[facing=east,half=bottom,open=true]
-setblock 3587 81 -4148 lantern[hanging=true]
-setblock 3582 81 -4147 lantern[hanging=true]
-setblock 3583 81 -4147 spruce_trapdoor[facing=west,half=bottom,open=true]
-setblock 3592 81 -4147 spruce_trapdoor[facing=east,half=bottom,open=true]
-setblock 3583 81 -4145 spruce_trapdoor[facing=west,half=bottom,open=true]
-setblock 3592 81 -4145 spruce_trapdoor[facing=east,half=bottom,open=true]
-setblock 3583 81 -4143 spruce_trapdoor[facing=west,half=bottom,open=true]
-setblock 3592 81 -4143 spruce_trapdoor[facing=east,half=bottom,open=true]
-setblock 3585 81 -4141 spruce_trapdoor[facing=west,half=bottom,open=true]
-setblock 3589 81 -4140 lantern[hanging=true]
-setblock 3585 81 -4138 spruce_trapdoor[facing=west,half=bottom,open=true]
-setblock 3586 81 -4136 spruce_trapdoor[facing=south,half=bottom,open=true]
-setblock 3589 81 -4136 spruce_trapdoor[facing=south,half=bottom,open=true]
-setblock 3592 81 -4136 spruce_trapdoor[facing=south,half=bottom,open=true]
-setblock 3590 82 -4171 ladder[facing=south]
-setblock 3590 83 -4171 ladder[facing=south]
-setblock 3590 84 -4171 ladder[facing=south]
-setblock 3590 84 -4167 light_blue_carpet
-setblock 3590 85 -4171 ladder[facing=south]
-setblock 3590 86 -4171 ladder[facing=south]
-setblock 3590 87 -4171 ladder[facing=south]
-setblock 3590 87 -4167 lantern[hanging=true]
-setblock 3590 88 -4171 ladder[facing=south]
-setblock 3592 89 -4167 lantern
-setblock 3589 89 -4138 spruce_trapdoor[facing=north,half=bottom,open=true]
-setblock 3588 89 -4137 spruce_trapdoor[facing=west,half=bottom,open=true]
-setblock 3590 89 -4137 spruce_trapdoor[facing=east,half=bottom,open=true]
-setblock 3589 89 -4136 spruce_trapdoor[facing=south,half=bottom,open=true]
+fill 3535 117 -4285 3535 117 -4284 air
+setblock 3536 117 -4283 air
+setblock 3539 117 -4283 air
+setblock 3535 116 -4288 air
+fill 3541 116 -4286 3541 116 -4284 air
+fill 3535 116 -4285 3535 116 -4284 air
+setblock 3536 116 -4283 air
+fill 3539 116 -4283 3540 116 -4283 air
+setblock 3538 115 -4281 air
+setblock 3539 115 -4280 air
+setblock 3538 115 -4279 air
+fill 3537 115 -4277 3538 115 -4276 air
+setblock 3539 115 -4276 air
+setblock 3537 114 -4275 air
+setblock 3548 113 -4277 air
+setblock 3537 113 -4274 air
+setblock 3538 113 -4273 air
+fill 3548 112 -4277 3548 112 -4276 air
+setblock 3545 112 -4275 air
+setblock 3541 112 -4274 air
+fill 3549 111 -4277 3550 111 -4277 air
+fill 3547 111 -4276 3548 111 -4276 air
+fill 3544 111 -4275 3545 111 -4275 air
+setblock 3547 111 -4275 air
+setblock 3542 111 -4274 air
+fill 3550 110 -4277 3551 110 -4277 air
+fill 3548 110 -4276 3549 110 -4276 air
+fill 3545 110 -4275 3547 110 -4275 air
+fill 3543 110 -4274 3544 110 -4274 air
+fill 3551 109 -4277 3551 109 -4276 air
+fill 3549 109 -4276 3550 109 -4276 air
+fill 3547 109 -4275 3549 109 -4275 air
+fill 3544 109 -4274 3546 109 -4274 air
+fill 3550 108 -4276 3551 108 -4276 air
+fill 3548 108 -4275 3550 108 -4275 air
+fill 3545 108 -4274 3548 108 -4274 air
+fill 3551 107 -4276 3551 107 -4275 air
+fill 3549 107 -4275 3550 107 -4275 air
+fill 3547 107 -4274 3549 107 -4274 air
+fill 3550 106 -4275 3551 106 -4275 air
+fill 3548 106 -4274 3550 106 -4274 air
+setblock 3551 105 -4275 air
+fill 3549 105 -4274 3550 105 -4274 air
+fill 3550 104 -4274 3551 104 -4274 air
+setblock 3551 103 -4274 air
+setblock 3551 102 -4274 mossy_cobblestone_stairs[facing=west]
+setblock 3551 102 -4273 stone_brick_stairs[facing=west]
+setblock 3550 103 -4274 cobblestone_stairs[facing=west]
+setblock 3550 103 -4273 stone_brick_stairs[facing=west]
+setblock 3551 104 -4275 grass_block
+setblock 3549 104 -4274 cobblestone_stairs[facing=west]
+setblock 3549 104 -4273 mossy_cobblestone_stairs[facing=west]
+setblock 3550 105 -4275 grass_block
+setblock 3548 105 -4274 mossy_cobblestone_stairs[facing=west]
+setblock 3548 105 -4273 cobblestone_stairs[facing=west]
+setblock 3551 106 -4276 grass_block
+setblock 3549 106 -4275 grass_block
+setblock 3547 106 -4274 cobblestone_stairs[facing=west]
+setblock 3546 106 -4273 cobblestone
+setblock 3547 106 -4273 mossy_cobblestone_stairs[facing=west]
+setblock 3550 107 -4276 grass_block
+setblock 3548 107 -4275 grass_block
+setblock 3545 107 -4274 mossy_cobblestone_stairs[facing=west]
+setblock 3546 107 -4274 cobblestone
+setblock 3545 107 -4273 cobblestone_stairs[facing=west]
+setblock 3551 108 -4277 grass_block
+setblock 3549 108 -4276 grass_block
+setblock 3547 108 -4275 grass_block
+setblock 3544 108 -4274 mossy_cobblestone_stairs[facing=west]
+setblock 3544 108 -4273 stone_brick_stairs[facing=west]
+setblock 3550 109 -4277 grass_block
+setblock 3548 109 -4276 grass_block
+fill 3545 109 -4275 3546 109 -4275 grass_block
+fill 3543 109 -4274 3543 109 -4273 mossy_cobblestone_stairs[facing=west]
+setblock 3549 110 -4277 grass_block
+setblock 3547 110 -4276 grass_block
+setblock 3544 110 -4275 grass_block
+setblock 3542 110 -4274 stone_brick_stairs[facing=west]
+setblock 3541 110 -4273 cobblestone
+setblock 3542 110 -4273 cobblestone_stairs[facing=west]
+setblock 3548 111 -4277 grass_block
+setblock 3540 111 -4274 cobblestone_stairs[facing=west]
+setblock 3541 111 -4274 cobblestone
+setblock 3539 111 -4273 dirt_path
+setblock 3540 111 -4273 mossy_cobblestone_stairs[facing=west]
+setblock 3536 112 -4274 stone_bricks
+fill 3538 112 -4274 3539 112 -4274 cobblestone
+setblock 3537 112 -4273 grass_block
+setblock 3538 112 -4273 stone_brick_stairs[facing=west]
+setblock 3537 113 -4275 cobblestone_stairs[facing=north]
+fill 3538 113 -4275 3539 113 -4275 mossy_cobblestone_stairs[facing=north]
+setblock 3536 113 -4274 stone_brick_wall
+setblock 3539 113 -4274 cobblestone
+fill 3537 114 -4282 3539 114 -4282 cobblestone
+setblock 3537 114 -4281 cobblestone
+fill 3538 114 -4281 3538 114 -4279 dirt_path
+fill 3539 114 -4281 3539 114 -4280 cobblestone
+setblock 3537 114 -4280 grass_block
+setblock 3537 114 -4279 cobblestone
+setblock 3539 114 -4279 mossy_cobblestone
+setblock 3537 114 -4278 grass_block
+fill 3538 114 -4278 3539 114 -4278 cobblestone
+fill 3537 114 -4277 3538 114 -4277 cobblestone
+setblock 3539 114 -4277 mossy_cobblestone
+fill 3537 114 -4276 3538 114 -4276 cobblestone_stairs[facing=north]
+setblock 3539 114 -4276 mossy_cobblestone_stairs[facing=north]
+setblock 3536 114 -4274 oak_fence
+fill 3535 115 -4289 3535 115 -4286 cracked_stone_bricks
+fill 3536 115 -4289 3538 115 -4289 mossy_stone_bricks
+fill 3539 115 -4289 3541 115 -4289 stone_bricks
+fill 3536 115 -4288 3536 115 -4287 cracked_stone_bricks
+fill 3537 115 -4288 3537 115 -4287 stone_bricks
+setblock 3538 115 -4288 cobblestone
+setblock 3539 115 -4288 cracked_stone_bricks
+fill 3540 115 -4288 3541 115 -4288 stone_bricks
+fill 3538 115 -4287 3541 115 -4287 mossy_stone_bricks
+setblock 3536 115 -4286 cobblestone
+setblock 3537 115 -4286 mossy_stone_bricks
+setblock 3538 115 -4286 stone_bricks
+fill 3539 115 -4286 3539 115 -4284 mossy_stone_bricks
+fill 3540 115 -4286 3540 115 -4285 stone_bricks
+fill 3541 115 -4286 3541 115 -4285 cracked_stone_bricks
+fill 3535 115 -4285 3537 115 -4285 stone_bricks
+setblock 3538 115 -4285 cobblestone
+setblock 3535 115 -4284 cracked_stone_bricks
+setblock 3536 115 -4284 stone_bricks
+fill 3537 115 -4284 3538 115 -4284 mossy_stone_bricks
+setblock 3540 115 -4284 cracked_stone_bricks
+setblock 3541 115 -4284 mossy_stone_bricks
+setblock 3535 115 -4283 stone_bricks
+setblock 3536 115 -4283 cracked_stone_bricks
+fill 3537 115 -4283 3538 115 -4283 cobblestone
+setblock 3539 115 -4283 cracked_stone_bricks
+fill 3540 115 -4283 3541 115 -4283 stone_bricks
+fill 3537 115 -4282 3538 115 -4282 stone_brick_stairs[facing=north]
+setblock 3539 115 -4282 cobblestone_stairs[facing=north]
+setblock 3537 115 -4281 grass_block
+setblock 3539 115 -4281 grass_block
+setblock 3536 115 -4274 oak_fence
+setblock 3535 116 -4289 cracked_stone_bricks
+setblock 3541 116 -4289 cracked_stone_bricks
+setblock 3536 116 -4288 stone_bricks
+setblock 3537 116 -4288 cracked_stone_bricks
+setblock 3538 116 -4288 stone_bricks
+setblock 3539 116 -4288 cracked_stone_bricks
+setblock 3540 116 -4288 stone_bricks
+fill 3536 116 -4287 3536 116 -4286 cracked_stone_bricks
+fill 3537 116 -4287 3539 116 -4285 spruce_planks
+fill 3540 116 -4287 3540 116 -4286 mossy_stone_bricks
+fill 3536 116 -4285 3536 116 -4284 stone_bricks
+setblock 3540 116 -4285 stone_bricks
+fill 3537 116 -4284 3538 116 -4284 mossy_stone_bricks
+setblock 3539 116 -4284 cracked_stone_bricks
+setblock 3540 116 -4284 mossy_stone_bricks
+setblock 3535 116 -4283 mossy_stone_bricks
+setblock 3538 116 -4283 stone_brick_stairs[facing=north]
+setblock 3541 116 -4283 mossy_stone_bricks
+setblock 3536 116 -4274 oak_fence
+setblock 3535 117 -4289 cracked_stone_bricks
+setblock 3541 117 -4289 stone_bricks
+fill 3536 117 -4288 3538 117 -4288 mossy_stone_bricks
+setblock 3539 117 -4288 stone_bricks
+setblock 3540 117 -4288 cracked_stone_bricks
+setblock 3536 117 -4287 cobblestone
+setblock 3540 117 -4287 stone_bricks
+setblock 3536 117 -4286 stone_bricks
+setblock 3540 117 -4286 mossy_stone_bricks
+fill 3536 117 -4285 3536 117 -4284 cracked_stone_bricks
+setblock 3537 117 -4285 chest[facing=north]
+setblock 3539 117 -4285 hay_block
+setblock 3540 117 -4285 cracked_stone_bricks
+setblock 3537 117 -4284 mossy_stone_bricks
+setblock 3539 117 -4284 cobblestone
+setblock 3540 117 -4284 mossy_stone_bricks
+setblock 3535 117 -4283 cobblestone
+setblock 3541 117 -4283 mossy_stone_bricks
+fill 3536 117 -4274 3537 117 -4274 oak_fence
+setblock 3535 118 -4289 cracked_stone_bricks
+setblock 3541 118 -4289 cobblestone
+fill 3536 118 -4288 3536 118 -4287 stone_bricks
+setblock 3537 118 -4288 cracked_stone_bricks
+setblock 3538 118 -4288 cobblestone
+setblock 3539 118 -4288 stone_bricks
+fill 3540 118 -4288 3540 118 -4287 cracked_stone_bricks
+setblock 3536 118 -4286 cracked_stone_bricks
+setblock 3540 118 -4286 mossy_stone_bricks
+setblock 3536 118 -4285 mossy_stone_bricks
+setblock 3540 118 -4285 stone_bricks
+fill 3536 118 -4284 3537 118 -4284 cracked_stone_bricks
+setblock 3539 118 -4284 stone_bricks
+setblock 3540 118 -4284 mossy_stone_bricks
+setblock 3535 118 -4283 cracked_stone_bricks
+setblock 3541 118 -4283 mossy_stone_bricks
+setblock 3535 119 -4289 stone_brick_slab[type=bottom]
+setblock 3541 119 -4289 stone_brick_slab[type=bottom]
+setblock 3536 119 -4288 cracked_stone_bricks
+fill 3537 119 -4288 3538 119 -4288 mossy_stone_bricks
+fill 3539 119 -4288 3540 119 -4288 cracked_stone_bricks
+setblock 3536 119 -4287 stone_bricks
+setblock 3540 119 -4287 stone_bricks
+setblock 3536 119 -4286 iron_bars
+setblock 3540 119 -4286 iron_bars
+setblock 3536 119 -4285 cracked_stone_bricks
+setblock 3540 119 -4285 mossy_stone_bricks
+setblock 3536 119 -4284 stone_bricks
+setblock 3537 119 -4284 mossy_stone_bricks
+setblock 3538 119 -4284 cracked_stone_bricks
+setblock 3539 119 -4284 mossy_stone_bricks
+setblock 3540 119 -4284 stone_bricks
+setblock 3535 119 -4283 stone_brick_slab[type=bottom]
+setblock 3541 119 -4283 stone_brick_slab[type=bottom]
+fill 3536 120 -4288 3537 120 -4288 stone_bricks
+setblock 3538 120 -4288 cracked_stone_bricks
+setblock 3539 120 -4288 stone_bricks
+setblock 3540 120 -4288 cracked_stone_bricks
+setblock 3536 120 -4287 stone_bricks
+setblock 3540 120 -4287 stone_bricks
+setblock 3536 120 -4286 cracked_stone_bricks
+setblock 3540 120 -4286 cracked_stone_bricks
+setblock 3536 120 -4285 cobblestone
+setblock 3540 120 -4285 mossy_stone_bricks
+setblock 3536 120 -4284 mossy_stone_bricks
+setblock 3537 120 -4284 stone_bricks
+setblock 3538 120 -4284 cracked_stone_bricks
+setblock 3539 120 -4284 stone_bricks
+setblock 3540 120 -4284 cracked_stone_bricks
+setblock 3536 121 -4288 cracked_stone_bricks
+fill 3537 121 -4288 3539 121 -4288 stone_bricks
+setblock 3540 121 -4288 cracked_stone_bricks
+setblock 3536 121 -4287 mossy_stone_bricks
+fill 3537 121 -4287 3537 121 -4285 spruce_planks
+fill 3539 121 -4287 3539 121 -4285 spruce_planks
+setblock 3540 121 -4287 mossy_stone_bricks
+setblock 3536 121 -4286 cobblestone
+fill 3538 121 -4286 3538 121 -4285 spruce_planks
+fill 3540 121 -4286 3540 121 -4285 cobblestone
+fill 3536 121 -4285 3536 121 -4284 stone_bricks
+setblock 3537 121 -4284 stone_bricks
+setblock 3538 121 -4284 cobblestone
+setblock 3539 121 -4284 cracked_stone_bricks
+setblock 3540 121 -4284 stone_bricks
+fill 3536 122 -4288 3537 122 -4288 cracked_stone_bricks
+setblock 3538 122 -4288 stone_bricks
+setblock 3539 122 -4288 mossy_stone_bricks
+setblock 3540 122 -4288 stone_bricks
+setblock 3536 122 -4287 mossy_stone_bricks
+setblock 3540 122 -4287 cracked_stone_bricks
+setblock 3536 122 -4286 stone_bricks
+setblock 3540 122 -4286 cobblestone
+fill 3536 122 -4285 3536 122 -4284 mossy_stone_bricks
+setblock 3539 122 -4285 barrel[facing=up]
+setblock 3540 122 -4285 stone_bricks
+setblock 3537 122 -4284 cracked_stone_bricks
+fill 3538 122 -4284 3539 122 -4284 mossy_stone_bricks
+setblock 3540 122 -4284 cracked_stone_bricks
+fill 3536 123 -4288 3537 123 -4288 cracked_stone_bricks
+fill 3538 123 -4288 3539 123 -4288 mossy_stone_bricks
+setblock 3540 123 -4288 stone_bricks
+setblock 3536 123 -4287 stone_bricks
+setblock 3540 123 -4287 cobblestone
+setblock 3536 123 -4286 iron_bars
+setblock 3540 123 -4286 iron_bars
+fill 3536 123 -4285 3536 123 -4284 mossy_stone_bricks
+setblock 3540 123 -4285 cracked_stone_bricks
+setblock 3537 123 -4284 stone_bricks
+setblock 3538 123 -4284 iron_bars
+setblock 3539 123 -4284 cracked_stone_bricks
+setblock 3540 123 -4284 stone_bricks
+setblock 3536 124 -4288 cobblestone
+setblock 3537 124 -4288 stone_bricks
+fill 3538 124 -4288 3539 124 -4288 cracked_stone_bricks
+fill 3540 124 -4288 3540 124 -4287 mossy_stone_bricks
+setblock 3536 124 -4287 stone_bricks
+setblock 3536 124 -4286 cobblestone
+setblock 3540 124 -4286 cracked_stone_bricks
+fill 3536 124 -4285 3536 124 -4284 mossy_stone_bricks
+setblock 3540 124 -4285 stone_bricks
+setblock 3537 124 -4284 cracked_stone_bricks
+fill 3538 124 -4284 3539 124 -4284 stone_bricks
+setblock 3540 124 -4284 mossy_stone_bricks
+fill 3536 125 -4289 3540 125 -4289 stone_brick_stairs[facing=south,half=top]
+fill 3535 125 -4288 3535 125 -4284 stone_brick_stairs[facing=east,half=top]
+fill 3536 125 -4288 3536 125 -4285 mossy_stone_bricks
+fill 3537 125 -4288 3539 125 -4288 stone_bricks
+setblock 3540 125 -4288 cracked_stone_bricks
+fill 3541 125 -4288 3541 125 -4284 stone_brick_stairs[facing=west,half=top]
+setblock 3540 125 -4287 stone_bricks
+setblock 3540 125 -4286 cracked_stone_bricks
+fill 3540 125 -4285 3540 125 -4284 mossy_stone_bricks
+setblock 3536 125 -4284 stone_bricks
+setblock 3537 125 -4284 mossy_stone_bricks
+fill 3538 125 -4284 3539 125 -4284 stone_bricks
+fill 3536 125 -4283 3540 125 -4283 stone_brick_stairs[facing=north,half=top]
+setblock 3535 126 -4289 cracked_stone_bricks
+setblock 3536 126 -4289 mossy_stone_bricks
+setblock 3537 126 -4289 stone_bricks
+setblock 3538 126 -4289 mossy_stone_bricks
+fill 3539 126 -4289 3539 126 -4288 cracked_stone_bricks
+setblock 3540 126 -4289 cobblestone
+setblock 3541 126 -4289 cracked_stone_bricks
+setblock 3535 126 -4288 mossy_stone_bricks
+fill 3536 126 -4288 3536 126 -4286 stone_bricks
+setblock 3537 126 -4288 mossy_stone_bricks
+setblock 3538 126 -4288 stone_bricks
+setblock 3540 126 -4288 stone_bricks
+setblock 3541 126 -4288 mossy_stone_bricks
+setblock 3535 126 -4287 cracked_stone_bricks
+fill 3537 126 -4287 3537 126 -4283 cracked_stone_bricks
+setblock 3539 126 -4287 stone_bricks
+setblock 3540 126 -4287 mossy_stone_bricks
+setblock 3541 126 -4287 cobblestone
+setblock 3535 126 -4286 cobblestone
+fill 3538 126 -4286 3539 126 -4286 cracked_stone_bricks
+fill 3540 126 -4286 3541 126 -4286 stone_bricks
+setblock 3535 126 -4285 cracked_stone_bricks
+setblock 3536 126 -4285 mossy_stone_bricks
+setblock 3538 126 -4285 stone_bricks
+setblock 3539 126 -4285 cracked_stone_bricks
+setblock 3540 126 -4285 stone_bricks
+setblock 3541 126 -4285 mossy_stone_bricks
+setblock 3535 126 -4284 mossy_stone_bricks
+setblock 3536 126 -4284 cracked_stone_bricks
+fill 3538 126 -4284 3539 126 -4284 mossy_stone_bricks
+fill 3540 126 -4284 3540 126 -4283 cracked_stone_bricks
+fill 3541 126 -4284 3541 126 -4283 stone_bricks
+setblock 3535 126 -4283 cobblestone
+setblock 3536 126 -4283 mossy_stone_bricks
+setblock 3538 126 -4283 cobblestone
+setblock 3539 126 -4283 mossy_stone_bricks
+setblock 3535 127 -4289 stone_bricks
+setblock 3536 127 -4289 stone_brick_wall
+setblock 3537 127 -4289 stone_bricks
+setblock 3538 127 -4289 stone_brick_wall
+setblock 3539 127 -4289 stone_bricks
+setblock 3540 127 -4289 stone_brick_wall
+setblock 3541 127 -4289 stone_bricks
+setblock 3535 127 -4288 stone_brick_wall
+setblock 3541 127 -4288 stone_brick_wall
+setblock 3535 127 -4287 stone_bricks
+setblock 3541 127 -4287 stone_bricks
+setblock 3535 127 -4286 stone_brick_wall
+setblock 3541 127 -4286 stone_brick_wall
+setblock 3535 127 -4285 mossy_stone_bricks
+setblock 3541 127 -4285 cracked_stone_bricks
+setblock 3535 127 -4284 stone_brick_wall
+setblock 3540 127 -4284 spruce_fence
+setblock 3541 127 -4284 stone_brick_wall
+setblock 3535 127 -4283 stone_bricks
+setblock 3536 127 -4283 stone_brick_wall
+setblock 3537 127 -4283 stone_bricks
+setblock 3538 127 -4283 stone_brick_wall
+setblock 3539 127 -4283 stone_bricks
+setblock 3540 127 -4283 stone_brick_wall
+setblock 3541 127 -4283 mossy_stone_bricks
+setblock 3535 128 -4289 stone_bricks
+setblock 3539 128 -4289 cracked_stone_bricks
+setblock 3541 128 -4287 stone_bricks
+setblock 3535 128 -4285 mossy_stone_bricks
+setblock 3540 128 -4284 spruce_fence
+setblock 3537 128 -4283 stone_bricks
+setblock 3541 128 -4283 stone_bricks
+setblock 3540 129 -4284 spruce_fence
+setblock 3540 130 -4284 spruce_fence
+setblock 3537 116 -4274 lantern[hanging=true]
+setblock 3538 117 -4287 ladder[facing=south]
+setblock 3538 117 -4284 oak_door[facing=north,half=lower,hinge=left,open=false]
+setblock 3538 118 -4287 ladder[facing=south]
+setblock 3538 118 -4284 oak_door[facing=north,half=upper,hinge=left,open=false]
+fill 3536 118 -4274 3537 118 -4274 spruce_trapdoor[half=bottom]
+setblock 3538 119 -4287 ladder[facing=south]
+setblock 3538 120 -4287 ladder[facing=south]
+setblock 3539 120 -4285 lantern[hanging=true]
+setblock 3538 121 -4287 ladder[facing=south]
+setblock 3538 122 -4287 ladder[facing=south]
+setblock 3537 122 -4283 red_wall_banner[facing=south]
+setblock 3539 122 -4283 white_wall_banner[facing=south]
+setblock 3538 123 -4287 ladder[facing=south]
+setblock 3538 124 -4287 ladder[facing=south]
+setblock 3538 125 -4287 ladder[facing=south]
+setblock 3539 125 -4285 lantern[hanging=true]
+setblock 3538 126 -4287 ladder[facing=south]
+setblock 3539 130 -4284 red_wall_banner[facing=west]
+setblock 3540 131 -4284 lantern

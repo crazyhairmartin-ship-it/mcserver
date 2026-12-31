@@ -265,14 +265,16 @@ function reeceFooting(level, x, y, z) {
   return best
 }
 
-// Those with several fields or pens pick the next one from what lies within 64 blocks of them. Back from a far store
-// that can be none at all, and they would stand there until bedtime: walk them towards the nearest.
+// Those with several fields or pens pick the next one from whatever of their trade lies within 64 blocks of them, a
+// neighbour's as well as their own. Back from a far store that can be none at all, and they would stand there until
+// bedtime: walk them towards the nearest of their own.
 const REECE_SIGHT = 60
-function reeceBackToWork(entry, worker) {
+function reeceBackToWork(entry, worker, roster) {
   if (!entry.extra_areas || !worker.getNavigation().isDone() || worker.needsToSleep() || worker.needsToGetToChest()) return
   let off = area => Math.max(Math.abs(area.pos[0] - worker.x), Math.abs(area.pos[2] - worker.z))
   let nearest = [entry.area].concat(entry.extra_areas).sort((a, b) => off(a) - off(b))[0]
   if (off(nearest) <= REECE_SIGHT) return
+  if (roster.workers.some(other => other.area && [other.area].concat(other.extra_areas || []).some(area => area.type === entry.area.type && off(area) <= REECE_SIGHT))) return
   let [x, y, z] = nearest.gate || nearest.pos
   worker.getNavigation().moveTo(x + 0.5, y, z + 0.5, 0.8)
   if (!reeceStuck[entry.id] || !reeceStuck[entry.id][2]) console.info(`[reece] ${entry.id} back to work`)
@@ -289,7 +291,7 @@ function reeceUnstick(server, roster) {
       worker.stopRiding()
       console.info(`[reece] ${entry.id} out of a vehicle`)
     }
-    reeceBackToWork(entry, worker)
+    reeceBackToWork(entry, worker, roster)
     let last = reeceStuck[entry.id]
     if (!last || Math.abs(worker.x - last[0]) + Math.abs(worker.z - last[1]) > 0.7) {
       reeceStuck[entry.id] = [worker.x, worker.z, 0]

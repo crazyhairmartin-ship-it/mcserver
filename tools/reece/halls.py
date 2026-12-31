@@ -37,10 +37,7 @@ def smithy():
     d.fill(10, 3, 2, 11, 3, 3, "air")
     d.put(10, 2, 3, "campfire[lit=true]"), d.put(11, 2, 3, "campfire[lit=true]")
     d.fill(9, 5, 1, 12, 7, 3, "bricks")
-    for y in range(8, 15):
-        d.fill(10, y, 1, 11, y, 2, mix(("bricks", 6), ("cobblestone", 1)))
-    d.put(10, 15, 1, "campfire[lit=true,signal_fire=true]"), d.put(11, 15, 2, "campfire[lit=true]")
-    d.put(11, 15, 1, "brick_slab"), d.put(10, 15, 2, "brick_slab")
+    d.fill(11, 8, 3, 11, 14, 3, "bricks"), d.put(11, 15, 3, "campfire[lit=true]")
     d.put(9, 2, 3, "blast_furnace[facing=south,lit=true]"), d.put(12, 2, 3, "blast_furnace[facing=south]")
     d.put(11, 2, 6, "anvil[facing=east]"), d.put(9, 2, 7, "smithing_table"), d.put(12, 2, 7, "water_cauldron[level=3]")
     d.put(9, 2, 5, "grindstone[face=floor,facing=east]"), d.put(12, 2, 5, "barrel[facing=up]")
@@ -67,7 +64,7 @@ def smithy():
         d.put(x, y, 12, b)
     d.put(12, 3, 12, "polished_blackstone_brick_wall"), d.put(8, 1, 12, "gold_block"), d.put(13, 1, 12, "magma_block")
     d.put(8, 0, 13, "netherrack"), d.put(10, 0, 13, "netherrack"), d.put(12, 0, 13, "magma_block"), d.put(11, 0, 11, "netherrack")
-    d.sign(5, 3, 10, "west", "", "The Ember", "& Anvil", "", wood="spruce", hanging=True)
+    d.sign(5, 3, 10, "west", "", "", "Great Forge", "of Reece", wood="spruce", hanging=True)
     d.npc("vesna", 8, 2, 8, "south")
     return d
 
@@ -283,7 +280,7 @@ def stump():
     d.fill(6, 2, 4, 6, 5, 4, "ladder[facing=south]")
     # upstairs, under the cut
     d.bed(4, 6, 10, "west", "green"), d.put(4, 6, 6, "bookshelf"), d.put(8, 6, 11, "chest[facing=north]"), d.fill(5, 6, 7, 7, 6, 9, "green_carpet"), d.put(9, 6, 8, "lantern"), d.put(8, 7, 6, "hanging_roots")
-    d.sign(12, 3, 7, "north", "", "Mother Rue", "Herbs & cures", "Mind the roots", wood="spruce", hanging=True)
+    d.sign(12, 3, 7, "north", "", "Mother Rue's", "Herbs & Remedies", "", wood="spruce", hanging=True)
     d.npc("rue", 8, 2, 9, "east")
     return d
 
@@ -320,8 +317,8 @@ def tavern():
     d.put(5, 2, 10, "spruce_fence_gate[facing=south]"), d.put(2, 2, 10, "crafting_table")
     d.fill(6, 2, 4, 6, 2, 4, "spruce_stairs[facing=east]"), d.put(6, 2, 6, "spruce_stairs[facing=east]"), d.put(6, 2, 8, "spruce_stairs[facing=east]")
     d.fill(19, 2, 5, 19, 4, 8, "bricks"), d.fill(19, 2, 6, 19, 3, 7, "campfire[lit=true]"), d.fill(19, 3, 6, 19, 3, 7, "air")
-    d.fill(20, 2, 5, 20, 14, 8, "bricks"), d.fill(20, 15, 6, 20, 17, 7, "bricks")
-    d.put(20, 18, 6, "campfire[lit=true]"), d.put(20, 18, 7, "campfire[lit=true]"), d.fill(21, 2, 6, 21, 14, 7, "bricks")
+    d.fill(20, 2, 5, 20, 14, 8, "bricks"), d.fill(20, 15, 6, 20, 17, 6, "bricks")
+    d.put(20, 18, 6, "campfire[lit=true]"), d.fill(21, 2, 6, 21, 14, 7, "bricks")
     for x, z in ((9, 5), (13, 4), (16, 9), (9, 8), (13, 8), (16, 5)):
         d.table(x, 2, z, "spruce", chairs=("west", "east") if x != 13 else ("north", "south"))
     for x, z in ((8, 6), (13, 6), (17, 7)):
@@ -336,7 +333,7 @@ def tavern():
     for x in (3, 10, 17):
         d.lamp(x, 10, 6)
     d.put(8, 7, 9, "chest[facing=north]"), d.put(9, 7, 9, "bookshelf"), d.fill(9, 7, 5, 11, 7, 7, "red_carpet")
-    d.sign(13, 4, 0, "north", "", "The Copperpot", "Stew. Ale. Beds.", "", wood="spruce")
+    d.sign(13, 4, 0, "north", "", "The Copperpot", "Tavern & Inn", "", wood="spruce")
     d.npc("bess", 3, 2, 6, "east")
     return d
 
@@ -404,7 +401,7 @@ def barn():
                     d.put(x, high + 2, z, "brick_slab[type=bottom]" if r else "bricks")
         d.put(cx, high + 3, 3, "lightning_rod[facing=up]")
     d.fill(4, 9, 3, 6, 9, 3, "spruce_fence"), d.fill(5, 1, 3, 5, 8, 3, "spruce_fence")
-    d.sign(9, 5, 20, "south", "", "The Great Barn", "Shut the gate!", "", wood="spruce")
+    d.sign(9, 5, 20, "south", "", "The Great Barn", "of the East Fields", "", wood="spruce")
     return d
 
 
@@ -439,7 +436,8 @@ def observatory():
         d.fill(x, 0, z, x, 4, z, wall), d.put(x, 5, z, "stone_brick_slab[type=bottom]")
     for x, z in ((2, 6), (12, 6), (7, 1), (4, 2), (10, 2)):
         for y in (3, 4, 8, 9, 10):
-            d.put(x, y, z, "light_blue_stained_glass_pane" if y > 5 else "glass_pane")
+            pane = "" if z == 2 else "_pane"  # where the wall runs aslant a pane would stand there by itself
+            d.put(x, y, z, "light_blue_stained_glass" + pane if y > 5 else "glass" + pane)
     # the way in
     d.fill(6, 1, 11, 8, 4, 12, "air"), d.fill(6, 1, 11, 8, 1, 12, "stone_bricks")
     for x in (5, 9):
@@ -460,7 +458,7 @@ def observatory():
     d.put(7, 13, 6, "waxed_copper_block"), d.put(7, 14, 6, "waxed_cut_copper"), d.put(7, 15, 7, "waxed_copper_block"), d.put(7, 15, 6, "waxed_cut_copper"), d.put(7, 16, 8, "waxed_copper_block")
     d.put(7, 16, 9, "end_rod[facing=south]"), d.put(6, 13, 4, "spruce_stairs[facing=north]"), d.put(9, 13, 6, "lantern"), d.put(5, 13, 7, "lectern[facing=east]")
     d.put(7, 19, 6, "lightning_rod[facing=up]")
-    d.sign(4, 3, 12, "south", "", "Observatory", "Quiet at dusk", "", wood="spruce")
+    d.sign(4, 3, 12, "south", "", "Reece", "Observatory", "", wood="spruce")
     d.npc("ilse", 8, 2, 9, "south")
     return d
 
@@ -504,7 +502,7 @@ def farmstead():
     d.fill(1, 2, 13, 3, 2, 13, "spruce_fence")
     d.put(1, 1, 13, "white_wall_banner[facing=south]"), d.put(2, 1, 13, "yellow_wall_banner[facing=south]"), d.put(3, 1, 13, "red_wall_banner[facing=south]")
     d.put(0, 1, 11, "pumpkin"), d.put(1, 1, 11, "carved_pumpkin[facing=south]"), d.put(0, 1, 10, "hay_block"), d.put(0, 2, 10, "melon")
-    d.sign(9, 3, 9, "south", "", "Furrow Farm", "Have you eaten?", "", wood="spruce")
+    d.sign(9, 3, 9, "south", "", "Furrow Farm", "Grain & Produce", "", wood="spruce")
     d.npc("marta", 7, 2, 9, "south")
     return d
 
@@ -540,7 +538,7 @@ def sanctuary():
         d.put(x, 1, 11, "barrel[facing=south]" if x != 3 else "composter"), d.put(x, 2, 11, "oak_slab[type=bottom]")
     d.put(2, 1, 11, "oak_fence"), d.put(4, 1, 11, "oak_fence"), d.put(7, 1, 12, "oak_fence"), d.put(7, 2, 12, "oak_fence"), d.put(7, 3, 12, "bee_nest[facing=south]")
     d.flowerbed(0, 12, 5, 13), d.fill(0, 0, 12, 5, 0, 13, "moss_block")
-    d.sign(3, 3, 1, "north", "Thistlewood", "Animal", "Sanctuary", "Walk softly", wood="oak")
+    d.sign(3, 3, 1, "north", "", "Thistlewood", "Sanctuary", "", wood="oak")
     d.npc("fern", 6, 1, 1, "north")
     return d
 
@@ -612,7 +610,7 @@ def weaver():
     d.put(11, 1, 9, "water_cauldron[level=3]"), d.put(12, 1, 9, "water_cauldron[level=2]"), d.put(13, 1, 9, "water_cauldron[level=3]"), d.put(12, 1, 11, "barrel[facing=up]"), d.put(12, 2, 10, "lantern[hanging=true]")
     d.fill(3, 0, 9, 5, 0, 12, PATH), d.flowerbed(0, 10, 2, 11, kinds=("pink_tulip", "red_tulip", "white_tulip", "orange_tulip")), d.fill(0, 0, 10, 2, 0, 11, "rooted_dirt"), d.flowerbed(6, 10, 8, 11, kinds=("allium", "cornflower"))
     d.fill(6, 0, 10, 8, 0, 11, "rooted_dirt")
-    d.sign(3, 3, 9, "west", "", "Warp & Weft", "Do not touch", "the looms", wood="spruce", hanging=True)
+    d.sign(3, 3, 9, "west", "", "Weaving House", "Cloth & Dyes", "", wood="spruce", hanging=True)
     d.npc("nell", 5, 2, 6, "south")
     return d
 
@@ -645,7 +643,7 @@ def sawmill():
             d.fill(x, y, 9, x, y, 11, ("oak_log[axis=z]", "spruce_log[axis=z]")[x % 2])
     d.fill(0, 1, 10, 1, 1, 11, "oak_planks"), d.put(0, 2, 10, "oak_slab[type=bottom]"), d.put(1, 2, 11, "oak_planks"), d.put(5, 1, 10, "stripped_spruce_log[axis=x]"), d.put(6, 1, 10, "stripped_spruce_log[axis=x]")
     d.fill(2, 0, 9, 4, 0, 11, PATH)
-    d.sign(2, 3, 9, "west", "", "Heartwood", "Carpentry", "", wood="oak", hanging=True)
+    d.sign(2, 3, 9, "west", "", "Reece Sawmill", "& Joinery", "", wood="oak", hanging=True)
     d.npc("olsen", 4, 2, 6, "south")
     return d
 
@@ -667,6 +665,7 @@ def manor():
             for z in range(c, e + 1):
                 for x in (a, b):
                     d.put(x, h + up, z, f"brick_stairs[facing={'east' if x == a else 'west'}]" if up == 0 and c < z < e else "bricks" if up else d.at(x, h, z).replace("minecraft:", "") if x >= 0 else "air")
+    d.ring(0, 14, 7, 4, 15, 11, lambda x, y, z: "bricks" if d.at(x, y, z) == "minecraft:air" else d.at(x, y, z).removeprefix("minecraft:"))  # up to the steep roof
     d.fill(2, 21, 9, 2, 22, 9, "stone_brick_wall"), d.put(2, 23, 9, "lightning_rod[facing=up]")
     d.fill(4, 2, 8, 4, 4, 8, "air"), d.fill(2, 2, 9, 3, 4, 9, "air"), d.fill(4, 7, 8, 4, 8, 8, "air")
     # the front: steps, columns, a balcony over the door
@@ -734,14 +733,14 @@ def watchtower():
     d.fill(1, 0, 1, 5, 0, 5, "cobblestone"), d.ring(1, 1, 1, 5, 3, 5, STONE), d.fill(2, 1, 2, 4, 3, 4, "air")
     for x in (1, 5):
         for z in (1, 5):
-            d.fill(x, 1, z, x, 13, z, "spruce_log[axis=y]")
+            d.fill(x, 1, z, x, 8, z, "spruce_log[axis=y]")
     for y in (4, 8):
         d.ring(1, y, 1, 5, y, 5, "stripped_spruce_log[axis=x]")
         for z in (2, 3, 4):
             d.put(1, y, z, "stripped_spruce_log[axis=z]"), d.put(5, y, z, "stripped_spruce_log[axis=z]")
-    for y, a in ((5, 2), (6, 3), (7, 4)):  # braces
-        for p in ((a, 1), (6 - a, 5), (1, 6 - a), (5, a)):
-            d.put(p[0], y, p[1], "spruce_fence")
+    for n in (1, 5):  # brackets in the corners, under the beams (fences only join in straight lines, so no slanting braces of those)
+        d.put(2, 7, n, "spruce_stairs[facing=west,half=top]"), d.put(4, 7, n, "spruce_stairs[facing=east,half=top]")
+        d.put(n, 7, 2, "spruce_stairs[facing=north,half=top]"), d.put(n, 7, 4, "spruce_stairs[facing=south,half=top]")
     d.fill(0, 9, 0, 6, 9, 6, "spruce_planks"), d.ring(0, 10, 0, 6, 10, 6, "spruce_fence")
     for x, z in ((0, 0), (6, 0), (0, 6), (6, 6)):
         d.fill(x, 10, z, x, 12, z, "spruce_fence")
@@ -779,7 +778,7 @@ def stonetower():
     for x, y, z in ((1, 4, 3), (5, 4, 3), (1, 8, 3), (5, 8, 3), (3, 8, 5)):
         d.put(x, y, z, "iron_bars")
     d.put(2, 2, 4, "chest[facing=north]"), d.put(4, 2, 4, "hay_block"), d.put(4, 5, 4, "lantern[hanging=true]"), d.put(4, 7, 4, "barrel[facing=up]"), d.put(4, 10, 4, "lantern[hanging=true]")
-    d.fill(5, 12, 5, 5, 15, 5, "spruce_fence"), d.put(5, 16, 5, "lantern"), d.put(4, 15, 5, "red_wall_banner[facing=west]"), d.put(1, 12, 1, "campfire[lit=true]")
+    d.fill(5, 12, 5, 5, 15, 5, "spruce_fence"), d.put(5, 16, 5, "lantern"), d.put(4, 15, 5, "red_wall_banner[facing=west]")
     d.put(2, 7, 6, "red_wall_banner[facing=south]"), d.put(4, 7, 6, "white_wall_banner[facing=south]")
     return d
 
@@ -794,8 +793,64 @@ def sound(draw):
                 i, k = behind[state.split("facing=")[1].rstrip("]").split(",")[0]]
                 if any(w in d.blocks.get((x + i, y, z + k), "air") for w in ("air", "pane", "glass", "slab", "stairs", "trapdoor")):
                     d.put(x + i, y, z + k, "spruce_planks")
+        windows(d)
+        hang(d)
         return d
     return drawn
+
+
+THIN = ("air", "carpet", "torch", "lantern", "chain", "banner", "sign", "potted", "bed", "trapdoor", "ladder", "candle", "pane", "slab", "stairs", "fence", "bars", "door",
+        "flower", "poppy", "tulip", "bluet", "allium", "daisy", "fern", "campfire", "grass", "bush")
+GOODS = ("bookshelf", "barrel", "wool", "_ore", "raw_")
+
+
+def windows(d):
+    """every window looks out on both sides, and every shutter and flower box has a window to go with"""
+    at = lambda x, y, z: "sign" if d.at(x, y, z)[0] == "@" else short(d.at(x, y, z))
+    solid = lambda *p: not any(t in at(*p) for t in THIN)
+    way = {side: DIRS[side] for side in ("north", "south", "east", "west")}
+    for (x, y, z), state in sorted(d.blocks.items()):
+        if not at(x, y, z).endswith("pane"):
+            continue
+        held = lambda i, k: all(solid(x + s * i, y, z + s * k) or at(x + s * i, y, z + s * k).endswith(("pane", "door")) for s in (1, -1))
+        a, c = (1, 0) if held(1, 0) else (0, 1)  # the way the wall runs
+        for s in (1, -1):
+            p = (x + s * c, y, z + s * a)
+            if not solid(*p):
+                continue
+            over = at(p[0], y + 1, p[2])
+            if any(g in at(*p) for g in GOODS) and (over == "air" or solid(p[0], y + 1, p[2])):
+                d.put(*p, "air")  # goods stacked before a window go
+            else:  # a chimney or an inner wall behind it: no window here
+                row = [(x + n * a, y, z + n * c) for n in (1, -1, 2, -2, 3, -3)] + [(x, y + n, z) for n in (-1, 1, -2, 2)]
+                d.put(x, y, z, next((short(d.at(*q)) for q in row if solid(*q) and not at(*q).endswith(("log", "wood"))), "spruce_planks"))
+                break
+    for (x, y, z), state in list(d.blocks.items()):
+        if not at(x, y, z).endswith("trapdoor") or "facing=" not in state or d.name == "barn":  # the barn's are its gates
+            continue
+        i, k = way[state.split("facing=")[1].rstrip("]").split(",")[0]]
+        if "open=true" in state:
+            if at(x - i, y, z - k) != "campfire" and not (solid(x - i, y, z - k) and any(at(x - i + s * k, y, z - k + s * i).endswith("pane") for s in (1, -1))):
+                d.put(x, y, z, "air")
+        elif not at(x - i, y + 1, z - k).endswith("pane") or "potted" not in at(x, y + 1, z):
+            d.put(x, y, z, "air")
+            if "potted" in at(x, y + 1, z):
+                d.put(x, y + 1, z, "air")
+
+
+def hang(d):
+    """every hanging lantern has a chain up to whatever is over it"""
+    for (x, y, z), state in list(d.blocks.items()):
+        if "hanging=true" not in state or "lantern" not in state:
+            continue
+        up = next((b for b in range(y + 1, d.size[1]) if short(d.at(x, b, z)) not in ("air", "chain")), None)
+        if up is None:  # nothing at all: it stands on the ground instead, or goes
+            d.put(x, y, z, "lantern" if short(d.at(x, y - 1, z)) != "air" else "air")
+            continue
+        for b in range(y + 1, up):
+            d.put(x, b, z, "chain[axis=y]")
+        if "slab[type=top]" in d.at(x, up, z):  # its underside is half a block up
+            d.put(x, up, z, d.at(x, up, z).removeprefix("minecraft:").replace("type=top", "type=double"))
 
 
 HALLS = {f.__name__: sound(f) for f in (smithy, school, stump, tavern, barn, observatory, farmstead, sanctuary, guild, weaver, sawmill, manor, villa, watchtower, stonetower)}
