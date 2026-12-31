@@ -162,7 +162,7 @@ function reeceCastStroll(c, level) {
 function reeceCastOne(c, level, players, hour) {
   let who = c.who
   let id = String(who.uuid)
-  let near = players.filter(p => p.distanceToEntity(who) < REECE_HEED && Math.abs(p.y - who.y) < 3)[0]
+  let near = players.filter(p => p.distanceToEntity(who) < REECE_HEED && Math.abs(p.y - who.y) < 3)[0] || global.REECE_TALKING_TO(id) // or their own kin, come to see them
   let post = reeceCastBlock(c.post)
   if (near) c.heeded++
   else if (c.heeded > 0) c.heeded = Math.max(0, c.heeded - 3)

@@ -146,9 +146,6 @@ class Home(Draft):
             self.put(x + i, y, z + k, f"{wood}_fence"), self.put(x + i, y + 1, z + k, f"candle[candles={1 + up},lit=true]")
 
     def bed2(self, x, y, z, head, colour, wood="spruce", shape="single"):
-        """a fancy bed for workers; villagers only know the game's own as a home, so where they live it is one of those"""
-        if self.name in ("lodge", "oldlane", "highstreet", "moss") or self.name == "northstreet" and y > 5:
-            return self.bed(x, y, z, head, colour)
         i, k = DIRS[head]
         for part, a, c in (("foot", 0, 0), ("head", i, k)):
             self.put(x + a, y, z + c, f"handcrafted:{wood}_fancy_bed[facing={head},part={part},color={colour},shape={shape},occupied=false]")

@@ -76,6 +76,11 @@ REECE_HOUSEHOLDS.forEach(h => {
   ;[h.siblings || [], brood].forEach(row => row.forEach((one, n) => row.slice(n + 1).forEach(other => reeceKinPair(one, other, 'siblings'))))
 })
 REECE_TIES.forEach(tie => reeceKinPair(tie[0], tie[1], tie[2]))
+Object.keys(global.REECE_CAST_KIN).forEach(id => { // the quest characters' (reece_cast_kin.js): in name only, they have no home here
+  let one = global.REECE_CAST_KIN[id]
+  one.ties.forEach(tie => reeceKinPair(one.name, tie[0], tie[1]))
+})
+global.REECE_CAST_KIN_TOO.forEach(tie => reeceKinPair(tie[0], tie[1], tie[2]))
 
 // the family bed of this villager, or null
 global.REECE_BED_OF = who => {
@@ -103,8 +108,8 @@ function reeceIsBed(level, at) {
   return state.isBed(level, pos, null) && !/part=foot/.test(String(state))
 }
 
-// Villagers only know the game's own beds as a home; the furniture mods' beds are for hired workers, who take any.
-let reeceIsHome = (level, at) => level.getPoiManager().exists(new BlockPos(at[0], at[1], at[2]), kind => true)
+// can a villager live there? (villager_beds.js; hired workers take any bed)
+let reeceIsHome = (level, at) => global.VILLAGER_BED(level, at)
 
 // A bed can stay marked as taken when whoever slept there vanished (a restart, a script): then nobody ever lies down in it again.
 // True if it is free, or was made so.

@@ -114,7 +114,7 @@ let $ReeceActivity = Java.loadClass('net.minecraft.world.entity.schedule.Activit
 let $ReecePathTypes = Java.loadClass('net.minecraft.world.level.pathfinder.BlockPathTypes')
 let $ReeceDaysParser = Java.loadClass('net.minecraft.nbt.TagParser')
 
-let reeceDaysPeople = { residents: [], children: {}, workers: {} }
+let reeceDaysPeople = { residents: [], children: {}, workers: {}, cast: {} }
 let reeceTrips = {} // per resident: { stall or place or bench, at, step: 'going' | 'buying' | 'staying' | 'home', since }
 let reeceEvened = {} // per resident: the last day they thought about going out in the evening
 let reeceStuck = {} // per person with no way home: since when
@@ -378,9 +378,16 @@ function reeceDaysLoaded(level, at) {
 
 // everyone this script steers, looked up afresh now and then
 function reeceDaysRoll(level) {
-  let people = { residents: [], children: {}, workers: {} }
+  let people = { residents: [], children: {}, workers: {}, cast: {} }
   level.getEntities().forEach(e => {
     if (e.isAlive() && e.tags.contains('reece_worker')) people.workers[String(e.getName().getString()).split(' ').pop()] = e
+    if (e.isAlive() && e.tags.contains('fq_npc') && !e.tags.contains('fq_enc')) { // the quest characters whom kin come to see
+      e.tags.forEach(tag => {
+        let kin = String(tag).startsWith('fq_npc.') && global.REECE_CAST_KIN[String(tag).substring(7)]
+        if (kin && kin.visits) people.cast[kin.name] = e
+      })
+      return
+    }
     if (!e.isAlive() || String(e.type) !== 'minecraft:villager') return
     let child = e.tags.contains('reece_child')
     if (!child && !e.tags.contains('reece_resident')) return
@@ -468,7 +475,7 @@ function reeceDaysOuting(who, hour, dry, now) {
   if (dry && hour >= REECE_VISIT.hours[0] && hour < REECE_VISIT.hours[1]) {
     let visited = Object.keys(reeceTrips).map(key => reeceTrips[key].visit)
     global.REECE_KIN_OF(String(who.getName().getString()).split(' ')[0]).forEach(kin => {
-      let there = reeceDaysPeople.workers[kin.name]
+      let there = reeceDaysPeople.workers[kin.name] || reeceDaysPeople.cast[kin.name]
       if (!there || !there.isAlive() || visited.indexOf(kin.name) >= 0 || there.y < 56 || reeceDaysFar(who, reeceDaysAt(there)) > REECE_ERRAND_REACH) return // not down the mine
       choice.push([REECE_VISIT.weight, () => ({ visit: kin.name, at: reeceDaysAt(there), step: 'going', since: now, stay: reeceDaysBetween(REECE_VISIT.stay) })])
     })
@@ -532,7 +539,7 @@ function reeceDaysAt(who) {
 
 // To someone of theirs who is at work, with something to eat. False when it is time to go home.
 function reeceDaysCall(who, trip, now) {
-  let kin = reeceDaysPeople.workers[trip.visit]
+  let kin = reeceDaysPeople.workers[trip.visit] || reeceDaysPeople.cast[trip.visit]
   if (!kin || !kin.isAlive() || kin.isRemoved() || kin.isSleeping()) return false
   let far = reeceDaysFar(who, reeceDaysAt(kin))
   if (trip.step === 'going') {

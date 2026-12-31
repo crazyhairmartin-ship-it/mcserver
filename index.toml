@@ -4497,20 +4497,24 @@ file = "kubejs/server_scripts/reece_beggars.js"
 hash = "b3203df13ddbb5bf2ec5618f35e461970934e78f3a5bc2d7c01061ba7ec3d486"
 
 [[files]]
+file = "kubejs/server_scripts/reece_cast_kin.js"
+hash = "85cd7a4b4db43b34260d2a2abbad6f829f7c108d6348a311a150f6b7e4141def"
+
+[[files]]
 file = "kubejs/server_scripts/reece_cats.js"
 hash = "5bf92e164d9b660b16f3e4d4ea152b1142523bd5c23a0e5c15dfa3db2fa553e0"
 
 [[files]]
 file = "kubejs/server_scripts/reece_characters.js"
-hash = "e0beb1d22f30d941f368fd76ed81827f6b1a03134da459bcc14d131c9f5ad7c1"
+hash = "cf925f9f5f56ea96c30b37cd3b6ac3ef4f5c2cd2540d4ae71bb1b077d64ff588"
 
 [[files]]
 file = "kubejs/server_scripts/reece_days.js"
-hash = "d96f24642e730e2a7586b66b6a1dfd85d7bd7c2e77557960a36d2ad77b1845ad"
+hash = "9b9f60d1de0a7e8d78f975095aba8b8f5a2a0ae92b8d8929134564fb3510cebe"
 
 [[files]]
 file = "kubejs/server_scripts/reece_families.js"
-hash = "92cc8ad6d6cdc78d8b3b90eafdaaf31fae25df4a5df715aaf3431882e0504828"
+hash = "3bbac8f039cbc47a1e8b5eb3de457adba6dfe70971d19125d7e9c9caac94f12b"
 
 [[files]]
 file = "kubejs/server_scripts/reece_hiring.js"
@@ -4546,7 +4550,7 @@ hash = "41b7f9884497fd35c3763103518de3be63ebdbeba5288ef99b76a12119d08ccd"
 
 [[files]]
 file = "kubejs/server_scripts/reece_talk.js"
-hash = "4f7b3874053d203132935da96bac928aee16f70da27aefc268fe0a0dcb35b1b6"
+hash = "f3cdef6016190edbe456239d6d58b4c25660ee8b38a6216dde853011d1028509"
 
 [[files]]
 file = "kubejs/server_scripts/reece_talk_lines.js"
@@ -4595,6 +4599,10 @@ hash = "a020fbcfad25cb9f85481ab086209bb80f221c80f5ad9f7e24c33ae1750d3cd2"
 [[files]]
 file = "kubejs/server_scripts/unify_duplicates.js"
 hash = "c345005684bd913b4aab90222c7407471ef26a49a3d541db3b4aa0a5173b0cee"
+
+[[files]]
+file = "kubejs/server_scripts/villager_beds.js"
+hash = "39f3cf7c23b5f064575145058b51bd924df3981d28785ac7253606b6b09dc250"
 
 [[files]]
 file = "kubejs/server_scripts/watcher.js"

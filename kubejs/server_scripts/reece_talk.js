@@ -2,7 +2,8 @@
 //
 // Two who meet stop, turn to each other and take turns; a customer talks to whoever minds the stall; the teacher and the
 // class have a lesson; people greet a player who comes close, and say something to themselves now and then at work.
-// Only where a player is near enough to read it. Quest characters (fq_npc.*) never take part.
+// Only where a player is near enough to read it. Quest characters (fq_npc.*) only have a word with their own kin, when those
+// come by (reece_cast_kin.js); they never begin, and say nothing of quests.
 // Dylan, 2026-12-31: "can we add dialog between the villagers and overhead text for them?"
 //
 // The text is a text_display (tag reece_speech) riding whoever speaks. {a} and {b} are the first and second speaker's names,
@@ -31,7 +32,7 @@ let $ReeceTalkMemory = Java.loadClass('net.minecraft.world.entity.ai.memory.Memo
 
 let reeceTalkTicks = 0
 let reeceTalkQuiet = 0
-let reeceFolk = [] // { who, id, kind: 'resident' | 'child' | 'worker' | 'merchant' | 'guard', trade, name }
+let reeceFolk = [] // { who, id, kind: 'resident' | 'child' | 'worker' | 'merchant' | 'guard' | 'cast', trade, name }
 let reeceTalking = {} // uuid: the conversation they are in
 let reeceTalks = [] // { pair: [a, b], lines, next, at, hold, start }
 let reeceTalkRest = {} // uuid: tick from which they may start again
@@ -41,6 +42,12 @@ let reeceTalkUsed = [] // what was said lately
 
 // for reece_days.js: they stand still while they talk
 global.REECE_TALKING = id => reeceTalking[id] != null && reeceTalking[id].hold
+
+// for reece_characters.js: whom they are having a word with, or null
+global.REECE_TALKING_TO = id => {
+  let talk = reeceTalking[id]
+  return talk ? talk.pair[talk.pair[0].id === id ? 1 : 0].who : null
+}
 
 function reeceTalkPick(list) {
   return list[Math.floor(Math.random() * list.length)]
@@ -58,9 +65,13 @@ function reeceTalkRoll(level) {
     }
     let kind = null
     let trade = ''
+    let cast = null
     e.tags.forEach(tag => {
       let t = String(tag)
-      if (t.startsWith('fq_npc.')) kind = 'quest'
+      if (t.startsWith('fq_npc.')) {
+        kind = 'quest'
+        cast = global.REECE_CAST_KIN[t.substring(7)]
+      }
       if (kind === 'quest') return
       if (t === 'reece_resident') kind = 'resident'
       else if (t === 'reece_child') kind = 'child'
@@ -70,6 +81,7 @@ function reeceTalkRoll(level) {
       else if (t === 'reece_worker' && !kind) kind = 'worker'
       else if (t.startsWith('reece.')) trade = t.substring(6).replace(/_\d+$/, '')
     })
+    if (cast && !e.tags.contains('fq_enc')) return folk.push({ who: e, id: String(e.uuid), kind: 'cast', trade: 'cast', name: cast.name })
     if (!kind || kind === 'quest') return
     if (trade === 'merchant') kind = 'merchant'
     if (kind === 'child' && !e.isSilent()) e.setSilent(true)
@@ -106,7 +118,7 @@ function reeceTalkSay(p, words, ticks) {
   let said = JSON.stringify({ text: words }).replace(/\\/g, '\\\\').replace(/'/g, "\\'")
   let shown = who.level.createEntity('minecraft:text_display')
   shown.mergeNbt($ReeceTalkParser.parseTag(`{Tags:["reece_speech"],text:'${said}',billboard:"center",line_width:150,view_range:0.4f,see_through:${seen ? 1 : 0}b,background:1711276032,` +
-    `brightness:{sky:15,block:15},transformation:{left_rotation:[0f,0f,0f,1f],right_rotation:[0f,0f,0f,1f],translation:[0f,${small ? '0.95' : '1.2'}f,0f],scale:[0.8f,0.8f,0.8f]}}`))
+    `brightness:{sky:15,block:15},transformation:{left_rotation:[0f,0f,0f,1f],right_rotation:[0f,0f,0f,1f],translation:[0f,${small ? '0.95' : p.kind === 'cast' ? '1.5' : '1.2'}f,0f],scale:[0.8f,0.8f,0.8f]}}`))
   shown.setPosition(who.x, who.y + (small ? 0.73 : 1.46), who.z)
   shown.spawn()
   shown.startRiding(who, true)
@@ -194,6 +206,8 @@ function reeceTalkOwn(a, b) {
   return { pair: [a, b], lists: [all[mine].talk] }
 }
 
+let reeceTalkCastId = name => Object.keys(global.REECE_CAST_KIN).filter(id => global.REECE_CAST_KIN[id].name === name)[0]
+
 // What these two would talk about: { pair: who speaks first and second, lists }, or null
 function reeceTalkAbout(a, b, hour, wet) {
   let all = global.REECE_LINES
@@ -203,6 +217,10 @@ function reeceTalkAbout(a, b, hour, wet) {
   let by = (table, trade) => table[trade] ? [table[trade]] : []
   let kin = global.REECE_KIN(a.name, b.name)
   if (kin === 'child' || kin === 'grandchild' || kin === 'grown') return reeceTalkAbout(b, a, hour, wet) // the elder one starts
+  if (has('cast')) { // whoever came by begins; a grandchild has its own talk
+    let pair = first('cast')
+    return kin === 'grandparent' ? { pair: pair, lists: [all.family.grandparent] } : { pair: [pair[1], pair[0]], lists: [global.REECE_CAST_LINES[reeceTalkCastId(pair[0].name)]] }
+  }
   if (has('beggar')) return same ? { pair: [a, b], lists: [all.beggars] } : { pair: a.kind === 'beggar' ? [b, a] : [a, b], lists: [all.beggar] }
   if (has('child')) {
     if (kin === 'parent' || kin === 'grandparent') return { pair: [a, b], lists: [all.family[kin]] }
@@ -274,7 +292,7 @@ function reeceTalkRound(server) {
   players.forEach(player => {
     let name = String(player.username)
     if ((reeceGreeted[name] || 0) > reeceTalkTicks) return
-    let p = near.filter(one => player.distanceToEntity(one.who) < REECE_GREET_REACH && !reeceTalkBubbles[one.id] && (reeceGreeted[one.id + name] || 0) <= reeceTalkTicks && one.who.hasLineOfSight(player))[0]
+    let p = near.filter(one => one.kind !== 'cast' && player.distanceToEntity(one.who) < REECE_GREET_REACH && !reeceTalkBubbles[one.id] && (reeceGreeted[one.id + name] || 0) <= reeceTalkTicks && one.who.hasLineOfSight(player))[0]
     if (!p) return
     let hello = global.REECE_LINES.greetings
     let lines = hello[p.kind]
@@ -298,6 +316,12 @@ function reeceTalkRound(server) {
   for (let i = 0; i < ready.length && reeceTalks.length < REECE_TALKS; i++) {
     let a = ready[i]
     if (reeceTalking[a.id]) continue
+    if (a.kind === 'cast') { // whoever of theirs is by, or nobody
+      let kin = ready.filter(p => p !== a && !reeceTalking[p.id] && global.REECE_KIN(a.name, p.name) && p.who.distanceToEntity(a.who) < REECE_TALK_REACH && Math.abs(p.who.y - a.who.y) < 1.5)[0]
+      let about = kin && Math.random() < REECE_TALK_CHANCE && a.who.hasLineOfSight(kin.who) ? reeceTalkAbout(a, kin, hour, wet) : null
+      if (about) reeceTalkStart(about.pair[0], about.pair[1], reeceTalkFresh(reeceTalkPick(about.lists)), true, about)
+      continue
+    }
     let doing = a.kind === 'resident' ? global.REECE_DAYS_OF(a.id) : {}
     if (doing.step === 'buying') { // at a stall: to whoever minds it, however lately they spoke
       let keeper = near.filter(p => p.kind === 'merchant' && !reeceTalking[p.id] && p.who.distanceToEntity(a.who) < 7)
@@ -307,7 +331,7 @@ function reeceTalkRound(server) {
     }
     if (doing.visit) { // something to eat for one of theirs
       let kin = near.filter(p => p.name === doing.visit && !reeceTalking[p.id] && p.who.distanceToEntity(a.who) < 7)[0]
-      if (kin) reeceTalkStart(a, kin, reeceTalkFresh(global.REECE_LINES.family.visit), true)
+      if (kin) reeceTalkStart(a, kin, reeceTalkFresh(kin.kind === 'cast' ? global.REECE_CAST_LINES[reeceTalkCastId(kin.name)] : global.REECE_LINES.family.visit), true)
       continue
     }
     if (doing.teacher) {
@@ -320,7 +344,7 @@ function reeceTalkRound(server) {
     }
     let lesson = hour >= 2000 && hour < 5600
     if (a.kind === 'child' && lesson) continue
-    let b = ready.slice(i + 1).filter(p => !reeceTalking[p.id] && !(p.kind === 'child' && lesson) && p.who.distanceToEntity(a.who) < REECE_TALK_REACH && Math.abs(p.who.y - a.who.y) < 1.5)[0]
+    let b = ready.slice(i + 1).filter(p => !reeceTalking[p.id] && (p.kind !== 'cast' || global.REECE_KIN(a.name, p.name)) && !(p.kind === 'child' && lesson) && p.who.distanceToEntity(a.who) < REECE_TALK_REACH && Math.abs(p.who.y - a.who.y) < 1.5)[0]
     if (b && Math.random() < REECE_TALK_CHANCE && a.who.hasLineOfSight(b.who)) {
       let about = reeceTalkAbout(a, b, hour, wet)
       if (about) {
