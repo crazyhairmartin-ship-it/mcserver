@@ -1,0 +1,211 @@
+"""Draws a face and a dyed robe for everybody in Reece, and writes the rules that give each their own by name.
+
+    python tools/skins/villagers.py <minecraft client jar> <recruits jar> [preview.png]
+
+Entity Texture Features (already in the pack) picks a texture by the villager's name: assets/<mod>/optifine/random/entity/...
+Everything is painted over the game's own villager texture: skin tone, eyes, hair or a head cloth, a beard, and the plains robe
+in a natural dye. Whoever isn't listed looks as before. Names come from the roster, reece_families.js, reece_beggars.js and CAST.
+Dylan, 2026-12-31: "i also want to add more variety to the skins of the villagers of reece".
+"""
+import io, json, random, re, shutil, sys, zipfile
+from pathlib import Path
+from PIL import Image
+
+PACK = Path(__file__).resolve().parents[2]
+ASSETS = PACK / "kubejs/assets"
+SKIN = {(190, 136, 108), (179, 123, 98), (183, 130, 114), (144, 94, 67), (117, 71, 47), (119, 66, 53)}
+TONES = {"fair": (228, 182, 154), "light": (212, 162, 132), "ruddy": (206, 146, 120), "warm": (188, 136, 106), "tan": (166, 114, 82), "brown": (130, 86, 60), "dark": (98, 64, 46)}
+HAIR = {"black": (38, 32, 32), "dark": (62, 42, 30), "brown": (96, 64, 40), "chestnut": (122, 70, 40), "red": (160, 78, 36), "straw": (190, 150, 84), "fair": (214, 184, 122), "grey": (142, 138, 134), "white": (216, 212, 204)}
+EYES = [(74, 48, 28), (62, 104, 150), (96, 114, 124), (56, 112, 58), (112, 84, 36), (52, 40, 34)]
+CLOTH = [(214, 204, 184), (150, 66, 52), (88, 106, 74), (78, 96, 122), (176, 138, 70), (120, 84, 100)]
+DYES = {"russet": (132, 74, 48), "moss": (86, 98, 56), "slate": (82, 96, 112), "ochre": (164, 122, 56), "wine": (108, 46, 52), "linen": (176, 160, 130), "woad": (62, 82, 122), "walnut": (84, 62, 46), "heather": (112, 88, 112), "pine": (52, 80, 68), "ash": (112, 110, 106)}
+RAGS = {"rags1": (112, 98, 78), "rags2": (94, 92, 84)}
+
+WOMEN = set("""Agnes Cecily Eloise Gytha Ivy Aldith Mabel Ottilie Quenna Sunniva Una Winifred Ysolt Tansy Wren Hazel Tilda Brunna Helga Birgit Marjory Clover Wynn
+Linnet Poppy Isemay Hawise Pernel Elswyth Isolde Nesta Sorrel Maud Maren Rue Edda Odile Vesna Juniper Dagna Nell Bess Ilse Marta Fern Orla""".split())
+CHILDREN = set("Tansy Wren Hazel Robin Tam".split())
+OLD = set("Harding Maren Edda Tobiah Orrin Osric Wilf Rue Ottilie Corby".split())
+CAST = {"Elder Maren": "librarian", "Bounty Master Corvin Ash": "weaponsmith", "Mother Rue": "cleric", "Sister Wren": "cleric", "Old Edda": "nitwit", "Bram the Baker": "farmer",
+        "Master Joiner Odile Brask": "mason", "Olsen the Carpenter": "mason", "Vesna Ashwalker": "armorer", "Postmistress Juniper Quill": "cartographer", "Guildmaster Dagna Holt": "toolsmith",
+        "Pip": "librarian", "Archmage Orrin Vael": "librarian", "Miller Hesk": "farmer", "Gil the Ferryman": "fisherman", "Commodore Marlow Halloway": "fisherman", "Nell the Weaver": "shepherd",
+        "Bess Copperpot": "butcher", "Ilse Varr": "cartographer", "Marta Furrow": "farmer", "Keeper Fern Thistlewood": "shepherd", "Huntmistress Orla Vance": "fletcher", "Old Tobiah": "fletcher"}
+TITLES = {"Elder", "Bounty", "Master", "Mother", "Sister", "Old", "Joiner", "Postmistress", "Guildmaster", "Archmage", "Miller", "Commodore", "Keeper", "Huntmistress"}
+MEN_HAIR = ["short", "short", "tousled", "tousled", "swept", "long", "parted", "bald"]
+WOMEN_HAIR = ["long", "parted", "braid", "bun", "kerchief", "kerchief", "coif", "braid"]
+BEARDS = ["full", "full", "short", "moustache", "stubble", None, None]
+FRINGE = {"short": [2, 1, 1, 1, 1, 1, 1, 2], "tousled": [5, 3, 2, 3, 2, 2, 3, 4], "swept": [4, 3, 3, 2, 2, 1, 1, 3], "long": [9, 3, 2, 1, 1, 2, 3, 9], "parted": [6, 4, 2, 1, 1, 2, 4, 6],
+          "braid": [10, 2, 2, 1, 1, 2, 2, 10], "bun": [3, 2, 1, 1, 1, 1, 2, 3], "bald": [0] * 8}
+SIDES = {"short": 5, "tousled": 6, "swept": 5, "long": 10, "parted": 8, "braid": 10, "bun": 6, "bald": 7}
+
+
+def shade(colour, by):
+    return tuple(max(0, min(255, round(c * by))) for c in colour) + (255,)
+
+
+def face(base, first, rng):
+    """the villager texture with this person's head painted on"""
+    im = base.copy()
+    px = im.load()
+    woman, child, old = first in WOMEN, first in CHILDREN, first in OLD
+    tone = TONES[rng.choice(["fair", "light", "light", "ruddy", "warm", "warm", "tan", "brown", "dark"])]
+    dark = sum(tone) < 300
+    colour = HAIR[rng.choice(["grey", "white"]) if old else rng.choice(["black", "dark"]) if dark else rng.choice(["black", "dark", "brown", "brown", "chestnut", "red", "straw", "fair"])]
+    style = rng.choice(["long", "braid", "parted"] if child and woman else ["tousled", "short", "swept"] if child else WOMEN_HAIR if woman else MEN_HAIR)
+    beard = None if woman or child else rng.choice(["full", "full", "short"] if old or style == "bald" else BEARDS)
+    for y in range(64):
+        for x in range(64):
+            c = px[x, y]
+            if c[3] and c[:3] in SKIN:
+                px[x, y] = tuple(min(255, round(c[i] * tone[i] / (190, 136, 108)[i])) for i in range(3)) + (255,)
+    front = lambda x, y: (8 + x, 8 + y)
+    hair = lambda: shade(colour, rng.choice([0.86, 0.94, 1, 1, 1.08]))
+    eye = rng.choice(EYES)
+    px[front(2, 6)] = px[front(5, 6)] = eye + (255,)
+    for x in range(1, 7):
+        px[front(x, 5)] = shade(tone, 0.97) if x in (3, 4) or woman and x in (2, 5) and rng.random() < 0.35 else shade(colour, 0.8)
+    if woman or child:  # a softer mouth
+        for x in (2, 5):
+            px[front(x, 8)] = shade(tone, 0.93)
+    cloth = rng.choice(CLOTH) if style == "kerchief" else CLOTH[0]
+    if style in ("kerchief", "coif"):
+        weave = lambda: shade(cloth, rng.choice([0.9, 0.96, 1, 1.03]))
+        for y in range(8):
+            for x in range(8):
+                px[8 + x, y] = weave()
+        for x in range(8):
+            for y in range(10):
+                px[24 + x, 8 + y] = weave()
+                edge = 10 if style == "coif" else 9
+                px[x, 8 + y] = weave() if y < edge - max(0, x - 4) else px[x, 8 + y]
+                px[16 + x, 8 + y] = weave() if y < edge - max(0, 3 - x) else px[16 + x, 8 + y]
+            px[front(x, 0)], px[front(x, 1)] = weave(), shade(cloth, 0.8)
+        px[front(0, 2)] = px[front(7, 2)] = shade(cloth, 0.86)
+        for x in range(1, 7):  # what shows of the hair
+            px[front(x, 2)] = hair()
+        px[front(1, 3)] = px[front(6, 3)] = hair()
+    else:
+        for x in range(8):
+            for y in range(FRINGE[style][x]):
+                px[front(x, y)] = hair()
+            low = SIDES[style]
+            for y in range(3 if style == "bald" else 0, 10):
+                if y < low + (1 if x > 5 else 0) and not (style in ("long", "braid") and x == 7 and y > 8):
+                    px[x, 8 + y] = hair()
+                if y < low + (1 if x < 2 else 0):
+                    px[16 + x, 8 + y] = hair()
+                if y < min(10, low + 2):
+                    px[24 + x, 8 + y] = hair()
+            if style != "bald":
+                for y in range(8):
+                    px[8 + x, y] = shade(colour, 0.82) if style in ("parted", "long", "braid") and x in (3, 4) and rng.random() < 0.7 else hair()
+        if style == "braid":  # a plait round the head
+            for x in range(8):
+                for face_x in (x, 8 + x, 16 + x, 24 + x):
+                    px[face_x, 9] = shade(colour, 1.22 if x % 2 else 0.78)
+    if beard:
+        thin = beard == "stubble"
+        spots = [(x, 7) for x in range(1, 7)] if beard == "moustache" else [(x, y) for x in range(8) for y in ((9,) if beard == "short" else (7, 8, 9)) if not (y == 8 and 2 <= x <= 5)]
+        if beard == "short":
+            spots += [(0, 8), (7, 8), (2, 7), (3, 7), (4, 7), (5, 7)]
+        if beard == "full":
+            spots += [(0, 6), (7, 6)]
+        for spot in spots:
+            c = hair()
+            here = px[front(*spot)]
+            px[front(*spot)] = tuple(round(here[i] * 0.68 + c[i] * 0.32) for i in range(3)) + (255,) if thin else c
+        if beard in ("full", "short"):
+            for x in range(4 if beard == "full" else 2):
+                for y in range(5 + x if beard == "full" else 7 + x, 10):
+                    px[7 - x, 8 + y] = hair()
+                    px[16 + x, 8 + y] = hair()
+    return im
+
+
+def dyed(robe, colour):
+    im = robe.copy()
+    px = im.load()
+    lights = sorted(sum(px[x, y][:3]) / 3 for y in range(im.height) for x in range(im.width) if px[x, y][3])
+    middle = lights[len(lights) // 2]
+    for y in range(im.height):
+        for x in range(im.width):
+            r, g, b, a = px[x, y]
+            if a:
+                by = (r + g + b) / 3 / middle
+                px[x, y] = tuple(max(0, min(255, round(c * by))) for c in colour) + (a,)
+    return im
+
+
+def rules(path, texture, chosen):
+    """texture: file name without .png; chosen: [(number, [names])]"""
+    path.mkdir(parents=True, exist_ok=True)
+    lines = ["# written by tools/skins/villagers.py"]
+    for n, (number, names) in enumerate(chosen, 1):
+        lines += [f"textures.{n}={number}", f"names.{n}=regex:({'|'.join(names)})"]
+    (path / f"{texture}.properties").write_text("\n".join(lines) + "\n", encoding="utf8", newline="\n")
+
+
+def main():
+    client, recruits = zipfile.ZipFile(sys.argv[1]), zipfile.ZipFile(sys.argv[2])
+    load = lambda z, name: Image.open(io.BytesIO(z.read(name))).convert("RGBA")
+    entity = "assets/minecraft/textures/entity/villager/"
+    base, robe = load(client, entity + "villager.png"), load(client, entity + "type/plains.png")
+    worker, tunic = load(recruits, "assets/recruits/textures/entity/villager/villager_1.png"), load(recruits, "assets/recruits/textures/entity/villager/biome/villager_plains.png")
+
+    roster = json.loads((PACK / "kubejs/data/fotf/reece/roster.json").read_text(encoding="utf8"))
+    source = lambda f: (PACK / "kubejs/server_scripts" / f).read_text(encoding="utf8")
+    children = re.findall(r"name: '(\w+)', home:", source("reece_days.js"))
+    beggars = re.findall(r"'(\w+)'", re.search(r"const REECE_BEGGARS = (.*)", source("reece_beggars.js"))[1])
+    town = [(f, f + "( .*)?", f, "nitwit") for f in roster["resident_names"] + children + beggars] + [(n, n, next(w for w in n.split() if w not in TITLES), job) for n, job in CAST.items()]
+    crew = [(w["name"], w["name"], w["name"].split()[-1], "") for w in roster["workers"]]
+
+    sheet = []
+    for mod, folder, name, robe_folder, robe_name, ground, cloth, people in (
+            ("minecraft", "optifine/random/entity/villager", "villager", "optifine/random/entity/villager/type", "plains", base, robe, town),
+            ("recruits", "optifine/random/entity/villager", "villager_1", "optifine/random/entity/villager/biome", "villager_plains", worker, tunic, crew)):
+        shutil.rmtree(ASSETS / mod / folder, ignore_errors=True)
+        out, robes = ASSETS / mod / folder, ASSETS / mod / robe_folder
+        robes.mkdir(parents=True)
+        dot = "." if name[-1].isdigit() else ""  # villager_1.2.png, not villager_12.png
+        colours = {**DYES, **(RAGS if mod == "minecraft" else {})}
+        wears = {c: [] for c in colours}
+        for c, number in zip(colours, range(2, 99)):
+            dyed(cloth, colours[c]).save(robes / f"{robe_name}{number}.png", optimize=True)
+        faces, bag = [], []
+        for number, (full, pattern, first, job) in enumerate(people, 2):
+            rng = random.Random("reece " + full)
+            im = face(ground, first, rng)
+            im.save(out / f"{name}{dot}{number}.png", optimize=True)
+            faces.append((number, [pattern]))
+            if not bag:
+                bag = rng.sample(list(DYES), len(DYES))
+            wear = f"rags{beggars.index(first) + 1}" if first in beggars else bag.pop()
+            wears[wear].append(pattern)
+            sheet.append((full, im, dyed(cloth, colours[wear]), job))
+        rules(out, name, faces)
+        rules(robes, robe_name, [(n, wears[c]) for n, c in enumerate(colours, 2) if wears[c]])
+        print(mod, len(people), "people")
+
+    if len(sys.argv) > 3:
+        from PIL import ImageDraw
+        wide, cell = 14, 92
+        page = Image.new("RGBA", (wide * cell, (len(sheet) + wide - 1) // wide * 190), (96, 128, 96, 255))
+        draw = ImageDraw.Draw(page)
+        for i, (full, im, cloth, job) in enumerate(sheet):
+            whole = Image.alpha_composite(im, cloth)
+            if job:
+                whole = Image.alpha_composite(whole, load(client, entity + f"profession/{job}.png"))
+            view = Image.new("RGBA", (16, 32))
+            view.paste(whole.crop((8, 8, 16, 18)), (4, 0))
+            if job:
+                view.alpha_composite(whole.crop((40, 8, 48, 18)), (4, 0))
+                view.alpha_composite(whole.crop((22, 26, 30, 38)), (4, 10)), view.alpha_composite(whole.crop((6, 44, 14, 64)), (4, 10))
+            else:
+                view.alpha_composite(whole.crop((20, 20, 28, 32)), (4, 10))
+            view.paste(whole.crop((26, 2, 28, 6)), (7, 7))
+            view = view.resize((80, 160), 0)
+            page.paste(view, (i % wide * cell + 4, i // wide * 190 + 4), view)
+            draw.text((i % wide * cell + 2, i // wide * 190 + 166), full[-14:], fill="white")
+        page.save(sys.argv[3])
+
+
+main()

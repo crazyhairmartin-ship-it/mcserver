@@ -824,7 +824,7 @@
   [3490, 70, -4119],
   [3494, 70, -4119]
  ],
- "resident_names": ["Agnes", "Benedict", "Cecily", "Dorian", "Eloise", "Florian", "Greta", "Horace", "Ivy", "Jasper", "Katrin", "Leopold", "Mabel", "Nigel", "Ottilie", "Percy", "Quilla", "Rupert", "Saffron", "Thaddeus", "Una", "Victor", "Winifred", "Yorick", "Zelda"],
+ "resident_names": ["Agnes", "Benedict", "Cecily", "Doran", "Eloise", "Florian", "Gytha", "Harding", "Ivy", "Halden", "Aldith", "Leofric", "Mabel", "Wystan", "Ottilie", "Perkin", "Quenna", "Radulf", "Sunniva", "Thurstan", "Una", "Vidar", "Winifred", "Yorick", "Ysolt"],
  "guards": [
   {
    "name": "Guard Aldric",
@@ -940,7 +940,7 @@
    ]
   },
   {
-   "name": "Guard Nora",
+   "name": "Guard Norna",
    "post": [3574, 74, -4176],
    "beat": [
     [3564, 71, -4188],
@@ -958,7 +958,7 @@
    ]
   },
   {
-   "name": "Guard Petra",
+   "name": "Guard Petronel",
    "post": [3378, 72, -4200],
    "beat": [
     [3368, 73, -4212],
@@ -1026,7 +1026,7 @@
    ]
   },
   {
-   "name": "Guard Xaver",
+   "name": "Guard Wulfstan",
    "post": [3448, 68, -4168],
    "beat": [
     [3458, 68, -4156],
@@ -1941,7 +1941,7 @@
   {
    "id": "farmer_2",
    "entity": "workers:farmer",
-   "name": "Farmer Maisie",
+   "name": "Farmer Marjory",
    "home": [3508, 75, -4160],
    "store": "farm",
    "area": {
@@ -2199,7 +2199,7 @@
   {
    "id": "farmer_6",
    "entity": "workers:farmer",
-   "name": "Farmer Willa",
+   "name": "Farmer Wynn",
    "home": [3567, 77, -4162],
    "store": "east",
    "area": {
@@ -2256,7 +2256,7 @@
   {
    "id": "herder_1",
    "entity": "workers:animal_farmer",
-   "name": "Shepherd Linnea",
+   "name": "Shepherd Linnet",
    "home": [3468, 74, -4174],
    "store": "farm",
    "area": {
@@ -2735,7 +2735,7 @@
   {
    "id": "fisherman_1",
    "entity": "workers:fisherman",
-   "name": "Fisher Finnick",
+   "name": "Fisher Fenwick",
    "home": [3358, 65, -4058],
    "store": "dock",
    "area": {
@@ -2748,7 +2748,7 @@
   {
    "id": "fisherman_2",
    "entity": "workers:fisherman",
-   "name": "Fisher Coral",
+   "name": "Fisher Isemay",
    "home": [3435, 64, -4129],
    "store": "dock",
    "area": {
@@ -2761,7 +2761,7 @@
   {
    "id": "cook",
    "entity": "workers:cook",
-   "name": "Baker Hattie",
+   "name": "Baker Hawise",
    "home": [3430, 68, -4159],
    "store": "market",
    "area": {
@@ -2789,7 +2789,7 @@
   {
    "id": "merchant_1",
    "entity": "workers:merchant",
-   "name": "Greengrocer Pearl",
+   "name": "Greengrocer Pernel",
    "home": [3424, 69, -4133],
    "store": "market",
    "area": {
@@ -3097,7 +3097,7 @@
   {
    "id": "merchant_3",
    "entity": "workers:merchant",
-   "name": "Butcher Hamish",
+   "name": "Butcher Hamo",
    "home": [3449, 67, -4145],
    "store": "market",
    "area": {
@@ -3240,7 +3240,7 @@
   {
    "id": "merchant_4",
    "entity": "workers:merchant",
-   "name": "Dairymaid Elsie",
+   "name": "Dairymaid Elswyth",
    "home": [3447, 69, -4159],
    "store": "market",
    "area": {
@@ -3284,7 +3284,7 @@
   {
    "id": "merchant_5",
    "entity": "workers:merchant",
-   "name": "Fishmonger Marlow",
+   "name": "Fishmonger Morcar",
    "home": [3445, 65, -4129],
    "store": "market",
    "area": {
@@ -3941,7 +3941,7 @@
   {
    "id": "courier_2",
    "entity": "workers:courier",
-   "name": "Carter Nettie",
+   "name": "Carter Nesta",
    "home": [3413, 65, -4145],
    "store": "market",
    "route": [

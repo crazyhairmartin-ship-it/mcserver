@@ -23,15 +23,15 @@ STREETS = ("dirt_path", "cobblestone", "mossy_cobblestone", "gravel", "planks", 
 NAMES = {
     "miner": ["Miner Garrick", "Miner Tilda", "Miner Osric", "Miner Brunna", "Miner Dunstan", "Miner Helga"],
     "woodcutter": ["Forester Rowan", "Forester Ansel", "Forester Birgit"],
-    "farmer": ["Farmer Alder", "Farmer Maisie", "Farmer Tobin", "Farmer Clover", "Farmer Barnaby", "Farmer Willa"],
-    "herder": ["Shepherd Linnea", "Shepherd Jory", "Shepherd Poppy"],
-    "fisherman": ["Fisher Finnick", "Fisher Coral"],
-    "cook": ["Baker Hattie"], "storekeeper": ["Quartermaster Edmund"],
-    "merchant": ["Greengrocer Pearl", "Baker Oswin", "Butcher Hamish", "Dairymaid Elsie", "Fishmonger Marlow", "Weaver Isolde", "Joiner Linden", "Collier Bertram"],
-    "courier": ["Carter Wilf", "Carter Nettie", "Carter Hugo", "Carter Sorrel"],
+    "farmer": ["Farmer Alder", "Farmer Marjory", "Farmer Tobin", "Farmer Clover", "Farmer Barnaby", "Farmer Wynn"],
+    "herder": ["Shepherd Linnet", "Shepherd Jory", "Shepherd Poppy"],
+    "fisherman": ["Fisher Fenwick", "Fisher Isemay"],
+    "cook": ["Baker Hawise"], "storekeeper": ["Quartermaster Edmund"],
+    "merchant": ["Greengrocer Pernel", "Baker Oswin", "Butcher Hamo", "Dairymaid Elswyth", "Fishmonger Morcar", "Weaver Isolde", "Joiner Linden", "Collier Bertram"],
+    "courier": ["Carter Wilf", "Carter Nesta", "Carter Hugo", "Carter Sorrel"],
 }
-RESIDENTS = ["Agnes", "Benedict", "Cecily", "Dorian", "Eloise", "Florian", "Greta", "Horace", "Ivy", "Jasper", "Katrin", "Leopold", "Mabel", "Nigel", "Ottilie",
-             "Percy", "Quilla", "Rupert", "Saffron", "Thaddeus", "Una", "Victor", "Winifred", "Yorick", "Zelda"]
+RESIDENTS = ["Agnes", "Benedict", "Cecily", "Doran", "Eloise", "Florian", "Gytha", "Harding", "Ivy", "Halden", "Aldith", "Leofric", "Mabel", "Wystan", "Ottilie",
+             "Perkin", "Quenna", "Radulf", "Sunniva", "Thurstan", "Una", "Vidar", "Winifred", "Yorick", "Ysolt"]
 SEEDS = {"Wheat": "minecraft:wheat_seeds", "Carrots": "minecraft:carrot", "Potatoes": "minecraft:potato", "Beetroot": "minecraft:beetroot_seeds",
          "Corn": "farm_and_charm:kernels", "Barley": "farm_and_charm:barley_seeds", "Oats": "farm_and_charm:oat_seeds",
          "Lettuce": "farm_and_charm:lettuce_seeds", "Strawberries": "farm_and_charm:strawberry_seeds", "Onions": "farmersdelight:onion",
@@ -44,8 +44,8 @@ PENS = {  # name on the plan: (what the herder treats it as, the animal). No goa
     "Bighorn sheep": ("sheep", "twilightforest:bighorn_sheep")}
 
 GUARDS = ["Guard Aldric", "Guard Berta", "Guard Cuthbert", "Guard Dagmar", "Guard Edric", "Guard Freya", "Guard Godwin", "Guard Hilda"]
-WATCH = ["Guard Ivo", "Guard Johanna", "Guard Konrad", "Guard Lisbeth", "Guard Merrick", "Guard Nora", "Guard Oswald", "Guard Petra", "Guard Quentin",
-         "Guard Rosamund", "Guard Sigmund", "Guard Theda", "Guard Ulric", "Guard Verena", "Guard Walburga", "Guard Xaver"]  # they walk the streets; the others keep the towers
+WATCH = ["Guard Ivo", "Guard Johanna", "Guard Konrad", "Guard Lisbeth", "Guard Merrick", "Guard Norna", "Guard Oswald", "Guard Petronel", "Guard Quentin",
+         "Guard Rosamund", "Guard Sigmund", "Guard Theda", "Guard Ulric", "Guard Verena", "Guard Walburga", "Guard Wulfstan"]  # they walk the streets; the others keep the towers
 # villagers who live in the halls, besides whoever works there
 LODGERS = {"Great forge": 1, "School": 1, "Tavern": 3, "Observatory": 1, "Furrow farm": 2, "Sanctuary": 1, "Miners' guild": 2,
            "Weaving house": 2, "Sawmill": 1, "Manor": 4, "Lake villa": 3}

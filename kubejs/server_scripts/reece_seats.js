@@ -8,12 +8,12 @@
 // REECE_SIT(who, seat, stand)               sits them down; false if the seat is gone or taken
 // REECE_STAND(uuid), REECE_SEATED(uuid)
 
-const REECE_SEAT_AREA = [3264, -4240, 3647, -4032] // x, z to x, z
+const REECE_SEAT_AREA = [3248, -4240, 3647, -4032] // x, z to x, z; from the beggars' camp to the last farm
 const REECE_SEAT_HEIGHTS = [3, 5] // sections, y 48 to 95
 const REECE_SEAT_IS = /[:_](chair|armchair|stool|bench|sofa|couch|loveseat|pew)(_|$)/
 const REECE_SEAT_ISNT = /work|craft|potting|saw/
-const REECE_SEAT_LOW = 0.6 // how far a grown-up's feet are below the seat
-const REECE_SEAT_LOW_CHILD = 0.13 // children stay higher, to see over the desk
+const REECE_SEAT_LOW = 0.59 // how far a grown-up's feet are below the seat (thighs on it, legs bent: villager.jem)
+const REECE_SEAT_LOW_CHILD = 0.27
 
 let $ReeceSeatBox = Java.loadClass('net.minecraft.world.phys.AABB')
 
@@ -133,6 +133,11 @@ global.REECE_SIT = (who, at, stand) => {
   if (!seat || who.isPassenger() || reeceSeatTaken(level, seat)) return false
   let yaw = seat.yaw
   if (yaw == null) yaw = Math.abs(stand[0] - seat.x) > Math.abs(stand[2] - seat.z) ? (stand[0] > seat.x ? -90 : 90) : (stand[2] > seat.z ? 0 : 180)
+  return reeceSeatPut(who, at, stand, yaw, seat.top - (who.isBaby() ? REECE_SEAT_LOW_CHILD : REECE_SEAT_LOW))
+}
+
+function reeceSeatPut(who, at, stand, yaw, up) {
+  let level = who.level
   who.getNavigation().stop()
   who.setMotion(0, 0, 0)
   who.setYaw(yaw)
@@ -140,7 +145,7 @@ global.REECE_SIT = (who, at, stand) => {
   who.setYHeadRot(yaw)
   let thing = level.createEntity('minecraft:block_display')
   thing.addTag('reece_seat')
-  thing.setPositionAndRotation(at[0] + 0.5, at[1] + seat.top - (who.isBaby() ? REECE_SEAT_LOW_CHILD : REECE_SEAT_LOW), at[2] + 0.5, yaw, 0)
+  thing.setPositionAndRotation(at[0] + 0.5, at[1] + up, at[2] + 0.5, yaw, 0)
   thing.spawn()
   if (!who.startRiding(thing, true)) {
     thing.discard()

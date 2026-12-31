@@ -295,7 +295,7 @@ const REECE_WELLS = [ // the north-west corner, the y of the ground around it, a
   { box: [3280, 69, -4118], out: [3285, -4116] }, { box: [3359, 74, -4211], out: [3361, -4206] },
   { box: [3433, 64, -4148], out: [3438, -4146] }, { box: [3503, 67, -4129], out: [3505, -4124] },
 ]
-const REECE_FOLK = ['reece_worker', 'reece_resident', 'reece_child', 'reece_guard']
+const REECE_FOLK = ['reece_worker', 'reece_resident', 'reece_child', 'reece_guard', 'reece_beggar']
 function reeceWells(server) {
   let level = server.overworld()
   REECE_WELLS.forEach(well => {
@@ -454,6 +454,24 @@ function reeceOverTown(level, x, z) {
   return String(level.dimension) === 'minecraft:overworld' && global.REECE_GROUND().some(([low, high]) =>
     x >= low[0] - 16 && x <= high[0] + 17 && z >= low[1] - 16 && z <= high[1] + 17)
 }
+
+// Villager Recruits gives every villager the wish to become a noble when seven live close together and there is no noble about.
+// Reece has its noble, in the lodge (tag reece_noble); its own people stay who they are, and one who turned anyway goes: their
+// house gets a newcomer by the same name. Nobles somebody hired are left alone, and so are those of other villages.
+let reeceNobleTicks = 0
+ServerEvents.tick(event => {
+  if (++reeceNobleTicks % 100 !== 37 || !event.server.persistentData.getBoolean('reeceTown')) return
+  let level = event.server.overworld()
+  level.getEntities().forEach(e => {
+    let type = String(e.type)
+    if (type === 'minecraft:villager') {
+      if (e.isAlive() && reeceOverTown(level, e.x, e.z)) e.goalSelector.removeAllGoals(goal => true) // the only one they have
+    } else if (type === 'recruits:villager_noble' && e.isAlive() && !e.tags.contains('reece_noble') && !e.isOwned() && !reeceTownQuest(e) && reeceOverTown(level, e.x, e.z)) {
+      console.info(`[reece] a noble too many at ${Math.floor(e.x)} ${Math.floor(e.y)} ${Math.floor(e.z)}`)
+      e.discard()
+    }
+  })
+})
 
 // Creepers don't turn up in the town, and one that walks in and goes off only fizzles: no holes, and nobody hurt.
 // Guards leave creepers alone (Guard Villagers' own list), so this is all that stands between them and the houses.

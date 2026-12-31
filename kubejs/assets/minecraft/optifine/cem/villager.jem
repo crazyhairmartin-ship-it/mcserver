@@ -1,0 +1,46 @@
+{
+  "credit": "Reece: villagers sit with their legs forward, as players do",
+  "textureSize": [
+    64,
+    64
+  ],
+  "models": [
+    {
+      "part": "right_leg",
+      "id": "sit_right",
+      "invertAxis": "xy",
+      "attach": true,
+      "animations": [
+        {
+          "right_leg.rx": "if(is_riding, -1.4137167, right_leg.rx)",
+          "right_leg.ry": "if(is_riding, 0.31415927, right_leg.ry)",
+          "right_leg.rz": "if(is_riding, 0.07853982, right_leg.rz)"
+        }
+      ]
+    },
+    {
+      "part": "left_leg",
+      "id": "sit_left",
+      "invertAxis": "xy",
+      "attach": true,
+      "animations": [
+        {
+          "left_leg.rx": "if(is_riding, -1.4137167, left_leg.rx)",
+          "left_leg.ry": "if(is_riding, -0.31415927, left_leg.ry)",
+          "left_leg.rz": "if(is_riding, -0.07853982, left_leg.rz)"
+        }
+      ]
+    },
+    {
+      "part": "bodywear",
+      "id": "sit_robe",
+      "invertAxis": "xy",
+      "attach": true,
+      "animations": [
+        {
+          "bodywear.sy": "if(is_riding, 0.62, 1)"
+        }
+      ]
+    }
+  ]
+}

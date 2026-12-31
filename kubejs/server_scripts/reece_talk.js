@@ -63,6 +63,8 @@ function reeceTalkRoll(level) {
       if (t === 'reece_resident') kind = 'resident'
       else if (t === 'reece_child') kind = 'child'
       else if (t === 'reece_guard') kind = 'guard'
+      else if (t.startsWith('reece_lookout.')) trade = 'lookout'
+      else if (t === 'reece_beggar') kind = 'beggar'
       else if (t === 'reece_worker' && !kind) kind = 'worker'
       else if (t.startsWith('reece.')) trade = t.substring(6).replace(/_\d+$/, '')
     })
@@ -95,6 +97,14 @@ function reeceTalkSay(p, words, ticks) {
   shown.startRiding(who, true)
   if (small) reeceTalkVoice(p, /!$/.test(words) ? 'happy' : /^(No|Not)\b/.test(words) ? 'no' : /^Yes\b/.test(words) ? 'yes' : 'talk')
   reeceTalkBubbles[p.id] = { shown: shown, until: reeceTalkTicks + ticks }
+}
+
+// for reece_beggars.js
+global.REECE_SAY = (who, list) => {
+  let p = reeceFolk.filter(one => one.id === String(who.uuid))[0]
+  if (!p || reeceTalking[p.id]) return
+  let words = reeceTalkFresh(global.REECE_LINES[list])
+  reeceTalkSay(p, words, reeceTalkTime(words))
 }
 
 function reeceTalkHush(id) {
@@ -161,6 +171,7 @@ function reeceTalkAbout(a, b, hour, wet) {
   let by = (table, trade) => table[trade] ? [table[trade]] : []
   let kin = global.REECE_KIN(a.name, b.name)
   if (kin === 'child' || kin === 'grandchild') return reeceTalkAbout(b, a, hour, wet) // the elder one starts
+  if (has('beggar')) return same ? { pair: [a, b], lists: [all.beggars] } : { pair: a.kind === 'beggar' ? [b, a] : [a, b], lists: [all.beggar] }
   if (has('child')) {
     if (kin === 'parent' || kin === 'grandparent') return { pair: [a, b], lists: [all.family[kin]] }
     if (same) return { pair: [a, b], lists: [all.children] }

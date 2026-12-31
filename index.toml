@@ -1796,6 +1796,290 @@ file = "kubejs/assets/meadow/lang/en_us.json"
 hash = "4d3973b9da6f15bb398c65b014f81183ebd6a39e3df47218216c722140362a8f"
 
 [[files]]
+file = "kubejs/assets/minecraft/optifine/cem/villager.jem"
+hash = "aaa6b5beca8b78b772a9fe23477deef791bc41de396e9ea045e89727324cc064"
+
+[[files]]
+file = "kubejs/assets/minecraft/optifine/random/entity/villager/type/plains.properties"
+hash = "9d3503fe9d6fbb3357c4d0209747c5d5d7ca648b9a8df52904d6c9a2ae5571bd"
+
+[[files]]
+file = "kubejs/assets/minecraft/optifine/random/entity/villager/type/plains10.png"
+hash = "ff76e13d6a5533f759a79528eb466b48cc2bdc468c6e2df4b240639ceec14362"
+
+[[files]]
+file = "kubejs/assets/minecraft/optifine/random/entity/villager/type/plains11.png"
+hash = "eca168c6dd00c92f0eecb5e2bfa069f15e1b0ad1a4eb98774d30a414f7ef1636"
+
+[[files]]
+file = "kubejs/assets/minecraft/optifine/random/entity/villager/type/plains12.png"
+hash = "78bcc9e2ea2506f90fdc6c4e5bdabedf198be95e5b6673d88c2ab8f1cc676a3b"
+
+[[files]]
+file = "kubejs/assets/minecraft/optifine/random/entity/villager/type/plains13.png"
+hash = "a559eccef8f8012d9bd9f341c75ac5e583a71780998844b7befbeee8b7fa9df9"
+
+[[files]]
+file = "kubejs/assets/minecraft/optifine/random/entity/villager/type/plains14.png"
+hash = "856402098ffb325eb7b2f2bed3ea45fc6b3473a5feed5b4e095392f032331495"
+
+[[files]]
+file = "kubejs/assets/minecraft/optifine/random/entity/villager/type/plains2.png"
+hash = "8195ad79999f9fbb4222df9fca3b2c4260dde17df15904ad0d37f251c0402f60"
+
+[[files]]
+file = "kubejs/assets/minecraft/optifine/random/entity/villager/type/plains3.png"
+hash = "8fa884c865747a18e75c679d9d2a558a94e4369bcfd108fd85a3a6b62e3c5f21"
+
+[[files]]
+file = "kubejs/assets/minecraft/optifine/random/entity/villager/type/plains4.png"
+hash = "68a7dde09bb204c0ca7dfe1615fb5cd457ee6e8c3c8e45bdbd0c512c79d01f04"
+
+[[files]]
+file = "kubejs/assets/minecraft/optifine/random/entity/villager/type/plains5.png"
+hash = "c54605f87b119806b581a729275e45ec9e70d7bfda197b9b5b98223c49cb7306"
+
+[[files]]
+file = "kubejs/assets/minecraft/optifine/random/entity/villager/type/plains6.png"
+hash = "4e7fc646dd4c5096700f98b57faca7f3648bc48c9b6ffcfb0aea29cd5bb23ccd"
+
+[[files]]
+file = "kubejs/assets/minecraft/optifine/random/entity/villager/type/plains7.png"
+hash = "286a329e5342682e2b8531fab88131097e2b0c434bef6040328e9aa5ed175954"
+
+[[files]]
+file = "kubejs/assets/minecraft/optifine/random/entity/villager/type/plains8.png"
+hash = "27d8a0fee1026b849fc1c137991119900c00ad1538431dc8431b94159f5ba3c3"
+
+[[files]]
+file = "kubejs/assets/minecraft/optifine/random/entity/villager/type/plains9.png"
+hash = "1b79160cc53cd8b308930bf1394c22dfc81b92f9a15d15b2b40a572126f0ad52"
+
+[[files]]
+file = "kubejs/assets/minecraft/optifine/random/entity/villager/villager.properties"
+hash = "e44a154a0995ab20880ace096bfaa04910946bd13c060303bedcccfe0c476196"
+
+[[files]]
+file = "kubejs/assets/minecraft/optifine/random/entity/villager/villager10.png"
+hash = "7d2f9b4d66d10184ab72393852bdc6b6f0889fe01d3dbd333ae2ab44af59dca7"
+
+[[files]]
+file = "kubejs/assets/minecraft/optifine/random/entity/villager/villager11.png"
+hash = "2f049a1ce6a7efc06ce1334b09d44ed2ffa61f19fb47c4a3e467cf41e1610313"
+
+[[files]]
+file = "kubejs/assets/minecraft/optifine/random/entity/villager/villager12.png"
+hash = "f547697342a71424701b179d009d0fa05ef12f9b38e1a2330eb7095f1cecaf49"
+
+[[files]]
+file = "kubejs/assets/minecraft/optifine/random/entity/villager/villager13.png"
+hash = "a46dcef2de812a411175010acbb2267e2c0fffbd82d9824133842ddf05c2384d"
+
+[[files]]
+file = "kubejs/assets/minecraft/optifine/random/entity/villager/villager14.png"
+hash = "67f6bab558659f65a390fe0c7ba3ef09cc14c4431cb4940851d35a83c0c48a68"
+
+[[files]]
+file = "kubejs/assets/minecraft/optifine/random/entity/villager/villager15.png"
+hash = "e5afc7457a5d0f9d51fa5dce0b0b08477ec38955613558c0048414c35d4de4a1"
+
+[[files]]
+file = "kubejs/assets/minecraft/optifine/random/entity/villager/villager16.png"
+hash = "e3d34d74c6801348d383a01921b6012904943eff99293a884816d8a720c5bccc"
+
+[[files]]
+file = "kubejs/assets/minecraft/optifine/random/entity/villager/villager17.png"
+hash = "e573ce2d54c4f930f666a7cea4fbffc30542d439fb8f71caca650523f9c2f7af"
+
+[[files]]
+file = "kubejs/assets/minecraft/optifine/random/entity/villager/villager18.png"
+hash = "5dea627b1ab478fbb675d8918de93b21408bde2cbf2280ee98351a5fd4efca84"
+
+[[files]]
+file = "kubejs/assets/minecraft/optifine/random/entity/villager/villager19.png"
+hash = "b73518e6dd08d32a5ce2e19de0f28a2aef829a91b6d7d5a1ccceeba39769e801"
+
+[[files]]
+file = "kubejs/assets/minecraft/optifine/random/entity/villager/villager2.png"
+hash = "c543e97d5f70ca9205f2cdc22211c6ac4a1cc29ebddaf7bef4ec1b7cfd67754c"
+
+[[files]]
+file = "kubejs/assets/minecraft/optifine/random/entity/villager/villager20.png"
+hash = "6b132fbb63f179ed7709a677fddc514f868bfb2b37522671f1035476545987dc"
+
+[[files]]
+file = "kubejs/assets/minecraft/optifine/random/entity/villager/villager21.png"
+hash = "31960d6e465f2a7f8e7262022173a54a79f9f5e230088cd0e759e3035a7cb997"
+
+[[files]]
+file = "kubejs/assets/minecraft/optifine/random/entity/villager/villager22.png"
+hash = "ca503e00de749c15bc8da12d169d4ca40fdda46868b2e1100577e12f22a8463f"
+
+[[files]]
+file = "kubejs/assets/minecraft/optifine/random/entity/villager/villager23.png"
+hash = "e1ae3322b40de4f861caa61614a67755abe9005dadd6822def9f72e6d3f5e45b"
+
+[[files]]
+file = "kubejs/assets/minecraft/optifine/random/entity/villager/villager24.png"
+hash = "35f93494a1685148f53d12fb4e5ad94c760cb12df5ceb635f1cdaae9d4e55c0a"
+
+[[files]]
+file = "kubejs/assets/minecraft/optifine/random/entity/villager/villager25.png"
+hash = "87c70a32bd4bdb055c8466604a0f49cdb34f69531b8910ee1841fe62c2c198bb"
+
+[[files]]
+file = "kubejs/assets/minecraft/optifine/random/entity/villager/villager26.png"
+hash = "73c4c9866544c7dbf4d751656eb386990154ab0a0861fede52ea257d1f1e5c25"
+
+[[files]]
+file = "kubejs/assets/minecraft/optifine/random/entity/villager/villager27.png"
+hash = "e64ef2e8c6057e096e233efe5daeaf7cdcdc322608edfe9f418c6dbc8d5bec1b"
+
+[[files]]
+file = "kubejs/assets/minecraft/optifine/random/entity/villager/villager28.png"
+hash = "b589837e196f267eef5221b1e8273efebb9d35e95b0e7c80aee3943de2fb8778"
+
+[[files]]
+file = "kubejs/assets/minecraft/optifine/random/entity/villager/villager29.png"
+hash = "74dccaacf73e09240d3ec356471e80e89e04792605bbc1ee8a0ba234cc071329"
+
+[[files]]
+file = "kubejs/assets/minecraft/optifine/random/entity/villager/villager3.png"
+hash = "a986bfcabc14591bbed415230fb4c35d66a0c480d66a55ed92f03ea391b67834"
+
+[[files]]
+file = "kubejs/assets/minecraft/optifine/random/entity/villager/villager30.png"
+hash = "d5e5d00f2b5f89347cf6fdcb533a150642e4db58207636a8a31f3d38d7c226eb"
+
+[[files]]
+file = "kubejs/assets/minecraft/optifine/random/entity/villager/villager31.png"
+hash = "7c65125d96898a90dba145fa1180ae8738e8ffc423d37c3fb25eba5652a6ca95"
+
+[[files]]
+file = "kubejs/assets/minecraft/optifine/random/entity/villager/villager32.png"
+hash = "4016755fcc45702ffb273aa08bc1dd4891ecf9165a9aafc9b77db6cf5cf5f5ce"
+
+[[files]]
+file = "kubejs/assets/minecraft/optifine/random/entity/villager/villager33.png"
+hash = "69c43eb922dd3049859e2cfb6517d8498d7473cd8c413a24909635d2f57cda27"
+
+[[files]]
+file = "kubejs/assets/minecraft/optifine/random/entity/villager/villager34.png"
+hash = "49dc52bc87f8466996b38563ea9a1efc91534a9a0a942fc86de89d784e4cd4f1"
+
+[[files]]
+file = "kubejs/assets/minecraft/optifine/random/entity/villager/villager35.png"
+hash = "59db91c6fe203b6246a265aaae16407a27b3772d028a017522cd50dd66c94df9"
+
+[[files]]
+file = "kubejs/assets/minecraft/optifine/random/entity/villager/villager36.png"
+hash = "31b2029ba03f64b7183b5d8035f3ac9785c9baf56e8a8a2bbfd8d565fee6340b"
+
+[[files]]
+file = "kubejs/assets/minecraft/optifine/random/entity/villager/villager37.png"
+hash = "4cc5e5916db16b957deaf1ec798f842b69e6f63b902416c09fa1873bc86bc414"
+
+[[files]]
+file = "kubejs/assets/minecraft/optifine/random/entity/villager/villager38.png"
+hash = "a822af4667afa3e0847381268fb1ba3b7dbe83a38b7b2eb5f908a0ad05367813"
+
+[[files]]
+file = "kubejs/assets/minecraft/optifine/random/entity/villager/villager39.png"
+hash = "7af95ef99049ea55aff46e98579c72788c978706a33105be65cf8b52a90ec347"
+
+[[files]]
+file = "kubejs/assets/minecraft/optifine/random/entity/villager/villager4.png"
+hash = "36ec980afec5a6867d4923207ed4e92569de6e47b36d506d93b54161804341f0"
+
+[[files]]
+file = "kubejs/assets/minecraft/optifine/random/entity/villager/villager40.png"
+hash = "72fcfbc977384d7ae20b29e6d7fc69de3e222c4cfe1253d816a19b190fedeba8"
+
+[[files]]
+file = "kubejs/assets/minecraft/optifine/random/entity/villager/villager41.png"
+hash = "081ccb1cee479178b3f7cc38fbebf869b75b2a90ac6a5bb7a01fd59ae724417a"
+
+[[files]]
+file = "kubejs/assets/minecraft/optifine/random/entity/villager/villager42.png"
+hash = "0184c6bfcd5f77ffd229d2b74851d1f6d1d61b64397938c4c05bce4faae5a558"
+
+[[files]]
+file = "kubejs/assets/minecraft/optifine/random/entity/villager/villager43.png"
+hash = "f35eca879ba05d649ba59c3a348736f16200d6d324f9b1321b703e6d5b74be38"
+
+[[files]]
+file = "kubejs/assets/minecraft/optifine/random/entity/villager/villager44.png"
+hash = "3914fa361561fd72d82abeb6fb617fc621a1e0b62892be196ee16261851cbcea"
+
+[[files]]
+file = "kubejs/assets/minecraft/optifine/random/entity/villager/villager45.png"
+hash = "8e7068c98b6dc679671b5b8e800f85d4dc0b02a600e374ba8023fec016849d8a"
+
+[[files]]
+file = "kubejs/assets/minecraft/optifine/random/entity/villager/villager46.png"
+hash = "15bf61a61d593e8c98ae896d9cf4708a5c80d4509e4ee24794139cf8c89a2f4e"
+
+[[files]]
+file = "kubejs/assets/minecraft/optifine/random/entity/villager/villager47.png"
+hash = "b4a9662e93618be9dd9bc84931acf6b8c18a7ccc19207c94b2f9933af4377b9e"
+
+[[files]]
+file = "kubejs/assets/minecraft/optifine/random/entity/villager/villager48.png"
+hash = "eb391143b39cd76d797e64e8d11f7751385734d1abf16d8aada45dc16cda21ac"
+
+[[files]]
+file = "kubejs/assets/minecraft/optifine/random/entity/villager/villager49.png"
+hash = "402e78e2cf6cc74a7c5a2c90a70cbf832aa8f371cfbf51c967ca06fd668633fd"
+
+[[files]]
+file = "kubejs/assets/minecraft/optifine/random/entity/villager/villager5.png"
+hash = "fe95983983289489d2d0fb61156d550821536cfe010f1e24a1695be2a685a812"
+
+[[files]]
+file = "kubejs/assets/minecraft/optifine/random/entity/villager/villager50.png"
+hash = "f5f5677a7ef8ac92d0429cab72f58da8788d20aa8122e3ea33d116a3bfd84d0d"
+
+[[files]]
+file = "kubejs/assets/minecraft/optifine/random/entity/villager/villager51.png"
+hash = "c53411af979a66285a9c218a63d9e8a9e80cb203eb4a689b8287267560b17f0a"
+
+[[files]]
+file = "kubejs/assets/minecraft/optifine/random/entity/villager/villager52.png"
+hash = "06cb92befd541d0c128bda720322dd7ef2a3341d8f16834ab898a11feccf2f2c"
+
+[[files]]
+file = "kubejs/assets/minecraft/optifine/random/entity/villager/villager53.png"
+hash = "0f00eceb5c91df0b8a3f49adad426ff79a8b5ef003aed6a09b7f290e6c4dc76e"
+
+[[files]]
+file = "kubejs/assets/minecraft/optifine/random/entity/villager/villager54.png"
+hash = "1ca61a23c934902ff6f34d69ca44e19c5e0190138da2b7649b32d538aabcd1b7"
+
+[[files]]
+file = "kubejs/assets/minecraft/optifine/random/entity/villager/villager55.png"
+hash = "da63e19761317a1885091defbceccd958fab34f5b346e3a95b126d875983d200"
+
+[[files]]
+file = "kubejs/assets/minecraft/optifine/random/entity/villager/villager56.png"
+hash = "937a54340165812d13b91a7332e2c8a81a9623df73fb19c706442c92620e16d7"
+
+[[files]]
+file = "kubejs/assets/minecraft/optifine/random/entity/villager/villager6.png"
+hash = "b12c0c4e7adec8e90fc78b578b3fbf030f808580034be69637c2508af8fe7078"
+
+[[files]]
+file = "kubejs/assets/minecraft/optifine/random/entity/villager/villager7.png"
+hash = "d0acc97584b71d39d99c9f0e9658303190f779ec9998f5955abc2797a89e64fa"
+
+[[files]]
+file = "kubejs/assets/minecraft/optifine/random/entity/villager/villager8.png"
+hash = "b21f3c32361b9d72fbed409e40e0752e6c97333c5c90b850242df9403c0dafde"
+
+[[files]]
+file = "kubejs/assets/minecraft/optifine/random/entity/villager/villager9.png"
+hash = "46cd4a1b0d7e3bc0703fbe75377a506975583f176233ee1a5cb70ef0333fcdb0"
+
+[[files]]
 file = "kubejs/assets/moremobvariants/textures/entity/cat/beast.png"
 hash = "c8418f12c2162c0a0a6212f73324ddd61e13eccf71f6e08a166f4450bd989d63"
 
@@ -1834,6 +2118,194 @@ hash = "6fda2af893056b2d6df7645f251529a14bc8b4faa9af373ce6dd549a89c04c57"
 [[files]]
 file = "kubejs/assets/rainbowreef/lang/en_us.json"
 hash = "ec6d13d5408cc8159147f8a6be458a1f87776c4bb7be0a781679bb8aab351c3c"
+
+[[files]]
+file = "kubejs/assets/recruits/optifine/random/entity/villager/biome/villager_plains.properties"
+hash = "5341efdea8bf470910c89c9d076c033c35bf743d43382ec4e77b9d9ef94d592d"
+
+[[files]]
+file = "kubejs/assets/recruits/optifine/random/entity/villager/biome/villager_plains10.png"
+hash = "848af578ca7e288878ceef01ae93389398192989424d343fb2572573a6245e29"
+
+[[files]]
+file = "kubejs/assets/recruits/optifine/random/entity/villager/biome/villager_plains11.png"
+hash = "f939c41e7fd855458ff6ad999136c4dc147e68c8e1471a52480fbb194cf9705c"
+
+[[files]]
+file = "kubejs/assets/recruits/optifine/random/entity/villager/biome/villager_plains12.png"
+hash = "4d35a6ea5db7c88b5cdae879253db097c06f9a9669c9fb3945196151f70827df"
+
+[[files]]
+file = "kubejs/assets/recruits/optifine/random/entity/villager/biome/villager_plains2.png"
+hash = "5a475040fe1e5342573686ea8c25f97344be5d8e2ee1f207b019a3003fca03ca"
+
+[[files]]
+file = "kubejs/assets/recruits/optifine/random/entity/villager/biome/villager_plains3.png"
+hash = "ef1c47692fa976a59dc0b6b735ccee2f7a12e9c616a21a1ac827f6c6995f113d"
+
+[[files]]
+file = "kubejs/assets/recruits/optifine/random/entity/villager/biome/villager_plains4.png"
+hash = "233873609db5fea7deeda234256cf4049992dd149694b8d0e921c3e535a846a6"
+
+[[files]]
+file = "kubejs/assets/recruits/optifine/random/entity/villager/biome/villager_plains5.png"
+hash = "5f2f54e56de648cf2e97650730cc81369b8276d3e6e5ef51e4beb4ae6675c0d5"
+
+[[files]]
+file = "kubejs/assets/recruits/optifine/random/entity/villager/biome/villager_plains6.png"
+hash = "3a2cb9b46dfccb3248234f253f29cf118a1f55d6660de88a44d532f8fb4bbc0e"
+
+[[files]]
+file = "kubejs/assets/recruits/optifine/random/entity/villager/biome/villager_plains7.png"
+hash = "2851187bd93e69ad7d974f16c30e057225cc2c700c5b4abd75ec540591eb0f44"
+
+[[files]]
+file = "kubejs/assets/recruits/optifine/random/entity/villager/biome/villager_plains8.png"
+hash = "a52c07f69600cbbb914092efe4e0f08e934e50ddc046ecf027aac642cd1b2ae3"
+
+[[files]]
+file = "kubejs/assets/recruits/optifine/random/entity/villager/biome/villager_plains9.png"
+hash = "d70c383ef4a287c1ac80ca67c061da6796a43afa5dcae99bc9c5f3bf89c48b5a"
+
+[[files]]
+file = "kubejs/assets/recruits/optifine/random/entity/villager/villager_1.10.png"
+hash = "fec3ce5cef4f216e6cd011f1c21c4d0692a3ec67bc139e078b28e0f4f91b2349"
+
+[[files]]
+file = "kubejs/assets/recruits/optifine/random/entity/villager/villager_1.11.png"
+hash = "19524884ba44081c88f29ca5ab999c53bdab52d1b4676e8ac1ce71a60be4a883"
+
+[[files]]
+file = "kubejs/assets/recruits/optifine/random/entity/villager/villager_1.12.png"
+hash = "0fa1160e1fc7b7d45940092477e69e4e98531cbfca9ece236dcb467a65d592a9"
+
+[[files]]
+file = "kubejs/assets/recruits/optifine/random/entity/villager/villager_1.13.png"
+hash = "170f2bb5a230cfe0236dbbe3a3b692b848b947b807fedd539c64c729d7aa254c"
+
+[[files]]
+file = "kubejs/assets/recruits/optifine/random/entity/villager/villager_1.14.png"
+hash = "33c5167ce1e08301d5636d55f6efb8bc216c530cf7b31b3e8299466509f1b11a"
+
+[[files]]
+file = "kubejs/assets/recruits/optifine/random/entity/villager/villager_1.15.png"
+hash = "5f5f7770be0a10f7e13baafa5210e5ddf68935e1f41a76fb903c106d0eac1bfe"
+
+[[files]]
+file = "kubejs/assets/recruits/optifine/random/entity/villager/villager_1.16.png"
+hash = "be3fb9fcdf038bebccf4d90806c690c9b238fb1cf2f60288dc1dc686f4267c7d"
+
+[[files]]
+file = "kubejs/assets/recruits/optifine/random/entity/villager/villager_1.17.png"
+hash = "dcd94e2c477ed5629bd3a7cbf8bc52838256fd1724817b77556c3af92c3b7086"
+
+[[files]]
+file = "kubejs/assets/recruits/optifine/random/entity/villager/villager_1.18.png"
+hash = "2fcb4ebd9e292e626ef7fe3f58e39413700c6192c9e4a677d727dfdc0b6d5f3c"
+
+[[files]]
+file = "kubejs/assets/recruits/optifine/random/entity/villager/villager_1.19.png"
+hash = "2912c928cf2ecb709006df04e701ce8287e48d9306e1164c1a4a900a30d09bcd"
+
+[[files]]
+file = "kubejs/assets/recruits/optifine/random/entity/villager/villager_1.2.png"
+hash = "403b876c822ec377e58ca4e7ca89f4949770b05b911c9e0b81b38f6099e3b77a"
+
+[[files]]
+file = "kubejs/assets/recruits/optifine/random/entity/villager/villager_1.20.png"
+hash = "9980598ec9064e46894393e831df37f23920a12c389d3b23b82a444edbc201ad"
+
+[[files]]
+file = "kubejs/assets/recruits/optifine/random/entity/villager/villager_1.21.png"
+hash = "6309d535e4a5521d17b6f7d8d3a75f2cdfeb876858bc866079011407e783716c"
+
+[[files]]
+file = "kubejs/assets/recruits/optifine/random/entity/villager/villager_1.22.png"
+hash = "764ada1fb74c31dc021aa6cbe188e6cbb9a9f22bcf4086e5e10a369bd57305b7"
+
+[[files]]
+file = "kubejs/assets/recruits/optifine/random/entity/villager/villager_1.23.png"
+hash = "f70b909b03e1c6482cad0982d46cfddb53a10df3ea29942c2d715900438cd47c"
+
+[[files]]
+file = "kubejs/assets/recruits/optifine/random/entity/villager/villager_1.24.png"
+hash = "1ded671739233dd590cc2f8b45b3f9fc3f29a1dd26eef850723fba80cc780d62"
+
+[[files]]
+file = "kubejs/assets/recruits/optifine/random/entity/villager/villager_1.25.png"
+hash = "7b3fe26ffd4634e24a5cfd56e61bae72f32e44136da6a2f28e101e2a48c9e7b0"
+
+[[files]]
+file = "kubejs/assets/recruits/optifine/random/entity/villager/villager_1.26.png"
+hash = "057bc25a6b344597b27a5c62b82490debfa3ab38156667f9b59cfaadc730b2a4"
+
+[[files]]
+file = "kubejs/assets/recruits/optifine/random/entity/villager/villager_1.27.png"
+hash = "5e0f8d9bd5b46d088f6783a8101460ad24db49e42cbf3871c5e75757c5d325ce"
+
+[[files]]
+file = "kubejs/assets/recruits/optifine/random/entity/villager/villager_1.28.png"
+hash = "00f81399b93ce9baa0832eab7981b76692431f769fb1167fd680a21f091461f9"
+
+[[files]]
+file = "kubejs/assets/recruits/optifine/random/entity/villager/villager_1.29.png"
+hash = "46f18c14a9d5dc6622133b26ed6e34addf48f7c232087723850c327ecb806f25"
+
+[[files]]
+file = "kubejs/assets/recruits/optifine/random/entity/villager/villager_1.3.png"
+hash = "db2b54d7c0417837ea195ba6c12d9f9c143d130abd8b7589548a785e6d9a43ac"
+
+[[files]]
+file = "kubejs/assets/recruits/optifine/random/entity/villager/villager_1.30.png"
+hash = "d0e8c722a9133fab865daae39917315cb642acabafcce7bc2e7538349d900a26"
+
+[[files]]
+file = "kubejs/assets/recruits/optifine/random/entity/villager/villager_1.31.png"
+hash = "6de8ea491e415441685ada72bcf6536f92f7d3dcf3de39cc2a8bde9b9ba43719"
+
+[[files]]
+file = "kubejs/assets/recruits/optifine/random/entity/villager/villager_1.32.png"
+hash = "a9cd0546793009d578be8b4ee5e62546cf7445e4aeb5311536822b2a97719c9a"
+
+[[files]]
+file = "kubejs/assets/recruits/optifine/random/entity/villager/villager_1.33.png"
+hash = "bb81b4812d732d5e1835bf51ff0f180dbc73d88e32a4c82efeaa8d3960a4bf4c"
+
+[[files]]
+file = "kubejs/assets/recruits/optifine/random/entity/villager/villager_1.34.png"
+hash = "9c4145b9975028aa76fea8b7ae9085da6f188a06749046ef897174046137fb9f"
+
+[[files]]
+file = "kubejs/assets/recruits/optifine/random/entity/villager/villager_1.35.png"
+hash = "3de3c620150b15c7e5e18cb2c78e8785b70e014caabf46afb645dafed93f8e19"
+
+[[files]]
+file = "kubejs/assets/recruits/optifine/random/entity/villager/villager_1.4.png"
+hash = "c70e11bccb4f4fb72a96478db398c6f9ea81d61a58d07346517a33e9445baa5d"
+
+[[files]]
+file = "kubejs/assets/recruits/optifine/random/entity/villager/villager_1.5.png"
+hash = "e6a5f3650b6ec64479c3bbb7749627a7cf979783b83104d79cf845bdde3d521e"
+
+[[files]]
+file = "kubejs/assets/recruits/optifine/random/entity/villager/villager_1.6.png"
+hash = "1fbb24802dc7c6890b151c73875ac5d4c1bdd62ec0196ca3cf01470ab2e0ade2"
+
+[[files]]
+file = "kubejs/assets/recruits/optifine/random/entity/villager/villager_1.7.png"
+hash = "55ba4a083b4706e5782681e49b5d9c08214d44516066105dae6c93664b88579f"
+
+[[files]]
+file = "kubejs/assets/recruits/optifine/random/entity/villager/villager_1.8.png"
+hash = "5f8771ddb0100a99060c0f3d4b0c471b0eaedca79f668220759c8e47cbd1fb0d"
+
+[[files]]
+file = "kubejs/assets/recruits/optifine/random/entity/villager/villager_1.9.png"
+hash = "0e63ef4f51323ac8ad781844f98c6b5a8156f63bfdfa53f0cbf520b40c7db4fa"
+
+[[files]]
+file = "kubejs/assets/recruits/optifine/random/entity/villager/villager_1.properties"
+hash = "3b7771a5481dc9094846d44571eb1bd413061c4a344060c4850edf985ac7bc98"
 
 [[files]]
 file = "kubejs/assets/regions_unexplored/lang/en_us.json"
@@ -2665,7 +3137,7 @@ hash = "7ba24e1a11f678a1dc981e68a3fbbe08386d07eace56cc0c735de873334e2a30"
 
 [[files]]
 file = "kubejs/data/fotf/reece/roster.json"
-hash = "2740bdc9b4001827902ea0a921e89d1bff0e06d2ba8788f4e90e5b35348529f3"
+hash = "6ec5cd9166c911317d2b8542cb874be109b1a75b7e7b82455750a321d1ad960a"
 
 [[files]]
 file = "kubejs/data/fotf/tags/items/lantern_backpacks.json"
@@ -3400,20 +3872,24 @@ file = "kubejs/server_scripts/raccoon_swap.js"
 hash = "62e87243aeedc78eb8647a7b0c3abfdc6fad43c1f0e1dba6ad94002f16931df5"
 
 [[files]]
+file = "kubejs/server_scripts/reece_beggars.js"
+hash = "b3203df13ddbb5bf2ec5618f35e461970934e78f3a5bc2d7c01061ba7ec3d486"
+
+[[files]]
 file = "kubejs/server_scripts/reece_cats.js"
 hash = "5bf92e164d9b660b16f3e4d4ea152b1142523bd5c23a0e5c15dfa3db2fa553e0"
 
 [[files]]
 file = "kubejs/server_scripts/reece_characters.js"
-hash = "ef8203542d41c97b926728c44cb22e99e75101222a77a8e8975e5eb0ebd53c95"
+hash = "e0beb1d22f30d941f368fd76ed81827f6b1a03134da459bcc14d131c9f5ad7c1"
 
 [[files]]
 file = "kubejs/server_scripts/reece_days.js"
-hash = "7e9e7fadf5b961b2c52eb43c55a3546ba878db23289f1c36a739f92d8bbc301b"
+hash = "8262207c0c85eb1d33da72d99b1949356e0504a5e4e6f54328ea053bef5405c3"
 
 [[files]]
 file = "kubejs/server_scripts/reece_families.js"
-hash = "cce5863f734c4c8c370ac549eb3cc8d12b1fdddc01415b49dfae8e46933d4147"
+hash = "c9424fabbba0f7a215f8fc68d127c8b115009c061afd1942f6ea4775580f941a"
 
 [[files]]
 file = "kubejs/server_scripts/reece_hiring.js"
@@ -3422,6 +3898,10 @@ hash = "cace3d601c99353bdc941061eca07643edbdb9d46300b38c7dd22c35f2de2101"
 [[files]]
 file = "kubejs/server_scripts/reece_lock.js"
 hash = "159662abb0ee85eb13c57243337651fea06643a373a12d20b3f18a94919a6a5a"
+
+[[files]]
+file = "kubejs/server_scripts/reece_lookouts.js"
+hash = "1a14e7cc9bc7f4b57cd6363c34e3e99fdcf4e2cfd6343bc0daf16e1c7db6d7bd"
 
 [[files]]
 file = "kubejs/server_scripts/reece_mines.js"
@@ -3433,7 +3913,7 @@ hash = "4d4ac90a5817deaf47d536971c20def716be9dedbdc372367bbf05299ce0d4d1"
 
 [[files]]
 file = "kubejs/server_scripts/reece_seats.js"
-hash = "c84575b6cc0bdd1761b6e68325f45fe38bae41088f2746c137f37a69cd5baebf"
+hash = "485edac1dbf06985ae307ccd6ebfe6c74533e0fef5086bcd7e1a60a1204d962f"
 
 [[files]]
 file = "kubejs/server_scripts/reece_setup.js"
@@ -3441,15 +3921,15 @@ hash = "41b7f9884497fd35c3763103518de3be63ebdbeba5288ef99b76a12119d08ccd"
 
 [[files]]
 file = "kubejs/server_scripts/reece_talk.js"
-hash = "d4d99a31bbb2eb06eaaab9f5b8082149f99816995112c16fdf51abd054ec9ddd"
+hash = "937173b681db63bd5611f498c425784697239b3cf73727904426419f24ab1dae"
 
 [[files]]
 file = "kubejs/server_scripts/reece_talk_lines.js"
-hash = "4a81121f094743d1f56bf94c62349190267624cf1e7f7019391e7e5081bd9661"
+hash = "e1919ae7f75e40c342563ace05aae4c258bbb143c49acc38ae19cf2e6c85f874"
 
 [[files]]
 file = "kubejs/server_scripts/reece_town.js"
-hash = "87f7bfe160b1fda2d15f0d786275e301ba34a65ee19e1ece181e5ecb07267db6"
+hash = "e59f4e942ebe0e4b3c3e8b39f0d909e4a7717c93432daa5a87c24656767e5bb8"
 
 [[files]]
 file = "kubejs/server_scripts/saddle_recipe.js"

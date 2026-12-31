@@ -80,7 +80,7 @@ const REECE_CHILDREN = [ // the resident home each sleeps at if need be; the spo
   { name: 'Tansy', home: 11, desk: [3401, 64, -4131], seat: [3401, 64, -4130] },
   { name: 'Robin', home: 14, desk: [3399, 64, -4131], seat: [3399, 64, -4130] },
   { name: 'Hazel', home: 12, desk: [3401, 64, -4132], seat: [3401, 64, -4134] },
-  { name: 'Teddy', home: 17, desk: [3401, 64, -4131], seat: [3401, 64, -4129] },
+  { name: 'Tam', home: 17, desk: [3401, 64, -4131], seat: [3401, 64, -4129] },
 ]
 const REECE_LESSONS = [2000, 5600]
 const REECE_PLAYTIME = [5600, 10800]
