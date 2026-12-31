@@ -74,7 +74,7 @@ hash = "dd31558c1e5c9b2e679519323a197ff718c12a7f134a2fc10fbbf851449e6254"
 
 [[files]]
 file = "config/crittersandcompanions-common.json5"
-hash = "93ce54c6f1b110f983b56c84278fb3cb9df21077454f10a70c9dd2572a2ee383"
+hash = "7e4a94b234a117972dc6cc2dbd10db5074d2ea01d23faf50f4d2e29888a12e75"
 
 [[files]]
 file = "config/defaultoptions/keybindings.txt"
@@ -3296,6 +3296,10 @@ file = "kubejs/server_scripts/no_trampling.js"
 hash = "0b6f33f214c3214467adb176ce9622a2ca1cde7a6404994c12ab117f549dd04d"
 
 [[files]]
+file = "kubejs/server_scripts/otter_numbers.js"
+hash = "20849cc6fc2b49e64b6597463412fe91cf1d4008fbd562912bfe0717b6b740fa"
+
+[[files]]
 file = "kubejs/server_scripts/pots_cook_everything.js"
 hash = "fc69406c3439b23cae2b68b1d72380214852087708631569712fee63cbef1b63"
 
@@ -3410,6 +3414,10 @@ hash = "8c1add65c50ab5ee9d0024a42000ae68e570884f7c3542d1881775f6605d1e56"
 [[files]]
 file = "kubejs/startup_scripts/mailbox_woods.js"
 hash = "8401f71d28bcb037ad3787668b01e855e49f61d2983bc9f78455b2eac57cfbe7"
+
+[[files]]
+file = "kubejs/startup_scripts/otter_boats.js"
+hash = "5fb0ffaaf2d9b5af84bd5e1ee898177433d576b1106cc342fd15664ed69a5a18"
 
 [[files]]
 file = "kubejs/startup_scripts/protect_boats.js"
