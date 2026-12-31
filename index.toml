@@ -3717,7 +3717,7 @@ metafile = true
 
 [[files]]
 file = "mods/fotfmail.pw.toml"
-hash = "1771f2cb60defe82b9d86e6774aacf4b10496fff9d650af3f40871b301d9d0a5"
+hash = "095ce8aa9fe87e7388c1d6405d974950071f06f4c95f4c14570ae66a54a6fc15"
 metafile = true
 
 [[files]]
