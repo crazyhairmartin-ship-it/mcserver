@@ -4782,7 +4782,7 @@ hash = "921ed10459a92d42ac1169df0b8e10256c0ec9112bd187781f825884ae391ec2"
 
 [[files]]
 file = "kubejs/server_scripts/reece_company.js"
-hash = "212ca29cd43ca6b7324caf08c412b0028ad5f599da03807679ac4d2ecaa74ee6"
+hash = "2e823794981047a8840c40b996906c1e2eaa436899957fd7f060d936b1bddb9d"
 
 [[files]]
 file = "kubejs/server_scripts/reece_company_lines.js"
@@ -4790,7 +4790,7 @@ hash = "df18b65f44cb7bc5db37d9366fa63747a7de0392f2d8e4d94917166c605036ef"
 
 [[files]]
 file = "kubejs/server_scripts/reece_days.js"
-hash = "255e566e30e01d0778b5d7038d3085f2853e6f9d255eb73d5539f2cc0fb71b8b"
+hash = "aebd57acdf210e503be33be2e7787b09d041ea3671cbba93ea2f5d7210cd974a"
 
 [[files]]
 file = "kubejs/server_scripts/reece_families.js"
@@ -4846,7 +4846,7 @@ hash = "5f6bf9cb22169d33b48fa5f18d189c8dd84e6ed0ceee32f29159292fc9901f54"
 
 [[files]]
 file = "kubejs/server_scripts/reece_talk.js"
-hash = "d55c453042fa2b2bb54e7cbad1363224731249eb6051a9a4f6abfa0ece6877f1"
+hash = "5f757961b656f03c3316c2d59296b41aaf256ffec803a5ef0686ea9e1ad30862"
 
 [[files]]
 file = "kubejs/server_scripts/reece_talk_lines.js"
@@ -5915,7 +5915,7 @@ metafile = true
 
 [[files]]
 file = "mods/village-playground.pw.toml"
-hash = "c1b50f4304c6a2005f4f1881512f1e1eb9e6a44b29064fa0bda3b6edf3bbfede"
+hash = "c35343b6fc1d32d3d26a8c21e4d033e397c0686952238c954eef5b6ad7e440ec"
 metafile = true
 
 [[files]]
