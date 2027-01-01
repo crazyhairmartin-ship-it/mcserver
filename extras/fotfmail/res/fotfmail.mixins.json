@@ -28,7 +28,8 @@
     "InventoryConnectorAccessor",
     "HamsterOwnerLookupMixin",
     "CableConnectorRelinkMixin",
-    "VillagerInBoatMixin"
+    "VillagerInBoatMixin",
+    "WorkAreaKeepMixin"
   ],
   "injectors": {
     "defaultRequire": 1
@@ -45,6 +46,7 @@
     "AbstractContainerScreenAccessor",
     "UnicornKeyBindingsMixin",
     "LecternScreenMixin",
-    "StorageHighlightShadowMixin"
+    "StorageHighlightShadowMixin",
+    "WorkAreaMarkerMixin"
   ]
 }
