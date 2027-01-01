@@ -243,7 +243,7 @@ function reeceTalkAbout(a, b, hour, wet) {
   } else if (Math.random() < 0.3) { // a asks after somebody of b's
     let theirs = global.REECE_KIN_OF(b.name).filter(one => all.about[one.kin])
     let pet = global.REECE_PET_OF(b.name)
-    if (pet && Math.random() < 0.3) return { pair: [a, b], lists: [all.about.pet], pet: pet }
+    if (pet && Math.random() < 0.3) return { pair: [a, b], lists: [all.about.pet].concat(by(all.about, global.REECE_PET_KIND(pet) === 'hamster' ? 'petHamster' : '')), pet: pet }
     if (theirs.length) {
       let one = reeceTalkPick(theirs)
       return { pair: [a, b], lists: [all.about[one.kin]], kin: one.name }

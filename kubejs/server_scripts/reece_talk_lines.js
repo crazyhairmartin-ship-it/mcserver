@@ -1,7 +1,7 @@
 // What people in Reece say (reece_talk.js decides who says it, and when).
 //
 // A conversation is one string, its turns separated by " / "; the first speaker is {a}, the second {b}. {player} is the
-// player spoken to, {kin} someone of the family of whoever is asked, {pet} their cat or dog. The voice is that of an old tale: country folk, craftsmen and watchmen of a small free town, warm and a
+// player spoken to, {kin} someone of the family of whoever is asked, {pet} their pet. The voice is that of an old tale: country folk, craftsmen and watchmen of a small free town, warm and a
 // little solemn, as in Tolkien (Dylan, 2026-12-31: "i want it to be medival lotr style"). So: "well met", "folk", "aye",
 // hearth and road and harvest; contractions, and old ones where there are any: 'tis, 'twas, 'twill, o'er, ne'er, o' the, shan't
 // (Dylan: "it still is missing alot of contractions", "use old english style contractions"), no modern phrases, no "thee" and "thou", no names from the books. Every line
@@ -210,6 +210,12 @@ global.REECE_LINES = {
       'I heard {pet} last night. / A leaf fell. We were warned in good time.',
       'What does {pet} eat? / Whatever I was about to eat.',
       '{pet} looked at me most sternly. / You were standing in the sunny spot.',
+    ],
+    petHamster: [ // as above, when theirs is a hamster
+      '{pet} looks rounder than last week. / \'Tis all cheek. There\'s half a loaf in there.',
+      'Does {pet} never tire of running? / Never by night. By day, never of sleeping.',
+      'I nearly trod on {pet}! / Small as {pet} is, we\'ve learned to shuffle our feet.',
+      'Where does {pet} put all those seeds? / In my left boot. I found out this morning.',
     ],
   },
   places: {

@@ -1,7 +1,7 @@
-// The cats and dogs of Reece's families (reece_families.js).
+// The pets of Reece's families (reece_families.js): cats, dogs and hamsters. (No raccoons: Dylan wants those wild only.)
 //
 // By day a dog goes along with one of the family who is out of doors, a child if there is one about, and lies down when they
-// stay in one place; a cat keeps to the street in front of the house and sits where it pleases. In the evening, in the rain and
+// stay in one place; a cat or a hamster keeps to the street in front of the house and sits where it pleases. In the evening, in the rain and
 // when nobody is about, all of them go home and sit by the door. They belong to a villager, so no player can tame or lead them
 // off; nothing can hurt them. One that is missing is brought back.
 // Dylan, 2026-12-31: "can families get pets?"
@@ -16,12 +16,15 @@ const REECE_PETS = [ // family: whose names; home: the spot by the door
   { name: 'Thistle', kind: 'cat', family: ['Wren', 'Florian', 'Cecily'], home: [3423, 64, -4087], look: 'variant:"minecraft:calico",CollarColor:3b' },
   { name: 'Mallow', kind: 'cat', family: ['Hazel', 'Doran', 'Sunniva'], home: [3355, 68, -4110], look: 'variant:"minecraft:white",CollarColor:10b' },
   { name: 'Soot', kind: 'cat', family: ['Ottilie', 'Quenna', 'Linden'], home: [3470, 69, -4164], look: 'variant:"minecraft:british_shorthair",CollarColor:1b' },
+  { name: 'Nutmeg', kind: 'hamster', family: ['Bryn', 'Una', 'Garrick'], home: [3303, 69, -4130], look: 'HamsterGenome:{basePaletteId:"cream",wildOverlayPattern:0,breedingOverlayPattern:0,eyeGenotype:0}' },
+  { name: 'Dumpling', kind: 'hamster', family: ['Colm', 'Pernel', 'Yorick'], home: [3424, 64, -4136], look: 'HamsterGenome:{basePaletteId:"white",wildOverlayPattern:0,breedingOverlayPattern:0,eyeGenotype:0}' },
+  { name: 'Teasel', kind: 'hamster', family: ['Eloise', 'Isemay'], home: [3417, 63, -4096], look: 'HamsterGenome:{basePaletteId:"dark_gray",wildOverlayPattern:0,breedingOverlayPattern:0,eyeGenotype:0}' },
   { name: 'Crumb', kind: 'cat', family: ['Posy', 'Thurstan', 'Marjory'], home: [3505, 70, -4160], look: 'variant:"minecraft:red",CollarColor:5b' },
 ]
-const REECE_PET_TYPES = { dog: 'minecraft:wolf', cat: 'minecraft:cat' }
+const REECE_PET_TYPES = { dog: 'minecraft:wolf', cat: 'minecraft:cat', hamster: 'adorablehamsterpets:hamster' }
 const REECE_PET_HOURS = [1000, 11800]
 const REECE_PET_FOLLOW = 40 // a dog joins whoever of the family is this near
-const REECE_PET_ROAM = 9 // a cat, from the door
+const REECE_PET_ROAM = { cat: 9, hamster: 5 } // from the door; a dog goes along with somebody
 const REECE_PET_LOST = 64 // further than this from home with nobody of theirs near: fetched
 const REECE_PET_OWNER = '[I;1380271939,1380271939,1380271939,1380271939]' // nobody's: not a player
 
@@ -36,6 +39,7 @@ let reecePetFamily = {}
 REECE_PETS.forEach(pet => pet.family.forEach(one => { reecePetFamily[one] = pet.name }))
 
 global.REECE_PET_OF = name => reecePetFamily[name] || ''
+global.REECE_PET_KIND = name => (REECE_PETS.filter(pet => pet.name === name)[0] || { kind: '' }).kind
 
 function reecePetFar(e, at) {
   return Math.hypot(e.x - at[0] - 0.5, e.z - at[2] - 0.5) + Math.max(0, Math.abs(e.y - at[1]) - 1.5)
@@ -43,8 +47,11 @@ function reecePetFar(e, at) {
 
 function reecePetSit(animal, sit) {
   if (animal.isOrderedToSit() === sit) return
-  animal.setOrderedToSit(sit)
-  animal.setInSittingPose(sit)
+  if (String(animal.type) === REECE_PET_TYPES.hamster) animal.setSitting(sit, true)
+  else {
+    animal.setOrderedToSit(sit)
+    animal.setInSittingPose(sit)
+  }
   if (sit) animal.getNavigation().stop()
 }
 
@@ -63,7 +70,10 @@ function reecePetRoll(level) {
     if (e.tags.contains('reece_pet')) {
       let name = String(e.getName().getString())
       if (here[name]) e.discard() // one of each
-      else here[name] = e
+      else {
+        here[name] = e
+        global.REECE_MANNERS(e) // reece_wildlife.js
+      }
     } else if (e.tags.contains('reece_resident') || e.tags.contains('reece_child') || e.tags.contains('reece_worker')) {
       let words = String(e.getName().getString()).split(' ')
       let name = e.tags.contains('reece_worker') ? words[words.length - 1] : words[0]
@@ -88,7 +98,7 @@ function reecePetStep(level, pet, animal, hour, dry) {
   if (animal.isPassenger() || animal.isLeashed()) return
   let out = dry && hour >= REECE_PET_HOURS[0] && hour < REECE_PET_HOURS[1]
   let friend = null
-  if (out && pet.kind === 'dog') {
+  if (out && !REECE_PET_ROAM[pet.kind]) {
     friend = pet.family.map(one => reecePetFolk[one]).filter(who => who && who.isAlive() && !who.isRemoved() && !who.isSleeping() && who.y > 56 && who.distanceToEntity(animal) < REECE_PET_FOLLOW &&
       level.canSeeSky(new BlockPos(Math.floor(who.x), Math.floor(who.y + 1), Math.floor(who.z))))[0]
   }
@@ -107,13 +117,14 @@ function reecePetStep(level, pet, animal, hour, dry) {
     animal.setPosition(pet.home[0] + 0.5, pet.home[1], pet.home[2] + 0.5)
     return
   }
-  if (out && pet.kind === 'cat') {
+  if (out && REECE_PET_ROAM[pet.kind]) {
+    let roam = REECE_PET_ROAM[pet.kind]
     if (reecePetTicks < does.until) return
     does.until = reecePetTicks + 200 + Math.floor(Math.random() * 600)
-    if (far > REECE_PET_ROAM + 3) return reecePetGo(animal, pet.home, 0.9)
+    if (far > roam + 3) return reecePetGo(animal, pet.home, 0.9)
     if (Math.random() < 0.55) return reecePetSit(animal, true)
     for (let n = 0; n < 8; n++) {
-      let turn = () => Math.floor(Math.random() * (2 * REECE_PET_ROAM + 1)) - REECE_PET_ROAM
+      let turn = () => Math.floor(Math.random() * (2 * roam + 1)) - roam
       let spot = global.REECE_OPEN_SPOT(level, pet.home[0] + turn(), pet.home[1], pet.home[2] + turn())
       if (spot) return reecePetGo(animal, spot, 0.7)
     }
