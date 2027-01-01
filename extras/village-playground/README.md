@@ -14,7 +14,6 @@ both the server and every player need it.
 | Spring Horse | Rocks while someone sits on it |
 | Monkey Bars | Laid along either way, or upright. With ParCool you can hang from them |
 | Climbing Net | Climbs like a ladder |
-| Sandbox Edge, Corner, Middle | Put together to any size |
 
 **Longer swings:** put the swing right under what it hangs from, then right click it with chains: each lets the seat down one block,
 five at most. The longer it is, the slower it swings. Break any part, or what it hangs from, and the swing and all its chains come
@@ -26,7 +25,7 @@ Players, villagers and other creatures can sit. From another mod or a script:
 ## Building
 
 - `python tools/make_resources.py` writes the models, recipes, names and tags (needs Pillow).
-- `./build.sh` makes `build/village_playground-1.1.0.jar` without Gradle; its head says what it needs.
+- `./build.sh` makes `build/village_playground-1.3.0.jar` without Gradle; its head says what it needs.
   `tools-cache/client-mappings.txt` is Mojang's own name list for the 1.20.1 client; it isn't in the repository.
 - `./test.sh` runs `src/test` on an empty server of its own and prints what went wrong.
 
