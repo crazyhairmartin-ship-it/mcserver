@@ -27,7 +27,8 @@
     "InterfaceSearchMixin",
     "InventoryConnectorAccessor",
     "HamsterOwnerLookupMixin",
-    "CableConnectorRelinkMixin"
+    "CableConnectorRelinkMixin",
+    "VillagerInBoatMixin"
   ],
   "injectors": {
     "defaultRequire": 1

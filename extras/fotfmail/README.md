@@ -45,6 +45,7 @@ Small Forge add-on for Ender Mail and Domestication Innovation (both sides).
 - **Smoke stays smoke after rain.** Rainbows swapped the texture of the whole see-through particle batch for its own white square, so for minutes after rain all smoke was drawn as white squares. `RainbowTextureMixin` (client) gives the rainbow its white from the particle atlas instead.
 - **Fairer trades** (`FairTrade`): every trader asks 40% less of what you hand over, so buying is cheaper and selling pays better. A price difference put on when the trade screen opens; saved trades are untouched. Inks, glass panes, sticks and greater healing potions keep their price, or they could be bought and sold back at a profit.
 - **Mob sizes** (`MobSizes`, Pehkui): each mob gets its own size once. Animals run from 30% smaller to 25% larger, villagers and monsters stay within 15%. Body only, not speed, health or damage. The hitbox always takes up as many whole blocks as before (and never fits past a fence post), so nothing gets stuck or slips out; the model shows the full difference. Owned pets, named mobs, bosses, quest characters, hired people and slimes are left alone.
+- **Villagers sit properly in boats.** They floated above the bench in rowing boats and ships; `VillagerInBoatMixin` seats grown villagers 0.36 lower.
 - **Water one block below farmland hydrates it** (`FarmBlockMixin` lowers `isNearWater`'s scan box by one).
 
 The wood list comes from `tools/mailbox/woods.json`; `tools/mailbox/make_mailbox.py` regenerates
