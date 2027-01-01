@@ -42,6 +42,8 @@ const REECE_AT_TABLE = 2 // so many of one store's people may go at a time; the 
 const REECE_FULL = 90
 const REECE_EMERALD_FLOOR = 8
 const REECE_STORE_CAP = 256 // of any one item; the rest of a glut goes
+const REECE_STORE_CAP_KEPT = 128 // of what a store is kept supplied with anyway: seed, wheat, fodder
+const REECE_STORE_CAP_ONE = 8 // of what takes up a slot each: tools, buckets of milk
 // A hire uses up an unemployed, grown villager within 32 blocks of the player, who stands by the noble.
 const REECE_HIRE_REACH = 30
 const REECE_SHORT_REPEAT = 10 // checks before an unchanged "no room" warning is logged again
@@ -49,6 +51,7 @@ const REECE_HIRELING_ROAM = 6 // how far they stroll from the roster's noble.cen
 const REECE_HIRELING_STRAY = 14 // further than this they were carried off
 const REECE_HIRED_STAGE = 'fotf_hired_worker'
 // the workers' own list of food they won't eat (FoodBlackList in recruits-server.toml)
+let $ReeceStack = Java.loadClass('net.minecraft.world.item.ItemStack')
 let $ReeceRecruitsConfig = Java.loadClass('com.talhanation.recruits.config.RecruitsServerConfig')
 let $ReeceHirelingParser = Java.loadClass('net.minecraft.nbt.TagParser')
 
@@ -229,9 +232,21 @@ function reeceMarketToStorage(server, roster) {
   if (moved) console.info(`[reece] market→storage ${moved}`)
 }
 
-// One store: count, throw out the glut, then fill up to its floors. Returns whether anything was added.
+// how much of this a store may hold
+function reeceStoreCap(stack, id) {
+  let roster = global.REECE_ROSTER()
+  if (roster.caps[id]) return roster.caps[id]
+  let floor = 0
+  roster.stores.forEach(store => { floor = Math.max(floor, store.floors[id] || 0) })
+  if (stack.getMaxStackSize() === 1) return Math.max(floor, REECE_STORE_CAP_ONE)
+  return floor ? Math.max(2 * floor, REECE_STORE_CAP_KEPT) : REECE_STORE_CAP
+}
+
+// One store: count, throw out the glut, put broken stacks together, then fill up to its floors. Returns whether anything
+// was added.
 function reeceTopUpStore(server, store, refused, check) {
-  let caps = global.REECE_ROSTER().caps
+  let caps = {}
+  let open = {} // per item: the stack there is still room on, and its chest
   let nutrition = 0
   let counts = {}
   let dropped = 0
@@ -240,8 +255,9 @@ function reeceTopUpStore(server, store, refused, check) {
       let stack = chest.getItem(slot)
       if (stack.isEmpty()) continue
       let id = String(stack.id)
-      let spare = (counts[id] || 0) + stack.count - (caps[id] || REECE_STORE_CAP)
-      if (spare > 0 && id !== 'minecraft:emerald') {
+      if (caps[id] == null) caps[id] = reeceStoreCap(stack, id)
+      let spare = (counts[id] || 0) + stack.count - caps[id]
+      if (spare > 0 && id !== 'minecraft:emerald' && !(stack.getMaxStackSize() === 1 && (stack.isEnchanted() || stack.hasCustomHoverName()))) { // one of a kind stays
         let gone = Math.min(spare, stack.count)
         stack.shrink(gone)
         chest.setChanged()
@@ -249,6 +265,16 @@ function reeceTopUpStore(server, store, refused, check) {
       }
       counts[id] = (counts[id] || 0) + stack.count
       if (!stack.isEmpty() && stack.isEdible() && refused.indexOf(id) < 0) nutrition += stack.getItem().getFoodProperties().getNutrition() * stack.count
+      if (stack.isEmpty() || stack.count >= stack.getMaxStackSize()) continue
+      let part = open[id]
+      if (part && $ReeceStack.isSameItemSameTags(part.stack, stack)) {
+        let moved = Math.min(stack.count, part.stack.getMaxStackSize() - part.stack.count)
+        part.stack.grow(moved)
+        stack.shrink(moved)
+        part.chest.setChanged()
+        chest.setChanged()
+      }
+      if (!stack.isEmpty()) open[id] = { stack: stack, chest: chest }
     }
   })
   if (dropped) console.info(`[reece] ${store.id} cleared out ${dropped}`)

@@ -1889,13 +1889,13 @@
               "unbreakable": true
             },
             {
-              "item": "alexscaves:galena_gauntlet",
-              "name": "Four-World Gauntlet",
+              "item": "alexscaves:ortholance",
+              "name": "Four-World Lance",
               "lore": [
-                "Humming with every cave's charge."
+                "It carries the tide of the deepest one."
               ],
               "enchant": {
-                "minecraft:unbreaking": 3
+                "alexscaves:second_wave": 1
               },
               "unbreakable": true
             }

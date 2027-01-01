@@ -9,7 +9,8 @@
 //
 // It works by setting the place a villager wants to walk to in its own memory, so they walk, open doors and flee as they
 // always do. Two things a villager can't do by itself: plan a way further than about 48 blocks, and use a ladder. Most of
-// Reece sleeps upstairs, so whoever is steered here sees further while they are on their way, and climbs (REECE_LADDERS). Whoever is trading, asleep or frightened is left alone. Quest characters (fq_npc.*) are never touched.
+// Reece sleeps upstairs, so whoever is steered here goes by the street map (reece_streets.js), and climbs (REECE_LADDERS).
+// Whoever is trading, asleep or frightened is left alone. Quest characters (fq_npc.*) are never touched.
 // Dylan, 2026-12-30: "make villagers do things around the village like go to the market or have baby villagers go to school".
 //
 // global.REECE_DAYS_DEBUG() returns who is doing what (for tests).
@@ -96,14 +97,17 @@ const REECE_PLAY_REACH = 10
 const REECE_HOMEWARD = [10800, 15800]
 const REECE_DARK = 12300 // from here on nothing can hurt whoever is still out
 
-// The ladders to the bedrooms: x, z, the floor below, the floor above.
+// The ladders to the bedrooms: x, z, the floor below, the floor above. An outside stair with a railing is one too (the game
+// takes the railing for the height of the step, and finds no way up): then also where one walks, from the first step to the landing.
 const REECE_LADDERS = [
   [3373, -4182, 70, 74], [3394, -4135, 64, 69], [3479, -4118, 65, 70], [3419, -4190, 69, 74],
   [3435, -4190, 68, 72], [3435, -4212, 70, 75], [3496, -4114, 65, 70],
+  [3405, -4172, 68, 72, [[3406.5, 68.8, -4171.5], [3407.5, 69.3, -4171.5], [3407.5, 69.8, -4172.5], [3407.5, 70.8, -4173.5], [3407.5, 71.8, -4174.5], [3407.5, 72, -4175.5], [3408.5, 72, -4175.5]]],
 ]
 const REECE_UPSTAIRS_REACH = 10 // from the ladder to the furthest corner of its upstairs
 const REECE_CLIMB = 0.12 // blocks per tick
-const REECE_FARSIGHT = 260 // how far they plan a way, instead of 48
+const REECE_IN_SIGHT = 28 // so near that they go straight there; beyond that by the street map (reece_streets.js)
+const REECE_FARSIGHT = 260 // how far they plan a way, instead of 48, where the map doesn't help
 const REECE_PLANNING = 6000000 // ns in one tick for planning ways; who comes after that asks again at their next turn
 const REECE_SEARCH = 8 // times the usual effort, for a way that isn't found otherwise. Not for everyone all the time: a spot nobody
 // can reach then costs 25 ms each time they think of it, half of what the server has for a tick
@@ -200,10 +204,27 @@ function reeceDaysGate(who, at) {
   return within(pen, sides[0][0], sides[0][2]) ? { inside: sides[0], outside: sides[1] } : { inside: sides[1], outside: sides[0] }
 }
 
-// The way to a place, or null: straight there, or to the ladder or the gate they need first.
+function reeceDaysHead(l) { // where one stands at the top of it
+  let end = l[4] ? l[4][l[4].length - 1] : null
+  return end ? [Math.floor(end[0]), l[3], Math.floor(end[2])] : [l[0], l[3], l[1]]
+}
+
+// for reece_streets.js: the foot of the ladder to this place, or null
+global.REECE_DAYS_LADDER = at => {
+  let l = REECE_LADDERS.filter(l => reeceDaysUpstairs(at, l))[0]
+  return l ? [l[0], l[2], l[1]] : null
+}
+
+// The way to a place, or null: straight there, or to the ladder or the gate they need first. Further off, or when there is
+// no short way, by the street map. What is left over, such as out of a pen or down from upstairs, takes the old long look.
 function reeceDaysRoute(who, at, near) {
+  reeceDaysSight(who, false)
+  let route = reeceDaysFar(who, at) < REECE_IN_SIGHT ? reeceDaysPlan(who, at, near) : null
+  if (route) return route
+  let street = global.REECE_STREET(who, at, near)
+  if (street) return { leg: street, near: 1, part: true, street: true }
   reeceDaysSight(who, true)
-  let route = reeceDaysPlan(who, at, near)
+  route = reeceDaysPlan(who, at, near)
   if (route) return route
   reeceDaysSight(who, true, true)
   route = reeceDaysPlan(who, at, near)
@@ -216,8 +237,8 @@ function reeceDaysPlan(who, at, near) {
   let me = [who.x, who.y, who.z]
   let up = REECE_LADDERS.filter(l => reeceDaysUpstairs(at, l) && reeceDaysReaches(who, [l[0], l[2], l[1]], 0))[0]
   if (up) return { leg: [up[0], up[2], up[1]], near: 0, climb: up, up: true }
-  let down = REECE_LADDERS.filter(l => reeceDaysUpstairs(me, l) && reeceDaysReaches(who, [l[0], l[3], l[1]], 1))[0]
-  if (down) return { leg: [down[0], down[3], down[1]], near: 1, climb: down, up: false }
+  let down = REECE_LADDERS.filter(l => reeceDaysUpstairs(me, l) && reeceDaysReaches(who, reeceDaysHead(l), 1))[0]
+  if (down) return { leg: reeceDaysHead(down), near: 1, climb: down, up: false }
   let gate = reeceDaysGate(who, at)
   if (gate && reeceDaysReaches(who, gate.inside, 0)) return { leg: gate.inside, near: 0, gate: gate.outside }
   if (reeceDaysFar(who, at) < 60) return null
@@ -233,8 +254,8 @@ function reeceDaysWalk(who, at, speed, near) {
   let id = String(who.uuid)
   let to = at.join(' ')
   let route = reeceRoutes[id]
-  if (!route || route.to !== to || reeceDayTicks > route.until || route.part && reeceDaysFar(who, route.leg) < 5) {
-    if (!who.onGround()) return true // ask again when they have landed
+  if (!route || route.to !== to || reeceDayTicks > route.until || route.part && reeceDaysFar(who, route.leg) < (route.street ? 8 : 5)) {
+    if (!who.onGround() && !who.isInWater()) return true // ask again when they have landed; a swimmer never does
     if (reecePlanned.at !== reeceDayTicks) reecePlanned = { at: reeceDayTicks, took: 0 }
     if (reecePlanned.took > REECE_PLANNING) return true
     let from = $ReeceDaysUtil.getNanos()
@@ -315,7 +336,8 @@ function reeceDaysFetch(who, id) {
   delete reeceRoutes[id]
 }
 
-// Home. A bed they can't get to is no use: they give it up, and will look for another.
+// Home. A bed they can't get to is no use: they give it up, and will look for another. Not the family's: that stays theirs,
+// and they try again later (reece_families.js would only hand it back).
 function reeceDaysGoHome(who, home, speed) {
   let id = String(who.uuid)
   if (reeceDaysWalk(who, home, speed, 1)) {
@@ -323,7 +345,9 @@ function reeceDaysGoHome(who, home, speed) {
     return true
   }
   reeceDaysFetch(who, id)
-  if (who.getBrain().getMemory($ReeceMemory.HOME).isPresent()) {
+  let bed = who.getBrain().getMemory($ReeceMemory.HOME)
+  let own = global.REECE_BED_OF(who)
+  if (bed.isPresent() && !(own && own[0] === bed.get().pos().x && own[1] === bed.get().pos().y && own[2] === bed.get().pos().z)) {
     who.releasePoi($ReeceMemory.HOME)
     who.getBrain().eraseMemory($ReeceMemory.HOME)
     delete reeceRoutes[String(who.uuid)]
@@ -345,15 +369,39 @@ function reeceDaysLanding(level, l) {
   return side ? [l[0] + side[0] + 0.5, l[3], l[1] + side[1] + 0.5] : null
 }
 
+// one tick further up or down a stair
+function reeceDaysStair(id, c) {
+  let who = c.who
+  let l = c.ladder
+  if (!c.way) c.way = c.up ? l[4].slice() : l[4].slice().reverse().concat([[l[0] + 0.5, l[2], l[1] + 0.5]])
+  let to = c.way[0]
+  let [x, y, z] = [to[0] - who.x, to[1] - who.y, to[2] - who.z]
+  let far = Math.sqrt(x * x + y * y + z * z)
+  let part = far > REECE_CLIMB ? REECE_CLIMB / far : 1
+  who.fallDistance = 0
+  who.setMotion(0, 0, 0)
+  if (Math.abs(x) + Math.abs(z) > 0.05) {
+    let yaw = Math.atan2(-x, z) * 180 / Math.PI
+    who.setYaw(yaw)
+    who.setYBodyRot(yaw)
+    who.setYHeadRot(yaw)
+  }
+  who.setPosition(who.x + x * part, who.y + y * part, who.z + z * part)
+  if (part === 1) c.way.shift()
+  if (!c.way.length) delete reeceClimbs[id]
+}
+
 function reeceDaysClimb(level) { // every tick
   Object.keys(reeceClimbs).forEach(id => {
     let c = reeceClimbs[id]
     let who = c.who
     let l = c.ladder
-    if (!who.isAlive() || who.isRemoved() || who.isSleeping() || !/ladder$/.test(String(level.getBlock(l[0], l[2], l[1]).id))) {
+    let rung = l[4] ? level.getBlock(Math.floor(l[4][0][0]), Math.floor(l[4][0][1]), Math.floor(l[4][0][2])) : level.getBlock(l[0], l[2], l[1])
+    if (!who.isAlive() || who.isRemoved() || who.isSleeping() || !/(ladder|stair)$/.test(String(rung.id))) {
       delete reeceClimbs[id]
       return
     }
+    if (l[4]) return reeceDaysStair(id, c)
     let y = who.y + (c.up ? REECE_CLIMB : -REECE_CLIMB)
     who.fallDistance = 0
     who.setMotion(0, 0, 0)

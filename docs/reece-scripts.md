@@ -27,6 +27,7 @@ All in `kubejs/server_scripts/`. Every file starts with what it does, its global
 | File | What it does | How often |
 |---|---|---|
 | `reece_days.js` | Where residents and children go, and the ways there | 40; school 20; reminders 5; ladders 1 |
+| `reece_streets.js` | The street map: the next corner on the way across town | with `reece_days.js`; about 1 ms per stretch |
 | `reece_families.js` | Who belongs together, and whose bed is whose | 600 |
 | `reece_keepers.js` | The seven shops and their keepers | with `reece_days.js` |
 | `reece_vintner.js` | The grape harvest | with `reece_days.js` |
@@ -56,3 +57,15 @@ Measured 2026-12-31 on a copy of the world without players, about 1100 creatures
 What made the difference: one head count for everybody instead of one per script, asking the game for one kind of creature
 instead of going through all of them, the minute check a job at a time, Forge's own inserting for the stores, chairs only looked
 for where their number changed, and at most 6 ms of planning ways in one tick.
+
+## The street map
+
+`kubejs/data/fotf/reece/streets.json` holds spots along the streets and outside the doors, and which are next to each
+other. People further than 28 blocks from where they want to be walk from spot to spot; the game itself only plans as far
+as the next one, from the blocks that are really there. A way that turns out to be blocked is shut for ten minutes.
+
+Redraw it after moving streets or adding doors: save the world, run `python tools/reece/streetmap.py WORLD_FOLDER`, copy the
+file to the server, `/kubejs reload server_scripts`, `/kubejs custom_command reece_streets` (tries every way), then run the
+tool again with the KubeJS server log as second argument, which leaves out the ways that are shut.
+
+An upstairs without an inside stair needs an entry in `REECE_LADDERS` (`reece_days.js`), or nobody can sleep there.

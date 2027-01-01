@@ -370,7 +370,7 @@ ACT3 = [
                  {"biome": "alexscaves:abyssal_chasm", "title": "Record the Abyssal Chasm"},
                  {"biome": "alexscaves:forlorn_hollows", "title": "Record the Forlorn Hollows"},
                  {"biome": "alexscaves:candy_cavity", "title": "Record the Candy Cavity"}],
-          rewards=[{"choice": [reward_item("alexscaves:conversion_crucible"), reward_item("alexscaves:dreadbow", name='Four-World Bow', lore=['It drew from every cave at once.'], enchant={'minecraft:power': 5, 'minecraft:infinity': 1}, unbreakable=True), reward_item("alexscaves:galena_gauntlet", name='Four-World Gauntlet', lore=["Humming with every cave's charge."], enchant={'minecraft:unbreaking': 3}, unbreakable=True)], "title": "Choose one"}, skill("agility", 420)]),
+          rewards=[{"choice": [reward_item("alexscaves:conversion_crucible"), reward_item("alexscaves:dreadbow", name='Four-World Bow', lore=['It drew from every cave at once.'], enchant={'minecraft:power': 5, 'minecraft:infinity': 1}, unbreakable=True), reward_item("alexscaves:ortholance", name='Four-World Lance', lore=['It carries the tide of the deepest one.'], enchant={'alexscaves:second_wave': 1}, unbreakable=True)], "title": "Choose one"}, skill("agility", 420)]),
 
     quest("crucible", "The Conversion Crucible", icon="alexscaves:conversion_crucible", after=["four_worlds"],
           text=["A conversion crucible can turn an area into a cave biome. Set one up and make your own corner of "

@@ -62,12 +62,26 @@
 			id: "658A4257DD747BA2"
 			item: {
 				Count: 1b
-				id: "alexscaves:galena_gauntlet"
+				id: "minecraft:netherite_pickaxe"
 				tag: {
+					Enchantments: [
+						{
+							id: "minecraft:efficiency"
+							lvl: 5s
+						}
+						{
+							id: "minecraft:silk_touch"
+							lvl: 1s
+						}
+						{
+							id: "minecraft:unbreaking"
+							lvl: 3s
+						}
+					]
 					Unbreakable: 1b
 					display: {
-						Lore: ["{\"text\": \"Hums near ore.\", \"color\": \"gray\", \"italic\": true}"]
-						Name: "{\"text\": \"Guildmaster's Gauntlet\", \"color\": \"gold\", \"italic\": false}"
+						Lore: ["{\"text\": \"Lifts the stone out whole.\", \"color\": \"gray\", \"italic\": true}"]
+						Name: "{\"text\": \"Guildmaster's Pick\", \"color\": \"gold\", \"italic\": false}"
 					}
 				}
 			}

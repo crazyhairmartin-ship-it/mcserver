@@ -19,7 +19,7 @@ let $ReeceSeatBox = Java.loadClass('net.minecraft.world.phys.AABB')
 
 let reeceSeatList = {} // 'x y z': { x, y, z, yaw, top }
 let reeceSeatKnown = {} // block id: is it one
-let reeceSeated = {} // uuid: { who, thing, key, stand }
+let reeceSeated = {} // uuid: { who, thing, key, at, from, yaw }
 let reeceSeatNext = 0
 let reeceSeatRounds = 0 // times the whole town has been looked over
 let reeceSeatTotals = {} // 'cx sy cz': seat blocks there, the last time
@@ -166,6 +166,7 @@ global.REECE_SIT = (who, at, stand) => {
 
 function reeceSeatPut(who, at, stand, yaw, up) {
   let level = who.level
+  let from = [who.x, who.y, who.z] // they got there on foot, so they can leave from there
   who.getNavigation().stop()
   who.setMotion(0, 0, 0)
   who.setYaw(yaw)
@@ -173,13 +174,14 @@ function reeceSeatPut(who, at, stand, yaw, up) {
   who.setYHeadRot(yaw)
   let thing = level.createEntity('minecraft:block_display')
   thing.addTag('reece_seat')
+  thing.persistentData.putString('from', from.join(' '))
   thing.setPositionAndRotation(at[0] + 0.5, at[1] + up, at[2] + 0.5, yaw, 0)
   thing.spawn()
   if (!who.startRiding(thing, true)) {
     thing.discard()
     return false
   }
-  reeceSeated[String(who.uuid)] = { who: who, thing: thing, key: at.join(' '), at: at, stand: stand, yaw: yaw }
+  reeceSeated[String(who.uuid)] = { who: who, thing: thing, key: at.join(' '), at: at, from: from, yaw: yaw }
   return true
 }
 
@@ -191,7 +193,7 @@ global.REECE_STAND = id => {
   delete reeceSeated[id]
   if (s.who.isAlive() && !s.who.isRemoved()) {
     s.who.stopRiding()
-    s.who.setPosition(s.stand[0] + 0.5, s.stand[1], s.stand[2] + 0.5)
+    s.who.setPosition(s.from[0], s.from[1], s.from[2])
   }
   s.thing.discard()
 }
@@ -215,10 +217,12 @@ function reeceSeatOld(level) {
   global.CREATURES_OF(level, 'minecraft:block_display').forEach(e => { if (String(e.type) === 'minecraft:block_display' && e.tags.contains('reece_seat') && !mine[String(e.uuid)]) old.push(e) })
   old.forEach(e => {
     let seat = { x: Math.floor(e.x), y: Math.floor(e.y + 0.45), z: Math.floor(e.z), yaw: null }
-    let stand = reeceSeatStand(level, seat)
+    let from = String(e.persistentData.getString('from')).split(' ').map(Number)
+    let stand = from.length === 3 ? null : reeceSeatStand(level, seat)
     e.getPassengers().forEach(who => {
       who.stopRiding()
-      if (stand) who.setPosition(stand[0] + 0.5, stand[1], stand[2] + 0.5)
+      if (from.length === 3) who.setPosition(from[0], from[1], from[2])
+      else if (stand) who.setPosition(stand[0] + 0.5, stand[1], stand[2] + 0.5)
       else who.setPosition(seat.x + 0.5, seat.y + 1, seat.z + 0.5)
     })
     e.discard()

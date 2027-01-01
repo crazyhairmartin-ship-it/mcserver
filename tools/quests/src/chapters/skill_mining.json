@@ -1459,11 +1459,16 @@
               "unbreakable": true
             },
             {
-              "item": "alexscaves:galena_gauntlet",
-              "name": "Guildmaster's Gauntlet",
+              "item": "minecraft:netherite_pickaxe",
+              "name": "Guildmaster's Pick",
               "lore": [
-                "Hums near ore."
+                "Lifts the stone out whole."
               ],
+              "enchant": {
+                "minecraft:efficiency": 5,
+                "minecraft:silk_touch": 1,
+                "minecraft:unbreaking": 3
+              },
               "unbreakable": true
             }
           ],

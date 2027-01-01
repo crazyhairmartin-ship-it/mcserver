@@ -234,7 +234,7 @@ hash = "cb806a97ee78be8a0531a5d513b82d507a8cc29091fbaebed6a84430833f670e"
 
 [[files]]
 file = "config/ftbquests/quests/reward_tables/choice_reward_alexs_caves_four_worlds_0.snbt"
-hash = "2ea348a529724edac3babecf720bc05716dd7c55e1edc33b3339281289e5f9b2"
+hash = "db8c6af6bdf0209484a28705f1f04c07c81dd298b9334c4206eaa1dd0dae0dae"
 
 [[files]]
 file = "config/ftbquests/quests/reward_tables/choice_reward_discovery_land_palace_of_shiraz_0.snbt"
@@ -326,7 +326,7 @@ hash = "950c8df5293bf48dbede85e5d4cb62df1b7d4c0dec683ced240c3bcb3248057a"
 
 [[files]]
 file = "config/ftbquests/quests/reward_tables/choice_reward_skill_mining_guildmaster_0.snbt"
-hash = "eb79726529f67b0196eddf1cb3d271ff9c773e8429279ea3b11aa7574dbb5946"
+hash = "554e6642ec26e59b91ec65752602017a44c6e6c829f4065ac8720cb940dbd76d"
 
 [[files]]
 file = "config/ftbquests/quests/reward_tables/choice_reward_skill_range_huntmaster_0.snbt"
@@ -3893,6 +3893,10 @@ file = "kubejs/data/fotf/reece/roster.json"
 hash = "73febbe284089d1589a6f654e6987b0bed1c839b14401e4489ae9445f6d4ff73"
 
 [[files]]
+file = "kubejs/data/fotf/reece/streets.json"
+hash = "9c7488dbc0ed8d7b343dfc7546fdfe1dcd9124cccefd575002d77874f7010fce"
+
+[[files]]
 file = "kubejs/data/fotf/tags/items/lantern_backpacks.json"
 hash = "aa2daf98fc156ff606fb07b46f24a7681ceaf76a8624d5b293fb60aac0606bee"
 
@@ -4658,7 +4662,7 @@ hash = "19e0211e9c97500dcb4ca15eef9d1dacc295f164883a51c621743264b1c8a9ad"
 
 [[files]]
 file = "kubejs/server_scripts/reece_days.js"
-hash = "69f7f7cb044fd9f3e74eaf9b662f6dbb6857a7dac8501b6a82d00d66285892da"
+hash = "e4ef337a230ccb60d60b2cc2b855f92178f41db2ef8bd2ec244e8f8ae8b7b01c"
 
 [[files]]
 file = "kubejs/server_scripts/reece_families.js"
@@ -4690,15 +4694,19 @@ hash = "c1fb8dfeeedb45b544c7b1285620290667b47a123559bdd2e57498c4ad9303be"
 
 [[files]]
 file = "kubejs/server_scripts/reece_safety.js"
-hash = "2ca07048e31576f72e86779d97c9afc4c85a37b5c139f259b33095febe48a6a4"
+hash = "89c08c8f17b2825df1759a97e9d1fe43716b8672c321a4aba7c57049f3760d33"
 
 [[files]]
 file = "kubejs/server_scripts/reece_seats.js"
-hash = "ba2145fe6388b34fd223e18631b72edbf51cb8fe4f930a93ec0597638ac265be"
+hash = "f04047d6f6dfdb53e832f6a3daf47cece6b07b2404ccd36ed17bdc77e89623df"
 
 [[files]]
 file = "kubejs/server_scripts/reece_setup.js"
 hash = "542c36e41fe3a001d2b781e6c2724d1b33598ab78021a2e4ac31d09dbc31a754"
+
+[[files]]
+file = "kubejs/server_scripts/reece_streets.js"
+hash = "5f6bf9cb22169d33b48fa5f18d189c8dd84e6ed0ceee32f29159292fc9901f54"
 
 [[files]]
 file = "kubejs/server_scripts/reece_talk.js"

@@ -38,18 +38,18 @@
 			id: "51436E525CF3456A"
 			item: {
 				Count: 1b
-				id: "alexscaves:galena_gauntlet"
+				id: "alexscaves:ortholance"
 				tag: {
 					Enchantments: [
 						{
-							id: "minecraft:unbreaking"
-							lvl: 3s
+							id: "alexscaves:second_wave"
+							lvl: 1s
 						}
 					]
 					Unbreakable: 1b
 					display: {
-						Lore: ["{\"text\": \"Humming with every cave's charge.\", \"color\": \"gray\", \"italic\": true}"]
-						Name: "{\"text\": \"Four-World Gauntlet\", \"color\": \"gold\", \"italic\": false}"
+						Lore: ["{\"text\": \"It carries the tide of the deepest one.\", \"color\": \"gray\", \"italic\": true}"]
+						Name: "{\"text\": \"Four-World Lance\", \"color\": \"gold\", \"italic\": false}"
 					}
 				}
 			}

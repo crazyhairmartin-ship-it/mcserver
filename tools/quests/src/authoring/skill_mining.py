@@ -281,7 +281,7 @@ ACT5 = [
                 "reforged."],
           tasks=[talk_char("dagna", ["Master of Rescues, aye. The oldest pick, reforged.", "Dinnae lose it, lass."],
                            title="Be named Master of Rescues by Dagna")],
-          rewards=[{"choice": [reward_item("minecraft:netherite_pickaxe", name='Lifeline', lore=['It always finds the way back up.'], enchant={'minecraft:efficiency': 5, 'minecraft:fortune': 3, 'minecraft:unbreaking': 3}, unbreakable=True), reward_item("spartanweaponry:netherite_battle_hammer", name="Lifeline's Hammer", lore=['Breaks stone, props beams.'], enchant={'minecraft:sharpness': 4, 'minecraft:unbreaking': 3}, unbreakable=True), reward_item("alexscaves:galena_gauntlet", name="Guildmaster's Gauntlet", lore=['Hums near ore.'], unbreakable=True)], "title": "Choose one"}, skill("mining", 1000)]),
+          rewards=[{"choice": [reward_item("minecraft:netherite_pickaxe", name='Lifeline', lore=['It always finds the way back up.'], enchant={'minecraft:efficiency': 5, 'minecraft:fortune': 3, 'minecraft:unbreaking': 3}, unbreakable=True), reward_item("spartanweaponry:netherite_battle_hammer", name="Lifeline's Hammer", lore=['Breaks stone, props beams.'], enchant={'minecraft:sharpness': 4, 'minecraft:unbreaking': 3}, unbreakable=True), reward_item("minecraft:netherite_pickaxe", name="Guildmaster's Pick", lore=['Lifts the stone out whole.'], enchant={'minecraft:efficiency': 5, 'minecraft:silk_touch': 1, 'minecraft:unbreaking': 3}, unbreakable=True)], "title": "Choose one"}, skill("mining", 1000)]),
 ]
 
 chapter("skill_mining", "The Miners' Guild", "Mining path", "minecraft:iron_pickaxe", "skills", 0, Q + ACT2 + ACT3 + ACT4 + ACT5)
