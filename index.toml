@@ -5265,7 +5265,7 @@ metafile = true
 
 [[files]]
 file = "mods/fotfskills.pw.toml"
-hash = "9cacd34e97d89d7a5cf6012699315772b04b250abb30f0dc16837a4d0a227af3"
+hash = "0c9ddf81a345a52b416fbc1ced6633d071b61bc9269d555839b4f6ff9f79343a"
 metafile = true
 
 [[files]]
@@ -5915,7 +5915,7 @@ metafile = true
 
 [[files]]
 file = "mods/village-playground.pw.toml"
-hash = "e282db0e8a7161b9cb07a439e3a5a790f5a8d647a3f4c8f00fd59b2b5f131d38"
+hash = "8eb89b95b07462e38f8f4871a434ceefc74012337f56c6a684995d6249186423"
 metafile = true
 
 [[files]]
