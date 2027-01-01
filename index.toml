@@ -4006,7 +4006,7 @@ hash = "ee637b33ade60af13770d04e7622fbc506938fdf92cfd77a222bdf92cfd95eb0"
 
 [[files]]
 file = "kubejs/data/fotf/reece/streets.json"
-hash = "3ce592ef83a258e112f49a4d68779f930d6296a61d3409e8f2873b5cf110a8d5"
+hash = "f7fb1b5f2d19e302b9fa7a20bd0354a21253332c063e24df4613319d100dbf2c"
 
 [[files]]
 file = "kubejs/data/fotf/tags/items/lantern_backpacks.json"
@@ -4798,7 +4798,7 @@ hash = "767daf6b533023116a7f352ab0fa41d0f86221d01c8941ee053bba9f473f602d"
 
 [[files]]
 file = "kubejs/server_scripts/reece_ferry.js"
-hash = "e0d53aa9b4eeb17e4cc6dee14231737c8324570df371cfd80b37c316dc948ed5"
+hash = "a537823ff11db658f8ca03ee2f4a7dab1424f13ecf60f7c5c1a9ddb5a0de4c26"
 
 [[files]]
 file = "kubejs/server_scripts/reece_games.js"
@@ -4810,7 +4810,7 @@ hash = "cace3d601c99353bdc941061eca07643edbdb9d46300b38c7dd22c35f2de2101"
 
 [[files]]
 file = "kubejs/server_scripts/reece_keepers.js"
-hash = "43ba84f5487325248d0da82c07c71e375061e8c218bff8886c330678dfd07265"
+hash = "fbe557034910852e9b1aef185fd1c2ac9e29e07abbbfec5a4e46ec5e5843f697"
 
 [[files]]
 file = "kubejs/server_scripts/reece_lock.js"
@@ -5915,7 +5915,7 @@ metafile = true
 
 [[files]]
 file = "mods/village-playground.pw.toml"
-hash = "e37762bbd9ed39c017fcbc3fec4e5578eb31aa317492c8cfd544cd671d248e0c"
+hash = "9fbf3f9692f76d4f0b0c4f94c8939928a8ee6f9bb294ab036d09a962ef8173c8"
 metafile = true
 
 [[files]]
