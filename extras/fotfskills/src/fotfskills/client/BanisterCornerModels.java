@@ -215,7 +215,7 @@ public final class BanisterCornerModels {
     }
 
     /** BakedQuad vertex data (block format: x, y, z, colour, u, v, light, normal per corner) to {x, y, z, u, v}. */
-    private static float[][] read(BakedQuad q) {
+    static float[][] read(BakedQuad q) {
         int[] v = q.m_111303_();
         int stride = v.length / 4;
         float[][] f = new float[4][5];
@@ -230,7 +230,7 @@ public final class BanisterCornerModels {
         return f;
     }
 
-    private static BakedQuad write(BakedQuad q, float[][] f) {
+    static BakedQuad write(BakedQuad q, float[][] f) {
         if (f == null) {
             return null;
         }

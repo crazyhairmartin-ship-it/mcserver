@@ -15,6 +15,8 @@ public final class ClientInit {
         if (net.minecraftforge.fml.ModList.get().isLoaded("twilightforest")) {
             net.minecraftforge.fml.javafmlmod.FMLJavaModLoadingContext.get().getModEventBus()
                     .addListener(BanisterCornerModels::onModifyBakingResult);
+            net.minecraftforge.fml.javafmlmod.FMLJavaModLoadingContext.get().getModEventBus()
+                    .addListener(HollowLogModels::onModifyBakingResult);
         }
         net.minecraftforge.fml.javafmlmod.FMLJavaModLoadingContext.get().getModEventBus().addListener(DaleEarsLayer::onAddLayers);
         if (net.minecraftforge.fml.ModList.get().isLoaded("simple_storage_remastered")) {

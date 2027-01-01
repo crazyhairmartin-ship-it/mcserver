@@ -6,6 +6,7 @@ both the server and every player need it.
 | Piece | What it does |
 |---|---|
 | Slide | One block down over one block's length. Stack them like stairs; whoever steps on slides down. Sneak to stay put |
+| | Side by side and going the same way, slides and slide ends join into one wide slide |
 | | Slides also come in iron, gold, copper (each age) and netherite. All materials join. Copper ages as vanilla's does: honeycomb stops it, an axe takes off the wax or one age |
 | Slide Curve | Takes a slide round a corner. It turns itself to the slides beside it; a right click with an empty hand turns it by hand |
 | Slide End | The level run-out, also good as a straight piece between curves |
@@ -32,7 +33,7 @@ Players, villagers and other creatures can sit. From another mod or a script:
 ## Building
 
 - `python tools/make_resources.py` writes the models, recipes, names and tags (needs Pillow).
-- `./build.sh` makes `build/village_playground-1.5.0.jar` without Gradle; its head says what it needs.
+- `./build.sh` makes `build/village_playground-1.6.0.jar` without Gradle; its head says what it needs.
   `tools-cache/client-mappings.txt` is Mojang's own name list for the 1.20.1 client; it isn't in the repository.
 - `./test.sh` runs `src/test` on an empty server of its own and prints what went wrong.
 
