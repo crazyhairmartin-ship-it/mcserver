@@ -83,6 +83,56 @@
   "stretch": {
    "look": false,
    "order": 15
+  },
+  "blow_kiss": {
+   "look": true,
+   "order": 16
+  },
+  "heart_hands": {
+   "look": true,
+   "order": 17
+  },
+  "twirl": {
+   "look": false,
+   "order": 18
+  },
+  "hair_flip": {
+   "look": false,
+   "order": 19
+  },
+  "giggle": {
+   "look": true,
+   "order": 20
+  },
+  "shy": {
+   "look": false,
+   "order": 21
+  },
+  "strike_pose": {
+   "look": true,
+   "order": 22
+  },
+  "give_flower": {
+   "look": true,
+   "order": 23,
+   "item": "minecraft:poppy"
+  },
+  "swoon": {
+   "look": false,
+   "order": 24
+  },
+  "happy_hop": {
+   "look": true,
+   "order": 25
+  },
+  "royal_wave": {
+   "look": true,
+   "order": 26
+  },
+  "loves_me": {
+   "look": false,
+   "order": 27,
+   "item": "minecraft:oxeye_daisy"
   }
  }
 }

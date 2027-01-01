@@ -163,6 +163,55 @@ EMOTES = {
         key(1.5, up=.8, torso=(-10, 0, 5), head=(-20, 0, 4), R=((8.5, 31, 1), (8, 26, 0)), L=((8.5, 31, 1), (8, 26, 0))),
         key(2, up=.6, torso=(-9, 0, -5), head=(-18, 0, -4), R=((8.5, 31, 1), (8, 26, 0)), L=((8.5, 31, 1), (8, 26, 0))),
         key(2.5, torso=(3, 0, 0), head=(4, 0, 0), R=((11, 17, -2), (8.5, 19, 0)), L=((11, 17, -2), (8.5, 19, 0))), key(2.9)]),
+    # Dylan, 2027-01-01: "make some more girl emotes". 'sparks': when, what and where (head, torso, right_hand...)
+    'blow_kiss': (False, 'Blow a Kiss', {'look': True, 'sparks': {.95: ('heart', 'right_hand'), 1.15: ('heart', 'right_hand')}}, [
+        z, key(.35, torso=(2, 4, 0), head=(6, 4, 6), R=((1.5, 25, -6), (6, 21, -3)), L='hip'),
+        key(.7, torso=(4, 4, 0), head=(8, 4, 8), R=((1.5, 25, -6), (6, 21, -3)), L='hip'),
+        key(1, torso=(-3, -6, 0), head=(-6, 2, 8), R=((6, 24, -9.5), (6, 22, -4)), L='hip', feet={'R': (-1.9, 0, 0), 'L': (1.9, .5, 3)}),
+        key(1.6, torso=(-3, -8, 0), head=(-5, 2, 10), R=((7.5, 23, -9), (6.5, 22, -4)), L='hip', feet={'R': (-1.9, 0, 0), 'L': (1.9, .5, 3)}), key(2.1)]),
+    'heart_hands': ('hold', 'Big Heart', {'look': True, 'sparks': {.7: ('heart', 'head'), 1.3: ('heart', 'right_hand'), 1.9: ('heart', 'left_hand')}}, [
+        z, key(.3, torso=(3, 0, 0), head=(4, 0, 0), R=((8, 20, -6), (7, 20, -3)), L=((8, 20, -6), (7, 20, -3))),
+        key(.7, up=.5, torso=(-3, 0, 0), head=(-4, 0, 6), R=((2, 33.5, -1), (8.5, 28, -.5)), L=((2, 33.5, -1), (8.5, 28, -.5))),
+        key(2, torso=(-2, 0, 0), head=(-2, 0, 6), R=((2, 33, -1), (8.5, 28, -.5)), L=((2, 33, -1), (8.5, 28, -.5)), sway={'torso': ((2, 150, 5),), 'head': ((2, 150, 5),)})]),
+    'twirl': (True, 'Twirl', {'even': True}, [
+        key(.2 * i, body=(0, 45 * i, 0), up=(.3, .9)[i % 2], torso=(-3, 0, 0), head=(-6, 0, 5), R=((12, 20, -1), (8.5, 21, 0)), L=((12, 20, -1), (8.5, 21, 0)),
+            feet={'R': ('a', 0, 0, 4, 0, 0, 0), 'L': ('a', 14, 0, -4, 0, 0, 0)}) for i in range(9)]),
+    'hair_flip': (False, 'Hair Flip', {}, [
+        z, key(.35, torso=(3, 8, 3), head=(8, 14, 10), R=((5.8, 27, -2), (8.5, 23, -2)), L='hip'),
+        key(.6, torso=(3, 8, 3), head=(8, 16, 12), R=((5.8, 27, -2), (8.5, 23, -2)), L='hip'),
+        key(.85, torso=(-4, -8, -3), head=(-12, -22, -8), R=((12.5, 26, 2), (9, 24, .5)), L='hip'),
+        key(1.3, torso=(-3, -6, -2), head=(-8, -18, -6), R=((11.5, 24, 3), (9, 23, 1)), L='hip'), key(1.8)]),
+    'giggle': (True, 'Giggle', {'look': True}, [
+        key(.15 * i, up=(0, .4)[i % 2], torso=((5, 2)[i % 2], 0, (1.5, -1.5)[i // 2 % 2]), head=((4, -2)[i % 2], 0, (7, 4)[i // 2 % 2]),
+            R=((1.6, 25, -6), (6, 21, -3)), L=((-1, 17, -4.5), (7, 18, -1.5))) for i in range(9)]),
+    'shy': ('hold', 'Shy', {}, [
+        z, key(.5, torso=(4, 0, 0), head=(12, 0, 6), R=((1.8, 13.5, -5), (6, 17.5, -1)), L=((1.8, 13.5, -5), (6, 17.5, -1)), feet={'R': (-1.5, 0, 0), 'L': ('a', 5, -22, 0, 0, 0, 0)}),
+        key(1, torso=(4, 0, 0), head=(18, 0, 9), R=((1.8, 13.5, -5), (6, 17.5, -1)), L=((1.8, 13.5, -5), (6, 17.5, -1)), feet={'R': (-1.5, 0, 0), 'L': ('a', 5, -22, 0, 0, 0, 0)},
+            sway={'torso': ((1, 130, 14),), 'head': ((1, 65, 8),)})]),
+    'strike_pose': ('hold', 'Strike a Pose', {'look': True}, [
+        z, key(.25, torso=(3, 10, 0), head=(6, 0, 0), R=((8, 19, -3), (8, 20, -1)), L='hip'),
+        key(.5, torso=(-4, -10, 7), head=(-6, 12, -12), R=((4.5, 30.5, 2), (10, 27, 1)), L='hip', feet={'R': (-1.5, 0, 0), 'L': (4.5, 0, -3)}),
+        key(.9, torso=(-3, -8, 6), head=(-5, 10, -10), R=((4.5, 30, 2), (10, 27, 1)), L='hip', feet={'R': (-1.5, 0, 0), 'L': (4.5, 0, -3)}, sway={'torso': ((0, 90, 1),)})]),
+    'give_flower': ('hold', 'Give a Flower', {'look': True, 'item': 'minecraft:poppy', 'sparks': {1: ('heart', 'right_hand')}}, [
+        z, key(.35, torso=(2, 0, 0), head=(4, 0, 4), R=((3, 19, -6.5), (6.5, 18.5, -2)), L=((3, 13.5, 4), (7, 17.5, 1.5))),
+        key(.8, torso=(10, -8, 0), head=(-4, 6, 8), R=((4.5, 21, -10), (6, 21.5, -4)), L=((3, 13.5, 4), (7, 17.5, 1.5)), feet={'R': (-1.9, 0, -3), 'L': (1.9, .5, 2)}, up=-.3),
+        key(1.2, torso=(9, -8, 0), head=(-3, 6, 10), R=((4.5, 21, -10), (6, 21.5, -4)), L=((3, 13.5, 4), (7, 17.5, 1.5)), feet={'R': (-1.9, 0, -3), 'L': (1.9, .5, 2)}, up=-.3, sway={'head': ((2, 70, 4),)})]),
+    'swoon': ('hold', 'Swoon', {'sparks': {.6: ('heart', 'head'), 1.2: ('heart', 'head')}}, [
+        z, key(.5, torso=(-3, 0, 0), head=(-6, 0, 0), R=((4.6, 25, -5), (7, 20.5, -4)), L=((4.6, 25, -5), (7, 20.5, -4))),
+        key(1.2, torso=(-5, 0, 0), head=(-10, 0, 6), R=((4.6, 25, -5), (7, 20.5, -4)), L=((4.6, 25, -5), (7, 20.5, -4)), sway={'torso': ((2, 90, 5),), 'head': ((2, 90, 6),)})]),
+    'happy_hop': (True, 'Happy Hop', {'look': True}, [
+        key(.15 * i, up=(0, 3.5)[i % 2], torso=((6, -3)[i % 2], 0, (0, 4, 0, -4)[i % 4]), head=((2, -8)[i % 2], 0, (0, 5, 0, -5)[i % 4]),
+            R=((3, 20, -7), (7, 19, -3)) if i % 2 == 0 else ((8, 29.5, -4), (7.5, 25, -2)), L=((3, 20, -7), (7, 19, -3)) if i % 2 == 0 else ((8, 29.5, -4), (7.5, 25, -2)),
+            feet=None if i % 2 == 0 else {'R': ('a', 18, 0, 3, 0, 0, 0), 'L': ('a', 18, 0, -3, 0, 0, 0)}) for i in range(5)]),
+    'royal_wave': (True, 'Royal Wave', {'look': True}, [
+        key(.4 * i, torso=(-2, 0, 0), head=(-5, (-5, 0, 5, 0)[i % 4], 3), R=('a', -168, (-22, 22)[i % 2], (-24, -14)[i % 2]), L=((1, 15.5, -4.5), (6.5, 17.5, -1.5))) for i in range(5)]),
+    'loves_me': (True, 'Loves Me, Loves Me Not', {'item': 'minecraft:oxeye_daisy', 'sparks': {1.35: ('heart', 'right_hand')}}, [
+        key(0, torso=(3, 0, 0), head=(16, 0, 7), R=((2.5, 19.5, -8), (6.5, 18.5, -2)), L=((1, 21, -7), (6.5, 19, -2.5))),
+        key(.3, torso=(3, 0, 0), head=(17, 0, 7), R=((2.5, 19.5, -8), (6.5, 18.5, -2)), L=((1, 20.5, -7), (6.5, 19, -2.5))),
+        key(.65, torso=(1, 4, 0), head=(6, 10, -5), R=((2.5, 19.5, -8), (6.5, 18.5, -2)), L=((9.5, 22, -6), (8, 21, -2))),
+        key(1, torso=(3, 0, 0), head=(16, 0, -7), R=((2.5, 19.5, -8), (6.5, 18.5, -2)), L=((1, 21, -7), (6.5, 19, -2.5))),
+        key(1.3, torso=(1, 4, 0), head=(4, 10, 6), R=((2.5, 19.5, -8), (6.5, 18.5, -2)), L=((9.5, 22, -6), (8, 21, -2))),
+        key(1.7, torso=(3, 0, 0), head=(16, 0, 7), R=((2.5, 19.5, -8), (6.5, 18.5, -2)), L=((1, 21, -7), (6.5, 19, -2.5)))]),
 }
 
 def write():
@@ -170,18 +219,20 @@ def write():
     for n, (name, (loop, title, opts, keys)) in enumerate(EMOTES.items()):
         print(name)
         poses = solved[name] = solve(keys)
-        bones = {}
+        bones, opts = {}, dict(opts)
+        sparks, mode = opts.pop('sparks', {}), 'linear' if opts.pop('even', False) else 'catmullrom'
         for i, (t, pose, sway) in enumerate(poses):
             for bone, (r, pos) in pose.items():
                 r = [round(float(v), 2) for v in r]
                 for axis, speed, much in sway.get(bone, ()): r[axis] = f'{r[axis]} + math.sin((query.life_time - {t}) * {speed}) * {much}'
-                bones.setdefault(bone, {}).setdefault('rotation', {})[str(float(round(t, 3)))] = {'post': r, 'lerp_mode': 'catmullrom'}
-                if pos is not None: bones[bone].setdefault('position', {})[str(float(round(t, 3)))] = {'post': [round(float(v), 2) for v in pos], 'lerp_mode': 'catmullrom'}
+                bones.setdefault(bone, {}).setdefault('rotation', {})[str(float(round(t, 3)))] = {'post': r, 'lerp_mode': mode}
+                if pos is not None: bones[bone].setdefault('position', {})[str(float(round(t, 3)))] = {'post': [round(float(v), 2) for v in pos], 'lerp_mode': mode}
         for b in list(bones):
             for c in list(bones[b]):
                 if all(not any(k['post']) for k in bones[b][c].values()): del bones[b][c]
             if not bones[b]: del bones[b]
         anims[name] = {'loop': {'hold': 'hold_on_last_frame'}.get(loop, loop), 'animation_length': round(keys[-1]['t'], 3), 'bones': bones}
+        if sparks: anims[name]['particle_effects'] = {str(t): {'effect': f'minecraft:{what}', 'locator': where} for t, (what, where) in sparks.items()}
         options[name] = {'look': False, 'order': n, **opts}
         lang[f'emote.{NS}.{name}'] = title
     d = OUT / f'assets/{NS}/playeremotes/{FOLDER}'

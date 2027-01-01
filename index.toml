@@ -396,15 +396,15 @@ metafile = true
 
 [[files]]
 file = "config/paxi/resourcepacks/reece-emotes/assets/fotf/lang/en_us.json"
-hash = "7d286d7ab9e98246865a4a224fba777c3feba10fcf8a94fddfa3999d00858d84"
+hash = "654d1df9344915286d5a913972729bf8b87d21ecacffaaffa3354e59a983a3c3"
 
 [[files]]
 file = "config/paxi/resourcepacks/reece-emotes/assets/fotf/playeremotes/reece/emotes.json"
-hash = "d538d92d51cffd0b103186855d0a4d4f01523b7e2ce9b1b142cc7c848ca1eb3c"
+hash = "048115fc543af5d87942f5e433a6a5d57f20785bb26132f5dfcc01fed549dab9"
 
 [[files]]
 file = "config/paxi/resourcepacks/reece-emotes/assets/fotf/playeremotes/reece/pack.json"
-hash = "a9c0816aeea0dc5401c9d653c912309e12dc3d99b1cb70d6af89680559865ada"
+hash = "243c3b9f6708bbbeb49e9d7ee066a4d618b137a67f8a861a13752a7a98fa85d1"
 
 [[files]]
 file = "config/paxi/resourcepacks/reece-emotes/pack.mcmeta"
@@ -3234,7 +3234,7 @@ hash = "ed1dd1560a6e7a900e61709af69801cd7f385751c934f7a2355bc4ed9ae0ed32"
 
 [[files]]
 file = "kubejs/client_scripts/emote_wheel.js"
-hash = "89561b828290c0fb9fed2033922c112ad0890c67679328ce1a071552ce0ba327"
+hash = "eeea45ab0288ab63c7f3794846ecb9f97b8478f5b4038a1caf14d0e8f65cfc66"
 
 [[files]]
 file = "kubejs/client_scripts/hide_duplicates.js"
