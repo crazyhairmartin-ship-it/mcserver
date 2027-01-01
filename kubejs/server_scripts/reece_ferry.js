@@ -21,7 +21,15 @@ const REECE_FERRY_STAY = [1200, 2600]
 let $ReeceShip = null // the steering of Small Ships
 try {
   $ReeceShip = Java.loadClass('com.talhanation.smallships.api.ShipBridge')
-  // Only who is on this list can take a helm. In the world's own settings too (serverconfig/smallships-server.toml).
+} catch (e) {
+  console.error(`[reece] no ferry: ${e}`)
+}
+
+// Only who is on this list can take a helm. In the world's own settings too (serverconfig/smallships-server.toml). When the
+// server starts, the scripts are read before the world's settings are, so this waits for the first trip.
+let reeceFerryHelm = false
+function reeceFerryHelmsmen() {
+  if (reeceFerryHelm) return
   let drivers = Java.loadClass('com.talhanation.smallships.config.SmallShipsConfig$Server').driverEntities
   let list = Utils.newList()
   drivers.get().forEach(id => list.add(String(id)))
@@ -29,9 +37,7 @@ try {
     list.add('minecraft:villager')
     drivers.set(list)
   }
-} catch (e) {
-  $ReeceShip = null
-  console.error(`[reece] no ferry: ${e}`)
+  reeceFerryHelm = true
 }
 
 let reeceFerryTicks = 0
@@ -302,6 +308,7 @@ ServerEvents.tick(event => {
   reeceFerryTicks++
   if (!$ReeceShip || !event.server.persistentData.getBoolean('reeceTown')) return
   try {
+    reeceFerryHelmsmen()
     let c = reeceFerryTrip
     if (c && !c.done && c.boatIs && (c.phase === 'out' || c.phase === 'back')) reeceFerryGo(c)
     if (reeceFerryTicks % 20 === 0) reeceFerryWatch(event.server.overworld())

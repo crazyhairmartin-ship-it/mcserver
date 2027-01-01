@@ -4706,7 +4706,7 @@ hash = "73c3aff0cd8cc9fddff7c697d4a11ea81f023b6694822ee8fc684de0059384bd"
 
 [[files]]
 file = "kubejs/server_scripts/reece_ferry.js"
-hash = "34391d1ded2f9d94ddff517065accc048a25c6db3df525b6b65e2246ff2e3520"
+hash = "e0d53aa9b4eeb17e4cc6dee14231737c8324570df371cfd80b37c316dc948ed5"
 
 [[files]]
 file = "kubejs/server_scripts/reece_games.js"
