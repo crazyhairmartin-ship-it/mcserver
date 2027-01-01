@@ -3551,7 +3551,7 @@
    "id": "merchant_8",
    "entity": "workers:merchant",
    "name": "Collier Bertram",
-   "home": [3484, 67, -4131],
+   "home": [3446, 65, -4128],
    "store": "market",
    "area": {
     "type": "workers:marketarea",

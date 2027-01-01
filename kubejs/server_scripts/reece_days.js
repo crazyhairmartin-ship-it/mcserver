@@ -700,7 +700,7 @@ function reeceDaysChooseTeacher(day, hour) {
     return
   }
   if (reeceTeacher && reeceDaysPeople.residents.some(who => String(who.uuid) === reeceTeacher && who.isAlive())) return
-  let near = reeceDaysPeople.residents.filter(who => who.isAlive() && !who.isBaby() && !reeceTrips[String(who.uuid)] && !reeceDaysBusy(who) && reeceDaysFar(who, REECE_TEACHER.at) < REECE_TEACHER_REACH)
+  let near = reeceDaysPeople.residents.filter(who => who.isAlive() && !who.isBaby() && !global.REECE_KEEPER(who) && !reeceTrips[String(who.uuid)] && !reeceDaysBusy(who) && reeceDaysFar(who, REECE_TEACHER.at) < REECE_TEACHER_REACH)
   if (!near.length) return
   near.sort((a, b) => String(a.uuid) < String(b.uuid) ? -1 : 1)
   for (let i = 0; i < near.length; i++) {

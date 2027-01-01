@@ -51,6 +51,8 @@ def main():
             raise SystemExit("a player stands in it")
         a, c = plan.cell(*(settle.PLOTS[name].get("start") or [(4, 12)])[0])
         sx, sz = plan.x + a, plan.z + c
+        if abs(plan.surface(sx, sz) - plan.y) > 2:  # a roof: the nearest spot outside that is level with the house
+            sx, sz = min(((x, z) for x in range(x1 - 8, x2 + 9) for z in range(z1 - 8, z2 + 9) if (x, z) not in plan.new | plan.old and abs(plan.surface(x, z) - plan.y) <= 1), key=lambda q: abs(q[0] - sx) + abs(q[1] - sz))
         for cx in range(x1 >> 4, (x2 >> 4) + 1):
             for cz in range(z1 >> 4, (z2 >> 4) + 1):
                 if "passed" not in rcon([f"execute if loaded {cx * 16 + 8} 70 {cz * 16 + 8}"]):

@@ -24,6 +24,41 @@ const REECE_KEEPERS = [ // trades: [emeralds, what for, how many]
       [1, 'vinery:wine_bottle', 4],
     ],
   },
+  {
+    shop: 'The Singing Kettle', name: 'Eloise', at: [3387, 65, -4120], see: [3385, 66, -4120], built: [3386, 65, -4120, 'handcrafted:spruce_counter'],
+    trades: [
+      [1, 'herbalbrews:green_tea', 2], [1, 'herbalbrews:black_tea', 2], [1, 'herbalbrews:hibiscus_tea', 2], [1, 'herbalbrews:lavender_tea', 2], [1, 'herbalbrews:rooibos_tea', 2],
+      [1, 'herbalbrews:coffee', 2], [1, 'herbalbrews:milk_coffee', 2], [1, 'herbalbrews:dried_green_tea', 6], [1, 'herbalbrews:dried_black_tea', 6], [3, 'herbalbrews:tea_kettle', 1],
+    ],
+  },
+  {
+    shop: 'The Ripe Wheel', name: 'Ottilie', at: [3464, 68, -4146], see: [3466, 69, -4146], built: [3465, 68, -4146, 'handcrafted:oak_counter'],
+    trades: [
+      [1, 'meadow:piece_of_cheese', 4], [1, 'meadow:piece_of_goat_cheese', 4], [1, 'meadow:piece_of_sheep_cheese', 4], [1, 'meadow:piece_of_grain_cheese', 4], [1, 'meadow:piece_of_buffalo_cheese', 4],
+      [1, 'meadow:cheese_sandwich', 2], [1, 'meadow:cheese_roll', 2], [2, 'meadow:cheese_tart', 1], [2, 'meadow:cheesecake', 1],
+    ],
+  },
+  {
+    shop: 'Petal & Thorn', name: 'Ivy', at: [3481, 66, -4126], see: [3481, 67, -4128], built: [3481, 66, -4127, 'handcrafted:oak_counter'],
+    trades: [
+      [1, 'minecraft:poppy', 8], [1, 'minecraft:cornflower', 8], [1, 'minecraft:allium', 8], [1, 'minecraft:oxeye_daisy', 8], [1, 'minecraft:lily_of_the_valley', 8],
+      [1, 'minecraft:red_tulip', 8], [1, 'minecraft:pink_tulip', 8], [1, 'minecraft:white_tulip', 8], [1, 'minecraft:rose_bush', 4], [1, 'minecraft:peony', 4],
+      [1, 'minecraft:flower_pot', 4], [1, 'supplementaries:planter', 2],
+    ],
+  },
+  {
+    shop: 'The Turned Leaf', name: 'Harding', at: [3354, 68, -4115], see: [3355, 69, -4112], built: [3353, 69, -4115, 'minecraft:bookshelf'],
+    trades: [
+      [1, 'minecraft:book', 3], [1, 'minecraft:paper', 12], [1, 'minecraft:writable_book', 1], [1, 'minecraft:bookshelf', 1], [2, 'minecraft:chiseled_bookshelf', 1], [2, 'minecraft:lectern', 1], [1, 'minecraft:map', 2],
+    ],
+  },
+  {
+    shop: 'Paw & Whisker', name: 'Sunniva', at: [3361, 64, -4100], see: [3364, 65, -4100], built: [3362, 64, -4099, 'handcrafted:oak_counter'],
+    trades: [
+      [1, 'farm_and_charm:dog_food', 4], [1, 'farm_and_charm:cat_food', 4], [1, 'minecraft:bone', 8], [1, 'farm_and_charm:pet_bowl', 1], [1, 'minecraft:lead', 2], [2, 'domesticationinnovation:collar_tag', 1],
+      [3, 'domesticationinnovation:pet_bed_red', 1], [3, 'domesticationinnovation:pet_bed_light_blue', 1], [3, 'domesticationinnovation:pet_bed_yellow', 1], [3, 'domesticationinnovation:pet_bed_white', 1],
+    ],
+  },
 ]
 
 const REECE_KEEPER_OWN = 'reeceOwnTrades'
@@ -35,6 +70,8 @@ function reeceKeeperOf(who) {
   let name = String(who.getName().getString()).split(' ')[0]
   return REECE_KEEPERS.filter(k => k.name === name)[0]
 }
+
+global.REECE_KEEPER = who => reeceKeeperOf(who) != null // they don't teach: the shop would stand empty
 
 function reeceKeeperBuilt(level, keeper) {
   let [x, y, z, id] = keeper.built
