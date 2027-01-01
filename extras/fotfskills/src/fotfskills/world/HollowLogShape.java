@@ -78,7 +78,7 @@ public final class HollowLogShape {
         return all;
     }
 
-    /** Bark outside, stripped wood inside and where it was cut along, rings at the ends. */
+    /** Bark outside, where it was cut along too, stripped wood inside, rings at the ends. */
     public static List<Face> faces(Direction.Axis axis, int cut, boolean carpet) {
         List<Face> out = new ArrayList<>();
         for (Part p : parts(axis, cut, carpet)) {
@@ -90,9 +90,7 @@ public final class HollowLogShape {
                 if (carpet && way == Direction.UP && p.side == Direction.DOWN && !edge) continue; // the carpet is there
                 Wood wood;
                 if (way.m_122434_() == axis) wood = Wood.RINGS;
-                else if (way == p.side) wood = Wood.BARK;
-                else if (way == p.side.m_122424_()) wood = Wood.INNER;
-                else wood = has(axis, cut, way) ? Wood.BARK : Wood.INNER;
+                else wood = way == p.side.m_122424_() ? Wood.INNER : Wood.BARK;
                 out.add(new Face(p, way, wood, edge));
             }
         }
