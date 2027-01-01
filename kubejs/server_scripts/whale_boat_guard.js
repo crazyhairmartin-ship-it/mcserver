@@ -8,9 +8,8 @@ ServerEvents.tick(event => {
   let server = event.server
   if (server.tickCount % 20 != 0) return
 
-  // Cachalots are overworld ocean mobs. KubeJS 6's getEntities() takes no selector, so filter by type.
-  server.overworld().getEntities().forEach(entity => {
-    if (entity.type != 'alexsmobs:cachalot_whale') return
+  // Cachalots are overworld ocean mobs.
+  global.CREATURES_OF(server.overworld(), 'alexsmobs:cachalot_whale').forEach(entity => { // creature_rounds.js
     let target = entity.getTarget()
     if (target != null && target.getVehicle() instanceof $WhaleGuardBoat) entity.setTarget(null)
   })

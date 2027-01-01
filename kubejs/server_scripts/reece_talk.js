@@ -57,7 +57,7 @@ function reeceTalkRoll(level) {
   let shown = {}
   Object.keys(reeceTalkBubbles).forEach(id => { shown[String(reeceTalkBubbles[id].shown.uuid)] = true })
   let folk = []
-  level.getEntities().forEach(e => {
+  global.REECE_FOLK(level).forEach(e => {
     if (!e.isAlive()) return
     if (String(e.type) === 'minecraft:text_display') {
       if (e.tags.contains('reece_speech') && !shown[String(e.uuid)]) e.discard() // left over from a restart

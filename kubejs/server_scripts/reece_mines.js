@@ -240,14 +240,14 @@ function reeceRoomDone(server, entry) {
 
 global.REECE_MINES = server => {
   let roster = global.REECE_ROSTER()
-  reeceMiners(roster).forEach(entry => {
+  reeceMiners(roster).forEach(entry => global.IN_TURN('reece', () => { // creature_rounds.js: one thing at a time
     if (reeceOpening[entry.id]) return
     // the mod removes a mining area once everything in it is dug
     if (reeceMineCount(server, entry.id) && global.REECE_FIND_AREA(server, 'workers:miningarea', global.REECE_MINE_AREA(entry).pos)) return
     if (reeceMineCount(server, entry.id) && !reeceRoomDone(server, entry)) return
     reeceNextRoom(server, roster, entry)
-  })
-  roster.stores.filter(s => s.hoist).forEach(store => reeceHoist(server, store))
+  }))
+  roster.stores.filter(s => s.hoist).forEach(store => global.IN_TURN('reece', () => reeceHoist(server, store)))
 }
 
 // ---- the lifts ----

@@ -37,7 +37,7 @@ function reeceBegLoaded(level, at) {
 function reeceBegRoll(server) {
   let level = server.overworld()
   let there = {}
-  level.getEntities().forEach(e => {
+  global.REECE_FOLK(level).forEach(e => {
     if (!e.isAlive() || !e.tags.contains('reece_beggar')) return
     if (!REECE_BEGGARS.some(name => e.tags.contains('reece_beggar.' + name))) return e.discard() // there were four once
     REECE_BEGGARS.forEach(name => {

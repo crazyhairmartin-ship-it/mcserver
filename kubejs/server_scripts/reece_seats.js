@@ -1,7 +1,7 @@
 // Chairs, benches and sofas in Reece that people sit on (reece_days.js decides who sits where, and for how long).
 //
-// The town is looked over a bit at a time, so whatever is placed there later counts too: a new one at once, the rest within a
-// few minutes. Villagers can't sit by themselves: they ride an empty block display (tag reece_seat) standing in the chair.
+// The town is looked over a bit at a time, so whatever is placed there later counts too: a new one at once, the rest within
+// some ten minutes. Villagers can't sit by themselves: they ride an empty block display (tag reece_seat) standing in the chair.
 // Dylan, 2026-12-31: "fionah and i have been placing chairs and benches around, it would be nice if villagers used them".
 //
 // REECE_SEAT_NEAR(who, at, reach, box, not) a free seat and the spot to step up from: { seat, stand }, or null
@@ -21,6 +21,9 @@ let reeceSeatList = {} // 'x y z': { x, y, z, yaw, top }
 let reeceSeatKnown = {} // block id: is it one
 let reeceSeated = {} // uuid: { who, thing, key, stand }
 let reeceSeatNext = 0
+let reeceSeatRounds = 0 // times the whole town has been looked over
+let reeceSeatTotals = {} // 'cx sy cz': seat blocks there, the last time
+let reeceSeatScans = [] // sections to go through block by block: { section, cx, sy, cz, y, found }
 let reeceSeatTicks = 0
 let reeceSeatQuiet = 0
 
@@ -66,21 +69,46 @@ function reeceSeatLook(level, number) { // one chunk
   let sections = level.getChunk(cx, cz).getSections()
   for (let sy = REECE_SEAT_HEIGHTS[0]; sy <= REECE_SEAT_HEIGHTS[1]; sy++) {
     let section = sections[sy + 4]
-    let found = {}
+    let total = 0
     if (!section.hasOnlyAir() && section.maybeHas(state => reeceSeatKind(String(state.block.id)))) {
-      for (let y = 0; y < 16; y++) for (let z = 0; z < 16; z++) for (let x = 0; x < 16; x++) {
-        if (!reeceSeatKind(String(section.getBlockState(x, y, z).block.id))) continue
-        let seat = reeceSeatAt(level, cx * 16 + x, sy * 16 + y, cz * 16 + z)
-        if (seat) found[`${seat.x} ${seat.y} ${seat.z}`] = seat
-      }
+      section.getStates().count((state, n) => { if (reeceSeatKind(String(state.block.id))) total += n })
     }
-    Object.keys(reeceSeatList).forEach(key => {
-      let s = reeceSeatList[key]
-      if (s.x >> 4 === cx && s.z >> 4 === cz && s.y >> 4 === sy && !found[key]) delete reeceSeatList[key]
-    })
-    Object.keys(found).forEach(key => { reeceSeatList[key] = found[key] })
+    let key = `${cx} ${sy} ${cz}`
+    // As many as last time: nothing new. Now and then look all the same, for one that was moved or had something put over it.
+    if (reeceSeatTotals[key] === total && (!total || (reeceSeatRounds + number) % 5)) continue
+    reeceSeatTotals[key] = total
+    if (total) reeceSeatScans.push({ section: section, cx: cx, sy: sy, cz: cz, y: 0, found: {} })
+    else reeceSeatKeep(cx, sy, cz, {})
   }
   return true
+}
+
+// what was found is all there is in that section
+function reeceSeatKeep(cx, sy, cz, found) {
+  Object.keys(reeceSeatList).forEach(key => {
+    let s = reeceSeatList[key]
+    if (s.x >> 4 === cx && s.z >> 4 === cz && s.y >> 4 === sy && !found[key]) delete reeceSeatList[key]
+  })
+  Object.keys(found).forEach(key => { reeceSeatList[key] = found[key] })
+}
+
+function reeceSeatScan(level) { // two layers of a section: all sixteen at once take 25 ms
+  let { section, cx, sy, cz, found } = reeceSeatScans[0]
+  if (!level.isLoaded(new BlockPos(cx * 16, 64, cz * 16))) {
+    delete reeceSeatTotals[`${cx} ${sy} ${cz}`]
+    return reeceSeatScans.shift()
+  }
+  for (let n = 0; n < 2; n++) {
+    let y = reeceSeatScans[0].y++
+    for (let z = 0; z < 16; z++) for (let x = 0; x < 16; x++) {
+      if (!reeceSeatKind(String(section.getBlockState(x, y, z).block.id))) continue
+      let seat = reeceSeatAt(level, cx * 16 + x, sy * 16 + y, cz * 16 + z)
+      if (seat) found[`${seat.x} ${seat.y} ${seat.z}`] = seat
+    }
+  }
+  if (reeceSeatScans[0].y < 16) return
+  reeceSeatKeep(cx, sy, cz, found)
+  reeceSeatScans.shift()
 }
 
 // where to step up from: in front of it, else beside it, else behind it
@@ -184,7 +212,7 @@ function reeceSeatOld(level) {
   let mine = {}
   Object.keys(reeceSeated).forEach(id => { mine[String(reeceSeated[id].thing.uuid)] = true })
   let old = []
-  level.getEntities().forEach(e => { if (String(e.type) === 'minecraft:block_display' && e.tags.contains('reece_seat') && !mine[String(e.uuid)]) old.push(e) })
+  global.CREATURES_OF(level, 'minecraft:block_display').forEach(e => { if (String(e.type) === 'minecraft:block_display' && e.tags.contains('reece_seat') && !mine[String(e.uuid)]) old.push(e) })
   old.forEach(e => {
     let seat = { x: Math.floor(e.x), y: Math.floor(e.y + 0.45), z: Math.floor(e.z), yaw: null }
     let stand = reeceSeatStand(level, seat)
@@ -212,7 +240,11 @@ ServerEvents.tick(event => {
     let level = event.server.overworld()
     if (reeceSeatTicks % 200 === 0) reeceSeatOld(level)
     else if (reeceSeatTicks % 20 === 0) reeceSeatRound(level)
-    else if (!reeceSeatLook(level, reeceSeatNext++)) reeceSeatNext = 0
+    else if (reeceSeatScans.length) reeceSeatScan(level)
+    else if ((!reeceSeatRounds || reeceSeatTicks % 20 === 5) && !reeceSeatLook(level, reeceSeatNext++)) {
+      reeceSeatNext = 0
+      reeceSeatRounds++
+    }
   } catch (e) {
     if (reeceSeatTicks > reeceSeatQuiet) {
       console.error(`[reece] seats failed: ${e}`)

@@ -20,10 +20,7 @@ ServerEvents.tick(event => {
   let server = event.server
   if (server.tickCount % OTTER_EVERY != 700) return
   let level = server.overworld()
-  let wild = []
-  level.getEntities().forEach(e => {
-    if (String(e.type) == 'crittersandcompanions:otter' && e.isAlive() && !e.hasCustomName() && !e.isLeashed()) wild.push(e)
-  })
+  let wild = global.CREATURES_OF(level, 'crittersandcompanions:otter').filter(e => e.isAlive() && !e.hasCustomName() && !e.isLeashed()) // creature_rounds.js
   wild.forEach(o => {
     if (o.isPersistenceRequired()) o.mergeNbt({ PersistenceRequired: false })
   })

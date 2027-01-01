@@ -81,7 +81,7 @@ function reecePetRoll(level) {
   let folk = {}
   let wanted = {}
   REECE_PETS.forEach(pet => pet.family.forEach(one => { wanted[one] = true }))
-  level.getEntities().forEach(e => {
+  global.REECE_FOLK(level).forEach(e => {
     if (!e.isAlive()) return
     if (e.tags.contains('reece_pet')) {
       let name = String(e.getName().getString())

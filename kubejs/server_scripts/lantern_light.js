@@ -24,7 +24,7 @@ function lanternLightClear(level, spot) {
 
 ServerEvents.tick(event => {
   let server = event.server
-  if (server.tickCount % LANTERN_EVERY != 0) return
+  if (server.tickCount % LANTERN_EVERY != 0 || !server.playerCount && !Object.keys(global.lanternLights).length) return
   let seen = {}
   server.players.forEach(player => {
     let id = String(player.uuid)

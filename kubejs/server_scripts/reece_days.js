@@ -104,6 +104,7 @@ const REECE_LADDERS = [
 const REECE_UPSTAIRS_REACH = 10 // from the ladder to the furthest corner of its upstairs
 const REECE_CLIMB = 0.12 // blocks per tick
 const REECE_FARSIGHT = 260 // how far they plan a way, instead of 48
+const REECE_PLANNING = 6000000 // ns in one tick for planning ways; who comes after that asks again at their next turn
 const REECE_SEARCH = 8 // times the usual effort, for a way that isn't found otherwise. Not for everyone all the time: a spot nobody
 // can reach then costs 25 ms each time they think of it, half of what the server has for a tick
 
@@ -127,6 +128,8 @@ let reeceDayTicks = 0
 let reeceDaysQuiet = 0
 let reeceRoutes = {} // per person: { to, leg: [x, y, z], near, climb: ladder, up, until }
 let reeceClimbs = {} // per person on a ladder: { who, ladder, up }
+let reecePlanned = { at: -1, took: 0 } // the tick, and the time spent planning in it
+let $ReeceDaysUtil = Java.loadClass('net.minecraft.Util')
 
 function reeceDaysPos(at) {
   return new BlockPos(at[0], at[1], at[2])
@@ -231,15 +234,19 @@ function reeceDaysWalk(who, at, speed, near) {
   let to = at.join(' ')
   let route = reeceRoutes[id]
   if (!route || route.to !== to || reeceDayTicks > route.until || route.part && reeceDaysFar(who, route.leg) < 5) {
-    let found = who.onGround() ? reeceDaysRoute(who, at, near || 0) : null
-    if (!found && !who.onGround()) return true // ask again when they have landed
+    if (!who.onGround()) return true // ask again when they have landed
+    if (reecePlanned.at !== reeceDayTicks) reecePlanned = { at: reeceDayTicks, took: 0 }
+    if (reecePlanned.took > REECE_PLANNING) return true
+    let from = $ReeceDaysUtil.getNanos()
+    let found = reeceDaysRoute(who, at, near || 0)
+    reecePlanned.took += $ReeceDaysUtil.getNanos() - from
     route = found || { leg: null }
     route.to = to
     if (reeceRoutes[id]) { // how long they have been where they are
       route.at = reeceRoutes[id].at
       route.since = reeceRoutes[id].since
     }
-    route.until = reeceDayTicks + (found ? 100 : 600) + Math.floor(Math.random() * 60)
+    route.until = reeceDayTicks + (found ? 200 : 600) + Math.floor(Math.random() * 60)
     reeceRoutes[id] = route
   }
   if (!route.leg) return false
@@ -379,7 +386,7 @@ function reeceDaysLoaded(level, at) {
 // everyone this script steers, looked up afresh now and then
 function reeceDaysRoll(level) {
   let people = { residents: [], children: {}, workers: {}, cast: {} }
-  level.getEntities().forEach(e => {
+  global.REECE_FOLK(level).forEach(e => {
     if (e.isAlive() && e.tags.contains('reece_worker')) people.workers[String(e.getName().getString()).split(' ').pop()] = e
     if (e.isAlive() && e.tags.contains('fq_npc') && !e.tags.contains('fq_enc')) { // the quest characters whom kin come to see
       e.tags.forEach(tag => {

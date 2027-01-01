@@ -44,7 +44,7 @@ function reeceLookPace(who, pace) {
 function reeceLookRoll(server) {
   let level = server.overworld()
   let there = {}
-  level.getEntities().forEach(e => {
+  global.REECE_FOLK(level).forEach(e => {
     if (!e.isAlive() || !e.tags.contains('reece_guard')) return
     e.tags.forEach(tag => {
       if (!String(tag).startsWith('reece_lookout.')) return

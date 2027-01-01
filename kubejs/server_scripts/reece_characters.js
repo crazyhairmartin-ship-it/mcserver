@@ -37,7 +37,7 @@ function reeceCastBlock(post) {
 
 function reeceCastRoll(level) {
   let cast = {}
-  level.getEntities().forEach(e => {
+  global.REECE_FOLK(level).forEach(e => {
     if (!e.isAlive() || !e.tags.contains('fq_npc') || e.tags.contains('fq_enc')) return
     let id = ''
     e.tags.forEach(tag => { if (String(tag).startsWith('fq_npc.')) id = String(tag).substring(7) })

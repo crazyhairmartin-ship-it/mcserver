@@ -108,11 +108,7 @@ global.REECE_PENS = () => reecePens(global.REECE_ROSTER())
 
 // animals of its kind inside a pen
 function reecePenned(server, pen) {
-  let found = []
-  server.overworld().getEntities().forEach(e => {
-    if (e.isAlive() && String(e.type) === pen.entity && reeceInPen(pen, e)) found.push(e)
-  })
-  return found
+  return global.CREATURES_OF(server.overworld(), pen.entity).filter(e => e.isAlive() && reeceInPen(pen, e))
 }
 
 function reeceStockPen(server, pen, upTo) {
@@ -155,7 +151,7 @@ function reeceNewcomer(server, roster) {
   if (!server.persistentData.getBoolean('reeceResidents')) return
   if (roster.residents.some(home => !level.isLoaded(new BlockPos(home[0], home[1], home[2])))) return
   let here = 0
-  level.getEntities().forEach(e => { if (e.isAlive() && e.tags.contains('reece_resident')) here++ })
+  global.REECE_FOLK(level).forEach(e => { if (e.isAlive() && e.tags.contains('reece_resident')) here++ })
   if (here >= roster.residents.length) {
     reeceEmptyHouse = 0
     return
@@ -173,7 +169,7 @@ let reeceBeat = 0
 function reeceGuards(server, roster) {
   let level = server.overworld()
   let there = {}
-  level.getEntities().forEach(e => {
+  global.REECE_FOLK(level).forEach(e => {
     if (!e.isAlive() || !e.tags.contains('reece_guard') || reeceTownQuest(e)) return
     e.setPathfindingMalus($ReeceTownPathTypes.TRAPDOOR, -1) // see reece_days.js: or they walk into the wells
     e.tags.forEach(tag => { if (String(tag).startsWith('reece_guard.')) there[String(tag)] = e })
@@ -220,15 +216,17 @@ function reeceSpread(server, pen) {
 // leashed one.
 function reeceStrays(server, pens) {
   let back = 0
-  server.overworld().getEntities().forEach(e => {
+  let kinds = {}
+  pens.forEach(pen => { (kinds[pen.entity] || (kinds[pen.entity] = [])).push(pen) })
+  Object.keys(kinds).forEach(kind => global.CREATURES_OF(server.overworld(), kind).forEach(e => {
     if (!e.isAlive() || !e.tags.contains('reece_animal') || e.hasCustomName() || e.isLeashed() || e.isPassenger()) return
-    let own = pens.filter(pen => String(e.type) === pen.entity)
-    if (!own.length || own.some(pen => reeceInPen(pen, e))) return
+    let own = kinds[kind].slice()
+    if (own.some(pen => reeceInPen(pen, e))) return
     let far = pen => Math.pow(pen.pos[0] - e.x, 2) + Math.pow(pen.pos[2] - e.z, 2)
     let [x, y, z] = own.sort((a, b) => far(a) - far(b))[0].spots[back % 3]
     e.teleportTo(x + 0.5, y, z + 0.5)
     back++
-  })
+  }))
   if (back) console.info(`[reece] strays back ${back}`)
 }
 
@@ -268,26 +266,24 @@ const REECE_PATIENCE = 6 // seconds
 let reeceStuck = {}
 let reeceFreed = {}
 
+// the steps to every spot around one, nearest first
+let reeceAround = []
+for (let i = -3; i <= 3; i++) for (let k = -3; k <= 3; k++) for (let j = 3; j >= -12; j--) reeceAround.push([i, j, k, Math.abs(i) + Math.abs(k) + Math.abs(j)])
+reeceAround.sort((a, b) => a[3] - b[3])
+
 // the nearest place to stand by [x, y, z]
 function reeceFooting(level, x, y, z) {
-  let best = null
   let clear = pos => {
     let state = level.getBlockState(pos)
     return state.getFluidState().isEmpty() && state.getCollisionShape(level, pos).isEmpty()
   }
-  for (let i = -3; i <= 3; i++) {
-    for (let k = -3; k <= 3; k++) {
-      for (let j = 3; j >= -12; j--) {
-        let cost = Math.abs(i) + Math.abs(k) + Math.abs(j)
-        if (best && cost >= best.cost) continue
-        let floor = new BlockPos(x + i, y + j - 1, z + k)
-        let id = String(level.getBlock(floor).id)
-        if (/leaves|log|fence|wall/.test(id) || !level.getBlockState(floor).isFaceSturdy(level, floor, 'up')) continue
-        if (clear(floor.above()) && clear(floor.above().above())) best = { x: x + i, y: y + j, z: z + k, cost: cost }
-      }
-    }
+  for (let n = 0; n < reeceAround.length; n++) {
+    let [i, j, k, cost] = reeceAround[n]
+    let floor = new BlockPos(x + i, y + j - 1, z + k)
+    if (!level.getBlockState(floor).isFaceSturdy(level, floor, 'up') || /leaves|log|fence|wall/.test(String(level.getBlock(floor).id))) continue
+    if (clear(floor.above()) && clear(floor.above().above())) return { x: x + i, y: y + j, z: z + k, cost: cost }
   }
-  return best
+  return null
 }
 
 // Whoever is in a well is lifted out beside it. The bucket hangs so low over the water that they can't climb out.
@@ -403,7 +399,7 @@ function reeceNames(server, roster) {
   roster.workers.forEach(w => { names[`reece.${w.id}`] = w.name })
   let taken = {}
   let nameless = []
-  server.overworld().getEntities().forEach(e => {
+  global.REECE_FOLK(server.overworld()).forEach(e => {
     if (!e.isAlive() || !e.isLiving()) return
     if (e.tags.contains('reece_worker')) {
       e.tags.forEach(tag => {
@@ -421,10 +417,11 @@ function reeceNames(server, roster) {
 
 global.REECE_UPKEEP = server => {
   let roster = global.REECE_ROSTER()
-  reeceNames(server, roster)
+  let turn = job => global.IN_TURN('reece', job) // creature_rounds.js: one thing at a time
+  turn(() => reeceNames(server, roster))
   let brought = 0
-  reeceStrays(server, reecePens(roster))
-  reecePens(roster).forEach(pen => {
+  turn(() => reeceStrays(server, reecePens(roster)))
+  reecePens(roster).forEach(pen => turn(() => {
     // young born in a pen belong to it, and are fetched back like the rest
     reecePenned(server, pen).forEach(e => { if (e.isBaby() && !e.tags.contains('reece_animal')) e.addTag('reece_animal') })
     // only the town's own, never a named or leashed one
@@ -443,15 +440,17 @@ global.REECE_UPKEEP = server => {
     brought += reeceStockPen(server, pen, REECE_PEN_LOW)
     let herd = reecePenned(server, pen)
     if (herd.length < Math.ceil((pen.most || REECE_PEN_START) * REECE_PEN_THIN)) brought += reeceStockPen(server, pen, herd.filter(e => !e.isBaby()).length + 1)
-    reeceSpread(server, pen)
+    turn(() => reeceSpread(server, pen))
+  }))
+  turn(() => reeceGuards(server, roster))
+  turn(() => {
+    reeceNewcomer(server, roster)
+    if (brought) console.info(`[reece] animals +${brought}`)
   })
-  reeceGuards(server, roster)
-  reeceNewcomer(server, roster)
-  if (brought) console.info(`[reece] animals +${brought}`)
 }
 
-function reeceOverTown(level, x, z) {
-  return String(level.dimension) === 'minecraft:overworld' && global.REECE_GROUND().some(([low, high]) =>
+function reeceOverTown(level, x, z, ground) {
+  return String(level.dimension) === 'minecraft:overworld' && (ground || global.REECE_GROUND()).some(([low, high]) =>
     x >= low[0] - 16 && x <= high[0] + 17 && z >= low[1] - 16 && z <= high[1] + 17)
 }
 
@@ -462,11 +461,14 @@ let reeceNobleTicks = 0
 ServerEvents.tick(event => {
   if (++reeceNobleTicks % 100 !== 37 || !event.server.persistentData.getBoolean('reeceTown')) return
   let level = event.server.overworld()
-  level.getEntities().forEach(e => {
-    let type = String(e.type)
-    if (type === 'minecraft:villager') {
-      if (e.isAlive() && reeceOverTown(level, e.x, e.z)) e.goalSelector.removeAllGoals(goal => true) // the only one they have
-    } else if (type === 'recruits:villager_noble' && e.isAlive() && !e.tags.contains('reece_noble') && !e.isOwned() && !reeceTownQuest(e) && reeceOverTown(level, e.x, e.z)) {
+  let ground = global.REECE_GROUND()
+  global.CREATURES_OF(level, 'minecraft:villager').forEach(e => {
+    if (e.goalSelector.getAvailableGoals().isEmpty() || !e.isAlive() || !reeceOverTown(level, e.x, e.z, ground)) return
+    let hireling = e.tags.contains('reece_hireling') // the lodge's have goals of their own (reece_safety.js); for the rest it is the only one
+    e.goalSelector.removeAllGoals(goal => !hireling || /Noble/.test(String(goal)))
+  })
+  global.CREATURES_OF(level, 'recruits:villager_noble').forEach(e => {
+    if (e.isAlive() && !e.tags.contains('reece_noble') && !e.isOwned() && !reeceTownQuest(e) && reeceOverTown(level, e.x, e.z)) {
       console.info(`[reece] a noble too many at ${Math.floor(e.x)} ${Math.floor(e.y)} ${Math.floor(e.z)}`)
       e.discard()
     }

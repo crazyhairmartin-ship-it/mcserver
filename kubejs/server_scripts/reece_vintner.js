@@ -30,6 +30,7 @@ const REECE_VINE_STEPS = 3461 // where the steps between the terraces are
 let reeceVineDay = { day: -1, tries: 0 }
 
 // the ripe vines: [x, y, z, kind]
+let reeceVinesSeen = null // they ripen slowly: a look every 20 seconds will do
 function reeceVinesRipe(level) {
   let ripe = []
   let { from, to } = REECE_VINES
@@ -123,7 +124,9 @@ global.REECE_GRAPES_TRIP = (server, folk, day, hour, dry, now) => {
     if (found && !who) who = found
     return found != null
   })[0]
-  if (!who || reeceVinesRipe(server.overworld()).length < REECE_VINE_LEAST) return null
+  if (!who) return null
+  if (!reeceVinesSeen || server.tickCount < reeceVinesSeen.at || server.tickCount - reeceVinesSeen.at > 400) reeceVinesSeen = { at: server.tickCount, ripe: reeceVinesRipe(server.overworld()).length }
+  if (reeceVinesSeen.ripe < REECE_VINE_LEAST) return null
   reeceVineDay.tries++
   return { who: who, trip: { grapes: true, name: name, day: day, basket: held || { red: 0, white: 0 }, at: REECE_VINES.from, step: 'picking', since: now, next: 0, skip: {} } }
 }

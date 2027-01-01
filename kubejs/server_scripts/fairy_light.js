@@ -4,6 +4,9 @@
 
 const FAIRY_LIGHT_LEVEL = 12
 const FAIRY_LIGHT_EVERY = 4   // ticks between updates
+const FAIRY_LOOK_EVERY = 20   // ticks between looks for fairies that are new here
+const FAIRY_KINDS = ['fays_fairies:blue_fairy', 'fays_fairies:pink_fairy', 'fays_fairies:gold_fairy']
+let fairiesHere = []
 if (!global.fairyLights) global.fairyLights = {}
 
 function fairyLightClear(level, spot) {
@@ -15,25 +18,28 @@ function fairyLightClear(level, spot) {
 ServerEvents.tick(event => {
   let server = event.server
   if (server.tickCount % FAIRY_LIGHT_EVERY != 0) return
+  if (server.tickCount % FAIRY_LOOK_EVERY == 0) {
+    fairiesHere = []
+    server.allLevels.forEach(level => FAIRY_KINDS.forEach(kind => { fairiesHere = fairiesHere.concat(global.CREATURES_OF(level, kind)) })) // creature_rounds.js
+  }
   let seen = {}
-  server.allLevels.forEach(level => {
+  fairiesHere.forEach(entity => {
+    if (!entity.alive || entity.isRemoved()) return
+    let level = entity.level
     let dim = String(level.dimension)
-    level.getEntities().forEach(entity => {
-      if (!String(entity.type).startsWith('fays_fairies:') || !entity.alive) return
-      let id = String(entity.uuid)
-      seen[id] = true
-      let x = Math.floor(entity.x), y = Math.floor(entity.y + 0.5), z = Math.floor(entity.z)
-      let old = global.fairyLights[id]
-      if (old && old.dim == dim && old.x == x && old.y == y && old.z == z) return
-      if (old && old.dim == dim) fairyLightClear(level, old)
-      let here = level.getBlock(x, y, z)
-      if (here.id == 'minecraft:air' || here.id == 'minecraft:cave_air') {
-        here.set('minecraft:light', { level: String(FAIRY_LIGHT_LEVEL) })
-        global.fairyLights[id] = { dim: dim, x: x, y: y, z: z }
-      } else {
-        delete global.fairyLights[id]
-      }
-    })
+    let id = String(entity.uuid)
+    seen[id] = true
+    let x = Math.floor(entity.x), y = Math.floor(entity.y + 0.5), z = Math.floor(entity.z)
+    let old = global.fairyLights[id]
+    if (old && old.dim == dim && old.x == x && old.y == y && old.z == z) return
+    if (old && old.dim == dim) fairyLightClear(level, old)
+    let here = level.getBlock(x, y, z)
+    if (here.id == 'minecraft:air' || here.id == 'minecraft:cave_air') {
+      here.set('minecraft:light', { level: String(FAIRY_LIGHT_LEVEL) })
+      global.fairyLights[id] = { dim: dim, x: x, y: y, z: z }
+    } else {
+      delete global.fairyLights[id]
+    }
   })
   // fairies that are gone (died, unloaded, changed dimension): take their light away
   Object.keys(global.fairyLights).forEach(id => {

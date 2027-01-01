@@ -74,9 +74,9 @@ function reeceWildPut(animal, spot) {
 function reeceWildRound(level) {
   let seen = {}
   Object.keys(REECE_WILD).forEach(id => { seen[id] = { town: [], caves: [] } })
-  level.getEntities().forEach(e => {
-    let here = seen[String(e.type)]
-    if (!here || !e.isAlive() || e.tags.contains('reece_pet') || e.isTame()) return // a player's own: as it was
+  Object.keys(REECE_WILD).forEach(id => global.CREATURES_OF(level, id).forEach(e => {
+    let here = seen[id]
+    if (!e.isAlive() || e.tags.contains('reece_pet') || e.isTame()) return // a player's own: as it was
     let mine = e.tags.contains(REECE_WILD_TAG)
     if (!reeceWildIn(e.x, e.z, 0)) {
       if (!mine) return
@@ -89,7 +89,7 @@ function reeceWildRound(level) {
     global.REECE_MANNERS(e)
     let deep = reeceWildTop(level, Math.floor(e.x), Math.floor(e.z)) - e.y > REECE_WILD_DEEP
     ;(deep ? here.caves : here.town).push(e)
-  })
+  }))
   reeceWildSeen = seen
   Object.keys(REECE_WILD).forEach(id => {
     let kind = REECE_WILD[id]

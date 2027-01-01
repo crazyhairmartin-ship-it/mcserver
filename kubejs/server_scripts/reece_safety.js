@@ -19,8 +19,9 @@
 // The only entities it moves or removes are tagged reece_worker or reece_hireling, never a quest character (fq_npc.*).
 //
 // Globals:
-//   REECE_TICK(server)       one check, now
-//   REECE_TOPUP(server)      tops up every store
+//   REECE_TICK(server)       one check, from now on: it is done bit by bit in the ticks that follow (creature_rounds.js). In one go it
+//                            took up to half a second, and everyone on the server felt that
+//   REECE_TOPUP(server)      tops up every store, at once; with true after it, a store at a time
 //   REECE_VILLAGERS(server)  how many hirelings a hire at Reece's noble could use
 
 const REECE_CHECK_TICKS = 1200
@@ -61,7 +62,7 @@ let reeceFastLeft = 0 // checks left in debug fast mode; in memory only, so a re
 function reeceSafetyWorkers(server, roster) {
   let found = {}
   roster.workers.forEach(entry => { found[entry.id] = [] })
-  server.overworld().getEntities().forEach(e => {
+  global.REECE_FOLK(server.overworld()).forEach(e => {
     if (!e.isAlive() || !e.tags.contains('reece_worker')) return
     let tags = []
     e.tags.forEach(tag => tags.push(String(tag)))
@@ -75,13 +76,8 @@ function reeceSafetyWorkers(server, roster) {
 
 // setup has run and teardown hasn't: the town's storage area is there
 function reeceSetUp(server, roster) {
-  let [x, y, z] = roster.stores.filter(s => s.id === 'market')[0].pos
-  let there = false
-  server.overworld().getEntities().forEach(e => {
-    if (e.tags.contains('reece_area') && String(e.type) === 'workers:storagearea' &&
-      Math.abs(e.x - x - 0.5) < 0.6 && Math.abs(e.y - y) < 0.6 && Math.abs(e.z - z - 0.5) < 0.6) there = true
-  })
-  return there
+  let area = global.REECE_FIND_AREA(server, 'workers:storagearea', roster.stores.filter(s => s.id === 'market')[0].pos)
+  return area != null && area.tags.contains('reece_area')
 }
 
 function reeceFlat(entity, x, z) {
@@ -124,13 +120,8 @@ function reeceDedupe(server, entry, copies) {
     global.REECE_DISCARD_WORKER(server, extra)
   })
   // a copy that was spawned later took the bed
-  let [x, y, z] = entry.home
-  server.overworld().getEntities().forEach(e => {
-    if (String(e.type) === 'workers:homearea' && e.tags.contains('reece_area') &&
-      Math.abs(e.x - x - 0.5) < 0.6 && Math.abs(e.y - y) < 0.6 && Math.abs(e.z - z - 0.5) < 0.6) {
-      e.setResident(kept.uuid, kept.getName().getString())
-    }
-  })
+  let bed = global.REECE_FIND_AREA(server, 'workers:homearea', entry.home)
+  if (bed && bed.tags.contains('reece_area')) bed.setResident(kept.uuid, kept.getName().getString())
   console.info(`[reece] dedupe ${entry.id} ${copies.length - 1}`)
   return kept
 }
@@ -177,10 +168,10 @@ function reeceWorkers(server, roster, state) {
   let peckish = {} // per store
   let limit = reeceFastLeft > 0 ? REECE_AWAY_FAST_TICKS : REECE_AWAY_TICKS
 
-  roster.workers.forEach(entry => {
+  roster.workers.forEach(entry => global.IN_TURN('reece', () => {
     let id = entry.id
     try {
-      let copies = found[id]
+      let copies = found[id].filter(e => e.isAlive() && !e.isRemoved())
       if (!copies.length) {
         away.remove(id)
         // nobody can be called missing while their home isn't loaded
@@ -214,11 +205,13 @@ function reeceWorkers(server, roster, state) {
     } catch (e) {
       console.error(`[reece] safety ${id} failed: ${e}`)
     }
-  })
+  }))
 
-  state.put('missing', missing)
-  state.put('away', away)
-  state.put('uuid', uuids)
+  global.IN_TURN('reece', () => {
+    state.put('missing', missing)
+    state.put('away', away)
+    state.put('uuid', uuids)
+  })
 }
 
 function reeceMarketToStorage(server, roster) {
@@ -290,16 +283,19 @@ function reeceTopUpStore(server, store, refused, check) {
   return added.length > 0
 }
 
-global.REECE_TOPUP = server => {
+global.REECE_TOPUP = (server, inTurn) => {
   let state = reeceState(server)
   let refused = []
   $ReeceRecruitsConfig.FoodBlackList.get().forEach(id => refused.push(String(id)))
   let added = false
-  global.REECE_ROSTER().stores.forEach(store => {
+  let turn = job => inTurn ? global.IN_TURN('reece', job) : job()
+  global.REECE_ROSTER().stores.forEach(store => turn(() => {
     if (reeceTopUpStore(server, store, refused, state.getInt('checks'))) added = true
+  }))
+  turn(() => {
+    if (added) state.putInt('topups', state.getInt('topups') + 1)
+    server.persistentData.put('reece', state)
   })
-  if (added) state.putInt('topups', state.getInt('topups') + 1)
-  server.persistentData.put('reece', state)
 }
 
 function reeceQuest(entity) {
@@ -335,13 +331,7 @@ function reeceHiredStage(server) {
 
 // The loaded villagers this feature spawned for hiring. A hire replaces one with a new entity, without the tag.
 function reeceHirelings(server) {
-  let found = []
-  server.overworld().getEntities().forEach(e => {
-    if (e.isAlive() && String(e.type) === 'minecraft:villager' && e.tags.contains('reece_hireling') && !reeceQuest(e)) {
-      found.push(e)
-    }
-  })
-  return found
+  return global.CREATURES_OF(server.overworld(), 'minecraft:villager').filter(e => e.isAlive() && e.tags.contains('reece_hireling') && !reeceQuest(e))
 }
 
 // hirelings the hire screen would count for a player at the noble: grown, without a job, within reach
@@ -394,6 +384,7 @@ function reeceRefill(server, roster, state) {
   let level = server.overworld()
   let on = (e, spot) => Math.abs(e.y - spot[1]) < 1 && reeceFlat(e, spot[0] + 0.5, spot[2] + 0.5) < 0.6
   let hirelings = reeceHirelings(server)
+  hirelings.filter(e => e.goalSelector.getAvailableGoals().isEmpty()).forEach(e => reeceEnliven(e)) // or they only stand there
   let free = roster.noble.spots.filter(([x, y, z]) =>
     level.getBlock(x, y - 1, z).id !== 'minecraft:air' && level.getBlock(x, y, z).id === 'minecraft:air' &&
     level.getBlock(x, y + 1, z).id === 'minecraft:air' && !hirelings.some(e => on(e, [x, y, z])))
@@ -436,37 +427,35 @@ function reeceState(server) {
 }
 
 global.REECE_TICK = server => {
+  if (global.IN_TURN_WAITING('reece')) return // still at the last one
   let roster = global.REECE_ROSTER()
   let state = reeceState(server)
+  let turn = job => global.IN_TURN('reece', job)
   state.putInt('checks', state.getInt('checks') + 1)
   server.persistentData.put('reece', state)
 
   // before the town's guards: a hired worker counts wherever it is
-  try {
-    reeceHiredStage(server)
-  } catch (e) {
-    console.error(`[reece] hired stage failed: ${e}`)
-  }
+  turn(() => reeceHiredStage(server))
 
-  // misses only count in a row: one seen before the town unloaded says nothing about now
-  if (!global.REECE_READY(server)) state.remove('missing')
-  else {
+  turn(() => {
+    // misses only count in a row: one seen before the town unloaded says nothing about now
+    if (!global.REECE_READY(server)) return state.remove('missing')
     if (!reeceSetUp(server, roster)) {
       // never set up, or torn down: start counting afresh next time
       state.remove('missing')
       state.remove('away')
       state.remove('uuid')
-    } else {
-      reeceWorkers(server, roster, state)
-      reeceMarketToStorage(server, roster)
-      global.REECE_MINES(server) // first: what comes up by the lift counts for the stores
-      global.REECE_TOPUP(server)
-      global.REECE_UPKEEP(server)
-      reeceRefill(server, roster, state)
+      return
     }
-  }
+    turn(() => reeceWorkers(server, roster, state))
+    turn(() => reeceMarketToStorage(server, roster))
+    turn(() => global.REECE_MINES(server)) // first: what comes up by the lift counts for the stores
+    turn(() => global.REECE_TOPUP(server, true))
+    turn(() => global.REECE_UPKEEP(server))
+    turn(() => reeceRefill(server, roster, state))
+  })
 
-  if (reeceFastLeft > 0 && --reeceFastLeft === 0) console.info('[reece] debug fast off')
+  turn(() => { if (reeceFastLeft > 0 && --reeceFastLeft === 0) console.info('[reece] debug fast off') })
 }
 
 // nor does one from before a restart

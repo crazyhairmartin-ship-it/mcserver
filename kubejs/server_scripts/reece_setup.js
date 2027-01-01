@@ -27,6 +27,9 @@ let $ReeceChunkPos = Java.loadClass('net.minecraft.world.level.ChunkPos')
 let $ReeceChunkManager = Java.loadClass('net.minecraftforge.common.world.ForgeChunkManager')
 
 const REECE_FACINGS = { north: 2, south: 3, west: 4, east: 5 }
+let $ReeceInventory = Java.loadClass('net.minecraftforge.items.wrapper.InvWrapper')
+let $ReeceInsert = Java.loadClass('net.minecraftforge.items.ItemHandlerHelper')
+
 const REECE_HOME_SIZE = [3, 4, 3]
 const REECE_ANIMALS = { chicken: 0, cow: 1, sheep: 2, pig: 3 }
 const REECE_MAX_ANIMALS = 6 // herders cull a pen down to this many, unless the roster has its own number for it
@@ -108,7 +111,7 @@ function reeceAreaList(roster) {
   return list
 }
 
-global.REECE_FIND_AREA = (server, type, pos) => reeceEntities(server, e => String(e.type) === type && Math.abs(e.x - pos[0] - 0.5) < 0.6 &&
+global.REECE_FIND_AREA = (server, type, pos) => global.CREATURES_OF(reeceLevel(server), type).filter(e => e.isAlive() && Math.abs(e.x - pos[0] - 0.5) < 0.6 &&
     Math.abs(e.y - pos[1]) < 0.6 && Math.abs(e.z - pos[2] - 0.5) < 0.6)[0] || null
 
 // {type|x,y,z: entity} of every area there is, so that setup needn't search the world for each one
@@ -314,31 +317,16 @@ function reeceChest(server, pos) {
   return reeceLevel(server).getBlock(pos[0], pos[1], pos[2]).entity
 }
 
-// puts a stack into a store, topping up matching stacks first; returns what didn't fit
+// puts a stack into a store, into the containers that have some of it first; returns what didn't fit
+// (Forge's own inserting: going through the slots here took 1 ms a stack, and a day's digging is hundreds of them.)
 function reeceStore(server, roster, stack, id) {
   let store = roster.stores.filter(s => s.id === (id || 'market'))[0]
   let chests = reeceContainers(roster, store).map(pos => reeceChest(server, pos)).filter(chest => chest)
   let left = stack.copy()
-  let matches = slot => String(slot.id) === String(left.id) && !slot.hasNBT() && !left.hasNBT()
-  for (let pass = 0; pass < 2; pass++) {
-    for (let i = 0; i < chests.length; i++) {
-      let chest = chests[i]
-      for (let slot = 0; slot < chest.getContainerSize() && !left.isEmpty(); slot++) {
-        let there = chest.getItem(slot)
-        if (pass === 0 && !there.isEmpty() && matches(there)) {
-          let moved = Math.min(left.count, there.getMaxStackSize() - there.count)
-          if (moved <= 0) continue
-          there.grow(moved)
-          left.shrink(moved)
-          chest.setChanged()
-        } else if (pass === 1 && there.isEmpty()) {
-          chest.setItem(slot, left.copy())
-          left.setCount(0)
-          chest.setChanged()
-        }
-      }
-    }
-  }
+  let item = stack.getItem()
+  let put = chest => { if (!left.isEmpty()) left = $ReeceInsert.insertItemStacked(new $ReeceInventory(chest), left, false) }
+  chests.filter(chest => chest.countItem(item) > 0).forEach(put)
+  chests.forEach(put)
   return left
 }
 

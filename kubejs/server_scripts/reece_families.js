@@ -160,8 +160,7 @@ function reeceBedsMoved(server) {
     let moved = data.contains('reeceBedsMoved') ? JSON.parse(String(data.getString('reeceBedsMoved'))) : {}
     Object.keys(moved).forEach(name => { if (reeceBeds[name] && reeceBeds[name].bed.join(' ') === moved[name].from) reeceBeds[name].bed = moved[name].to })
   }
-  level.getEntities().forEach(e => {
-    if (String(e.type) !== 'workers:homearea' || !e.isAlive()) return
+  global.CREATURES_OF(level, 'workers:homearea').forEach(e => {
     let old = e.assignedBedPos
     let id = String(e.uuid)
     if (old != null) {
@@ -206,8 +205,8 @@ function reeceHomeRound(server, moving) {
   let folk = {}
   let all = []
   let villagers = []
-  level.getEntities().forEach(e => {
-    if (!e.isAlive() || String(e.type) !== 'minecraft:villager') return
+  global.CREATURES_OF(level, 'minecraft:villager').forEach(e => {
+    if (!e.isAlive()) return
     villagers.push(e)
     if (!e.tags.contains('reece_resident') && !e.tags.contains('reece_child') || !e.hasCustomName()) return
     let first = String(e.getName().getString()).split(' ')[0]
