@@ -1,4 +1,5 @@
-The voices of the children of Reece come from "Cuter Villager Noises" by SappyEddie
-https://www.curseforge.com/minecraft/texture-packs/cute-villager-noises
-Licence: Creative Commons Attribution 4.0 International, https://creativecommons.org/licenses/by/4.0/
-Changed for this pack: made mono, silence cut off, made louder; only children in Reece use them.
+The voices of the children of Reece are a real toddler's, recorded by FunWithSound (freesound.org).
+"Baby Gibberish and Words - Full" https://freesound.org/s/416704/, "Baby Laugh" https://freesound.org/s/416702/,
+"Baby Language - Yay" https://freesound.org/s/416696/, "Child Giggle" https://freesound.org/s/367493/
+Licence of each: Creative Commons 0 (public domain), https://creativecommons.org/publicdomain/zero/1.0/
+Changed for this pack: cut into single words, cleaned, made equally loud; the game plays them about a tenth lower.

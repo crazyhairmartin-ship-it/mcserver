@@ -2426,39 +2426,167 @@ hash = "48564f533f6476412da5ac77277137117d7961e9393251a20601f649ff8472aa"
 
 [[files]]
 file = "kubejs/assets/fotf/sounds.json"
-hash = "e1a23cca3a513d3cb517a3119fc4954e7e5473e0046d239288d5dea8da011354"
-
-[[files]]
-file = "kubejs/assets/fotf/sounds/reece_child/ambient.ogg"
-hash = "de12324528b1bf65c522ebfd8cd4547c00aface4d8844073919cc014baf737f4"
-
-[[files]]
-file = "kubejs/assets/fotf/sounds/reece_child/ambient_happy.ogg"
-hash = "c8960a7a44002c492b1897aa6796062fd0fdddb83d2b972ebeb4f9458465b6b1"
-
-[[files]]
-file = "kubejs/assets/fotf/sounds/reece_child/celebrate.ogg"
-hash = "f06d3218c4d2e4c20c15f4fae5e5209eb9e3ef2090b542949ef1e77a2e29a155"
+hash = "b1f8d8354af18dd4c3ce6f131f07e51cd6cb848d18b8cbef55325d3828994749"
 
 [[files]]
 file = "kubejs/assets/fotf/sounds/reece_child/credits.txt"
-hash = "fad3d28d7f0e89a7a76630cb00893bbdacd1bca7485b4deeccfd666822363f12"
+hash = "47a7393fe1fbe0dc3ffadce0a62fe103ce3449ab8192bf5dcd5555ce6726add7"
 
 [[files]]
-file = "kubejs/assets/fotf/sounds/reece_child/hurt.ogg"
-hash = "f265821e1acfb175f2f25a54cefefcfdae6750261088e78dfe0ff692afde38f1"
+file = "kubejs/assets/fotf/sounds/reece_child/happy1.ogg"
+hash = "5ef8a5f24c6675a809ba262b2ec030dff41092b41d999ebdb1410ca63ea97159"
 
 [[files]]
-file = "kubejs/assets/fotf/sounds/reece_child/no.ogg"
-hash = "7a371b51965b5838743342adce967f3a057a2d92eda296736d228564f1f2691e"
+file = "kubejs/assets/fotf/sounds/reece_child/happy10.ogg"
+hash = "d9281203f453149bdae205190bbb05191991c3e62f0fa94b482e6a7c00525113"
 
 [[files]]
-file = "kubejs/assets/fotf/sounds/reece_child/trade.ogg"
-hash = "6ddc4a03c7853d8e5cb00cfeddf5aab4d83f48656e4397b2a15ca859a7dc6350"
+file = "kubejs/assets/fotf/sounds/reece_child/happy2.ogg"
+hash = "c1d29f224b10f4d9535f99397c42a0ca3fbe52eb0b97fd434e57d61dc36af798"
 
 [[files]]
-file = "kubejs/assets/fotf/sounds/reece_child/yes.ogg"
-hash = "4cb534f641c4b498f8ce9739158e018cf8461b1e238720ea1888ce31764467be"
+file = "kubejs/assets/fotf/sounds/reece_child/happy3.ogg"
+hash = "8ffeba0f49c93018c6615521b86c46b16283cff5911e112b1f2d1af59fa0f237"
+
+[[files]]
+file = "kubejs/assets/fotf/sounds/reece_child/happy4.ogg"
+hash = "0000e94b9ebe3be80321109612991d442cb1c9df78c9864c72ec07da58dbb2c6"
+
+[[files]]
+file = "kubejs/assets/fotf/sounds/reece_child/happy5.ogg"
+hash = "b06b0be12765e5b60081a6eb115250d89e62e6a8ca3d4e322cd904270369e512"
+
+[[files]]
+file = "kubejs/assets/fotf/sounds/reece_child/happy6.ogg"
+hash = "d2c5809972a5d36492403663bb744004bcd88f8208086ffef7885020f66a0d9f"
+
+[[files]]
+file = "kubejs/assets/fotf/sounds/reece_child/happy7.ogg"
+hash = "e31f6f05de75435a95ffa23ed896b0aa154f2bc0aa6be97fd9ae84f442ae7320"
+
+[[files]]
+file = "kubejs/assets/fotf/sounds/reece_child/happy8.ogg"
+hash = "df4f11248edb99d2844e6e8e624fd3ef44331ab9c336c751606e05cf7e986ceb"
+
+[[files]]
+file = "kubejs/assets/fotf/sounds/reece_child/happy9.ogg"
+hash = "ea4cda28d4c219fa34927ad460199e6a12aacc7ed708ce57f30fc703ff4a6978"
+
+[[files]]
+file = "kubejs/assets/fotf/sounds/reece_child/no1.ogg"
+hash = "c8beef9e698fd16050735fde203bed71192d0d575ea99caab974fe91212d83d3"
+
+[[files]]
+file = "kubejs/assets/fotf/sounds/reece_child/no2.ogg"
+hash = "accf2164a30afa485c3163a92cc1ae749607bd73f9ff62696ede33280880ae7d"
+
+[[files]]
+file = "kubejs/assets/fotf/sounds/reece_child/no3.ogg"
+hash = "36636e98461beaeb476a559fc219e7f227c0f5b0a74ae64f1bccacd38f9dd9d9"
+
+[[files]]
+file = "kubejs/assets/fotf/sounds/reece_child/no4.ogg"
+hash = "7fa65c936076c5b6fad71e829111106257ff89e36f5c8d2150d4f8b96a6da5c6"
+
+[[files]]
+file = "kubejs/assets/fotf/sounds/reece_child/no5.ogg"
+hash = "d7d9d57d362629014dd1e0da7926a41025c90c5a375623055aa14eabecd098c7"
+
+[[files]]
+file = "kubejs/assets/fotf/sounds/reece_child/talk1.ogg"
+hash = "185509c59efc395a7255e44a92cf2002635f3688f310636ef90ba2379d1fd03b"
+
+[[files]]
+file = "kubejs/assets/fotf/sounds/reece_child/talk10.ogg"
+hash = "6a96e86993ded6d573eba7abb3895390f96621fde4b7ca7941e8143fcdbb24eb"
+
+[[files]]
+file = "kubejs/assets/fotf/sounds/reece_child/talk11.ogg"
+hash = "183e2e50611df1841db25cef679d68e8f43581f47754c0eaea8138939b52fa1e"
+
+[[files]]
+file = "kubejs/assets/fotf/sounds/reece_child/talk12.ogg"
+hash = "22be37e29650c7d927824137bb8dca4d5f66c7d097452e3d0ebaa999a5b1e292"
+
+[[files]]
+file = "kubejs/assets/fotf/sounds/reece_child/talk13.ogg"
+hash = "7cdcbfa35e07b0c7eafe5400bc471e263b6f799608b457e10e39b88e7c6607ff"
+
+[[files]]
+file = "kubejs/assets/fotf/sounds/reece_child/talk14.ogg"
+hash = "4b3e32fdbe446a697eec0c70799616ec20be694783e988071267c6ee84746b95"
+
+[[files]]
+file = "kubejs/assets/fotf/sounds/reece_child/talk15.ogg"
+hash = "cac26fa181719d43767524b411f8212d8726f5eb199475581e91c52dadd6a562"
+
+[[files]]
+file = "kubejs/assets/fotf/sounds/reece_child/talk16.ogg"
+hash = "29b2ae2098fa2240c2deb95300f43acf1d92bdebf0e1fef9c4ad485ced565fdc"
+
+[[files]]
+file = "kubejs/assets/fotf/sounds/reece_child/talk17.ogg"
+hash = "307d6bd2acd7dae49fc914a83589605846842a13cb95dabd6b3513dff52fb803"
+
+[[files]]
+file = "kubejs/assets/fotf/sounds/reece_child/talk18.ogg"
+hash = "6f8a0812c30a4fce3d799cdf40c3cc7357b14bef985629fdee2b6646362cb74a"
+
+[[files]]
+file = "kubejs/assets/fotf/sounds/reece_child/talk19.ogg"
+hash = "9774103eb6e2c44ea90f00a5a3aff715430f6b9df9556530879ff05ae1c6f79c"
+
+[[files]]
+file = "kubejs/assets/fotf/sounds/reece_child/talk2.ogg"
+hash = "2401174882ba6440cbc3ee5aeaea2b812cf485af4d20f3faf0bdce12e5a815d9"
+
+[[files]]
+file = "kubejs/assets/fotf/sounds/reece_child/talk20.ogg"
+hash = "503db88913a821a27e7753693852d1a9020bce2d3db3160736517e825ed2c629"
+
+[[files]]
+file = "kubejs/assets/fotf/sounds/reece_child/talk3.ogg"
+hash = "0c6ba226f227e9ad6d91106646ffcaebe6fbb222ae432dfad325d92c9a5f1a06"
+
+[[files]]
+file = "kubejs/assets/fotf/sounds/reece_child/talk4.ogg"
+hash = "8bc5727912dc8ad8d8c226ae84913ff619105d86175290de860af20ef2bac8c9"
+
+[[files]]
+file = "kubejs/assets/fotf/sounds/reece_child/talk5.ogg"
+hash = "cbb2ecfc70cfd502725410fb3a0b5350f2d174c973c44e1a9aa20643e8cd0b7d"
+
+[[files]]
+file = "kubejs/assets/fotf/sounds/reece_child/talk6.ogg"
+hash = "6deb7607c2ec0e771702c9aeabfa7e79b29a8961ffecb302d77a3d77dc854272"
+
+[[files]]
+file = "kubejs/assets/fotf/sounds/reece_child/talk7.ogg"
+hash = "f6c88fcfbeabe34f16d7684e63d2da27c4f419b101217e78f846d5f96dbfbd73"
+
+[[files]]
+file = "kubejs/assets/fotf/sounds/reece_child/talk8.ogg"
+hash = "3ee769155aadcabd3da6c504aa51f7ccdb0cfda85808dcd6990c12019a927ca7"
+
+[[files]]
+file = "kubejs/assets/fotf/sounds/reece_child/talk9.ogg"
+hash = "555f9740a5a16638bee7299e46c922b542cd8825fe1d40544085485d9f82aeef"
+
+[[files]]
+file = "kubejs/assets/fotf/sounds/reece_child/yes1.ogg"
+hash = "6e56add069e200e2695bb4851f0e1477e13301d80ab60e1500fc232f316110df"
+
+[[files]]
+file = "kubejs/assets/fotf/sounds/reece_child/yes2.ogg"
+hash = "c107cb455e7fae4e477d5416e1424e736ec9032d2141e4f6c9348097bddb8c10"
+
+[[files]]
+file = "kubejs/assets/fotf/sounds/reece_child/yes3.ogg"
+hash = "2d4e8a763d959775d8a8ac5b4b8e8506f70b56842865971306797945c0ca7b53"
+
+[[files]]
+file = "kubejs/assets/fotf/sounds/reece_child/yes4.ogg"
+hash = "3a020c022444286f3509a30c29bd1943095b6f77694cc9b0a9ed57e2a4f60616"
 
 [[files]]
 file = "kubejs/assets/fotf/textures/slot/lantern_slot.png"
@@ -4558,7 +4686,7 @@ hash = "41b7f9884497fd35c3763103518de3be63ebdbeba5288ef99b76a12119d08ccd"
 
 [[files]]
 file = "kubejs/server_scripts/reece_talk.js"
-hash = "b6613018411bc27128ed82c97b5630e9f36f7fa3314fbdbcc84b74aad46149ac"
+hash = "8910229f78087f77e55af55486e84c63c0b94da1745add2adcb7962aba199f24"
 
 [[files]]
 file = "kubejs/server_scripts/reece_talk_lines.js"

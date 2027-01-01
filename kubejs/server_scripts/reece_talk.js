@@ -93,14 +93,15 @@ function reeceTalkRoll(level) {
 }
 
 // Everybody is heard when they say something, and only then: the noises villagers make by themselves are put off in
-// reeceTalkRoll. Grown-ups have the villager's voice, children one of their own (assets/fotf/sounds.json; from Cuter Villager
-// Noises by SappyEddie, CC BY 4.0), lowered; each person always a little higher or deeper than the next.
-// Dylan, 2026-12-31: "make noise less often and always when they say something, also the cute noises [...] too high pitched".
+// reeceTalkRoll. Grown-ups have the villager's voice, children a toddler's (assets/fotf/sounds.json; recordings by
+// FunWithSound, CC0), a tenth lower; each person always a little higher or deeper than the next.
+// Dylan, 2026-12-31: "make noise less often and always when they say something, also the cute noises [...] too high pitched",
+// and of three samples: "option a pitched down a bit".
 function reeceTalkVoice(p, words) {
   let small = p.kind === 'child'
   let own = global.REECE_CHANCE(p.name.toLowerCase(), 5) % 20 / 100 // 0 to 0.19
   let mood = /^(No|Not|Nay|Ne'er)\b/.test(words) ? 'no' : /^(Yes|Aye)\b/.test(words) ? 'yes' : small && /!$/.test(words) ? 'happy' : small ? 'talk' : /\?$/.test(words) ? 'trade' : /!$/.test(words) && Math.random() < 0.3 ? 'celebrate' : 'ambient' // Vocal Villagers has more of each
-  let pitch = (small ? 0.72 : 0.86) + own + Math.random() * 0.06
+  let pitch = (small ? 0.82 + own * 0.6 : 0.86 + own) + Math.random() * 0.05
   p.who.server.runCommandSilent(`execute positioned ${p.who.x.toFixed(2)} ${(p.who.y + (small ? 0.8 : 1.6)).toFixed(2)} ${p.who.z.toFixed(2)} run playsound ${small ? 'fotf:reece.child.' : 'minecraft:entity.villager.'}${mood} neutral @a[distance=..${small ? 20 : 16}] ~ ~ ~ ${small ? 0.6 : 0.5} ${pitch.toFixed(2)}`)
 }
 

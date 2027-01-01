@@ -1,6 +1,61 @@
 {
-  "reece.child.talk": { "subtitle": "subtitles.fotf.reece.child.talk", "sounds": ["fotf:reece_child/ambient", "fotf:reece_child/ambient_happy", "fotf:reece_child/trade"] },
-  "reece.child.happy": { "subtitle": "subtitles.fotf.reece.child.happy", "sounds": ["fotf:reece_child/ambient_happy", "fotf:reece_child/celebrate", "fotf:reece_child/yes"] },
-  "reece.child.yes": { "subtitle": "subtitles.fotf.reece.child.talk", "sounds": ["fotf:reece_child/yes"] },
-  "reece.child.no": { "subtitle": "subtitles.fotf.reece.child.talk", "sounds": ["fotf:reece_child/no", "fotf:reece_child/hurt"] }
+  "reece.child.talk": {
+    "subtitle": "subtitles.fotf.reece.child.talk",
+    "sounds": [
+      "fotf:reece_child/talk1",
+      "fotf:reece_child/talk2",
+      "fotf:reece_child/talk3",
+      "fotf:reece_child/talk4",
+      "fotf:reece_child/talk5",
+      "fotf:reece_child/talk6",
+      "fotf:reece_child/talk7",
+      "fotf:reece_child/talk8",
+      "fotf:reece_child/talk9",
+      "fotf:reece_child/talk10",
+      "fotf:reece_child/talk11",
+      "fotf:reece_child/talk12",
+      "fotf:reece_child/talk13",
+      "fotf:reece_child/talk14",
+      "fotf:reece_child/talk15",
+      "fotf:reece_child/talk16",
+      "fotf:reece_child/talk17",
+      "fotf:reece_child/talk18",
+      "fotf:reece_child/talk19",
+      "fotf:reece_child/talk20"
+    ]
+  },
+  "reece.child.happy": {
+    "subtitle": "subtitles.fotf.reece.child.happy",
+    "sounds": [
+      "fotf:reece_child/happy1",
+      "fotf:reece_child/happy2",
+      "fotf:reece_child/happy3",
+      "fotf:reece_child/happy4",
+      "fotf:reece_child/happy5",
+      "fotf:reece_child/happy6",
+      "fotf:reece_child/happy7",
+      "fotf:reece_child/happy8",
+      "fotf:reece_child/happy9",
+      "fotf:reece_child/happy10"
+    ]
+  },
+  "reece.child.yes": {
+    "subtitle": "subtitles.fotf.reece.child.talk",
+    "sounds": [
+      "fotf:reece_child/yes1",
+      "fotf:reece_child/yes2",
+      "fotf:reece_child/yes3",
+      "fotf:reece_child/yes4"
+    ]
+  },
+  "reece.child.no": {
+    "subtitle": "subtitles.fotf.reece.child.talk",
+    "sounds": [
+      "fotf:reece_child/no1",
+      "fotf:reece_child/no2",
+      "fotf:reece_child/no3",
+      "fotf:reece_child/no4",
+      "fotf:reece_child/no5"
+    ]
+  }
 }

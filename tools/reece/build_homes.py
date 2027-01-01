@@ -1,4 +1,5 @@
-"""Builds homes on the running server, from what settle.py works out. Only with nobody on.
+"""Builds homes on the running server, from what settle.py works out. Only with nobody on, or with those
+who said they don't mind (--with=Name,Name), and never while a player stands in the house.
 
     python tools/reece/build_homes.py <server folder> name [name ..]          shows what it would do
     python tools/reece/build_homes.py <server folder> name [name ..] --go     does it, reads the world again and compares
@@ -30,20 +31,24 @@ def saved(server):
 
 def main():
     server, names, go = Path(sys.argv[1]), [a for a in sys.argv[2:] if not a.startswith("--")], "--go" in sys.argv
+    fine = [n for a in sys.argv if a.startswith("--with=") for n in a[7:].split(",")]
     for name in names:
         plan = settle.Plan(saved(server), name)
         steps = plan.steps()
         print(name, len(steps), "changes", plan.warn, "trees that go:", plan.felled)
         if plan.warn or not go:
             continue
-        if "There are 0 of" not in rcon(["list"]):
-            raise SystemExit("someone is on")
+        on = set(rcon(["list"]).replace("\x1b[0m", "").split("online:")[1].replace(",", " ").split()) - {">"}
+        if on - set(fine):
+            raise SystemExit(f"someone is on: {on}")
         undo = server.parent / "backups" / f"home-{name}-before.json"
         if not undo.exists():
             undo.write_text(json.dumps([[*p, plan.was(*p)] for p in plan.put]), encoding="utf-8")
         x1, z1 = min(x for x, _ in plan.new | plan.old), min(z for _, z in plan.new | plan.old)
         x2, z2 = max(x for x, _ in plan.new | plan.old), max(z for _, z in plan.new | plan.old)
         box = f"x={x1},y={plan.y},z={z1},dx={x2 - x1},dy={plan.h + 4},dz={z2 - z1}"
+        if "passed" in rcon([f"execute if entity @a[x={x1 - 3},y={plan.y - 3},z={z1 - 3},dx={x2 - x1 + 6},dy={plan.h + 8},dz={z2 - z1 + 6}]"]):
+            raise SystemExit("a player stands in it")
         a, c = plan.cell(*(settle.PLOTS[name].get("start") or [(4, 12)])[0])
         sx, sz = plan.x + a, plan.z + c
         for cx in range(x1 >> 4, (x2 >> 4) + 1):
