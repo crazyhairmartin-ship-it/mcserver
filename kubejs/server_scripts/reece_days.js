@@ -31,9 +31,18 @@ const REECE_STALLS = [ // where a customer stands, where they look, and what the
   { name: 'east well', at: [3438, 65, -4146], see: [3435, 65, -4146], goods: ['minecraft:water_bucket'] },
   { name: 'lawn well', at: [3413, 63, -4070], see: [3413, 63, -4073], goods: ['minecraft:water_bucket'] },
   { name: 'vineyard well', at: [3505, 68, -4124], see: [3505, 68, -4127], goods: ['minecraft:water_bucket'] },
+  // the small shops, while their keeper is behind the counter (reece_keepers.js)
+  { name: 'icecream', keeper: 'Florian', at: [3386, 63, -4067], see: [3386, 64, -4065], goods: ['alexscaves:vanilla_ice_cream_scoop', 'alexscaves:chocolate_ice_cream_scoop', 'alexscaves:sweetberry_ice_cream_scoop', 'farmersdelight:melon_popsicle'] },
+  { name: 'wineshop', keeper: 'Mabel', at: [3430, 68, -4157], see: [3432, 69, -4157], goods: ['vinery:red_grapejuice', 'vinery:apple_cider', 'vinery:mead', 'vinery:red_wine'] },
+  { name: 'teahouse', keeper: 'Eloise', at: [3382, 65, -4120], see: [3384, 66, -4120], goods: ['herbalbrews:green_tea', 'herbalbrews:black_tea', 'herbalbrews:lavender_tea', 'herbalbrews:dried_green_tea'] },
+  { name: 'cheesery', keeper: 'Ottilie', at: [3466, 68, -4146], see: [3464, 69, -4146], goods: ['meadow:piece_of_cheese', 'meadow:piece_of_goat_cheese', 'meadow:cheese_roll', 'meadow:cheesecake'] },
+  { name: 'flowershop', keeper: 'Ivy', at: [3481, 66, -4128], see: [3481, 67, -4126], goods: ['minecraft:poppy', 'minecraft:cornflower', 'minecraft:pink_tulip', 'minecraft:peony', 'minecraft:rose_bush'] },
+  { name: 'bookshop', keeper: 'Harding', at: [3355, 68, -4113], see: [3354, 69, -4115], goods: ['minecraft:book', 'minecraft:paper', 'minecraft:map'] },
+  { name: 'petshop', keeper: 'Sunniva', at: [3363, 64, -4100], see: [3361, 65, -4100], goods: ['farm_and_charm:dog_food', 'farm_and_charm:cat_food', 'minecraft:bone', 'minecraft:lead'] },
 ]
+REECE_STALLS.forEach(stall => { stall.goods = stall.goods.filter(id => Item.exists(id)) })
 const REECE_ERRAND_REACH = 150 // no further than this from where they are
-const REECE_ERRAND_PICK = 7 // one of this many, the nearest
+const REECE_ERRAND_PICK = 10 // one of this many, the nearest
 const REECE_TEACHER_REACH = 100
 const REECE_TEACHER_NAME = 'Thurstan'
 const REECE_TEACHER_WAIT = 900 // how far into the lessons somebody else takes over
@@ -52,8 +61,18 @@ const REECE_PLACES = {
   tavern: { at: [3471, 65, -4118], box: [3461, -4121, 21, 12], indoor: true, hours: [9000, 13900], crowd: 9, stay: [1200, 2800] },
   guild: { at: [3413, 69, -4191], box: [3406, -4194, 15, 13], indoor: true, hours: [6000, 13600], crowd: 7, stay: [900, 2400] },
   observatory: { at: [3590, 78, -4161], box: [3583, -4173, 15, 15], indoor: true, hours: [10800, 14600], crowd: 6, stay: [1200, 2400] },
-  library: { at: [3404, 64, -4131], box: [3385, -4136, 25, 12], indoor: true, hours: [5900, 10800], crowd: 6, stay: [800, 2000] },
-  fountain: { at: [3379, 67, -4129], around: 6, hours: [1500, 12400], crowd: 4, stay: [400, 1200] },
+  library: { at: [3391, 64, -4132], box: [3385, -4136, 11, 12], indoor: true, hours: [1500, 12000], crowd: 4, stay: [800, 2000] }, // the new wing
+  readingroom: { at: [3399, 69, -4132], box: [3396, -4134, 9, 5], indoor: true, hours: [5900, 12000], crowd: 5, stay: [900, 2200] }, // over the school, when that is out
+  fountain: { at: [3374, 67, -4129], around: 7, hours: [1500, 12400], crowd: 6, stay: [400, 1400] }, // the square
+  green: { at: [3387, 67, -4154], around: 3, hours: [1500, 11500], crowd: 3, stay: [300, 800] }, // the statues across from the market
+  arbour: { at: [3332, 69, -4136], around: 3, hours: [1500, 11500], crowd: 3, stay: [500, 1400] },
+  lookout: { at: [3421, 64, -4118], around: 2, hours: [1500, 12400], crowd: 3, stay: [400, 1100] }, // with the telescope
+  longtable: { at: [3403, 63, -4082], around: 4, hours: [2500, 11500], crowd: 6, stay: [600, 1500] }, // the covered one by the lawn
+  icecream: { at: [3385, 63, -4059], around: 3, hours: [3000, 10500], crowd: 5, stay: [400, 1100], keeper: 'Florian' }, // the tables behind the shop
+  teahouse: { at: [3382, 65, -4121], box: [3378, -4123, 6, 5], indoor: true, hours: [1500, 10500], crowd: 2, stay: [500, 1200], keeper: 'Eloise' },
+  bookshop: { at: [3354, 68, -4114], box: [3353, -4117, 4, 5], indoor: true, hours: [1500, 10500], crowd: 2, stay: [400, 1000], keeper: 'Harding' },
+  winegarden: { at: [3426, 68, -4157], around: 3, hours: [5000, 10500], crowd: 3, stay: [500, 1300], keeper: 'Mabel' }, // the tables beside the shop
+  playground: { at: [3405, 63, -4121], around: 3, hours: [5600, 10800], crowd: 4, stay: [500, 1400] }, // to watch the children
   statue: { at: [3409, 63, -4106], around: 5, hours: [1500, 11500], crowd: 3, stay: [300, 800] },
   lawn: { at: [3403, 63, -4080], around: 7, hours: [2000, 11500], crowd: 5, stay: [600, 1600] },
   dock: { at: [3407, 64, -4054], around: 4, hours: [1500, 12000], crowd: 4, stay: [500, 1500] },
@@ -70,13 +89,13 @@ const REECE_PLACES = {
 }
 // What there is more of on each day of the week (1 is ordinary), and where most who go out in the evening go.
 const REECE_WEEK = [
-  { name: 'market', more: { stalls: 4, parcel: 3, stroll: 2 }, evening: 'tavern' },
+  { name: 'market', more: { stalls: 4, shops: 4, parcel: 3, stroll: 2, green: 3 }, evening: 'tavern' },
   { name: 'guild', more: { forge: 6, sawmill: 6, weaver: 5, guild: 5, parcel: 5, tending: 0.5 }, evening: 'guild' },
-  { name: 'books', more: { library: 14, statue: 3, story: 9, picnic: 0.5 }, evening: 'tavern' },
-  { name: 'lake', more: { dock: 7, landing: 6, lawn: 6, row: 4, boatfish: 4, angling: 4, cross: 2, ferry: 3, sail: 5 }, evening: 'tavern' },
-  { name: 'garden', more: { orchard: 6, vineyard: 6, terraces: 5, barn: 4, tending: 7, stroll: 2 }, evening: 'fountain' },
-  { name: 'stars', more: { sanctuary: 10, fountain: 2, story: 4, ferry: 3, sail: 3 }, evening: 'observatory' },
-  { name: 'rest', more: { stalls: 0.3, bench: 5, lawn: 5, fountain: 4, dance: 14, picnic: 7, parcel: 0.3, row: 2, sail: 3 }, evening: 'tavern' },
+  { name: 'books', more: { library: 10, readingroom: 10, bookshop: 8, statue: 3, story: 9, picnic: 0.5 }, evening: 'tavern' },
+  { name: 'lake', more: { dock: 7, landing: 6, lawn: 6, row: 4, boatfish: 4, angling: 4, cross: 2, ferry: 3, sail: 5, lookout: 6, icecream: 4, longtable: 3 }, evening: 'tavern' },
+  { name: 'garden', more: { orchard: 6, vineyard: 6, terraces: 5, barn: 4, tending: 7, stroll: 2, arbour: 6, winegarden: 3 }, evening: 'fountain' },
+  { name: 'stars', more: { sanctuary: 10, fountain: 2, story: 4, ferry: 3, sail: 3, lookout: 5, teahouse: 3 }, evening: 'observatory' },
+  { name: 'rest', more: { stalls: 0.3, bench: 5, lawn: 5, fountain: 6, icecream: 6, teahouse: 5, winegarden: 4, longtable: 5, playground: 4, dance: 14, picnic: 7, parcel: 0.3, row: 2, sail: 3 }, evening: 'tavern' },
 ]
 const REECE_EVENINGS_OUT = 0.6 // of the residents, each evening; two thirds of them to the place of the day
 const REECE_EVENING_PLACES = ['tavern', 'guild', 'observatory']
@@ -87,7 +106,8 @@ const REECE_PROPS = { // what some of them have in hand there
   tavern: ['farmersdelight:apple_cider', 'minecraft:bread', 'farmersdelight:beef_stew', 'minecraft:honey_bottle'], library: ['minecraft:book', 'minecraft:book', 'minecraft:map'], observatory: ['minecraft:spyglass', 'minecraft:spyglass', 'minecraft:book'],
   guild: ['minecraft:iron_pickaxe', 'minecraft:lantern', 'minecraft:raw_copper'], orchard: ['minecraft:apple', 'minecraft:honey_bottle'], vineyard: ['minecraft:sweet_berries', 'minecraft:shears'], terraces: ['minecraft:iron_hoe', 'minecraft:wheat_seeds'],
   barn: ['minecraft:wheat', 'minecraft:carrot'], dock: ['minecraft:fishing_rod', 'minecraft:cod'], landing: ['minecraft:spyglass', 'minecraft:bread'], forge: ['minecraft:iron_ingot', 'minecraft:iron_axe'], weaver: ['minecraft:string', 'minecraft:white_wool'],
-  sawmill: ['minecraft:stick', 'minecraft:oak_planks'], lawn: ['minecraft:apple', 'minecraft:bread', 'minecraft:dandelion'], statue: ['minecraft:poppy', 'minecraft:cornflower'], sanctuary: ['minecraft:apple', 'minecraft:carrot'],
+  sawmill: ['minecraft:stick', 'minecraft:oak_planks'], lawn: ['minecraft:apple', 'minecraft:bread', 'minecraft:dandelion'], statue: ['minecraft:poppy', 'minecraft:cornflower'], readingroom: ['minecraft:book'], green: ['minecraft:poppy'], lookout: ['minecraft:spyglass'], longtable: ['minecraft:bread', 'farmersdelight:apple_cider', 'minecraft:pumpkin_pie'],
+  icecream: ['alexscaves:vanilla_ice_cream_scoop', 'alexscaves:chocolate_ice_cream_scoop', 'alexscaves:sweetberry_ice_cream_scoop'], teahouse: ['herbalbrews:green_tea', 'herbalbrews:black_tea'], bookshop: ['minecraft:book'], winegarden: ['vinery:red_grapejuice', 'vinery:apple_cider'], sanctuary: ['minecraft:apple', 'minecraft:carrot'],
 }
 Object.keys(REECE_PROPS).forEach(place => { REECE_PROPS[place] = REECE_PROPS[place].filter(id => Item.exists(id)) })
 const REECE_PROP_CHANCE = 0.6
@@ -107,7 +127,7 @@ const REECE_LESSONS = [2000, 5600]
 const REECE_PLAYTIME = [5600, 10800]
 const REECE_BLACKBOARD = [3408, 65, -4132]
 const REECE_TEACHER = { at: [3407, 64, -4131], see: [3401, 65, -4131] }
-const REECE_PLAY = [[3403, 63, -4073], [3379, 67, -4129], [3399, 63, -4121]] // the picnic lawn, the fountain, the playground (REECE_PLAYGROUND in reece_playground.js)
+const REECE_PLAY = [[3403, 63, -4073], [3374, 67, -4128], [3399, 63, -4121]] // the picnic lawn, the fountain, the playground (REECE_PLAYGROUND in reece_playground.js)
 const REECE_PLAY_REACH = 10
 const REECE_HOMEWARD = [10800, 15800]
 const REECE_DARK = 12300 // from here on nothing can hurt whoever is still out
@@ -115,8 +135,9 @@ const REECE_DARK = 12300 // from here on nothing can hurt whoever is still out
 // The ladders to the bedrooms: x, z, the floor below, the floor above. An outside stair with a railing is one too (the game
 // takes the railing for the height of the step, and finds no way up): then also where one walks, from the first step to the landing; and the reach, if more than REECE_UPSTAIRS_REACH.
 const REECE_LADDERS = [
-  [3373, -4182, 70, 74], [3394, -4135, 64, 69], [3419, -4190, 69, 74],
+  [3373, -4182, 70, 74], [3419, -4190, 69, 74],
   [3435, -4190, 68, 72], [3435, -4212, 70, 75], [3496, -4114, 65, 70],
+  [3392, -4135, 64, 69, [[3391.5, 64.5, -4134.5], [3390.5, 65.5, -4134.5], [3389.5, 66.5, -4134.5], [3388.5, 67.5, -4134.5], [3387.5, 68.5, -4134.5], [3386.5, 69, -4134.5], [3386.5, 69, -4133.5]], 12], // Dylan's log stair in the library
   [3405, -4172, 68, 72, [[3406.5, 68.8, -4171.5], [3407.5, 69.3, -4171.5], [3407.5, 69.8, -4172.5], [3407.5, 70.8, -4173.5], [3407.5, 71.8, -4174.5], [3407.5, 72, -4175.5], [3408.5, 72, -4175.5]]],
   [3474, -4118, 65, 70, [[3475.5, 65.8, -4117.5], [3476.5, 66.8, -4117.5], [3477.5, 67.8, -4117.5], [3478.5, 68.8, -4117.5], [3479.5, 69.8, -4117.5], [3480.5, 70, -4117.5]], 13], // was a ladder; a long house
 ]
@@ -535,13 +556,20 @@ function reeceDaysWeight(what) {
   return reeceToday.more[what] == null ? 1 : reeceToday.more[what]
 }
 
+// Is that one behind the counter of their shop?
+function reeceDaysKept(name) {
+  return Object.keys(reeceTrips).some(id => reeceTrips[id].keeper === name && reeceTrips[id].step === 'keeping')
+}
+// for reece_talk.js: who minds this stall, or '' (then one of the market's merchants does)
+global.REECE_DAYS_MINDS = name => (REECE_STALLS.filter(s => s.name === name)[0] || {}).keeper || ''
+
 // the places open now, near enough, dry enough and not full
 function reeceDaysOpen(who, hour, dry, reach, names) {
   let full = {}
   Object.keys(reeceTrips).forEach(id => { if (reeceTrips[id].place) full[reeceTrips[id].place] = (full[reeceTrips[id].place] || 0) + 1 })
   return names.filter(name => {
     let p = REECE_PLACES[name]
-    return hour >= p.hours[0] && hour < p.hours[1] - 600 && (dry || p.indoor) && (full[name] || 0) < p.crowd && reeceDaysFar(who, p.at) < reach && reeceDaysLoaded(who.level, p.at)
+    return hour >= p.hours[0] && hour < p.hours[1] - 600 && (!p.keeper || reeceDaysKept(p.keeper)) && (dry || p.indoor) && (full[name] || 0) < p.crowd && reeceDaysFar(who, p.at) < reach && reeceDaysLoaded(who.level, p.at)
   })
 }
 
@@ -572,9 +600,9 @@ function reeceDaysOuting(who, hour, dry, now) {
   let choice = []
   if (dry) {
     let taken = Object.keys(reeceTrips).map(key => reeceTrips[key].stall)
-    REECE_STALLS.filter(s => taken.indexOf(s.name) < 0 && reeceDaysFar(who, s.at) < REECE_ERRAND_REACH && reeceDaysLoaded(level, s.at))
+    REECE_STALLS.filter(s => taken.indexOf(s.name) < 0 && (!s.keeper || reeceDaysKept(s.keeper)) && reeceDaysFar(who, s.at) < REECE_ERRAND_REACH && reeceDaysLoaded(level, s.at))
       .sort((a, b) => reeceDaysFar(who, a.at) - reeceDaysFar(who, b.at)).slice(0, REECE_ERRAND_PICK)
-      .forEach(s => choice.push([reeceDaysWeight('stalls'), () => ({ stall: s.name, at: s.at, step: 'going', since: now })]))
+      .forEach(s => choice.push([reeceDaysWeight(s.keeper ? 'shops' : 'stalls'), () => ({ stall: s.name, at: s.at, step: 'going', since: now })]))
     choice.push([5 * reeceDaysWeight('bench'), () => {
       let found = global.REECE_SEAT_NEAR(who, [who.x, who.y, who.z], REECE_BENCH_REACH, null, Object.keys(REECE_PLACES).filter(name => REECE_PLACES[name].box).map(name => REECE_PLACES[name].box))
       return found ? { bench: true, seat: found.seat, at: found.stand, step: 'going', since: now, stay: reeceDaysBetween([600, 1800]) } : null

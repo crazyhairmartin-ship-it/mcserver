@@ -245,8 +245,16 @@ BlockEvents.placed(event => {
   if (seat) reeceSeatList[`${block.x} ${block.y} ${block.z}`] = seat
 })
 
+// They look about only as far as a neck turns. Seated, nothing in the game stops a villager's head (Dylan, 2027-01-01: "turning their head 360").
+function reeceSeatNeck(who) {
+  let body = who.yBodyRot
+  let off = ((who.getYHeadRot() - body) % 360 + 540) % 360 - 180
+  if (Math.abs(off) > 65) who.setYHeadRot(body + (off > 0 ? 65 : -65))
+}
+
 ServerEvents.tick(event => {
-  if (++reeceSeatTicks % 5) return
+  if (++reeceSeatTicks % 2) for (let id in reeceSeated) reeceSeatNeck(reeceSeated[id].who)
+  if (reeceSeatTicks % 5) return
   if (!event.server.persistentData.getBoolean('reeceTown')) return
   try {
     let level = event.server.overworld()

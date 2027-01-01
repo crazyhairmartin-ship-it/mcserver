@@ -4002,7 +4002,7 @@ hash = "8283f410f6cefb01e01ea541402d433bdd525d780fd5a4f3796a3b688a9d8736"
 
 [[files]]
 file = "kubejs/data/fotf/reece/roster.json"
-hash = "ee637b33ade60af13770d04e7622fbc506938fdf92cfd77a222bdf92cfd95eb0"
+hash = "77123708cd39d24d5177a5aa7550ee227a44fb2c33d8150dd8c8f4252a3f2128"
 
 [[files]]
 file = "kubejs/data/fotf/reece/streets.json"
@@ -4790,7 +4790,7 @@ hash = "df18b65f44cb7bc5db37d9366fa63747a7de0392f2d8e4d94917166c605036ef"
 
 [[files]]
 file = "kubejs/server_scripts/reece_days.js"
-hash = "ebdaa84b514184866dfcf9d5badb756e6fe9517550e9c33ee9c3c31a6013e11c"
+hash = "3cdb7477b58e35621f4139d54f664ab4579661b50fcc498661928a20e38f8248"
 
 [[files]]
 file = "kubejs/server_scripts/reece_families.js"
@@ -4830,7 +4830,7 @@ hash = "9bd860e240f509be831218cf1415ef7f7fb8db20f3f791113b5a5670bc8a5978"
 
 [[files]]
 file = "kubejs/server_scripts/reece_playground.js"
-hash = "d5d845220a7b00ecf45565f9a3c122b97e4c45256be4befc45fe31c4d1677654"
+hash = "384bbbceb95cc5565837835d3c1b00dd3049906eb537aa6ff3e19b8ddd7ddf81"
 
 [[files]]
 file = "kubejs/server_scripts/reece_safety.js"
@@ -4838,7 +4838,7 @@ hash = "6fb080264e061aabd1b48b8a8ddc6563d81eb1d589172769ae1da3074051ac6c"
 
 [[files]]
 file = "kubejs/server_scripts/reece_seats.js"
-hash = "e5859f4df271212e1c0ecfdb7c652a00ec526c574dc361654b9e33ad2663577c"
+hash = "b56c8f3d041e7506123164a4b71047151c588eb7f0ca2681718e5189f396c37d"
 
 [[files]]
 file = "kubejs/server_scripts/reece_setup.js"
@@ -4850,11 +4850,11 @@ hash = "5f6bf9cb22169d33b48fa5f18d189c8dd84e6ed0ceee32f29159292fc9901f54"
 
 [[files]]
 file = "kubejs/server_scripts/reece_talk.js"
-hash = "5f757961b656f03c3316c2d59296b41aaf256ffec803a5ef0686ea9e1ad30862"
+hash = "1094c388cab19e6655420a6048ae2c8e1f2a55623f35d854a134e2e190623e7c"
 
 [[files]]
 file = "kubejs/server_scripts/reece_talk_lines.js"
-hash = "bd3ff6947c3a4bd1a11a18ef65463095183a2b16a08508faeee481060e6bb328"
+hash = "e959364b8de46b2ee41bbf1b9f851ad887851664a6fbdc01ea598a1cf191cbe6"
 
 [[files]]
 file = "kubejs/server_scripts/reece_town.js"

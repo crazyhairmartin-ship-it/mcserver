@@ -24,7 +24,7 @@ const REECE_TALK_FORGET = 70 // what was said this many conversations ago may be
 
 const REECE_TALK_PLACES = { // which lines go with a place (REECE_PLACES in reece_days.js)
   tavern: 'tavern', guild: 'guild', observatory: 'observatory', library: 'library', sanctuary: 'sanctuary', fountain: 'square', statue: 'square', lawn: 'water', dock: 'water',
-  landing: 'water', orchard: 'garden', vineyard: 'garden', terraces: 'garden', barn: 'garden', forge: 'craft', sawmill: 'craft', weaver: 'craft',
+  landing: 'water', orchard: 'garden', vineyard: 'garden', terraces: 'garden', barn: 'garden', readingroom: 'library', bookshop: 'library', green: 'square', arbour: 'garden', lookout: 'lookout', longtable: 'table', icecream: 'icecream', teahouse: 'tea', winegarden: 'wine', playground: 'playground', forge: 'craft', sawmill: 'craft', weaver: 'craft',
 }
 
 let $ReeceTalkParser = Java.loadClass('net.minecraft.nbt.TagParser')
@@ -356,7 +356,8 @@ function reeceTalkRound(server) {
     }
     let doing = a.kind === 'resident' ? global.REECE_DAYS_OF(a.id) : {}
     if (doing.step === 'buying') { // at a stall: to whoever minds it, however lately they spoke
-      let keeper = near.filter(p => p.kind === 'merchant' && !reeceTalking[p.id] && p.who.distanceToEntity(a.who) < 7)
+      let minds = global.REECE_DAYS_MINDS(doing.stall)
+      let keeper = near.filter(p => (minds ? p.name === minds : p.kind === 'merchant') && !reeceTalking[p.id] && p.who.distanceToEntity(a.who) < 7)
         .sort((p, q) => p.who.distanceToEntity(a.who) - q.who.distanceToEntity(a.who))[0]
       if (keeper) reeceTalkStart(a, keeper, reeceTalkFresh((global.REECE_LINES.stalls[doing.stall] || []).concat(global.REECE_LINES.stalls.any)), true)
       continue
