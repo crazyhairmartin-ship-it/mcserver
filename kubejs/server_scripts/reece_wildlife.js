@@ -2,8 +2,8 @@
 //
 // By themselves they hardly come: the hamster mod has a spawner of its own that only looks in caves, and up in the town the
 // livestock fills the room there is for animals. So there are always a few about, near the houses. A hamster from the caves
-// under the town comes up when there is room; else a new one is set down somewhere nobody is looking. New ones no longer stay
-// in the caves under Reece. They are wild: a player may tame them, and then another turns up some time later.
+// under the town comes up when there is room; else a new one is set down somewhere nobody is looking. Once there are enough, those
+// left in the caves under Reece go, unless somebody is near (Dylan, 2027-01-01: "hamsters dont just spawn in the caves"). They are wild: a player may tame them, and then another turns up some time later.
 // Whatever they would do to the town they leave alone here: chests, pockets, crops, hollowed trees.
 // Dylan, 2026-12-31: "add some as family pets and around town and make sure they spawn above ground in reece", "raccoons too", "families should not have pet raccoons"
 //
@@ -11,14 +11,13 @@
 // `/kubejs custom_command reece_wildlife` writes to the server log where they are.
 
 const REECE_WILD = {
-  'adorablehamsterpets:hamster': { want: 10, not: /SnackOnCrop|SnackOnItem|RedstoneFever/, pet: /Wander|Tag|HideAndSeek|SitGoal/, caves: true },
+  'adorablehamsterpets:hamster': { want: 16, not: /SnackOnCrop|SnackOnItem|RedstoneFever/, pet: /Wander|Tag|HideAndSeek|SitGoal/, caves: true },
   'raccoons:raccoon': { want: 4, not: /StealFood|Pickpocket|DenGoal|DigGoal|Stash|TrashCan|OpenDoor/ },
 }
 const REECE_WILD_TAG = 'reece_wild'
 const REECE_WILD_GROUND = /^minecraft:(grass_block|podzol|dirt|coarse_dirt|rooted_dirt|moss_block|dirt_path)$/
 const REECE_WILD_UNSEEN = 20 // no player nearer than this when one comes
 const REECE_WILD_DEEP = 12 // this far under the open air is a cave, not a house
-const REECE_WILD_NEW = 800 // ticks: younger than this has only just spawned
 
 let $ReeceWildMap = Java.loadClass('net.minecraft.world.level.levelgen.Heightmap$Types')
 let reeceWildTicks = 0
@@ -96,7 +95,7 @@ function reeceWildRound(level) {
     let here = seen[id]
     let free = here.caves.filter(e => !e.isLeashed() && !e.isPassenger() && !e.hasCustomName() && reeceWildAlone(level, e.x, e.y, e.z))
     if (here.town.length >= kind.want) {
-      if (kind.caves) free.forEach(e => { if (e.nbt.getLong('TotalAgeTicks') < REECE_WILD_NEW) e.discard() })
+      if (kind.caves) free.forEach(e => e.discard())
       return
     }
     let spot = reeceWildSpot(level)
