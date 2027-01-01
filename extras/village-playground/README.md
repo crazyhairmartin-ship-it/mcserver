@@ -6,7 +6,7 @@ both the server and every player need it.
 | Piece | What it does |
 |---|---|
 | Slide | One block down over one block's length. Stack them like stairs; whoever steps on slides down. Sneak to stay put |
-| | Slides also come in iron, gold, copper (each age; they stay as they are) and netherite. All materials join |
+| | Slides also come in iron, gold, copper (each age) and netherite. All materials join. Copper ages as vanilla's does: honeycomb stops it, an axe takes off the wax or one age |
 | Slide Curve | Takes a slide round a corner. It turns itself to the slides beside it; a right click with an empty hand turns it by hand |
 | Slide End | The level run-out, also good as a straight piece between curves |
 | Swing | Hangs from a beam, fence or any block above it; one block of ground. Right click to sit, sneak to get off |
@@ -14,6 +14,9 @@ both the server and every player need it.
 | Spring Horse | Rocks while someone sits on it |
 | Monkey Bars | Laid along either way, or upright. With ParCool you can hang from them |
 | Climbing Net | Climbs like a ladder |
+
+**Keys:** forward swings or rocks higher, back slows down, and without a key it slowly runs out. On a seesaw forward or jump pushes off
+when your end is down. Villagers and animals go by themselves.
 
 **Longer swings:** put the swing right under what it hangs from, then right click it with chains: each lets the seat down one block,
 five at most. The longer it is, the slower it swings. Break any part, or what it hangs from, and the swing and all its chains come
@@ -25,7 +28,7 @@ Players, villagers and other creatures can sit. From another mod or a script:
 ## Building
 
 - `python tools/make_resources.py` writes the models, recipes, names and tags (needs Pillow).
-- `./build.sh` makes `build/village_playground-1.3.0.jar` without Gradle; its head says what it needs.
+- `./build.sh` makes `build/village_playground-1.4.0.jar` without Gradle; its head says what it needs.
   `tools-cache/client-mappings.txt` is Mojang's own name list for the 1.20.1 client; it isn't in the repository.
 - `./test.sh` runs `src/test` on an empty server of its own and prints what went wrong.
 
