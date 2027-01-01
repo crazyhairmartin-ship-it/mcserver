@@ -44,6 +44,11 @@ global.DUPLICATE_GROUPS = [
   // both grow on oaks: hamsters fetch them, weevils eat them
   { name: 'acorn', items: ['adorablehamsterpets:acorn', 'crittersandcompanions:acorn'],
     tags: ['crittersandcompanions:weevil_food', 'crittersandcompanions:weevil_tempt_items'] },
+  // only Naturalist's can be cooked, only Alex's Mobs' makes fish oil
+  { name: 'blobfish', items: ['naturalist:blobfish', 'alexsmobs:blobfish'],
+    tags: ['forge:raw_fishes', 'c:raw_fish'] },
+  // the drying rack gave either one, and only Brewery's can be brewed
+  { name: 'dried_corn', items: ['brewery:dried_corn', 'cornexpansion:dried_corn'], tags: [] },
   { name: 'canvas', items: ['farmersdelight:canvas', 'furniture:canvas'], tags: [] },
 ]
 
