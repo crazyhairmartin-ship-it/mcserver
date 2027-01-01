@@ -1,1 +1,0 @@
-{"variants":{"facing=north":{"model":"fotf:block/statue_knight_kneeling"},"facing=east":{"model":"fotf:block/statue_knight_kneeling","y":90},"facing=south":{"model":"fotf:block/statue_knight_kneeling","y":180},"facing=west":{"model":"fotf:block/statue_knight_kneeling","y":270}}}

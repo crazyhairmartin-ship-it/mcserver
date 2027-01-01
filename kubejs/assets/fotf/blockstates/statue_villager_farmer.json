@@ -1,1 +1,0 @@
-{"variants":{"facing=north":{"model":"fotf:block/statue_villager_farmer"},"facing=east":{"model":"fotf:block/statue_villager_farmer","y":90},"facing=south":{"model":"fotf:block/statue_villager_farmer","y":180},"facing=west":{"model":"fotf:block/statue_villager_farmer","y":270}}}

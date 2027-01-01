@@ -12,12 +12,13 @@ P[M:M+h,M:M+w]=bare; roofs=b.copy(); border(P,M,X0,Z0,1,25); P=fray(P,g); s=Map(
 used=[]
 def clear(b,pad=0): return all(b[2]+pad<=a[0] or b[0]-pad>=a[2] or b[3]+pad<=a[1] or b[1]-pad>=a[3] for a in used) and b[0]>=M and b[2]<=W_-M and b[1]>=M and b[3]<=H_-M
 # numbers of the places, told in the key on the lake
-KEY=[('Reece Castle',3374,-4092),('School',3398,-4131),('Market',3392,-4157),('The Copperpot',3471,-4112),('Great Forge',3379,-4176),('Sawmill',3347,-4164),("Miners' Guild",3413,-4186),('Weaving House',3430,-4185),('Manor',3431,-4206),('Vineyard',3448,-4196),("Mother Rue's Stump",3315,-4130),('Bakery',3426,-4144),
+KEY=[('Reece Castle',3374,-4092),('Reece Elementary',3406,-4131),('Market',3392,-4157),('The Copperpot',3471,-4112),('Great Forge',3379,-4176),('Sawmill',3347,-4164),("Miners' Guild",3413,-4186),('Weaving House',3430,-4185),('Manor',3431,-4206),('Vineyard',3448,-4196),("Mother Rue's Stump",3315,-4130),('Bakery',3426,-4144),
      ('Alchemist',3523,-4161),('Great Barn',3528,-4222),('Observatory',3590,-4166),('Furrow Farm',3585,-4144),('Sanctuary',3613,-4138),('Lake Villa',3491,-4114),('Docks',3418,-4042),('Hunting Lodge',3278,-4124),('Westridge Mines',3281,-4076),('Northwood Mines',3349,-4238),('Eastfield Mine',3556,-4247),('Deep Mine',3613,-4236)]
+SQUARES=[('Library',3393,-4132),('Fountain Square',3372,-4130),('Playground',3400,-4120),('Tea Shop',3384,-4120),('Book Shop',3354,-4115),('Pet Shop',3361,-4100),('Ice Cream Shop',3386,-4071),('Wine Shop',3431,-4157),('Cheese Shop',3468,-4146),('Flower Shop',3481,-4122)]
 def tag(n,x,y):
     t=text(str(n)); k=3; tw=(t.shape[1]+4)*k; a=np.zeros((11,t.shape[1]+4,4),np.uint8); a[:]=(*INKC,255); a[1:-1,1:-1]=(244,224,178,255); a[2:10,2:-2][t]=(*RED,255); s.put(Image.fromarray(a),x,y,k,shadow=False); return tw/4,33/4
-for i,(n,x,z) in enumerate(KEY): p=at(x,z); used.append((p[0]-6,p[1]-4.5,p[0]+6,p[1]+4.5))
-TITLE=(84,46,112,38); used.append((18,246,200,302)); used.append((410,238,460,300)); used.append((TITLE[0]-TITLE[2]/2-8,TITLE[1]-TITLE[3]/2-5,TITLE[0]+TITLE[2]/2+8,TITLE[1]+TITLE[3]/2+5))
+for i,(n,x,z) in enumerate(KEY+SQUARES): p=at(x,z); used.append((p[0]-6,p[1]-4.5,p[0]+6,p[1]+4.5))
+TITLE=(84,46,112,38); used.append((18,246,200,302)); used.append((410,238,460,300)); used.append((226,222,362,274)); used.append((TITLE[0]-TITLE[2]/2-8,TITLE[1]-TITLE[3]/2-5,TITLE[0]+TITLE[2]/2+8,TITLE[1]+TITLE[3]/2+5))
 # street names, each along its own street where nothing else is written: those with least room choose first
 def legs(l): return sorted(((math.dist(a,b),a,b) for a,b in zip(l,l[1:])),reverse=True)
 put,miss=[],[]; size=lambda n,k:(text(n).shape[1]+2)*k/4
@@ -31,7 +32,7 @@ def place(n,k,over=1.0,off=(0,),pad=.5):
                 x,y=at(c[0]+(sh if flat else d),c[1]+(d if flat else sh)); bx=(x-tw/2,y-th/2,x+tw/2,y+th/2) if flat else (x-th/2,y-tw/2,x+th/2,y+tw/2)
                 if clear(bx,pad): used.append(bx); put.append((n,x,y,0 if flat else 90,k)); return True
     return False
-FIX={'Garden Street':(3459,-4155,0,2),'Copperpot Lane':(3476,-4131,1,2),'Dock Lane':(3406,-4051,0,2),'High Street':(3496,-4167,1,3),'Merchant Row':(3423,-4151.5,1,2),'Carter Street':(3483,-4140,1,2),'Manor Row':(3440,-4175,0,2)}
+FIX={'Fountain Street':(3382.5,-4146,0,2),'Garden Street':(3459,-4155,0,2),'Copperpot Lane':(3476,-4131,1,2),'Dock Lane':(3406,-4051,0,2),'High Street':(3496,-4167,1,3),'Merchant Row':(3423,-4151.5,1,2),'Carter Street':(3483,-4140,1,2),'Manor Row':(3440,-4175,0,2)}
 for n,(x,z,f,k) in FIX.items():
     x,y=at(x,z); a,b=size(n,k)/2,k; used.append((x-a,y-b,x+a,y+b) if f else (x-b,y-a,x+b,y+a)); put.append((n,x,y,0 if f else 90,k))
 big=[n for n in STREETS if n not in FIX and legs(STREETS[n])[0][0]-size(n,3)>34]; small=[n for n in STREETS if n not in big and n not in FIX]
@@ -53,7 +54,7 @@ for _ in range(9000):
 for y,x,k in sorted(G): s.art(TREES[k],FILL,x,y-3.5,shadow=False)
 print('trees',len(G))
 for n,x,y,t,k in put: say(s,n,x+.5,y+.5,k,turn=t,rim=(240,220,174))
-for i,(n,x,z) in enumerate(KEY): tag(i+1,*at(x,z))
+for i,(n,x,z) in enumerate(KEY+SQUARES): tag(i+1,*at(x,z))
 for x,z in ((3297,-4161),(3368,-4257),(3443,-4270),(3538,-4284),(3594,-4070),(3241,-4089),(3652,-4116)):
     p=at(x,z); 
     if M+4<p[1]<H_-M: s.art([r for r in SPIRE],FILL,p[0],max(p[1]-3,M+8),3,shadow=False)
@@ -63,7 +64,11 @@ kx,ky,kw,kh=109,271,170,56
 s.im.save('town_papyrus.png'); print('lake key',kx,ky)
 scroll(s,kx,ky,kw,kh); c=3; rows=8
 for i,(n,_,_) in enumerate(KEY):
-    X=kx-kw/2+2+[0,47,109][i//rows]; Y=ky-kh/2+5.4+(i%rows)*6.4; t=f'{i+1} {n}'; L=text(t).shape[1]*2/4; say(s,str(i+1),X+3+0,Y,2,col=RED,rim=None); q=text(n).shape[1]*2/4; say(s,n,X+8+q/2,Y,2,rim=None)
+    X=kx-kw/2+2+[0,56,114][i//rows]; Y=ky-kh/2+5.4+(i%rows)*6.4; t=f'{i+1} {n}'; L=text(t).shape[1]*2/4; say(s,str(i+1),X+3+0,Y,2,col=RED,rim=None); q=text(n).shape[1]*2/4; say(s,n,X+8+q/2,Y,2,rim=None)
+# and the shops and squares, out on the lake
+kx,ky,kw,kh=294,248,122,42; scroll(s,kx,ky,kw,kh)
+for i,(n,_,_) in enumerate(SQUARES):
+    X=kx-kw/2+4+[0,62][i//5]; Y=ky-kh/2+8+(i%5)*6.6; say(s,str(len(KEY)+i+1),X+3,Y,2,col=RED,rim=None); q=text(n).shape[1]*2/4; say(s,n,X+8+q/2,Y,2,rim=None)
 rx,ry=436,272; s.put(old_rose(),rx,ry-3,4,shadow=False)
 for t,a,b in (('N',0,-1),('S',0,1),('W',-1,0),('E',1,0)): say(s,t,rx+a*21,ry-3+b*21,4)
 bx,by=300,293; A=np.asarray(s.im).copy()
