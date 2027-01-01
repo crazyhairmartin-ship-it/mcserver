@@ -29,6 +29,10 @@ All in `kubejs/server_scripts/`. Every file starts with what it does, its global
 | `reece_days.js` | Where residents and children go, and the ways there | 40; school 20; reminders 5; ladders 1 |
 | `reece_streets.js` | The street map: the next corner on the way across town | with `reece_days.js`; about 1 ms per stretch |
 | `reece_families.js` | Who belongs together, and whose bed is whose | 600 |
+| `reece_company.js` | What people do together: strolls, parcels, gardening, fishing, stories, picnics, dances, trips by water. Which and how often depends on the day of the week (`REECE_WEEK` in `reece_days.js`) | with `reece_days.js`; every tick for who stands still or dances |
+| `reece_boats.js`, `reece_ferry.js` | The rowing boats and the ferry | every tick while someone is afloat; else 20 and 400 |
+| `reece_games.js` | The children's tag and all-in-a-row | 10 during a game |
+| `reece_company_lines.js` | What they say to each other meanwhile, and the stories (data) | |
 | `reece_keepers.js` | The seven shops and their keepers | with `reece_days.js` |
 | `reece_vintner.js` | The grape harvest | with `reece_days.js` |
 | `reece_seats.js` | Finds chairs and sits people on them | 20; one chunk looked over every 20 |
@@ -67,5 +71,20 @@ as the next one, from the blocks that are really there. A way that turns out to 
 Redraw it after moving streets or adding doors: save the world, run `python tools/reece/streetmap.py WORLD_FOLDER`, copy the
 file to the server, `/kubejs reload server_scripts`, `/kubejs custom_command reece_streets` (tries every way), then run the
 tool again with the KubeJS server log as second argument, which leaves out the ways that are shut.
+
+## The water
+
+`kubejs/data/fotf/reece/boats.json` holds the berths and the ways over the lake, for the rowing boats and for the ferry, which
+needs more room. Redraw it after building on or along the lake: save the world, run `python tools/reece/waterways.py
+WORLD_FOLDER`, copy the file to the server, `/kubejs reload server_scripts`. It says so if a berth has become unusable. Where
+the berths are is at the top of that tool.
+
+The ferry is a cog of Small Ships, steered through that mod's own `ShipBridge`. Villagers may only take a helm because
+`reece_ferry.js` puts them on the list of helmsmen (`driverEntities` in `serverconfig/smallships-server.toml`);
+`startup_scripts/otter_boats.js` keeps them from sitting down at a player's.
+
+`/kubejs custom_command reece_company` writes who is at what to the server log, `reece_company_all` starts one of each.
+
+## Upstairs
 
 An upstairs without an inside stair needs an entry in `REECE_LADDERS` (`reece_days.js`), or nobody can sleep there.

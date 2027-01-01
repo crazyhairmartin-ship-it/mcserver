@@ -135,6 +135,21 @@ global.REECE_SAY = (who, list) => {
   reeceTalkSay(p, words, reeceTalkTime(words))
 }
 
+// for reece_company.js and reece_games.js: this, now (somebody has to be near to hear it)
+function reeceTalkHeard(who) {
+  return who.level.getPlayers().some(player => !player.isSpectator() && player.distanceToEntity(who) < REECE_TALK_NEAR)
+}
+global.REECE_TELL = (who, words) => {
+  let p = reeceFolk.filter(one => one.id === String(who.uuid))[0]
+  if (!p || reeceTalking[p.id] || !reeceTalkHeard(who)) return
+  reeceTalkSay(p, words, reeceTalkTime(words))
+}
+global.REECE_CONVERSE = (one, other, list) => {
+  let [a, b] = [one, other].map(who => reeceFolk.filter(p => p.id === String(who.uuid))[0])
+  if (!a || !b || reeceTalking[a.id] || reeceTalking[b.id] || reeceTalks.length > REECE_TALKS || !reeceTalkHeard(one)) return
+  reeceTalkStart(a, b, reeceTalkFresh(list), true)
+}
+
 function reeceTalkHush(id) {
   let bubble = reeceTalkBubbles[id]
   if (!bubble) return
@@ -216,6 +231,9 @@ function reeceTalkAbout(a, b, hour, wet) {
   let first = kind => a.kind === kind ? [a, b] : [b, a]
   let has = kind => a.kind === kind || b.kind === kind
   let by = (table, trade) => table[trade] ? [table[trade]] : []
+  let [mineNow, yoursNow] = [global.REECE_DAYS_OF(a.id), global.REECE_DAYS_OF(b.id)] // busy with something together (reece_company.js)
+  let shared = mineNow.doing && mineNow.doing === yoursNow.doing && global.REECE_COMPANY_LINES[mineNow.doing]
+  if (shared && Math.random() < 0.75) return { pair: yoursNow.lead ? [b, a] : [a, b], lists: [shared] }
   let kin = global.REECE_KIN(a.name, b.name)
   if (kin === 'child' || kin === 'grandchild' || kin === 'grown') return reeceTalkAbout(b, a, hour, wet) // the elder one starts
   if (has('cast')) { // whoever came by begins; a grandchild has its own talk
@@ -313,7 +331,7 @@ function reeceTalkRound(server) {
     reeceGreeted[p.id + name] = reeceTalkTicks + REECE_GREET_REST
   })
 
-  let ready = near.filter(p => (reeceTalkRest[p.id] || 0) <= reeceTalkTicks && !reeceTalkBubbles[p.id])
+  let ready = near.filter(p => !/^(story|dance)$/.test(global.REECE_DAYS_OF(p.id).doing) && (reeceTalkRest[p.id] || 0) <= reeceTalkTicks && !reeceTalkBubbles[p.id])
   for (let i = 0; i < ready.length && reeceTalks.length < REECE_TALKS; i++) {
     let a = ready[i]
     if (reeceTalking[a.id]) continue

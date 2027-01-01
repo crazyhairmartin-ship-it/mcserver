@@ -3,6 +3,6 @@ filename = "fotfmail-1.0.0.jar"
 side = "both"
 
 [download]
-url = "https://raw.githubusercontent.com/crazyhairmartin-ship-it/mcserver/e679ea3d26a3716b2ff098e45e61fd030a99f833/extras/fotfmail/fotfmail-1.0.0.jar"
+url = "https://raw.githubusercontent.com/crazyhairmartin-ship-it/mcserver/a10848bbe4fba75b60cccb6988d041bab7394434/extras/fotfmail/fotfmail-1.0.0.jar"
 hash-format = "sha512"
-hash = "0e985163e1a3977ae0b1dfba6b06ac9563f9f3ccd5d8aefe09c05d020f12d1077cd5a145ea7a5515cd58c19bd4f08c2f60e0d4267dc16e0a3297dda964a98402"
+hash = "d98faf8253409f5f47ca827da83d16393b948c8c4a3e4e683d3a6a0ccd5a0ddf89d1fe8f94feaab90e0d68cb5da2672c065aed5ec76b4183bc523263e67efc45"

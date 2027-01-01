@@ -28,13 +28,15 @@ const REECE_STALLS = [ // where a customer stands, where they look, and what the
   { name: 'west well', at: [3285, 70, -4116], see: [3282, 70, -4116], goods: ['minecraft:water_bucket'] },
   { name: 'north well', at: [3361, 75, -4206], see: [3361, 75, -4209], goods: ['minecraft:water_bucket'] },
   { name: 'east well', at: [3438, 65, -4146], see: [3435, 65, -4146], goods: ['minecraft:water_bucket'] },
+  { name: 'lawn well', at: [3413, 63, -4070], see: [3413, 63, -4073], goods: ['minecraft:water_bucket'] },
   { name: 'vineyard well', at: [3505, 68, -4124], see: [3505, 68, -4127], goods: ['minecraft:water_bucket'] },
 ]
 const REECE_ERRAND_REACH = 150 // no further than this from where they are
 const REECE_ERRAND_PICK = 7 // one of this many, the nearest
 const REECE_TEACHER_REACH = 100
 const REECE_SHOP_HOURS = [1500, 10500]
-const REECE_OUT = 12 // out at a time by day
+const REECE_OUT = 10 // out at a time by day, each on their own
+const REECE_OUT_ALL = 17 // and with those who do something together (reece_company.js)
 const REECE_OUT_CHANCE = 0.02 // per resident, every two seconds
 const REECE_AT_STALL = 160 // ticks
 const REECE_TRIP_TICKS = 3600 // then they give up, or put away what they carry
@@ -53,6 +55,7 @@ const REECE_PLACES = {
   lawn: { at: [3403, 63, -4080], around: 7, hours: [2000, 11500], crowd: 5, stay: [600, 1600] },
   dock: { at: [3407, 64, -4054], around: 4, hours: [1500, 12000], crowd: 4, stay: [500, 1500] },
   landing: { at: [3424, 65, -4070], around: 4, hours: [1500, 12000], crowd: 3, stay: [400, 1200] },
+  quay: { at: [3471, 65, -4108], around: 4, hours: [1500, 12000], crowd: 5, stay: [400, 1200] }, // the terrace by the tavern's jetty
   sanctuary: { at: [3609, 76, -4142], around: 5, hours: [1500, 11000], crowd: 4, stay: [600, 1400] },
   weaver: { at: [3427, 67, -4187], around: 3, hours: [2000, 10500], crowd: 2, stay: [300, 700] },
   forge: { at: [3378, 69, -4173], around: 3, hours: [2000, 10500], crowd: 2, stay: [300, 700] },
@@ -64,18 +67,27 @@ const REECE_PLACES = {
 }
 // What there is more of on each day of the week (1 is ordinary), and where most who go out in the evening go.
 const REECE_WEEK = [
-  { name: 'market', more: { stalls: 4 }, evening: 'tavern' },
-  { name: 'guild', more: { forge: 6, sawmill: 6, weaver: 5, guild: 5 }, evening: 'guild' },
-  { name: 'books', more: { library: 14, statue: 3 }, evening: 'tavern' },
-  { name: 'lake', more: { dock: 7, landing: 6, lawn: 6 }, evening: 'tavern' },
-  { name: 'garden', more: { orchard: 6, vineyard: 6, terraces: 5, barn: 4 }, evening: 'fountain' },
-  { name: 'stars', more: { sanctuary: 10, fountain: 2 }, evening: 'observatory' },
-  { name: 'rest', more: { stalls: 0.3, bench: 5, lawn: 5, fountain: 4 }, evening: 'tavern' },
+  { name: 'market', more: { stalls: 4, parcel: 3, stroll: 2 }, evening: 'tavern' },
+  { name: 'guild', more: { forge: 6, sawmill: 6, weaver: 5, guild: 5, parcel: 5, tending: 0.5 }, evening: 'guild' },
+  { name: 'books', more: { library: 14, statue: 3, story: 9, picnic: 0.5 }, evening: 'tavern' },
+  { name: 'lake', more: { dock: 7, landing: 6, lawn: 6, row: 4, boatfish: 4, angling: 4, cross: 2, ferry: 3, sail: 5 }, evening: 'tavern' },
+  { name: 'garden', more: { orchard: 6, vineyard: 6, terraces: 5, barn: 4, tending: 7, stroll: 2 }, evening: 'fountain' },
+  { name: 'stars', more: { sanctuary: 10, fountain: 2, story: 4, ferry: 3, sail: 3 }, evening: 'observatory' },
+  { name: 'rest', more: { stalls: 0.3, bench: 5, lawn: 5, fountain: 4, dance: 14, picnic: 7, parcel: 0.3, row: 2, sail: 3 }, evening: 'tavern' },
 ]
 const REECE_EVENINGS_OUT = 0.6 // of the residents, each evening; two thirds of them to the place of the day
 const REECE_EVENING_PLACES = ['tavern', 'guild', 'observatory']
 const REECE_EVENING_START = [10300, 11500]
 const REECE_EVENING_REACH = 260
+
+const REECE_PROPS = { // what some of them have in hand there
+  tavern: ['farmersdelight:apple_cider', 'minecraft:bread', 'farmersdelight:beef_stew', 'minecraft:honey_bottle'], library: ['minecraft:book', 'minecraft:book', 'minecraft:map'], observatory: ['minecraft:spyglass', 'minecraft:spyglass', 'minecraft:book'],
+  guild: ['minecraft:iron_pickaxe', 'minecraft:lantern', 'minecraft:raw_copper'], orchard: ['minecraft:apple', 'minecraft:honey_bottle'], vineyard: ['minecraft:sweet_berries', 'minecraft:shears'], terraces: ['minecraft:iron_hoe', 'minecraft:wheat_seeds'],
+  barn: ['minecraft:wheat', 'minecraft:carrot'], dock: ['minecraft:fishing_rod', 'minecraft:cod'], landing: ['minecraft:spyglass', 'minecraft:bread'], forge: ['minecraft:iron_ingot', 'minecraft:iron_axe'], weaver: ['minecraft:string', 'minecraft:white_wool'],
+  sawmill: ['minecraft:stick', 'minecraft:oak_planks'], lawn: ['minecraft:apple', 'minecraft:bread', 'minecraft:dandelion'], statue: ['minecraft:poppy', 'minecraft:cornflower'], sanctuary: ['minecraft:apple', 'minecraft:carrot'],
+}
+Object.keys(REECE_PROPS).forEach(place => { REECE_PROPS[place] = REECE_PROPS[place].filter(id => Item.exists(id)) })
+const REECE_PROP_CHANCE = 0.6
 
 const REECE_CHILDREN = [ // the resident home each sleeps at if need be; the spot in the aisle by their bench, and their seat on it
   { name: 'Wren', home: 2, desk: [3401, 64, -4132], seat: [3401, 64, -4133] },
@@ -112,6 +124,7 @@ const REECE_PLANNING = 6000000 // ns in one tick for planning ways; who comes af
 const REECE_SEARCH = 8 // times the usual effort, for a way that isn't found otherwise. Not for everyone all the time: a spot nobody
 // can reach then costs 25 ms each time they think of it, half of what the server has for a tick
 
+const REECE_PI = 3.141592653589793 // there is no Math.PI in these scripts
 let $ReeceMemory = Java.loadClass('net.minecraft.world.entity.ai.memory.MemoryModuleType')
 let $ReeceWalk = Java.loadClass('net.minecraft.world.entity.ai.memory.WalkTarget')['(net.minecraft.core.BlockPos,float,int)'] // scripts can't tell its constructors apart
 let $ReeceLook = Java.loadClass('net.minecraft.world.entity.ai.behavior.BlockPosTracker')['(net.minecraft.core.BlockPos)']
@@ -122,7 +135,8 @@ let $ReeceDaysParser = Java.loadClass('net.minecraft.nbt.TagParser')
 let reeceDaysPeople = { residents: [], children: {}, workers: {}, cast: {} }
 let reeceTrips = {} // per resident: { stall or place or bench, at, step: 'going' | 'buying' | 'staying' | 'home', since }
 let reeceEvened = {} // per resident: the last day they thought about going out in the evening
-let reeceStuck = {} // per person with no way home: since when
+let reeceSwims = {} // per person in the water: since when
+let reeceLost = {} // per person with no way home: since when
 let reeceSits = {} // per child: 'class', or how long they rest there
 let reeceToday = REECE_WEEK[0]
 let reeceDaysPens = []
@@ -145,7 +159,7 @@ function reeceDaysFar(who, at) {
 
 function reeceDaysAway(who) {
   let brain = who.getBrain()
-  return reeceClimbs[String(who.uuid)] != null || who.isSleeping() || who.getTradingPlayer() != null || who.isPassenger() && !global.REECE_SEATED(String(who.uuid)) || who.isLeashed() ||
+  return reeceClimbs[String(who.uuid)] != null || who.isSleeping() || who.getTradingPlayer() != null || who.isPassenger() && !global.REECE_SEATED(String(who.uuid)) && !global.REECE_AFLOAT(String(who.uuid)) || who.isLeashed() ||
     brain.isActive($ReeceActivity.PANIC) || brain.isActive($ReeceActivity.HIDE) || brain.isActive($ReeceActivity.RAID)
 }
 
@@ -158,7 +172,7 @@ global.REECE_DAYS_AWAY = who => reeceDaysAway(who)
 global.REECE_DAYS_LOOK = (who, other) => reeceDaysLook(who, [Math.floor(other.x), Math.floor(other.y + other.getEyeHeight()), Math.floor(other.z)])
 global.REECE_DAYS_OF = id => {
   let trip = reeceTrips[id] || {}
-  return { step: trip.step || '', stall: trip.stall || '', place: trip.step === 'staying' && trip.place || '', visit: trip.step === 'staying' && trip.visit || '', teacher: id === reeceTeacher, seated: global.REECE_SEATED(id) }
+  return { step: trip.step || '', stall: trip.stall || '', place: trip.step === 'staying' && trip.place || '', visit: trip.step === 'staying' && trip.visit || '', doing: trip.doing || '', lead: trip.lead === true, teacher: id === reeceTeacher, seated: global.REECE_SEATED(id) }
 }
 global.REECE_TODAY = () => reeceToday.name
 // for reece_people.js
@@ -166,6 +180,28 @@ global.REECE_DAYS_WALK = (who, at, speed, near) => reeceDaysWalk(who, at, speed,
 global.REECE_DAYS_REST = who => reeceDaysRest(who)
 global.REECE_DAYS_HOLD = (who, item) => reeceDaysHold(who, item) // for reece_vintner.js
 global.REECE_DAYS_FAR = (who, at) => reeceDaysFar(who, at)
+// for reece_company.js, reece_boats.js and reece_games.js
+global.REECE_DAYS_NOW = () => reeceDayTicks
+global.REECE_DAYS_WEIGHT = what => reeceDaysWeight(what)
+global.REECE_DAYS_FREE = who => reeceDaysFree(who)
+global.REECE_DAYS_IDLE = () => reeceDaysPeople.residents.filter(reeceDaysFree)
+global.REECE_DAYS_TRIP = (who, trip) => {
+  global.REECE_STAND(String(who.uuid))
+  delete reeceRoutes[String(who.uuid)]
+  reeceTrips[String(who.uuid)] = trip
+}
+global.REECE_DAYS_AIM = (who, at, speed, near, ticks) => who.getBrain().setMemoryWithExpiry($ReeceMemory.WALK_TARGET, new $ReeceWalk(reeceDaysPos(at), speed, near), ticks)
+global.REECE_DAYS_OPEN_NOW = (names, hour) => names.filter(name => hour >= REECE_PLACES[name].hours[0] && hour < REECE_PLACES[name].hours[1] - 1500)
+global.REECE_DAYS_SPEND = (who, trip, name, now) => { // a while at one of the places
+  let p = REECE_PLACES[name]
+  trip.place = name
+  if (trip.step !== 'staying') {
+    if (!reeceDaysThere(who, p)) return reeceDaysWalk(who, p.at, 0.5)
+    trip.step = 'staying'
+    reeceDaysProp(who, trip, p)
+  }
+  reeceDaysStay(who, trip, p, now)
+}
 global.REECE_DAYS_CAN = (who, at, near) => {
   let can = reeceDaysRoute(who, at, near || 0) != null
   reeceDaysRest(who)
@@ -215,9 +251,15 @@ global.REECE_DAYS_LADDER = at => {
   return l ? [l[0], l[2], l[1]] : null
 }
 
+// Not through the water (the pool on the lawn was the shortest way across), unless they are in it already.
+function reeceDaysDry(who) {
+  who.setPathfindingMalus($ReecePathTypes.WATER, who.isInWater() ? 8 : -1)
+}
+
 // The way to a place, or null: straight there, or to the ladder or the gate they need first. Further off, or when there is
 // no short way, by the street map. What is left over, such as out of a pen or down from upstairs, takes the old long look.
 function reeceDaysRoute(who, at, near) {
+  reeceDaysDry(who)
   reeceDaysSight(who, false)
   let route = reeceDaysFar(who, at) < REECE_IN_SIGHT ? reeceDaysPlan(who, at, near) : null
   if (route) return route
@@ -255,7 +297,7 @@ function reeceDaysWalk(who, at, speed, near) {
   let to = at.join(' ')
   let route = reeceRoutes[id]
   if (!route || route.to !== to || reeceDayTicks > route.until || route.part && reeceDaysFar(who, route.leg) < (route.street ? 8 : 5)) {
-    if (!who.onGround() && !who.isInWater()) return true // ask again when they have landed; a swimmer never does
+    if (!who.onGround() && !who.isInWater() && who.level.isPositionEntityTicking(who.blockPosition())) return true // ask again when they have landed; a swimmer never does
     if (reecePlanned.at !== reeceDayTicks) reecePlanned = { at: reeceDayTicks, took: 0 }
     if (reecePlanned.took > REECE_PLANNING) return true
     let from = $ReeceDaysUtil.getNanos()
@@ -288,6 +330,10 @@ function reeceDaysWalk(who, at, speed, near) {
   route.who = who
   route.speed = speed
   route.asked = reeceDayTicks
+  if (!who.level.isPositionEntityTicking(who.blockPosition())) { // ground that stands still while no player is near: they would too
+    who.setPosition(route.leg[0] + 0.5, route.leg[1], route.leg[2] + 0.5)
+    return true
+  }
   reeceDaysHelp(who, route)
   reeceDaysAim(route)
   return true
@@ -323,16 +369,16 @@ function reeceDaysHelp(who, route) {
 
 // No way home for a while, nor to the market: they are up a tree or down a hole. Fetched to the nearest house, unseen.
 function reeceDaysFetch(who, id) {
-  if (!reeceStuck[id]) reeceStuck[id] = reeceDayTicks
-  if (reeceDayTicks - reeceStuck[id] < 1200) return
-  reeceStuck[id] = reeceDayTicks
+  if (!reeceLost[id]) reeceLost[id] = reeceDayTicks
+  if (reeceDayTicks - reeceLost[id] < 1200) return
+  reeceLost[id] = reeceDayTicks
   if (reeceDaysReaches(who, REECE_STALLS[1].at, 1) || reeceDaysReaches(who, REECE_STALLS[9].at, 1) || reeceDaysGate(who, REECE_STALLS[1].at)) return
   if (who.level.getPlayers().some(p => p.distanceToEntity(who) < 16)) return
   let spot = global.REECE_HOME_SPOT(who.server, global.REECE_ROSTER().residents.slice().sort((a, b) => reeceDaysFar(who, a) - reeceDaysFar(who, b))[0])
   console.info(`[reece] fetched ${who.getName().getString()} from ${Math.floor(who.x)} ${Math.floor(who.y)} ${Math.floor(who.z)}`)
   who.getNavigation().stop()
   who.setPosition(spot[0], spot[1], spot[2])
-  delete reeceStuck[id]
+  delete reeceLost[id]
   delete reeceRoutes[id]
 }
 
@@ -341,7 +387,7 @@ function reeceDaysFetch(who, id) {
 function reeceDaysGoHome(who, home, speed) {
   let id = String(who.uuid)
   if (reeceDaysWalk(who, home, speed, 1)) {
-    delete reeceStuck[id]
+    delete reeceLost[id]
     return true
   }
   reeceDaysFetch(who, id)
@@ -381,7 +427,7 @@ function reeceDaysStair(id, c) {
   who.fallDistance = 0
   who.setMotion(0, 0, 0)
   if (Math.abs(x) + Math.abs(z) > 0.05) {
-    let yaw = Math.atan2(-x, z) * 180 / Math.PI
+    let yaw = Math.atan2(-x, z) * 180 / REECE_PI
     who.setYaw(yaw)
     who.setYBodyRot(yaw)
     who.setYHeadRot(yaw)
@@ -451,6 +497,7 @@ function reeceDaysRoll(level) {
     if (quest) return
     // Open trapdoors (flower boxes, the buckets in the wells): they think they fit through, and drop into the well.
     e.setPathfindingMalus($ReecePathTypes.TRAPDOOR, -1)
+    reeceDaysDry(e)
     if (!child) return people.residents.push(e)
     REECE_CHILDREN.forEach(c => {
       if (!e.tags.contains('reece_child.' + c.name)) return
@@ -553,6 +600,8 @@ function reeceDaysDone(who, trip) {
 }
 
 function reeceDaysLeave(server, who, trip, now) { // home, on foot
+  if (trip.prop) reeceDaysHold(who, null)
+  trip.prop = false
   global.REECE_STAND(String(who.uuid))
   delete reeceRoutes[String(who.uuid)]
   trip.step = 'home'
@@ -563,6 +612,13 @@ function reeceDaysLeave(server, who, trip, now) { // home, on foot
 function reeceDaysThere(who, p) {
   if (Math.abs(who.y - p.at[1]) > 3) return false
   return p.box ? who.x >= p.box[0] && who.x < p.box[0] + p.box[2] && who.z >= p.box[1] && who.z < p.box[1] + p.box[3] : reeceDaysFar(who, p.at) < 3
+}
+
+function reeceDaysProp(who, trip, p) {
+  let choice = REECE_PROPS[trip.place]
+  if (!choice || !choice.length || Math.random() > REECE_PROP_CHANCE || who.tags.contains('reece_shopping')) return
+  trip.prop = true
+  reeceDaysHold(who, choice[Math.floor(Math.random() * choice.length)])
 }
 
 // At a place: on a chair if there is one, or now here, now there.
@@ -612,102 +668,147 @@ function reeceDaysCall(who, trip, now) {
   return true
 }
 
+function reeceDaysFree(who) {
+  return who.isAlive() && !who.isBaby() && !who.isSleeping() && !reeceTrips[String(who.uuid)] && String(who.uuid) !== reeceTeacher && !reeceDaysBusy(who)
+}
+
+// What they do in company; if that goes wrong it is over for them, not for everyone in town.
+function reeceDaysRun(server, who, trip, hour, dry, now) {
+  try {
+    return global[trip.run](server, who, trip, hour, dry, now)
+  } catch (e) {
+    console.error(`[reece] ${who.getName().getString()}, ${trip.doing}: ${e} (line ${e.lineNumber}) ${e.stack}`)
+    return false
+  }
+}
+
 function reeceDaysOut(server, now, day, hour, dry) {
-  let level = server.overworld()
   let open = hour >= REECE_SHOP_HOURS[0] && hour < REECE_SHOP_HOURS[1]
-  let out = Object.keys(reeceTrips).length
   let there = {}
-  let isFree = who => who.isAlive() && !who.isBaby() && !reeceTrips[String(who.uuid)] && String(who.uuid) !== reeceTeacher && !reeceDaysBusy(who)
-  global.REECE_KEEPERS_DUE(server, reeceDaysPeople.residents.filter(isFree), open, now).forEach(due => { reeceTrips[String(due.who.uuid)] = due.trip }) // the shops (reece_keepers.js)
+  global.REECE_KEEPERS_DUE(server, reeceDaysPeople.residents.filter(reeceDaysFree), open, now).forEach(due => { reeceTrips[String(due.who.uuid)] = due.trip }) // the shops (reece_keepers.js)
   if (!Object.keys(reeceTrips).some(id => reeceTrips[id].grapes)) { // the grape harvest (reece_vintner.js)
-    let free = reeceDaysPeople.residents.filter(isFree)
+    let free = reeceDaysPeople.residents.filter(reeceDaysFree)
     let harvest = global.REECE_GRAPES_TRIP(server, free, day, hour, dry, now)
     if (harvest) reeceTrips[String(harvest.who.uuid)] = harvest.trip
   }
-  reeceDaysPeople.residents.forEach(who => {
-    let id = String(who.uuid)
-    there[id] = true
-    if (!who.isAlive()) return
-    let trip = reeceTrips[id]
-    if (!trip) {
-      if (who.tags.contains('reece_shopping') && id !== reeceTeacher) reeceDaysHold(who, null) // the server stopped half way
-      if (id === reeceTeacher || who.isBaby() || reeceDaysBusy(who)) return
-      let evening = reeceEvened[id] === day ? null : reeceDaysEvening(id, day)
-      if (evening && hour >= evening.start && hour < evening.start + 1500) {
-        reeceEvened[id] = day
-        let place = reeceDaysOpen(who, hour, dry, REECE_EVENING_REACH, [evening.place].concat(REECE_EVENING_PLACES))[0]
-        if (place) reeceTrips[id] = reeceDaysVisit(place, now)
-        return
-      }
-      if (!open || out >= REECE_OUT || Math.random() >= REECE_OUT_CHANCE) return
-      trip = reeceDaysOuting(who, hour, dry, now)
-      if (!trip) return
-      reeceTrips[id] = trip
-      if (trip.visit) reeceDaysHold(who, REECE_VISIT.food[Math.floor(Math.random() * REECE_VISIT.food.length)])
-      out++
-      return
-    }
-    if (hour >= REECE_DARK) who.potionEffects.add('minecraft:resistance', 100, 4, true, false)
-    if (trip.grapes && trip.step !== 'home') {
-      if (!reeceDaysBusy(who) && !global.REECE_GRAPES_STEP(server, who, trip, hour, dry, now)) reeceDaysLeave(server, who, trip, now)
-      return
-    }
-    if (trip.keeper && trip.step !== 'home') {
-      if (!reeceDaysBusy(who) && !global.REECE_KEEPERS_STEP(server, who, trip, open)) reeceDaysLeave(server, who, trip, now)
-      return
-    }
-    if (now - trip.since > REECE_TRIP_TICKS) return reeceDaysDone(who, trip)
-    let p = trip.place ? REECE_PLACES[trip.place] : null
-    if (trip.step !== 'home' && (!dry && !(p && p.indoor) || p && hour >= p.hours[1] || !p && !open)) return reeceDaysLeave(server, who, trip, now)
-    if (reeceDaysBusy(who)) return
-    if (trip.visit && trip.step !== 'home') {
-      if (reeceDaysCall(who, trip, now)) return
-      if (trip.step === 'staying') reeceDaysHold(who, null) // it was for them
-      return reeceDaysLeave(server, who, trip, now)
-    }
-    if (trip.step === 'going') {
-      if (p ? !reeceDaysThere(who, p) : reeceDaysFar(who, trip.at) > 1.6) {
-        if (!reeceDaysWalk(who, trip.at, 0.5)) reeceDaysDone(who, trip) // no way there
-        return
-      }
-      if (trip.bench && !global.REECE_SIT(who, trip.seat, trip.at)) return reeceDaysDone(who, trip) // someone was first
-      if (trip.bench) delete reeceRoutes[id]
-      trip.step = trip.stall ? 'buying' : 'staying'
-      trip.since = now
-    }
-    if (trip.step === 'buying') {
-      let stall = REECE_STALLS.filter(s => s.name === trip.stall)[0]
-      reeceDaysLook(who, stall.see)
-      reeceDaysWalk(who, stall.at, 0.4) // stays put
-      if (now - trip.since < REECE_AT_STALL) return
-      reeceDaysHold(who, stall.goods[Math.floor(Math.random() * stall.goods.length)])
-      return reeceDaysLeave(server, who, trip, now)
-    }
-    if (trip.step === 'staying') {
-      if (now - trip.since >= trip.stay || trip.bench && !global.REECE_SEATED(id)) return trip.bench && open ? reeceDaysDone(who, trip) : reeceDaysLeave(server, who, trip, now)
-      if (p) reeceDaysStay(who, trip, p, now)
-      return
-    }
-    if (reeceDaysFar(who, trip.home) > 3 && reeceDaysGoHome(who, trip.home, 0.5)) return
-    reeceDaysDone(who, trip)
-  })
+  if (Object.keys(reeceTrips).length < REECE_OUT_ALL) global.REECE_COMPANY_DUE(server, reeceDaysPeople.residents.filter(reeceDaysFree), hour, dry, now)
+  reeceDaysPeople.residents.forEach(who => there[String(who.uuid)] = true)
   Object.keys(reeceTrips).forEach(id => { if (!there[id]) delete reeceTrips[id] }) // gone, or out of sight
+}
+
+// What one of them does next. Each has their own tick of the forty: planning ways for everyone at once took too long, and
+// those at the end of the list were left standing.
+function reeceDaysOne(server, who, now, day, hour, dry) {
+  let id = String(who.uuid)
+  let open = hour >= REECE_SHOP_HOURS[0] && hour < REECE_SHOP_HOURS[1]
+  if (!who.isAlive()) return
+  let trip = reeceTrips[id]
+  if (!trip) {
+    if (who.tags.contains('reece_shopping') && id !== reeceTeacher) reeceDaysHold(who, null) // the server stopped half way
+    if (id === reeceTeacher || who.isBaby() || reeceDaysBusy(who)) return
+    let evening = reeceEvened[id] === day ? null : reeceDaysEvening(id, day)
+    if (evening && hour >= evening.start && hour < evening.start + 1500) {
+      reeceEvened[id] = day
+      let place = reeceDaysOpen(who, hour, dry, REECE_EVENING_REACH, [evening.place].concat(REECE_EVENING_PLACES))[0]
+      if (place) reeceTrips[id] = reeceDaysVisit(place, now)
+      return
+    }
+    if (!open || Math.random() >= REECE_OUT_CHANCE) return
+    let out = Object.keys(reeceTrips)
+    if (out.length >= REECE_OUT_ALL || out.filter(key => !reeceTrips[key].run).length >= REECE_OUT) return
+    trip = reeceDaysOuting(who, hour, dry, now)
+    if (!trip) return
+    reeceTrips[id] = trip
+    if (trip.visit) reeceDaysHold(who, REECE_VISIT.food[Math.floor(Math.random() * REECE_VISIT.food.length)])
+    return
+  }
+  if (hour >= REECE_DARK) who.potionEffects.add('minecraft:resistance', 100, 4, true, false)
+  if (trip.run && trip.step !== 'home') { // in company, or with a boat
+    if (!reeceDaysBusy(who) && !reeceDaysRun(server, who, trip, hour, dry, now)) reeceDaysLeave(server, who, trip, now)
+    return
+  }
+  if (trip.grapes && trip.step !== 'home') {
+    if (!reeceDaysBusy(who) && !global.REECE_GRAPES_STEP(server, who, trip, hour, dry, now)) reeceDaysLeave(server, who, trip, now)
+    return
+  }
+  if (trip.keeper && trip.step !== 'home') {
+    if (!reeceDaysBusy(who) && !global.REECE_KEEPERS_STEP(server, who, trip, open)) reeceDaysLeave(server, who, trip, now)
+    return
+  }
+  if (now - trip.since > REECE_TRIP_TICKS) return reeceDaysDone(who, trip)
+  let p = trip.place ? REECE_PLACES[trip.place] : null
+  if (trip.step !== 'home' && (!dry && !(p && p.indoor) || p && hour >= p.hours[1] || !p && !open)) return reeceDaysLeave(server, who, trip, now)
+  if (reeceDaysBusy(who)) return
+  if (trip.visit && trip.step !== 'home') {
+    if (reeceDaysCall(who, trip, now)) return
+    if (trip.step === 'staying') reeceDaysHold(who, null) // it was for them
+    return reeceDaysLeave(server, who, trip, now)
+  }
+  if (trip.step === 'going') {
+    if (p ? !reeceDaysThere(who, p) : reeceDaysFar(who, trip.at) > 1.6) {
+      if (!reeceDaysWalk(who, trip.at, 0.5)) reeceDaysDone(who, trip) // no way there
+      return
+    }
+    if (trip.bench && !global.REECE_SIT(who, trip.seat, trip.at)) return reeceDaysDone(who, trip) // someone was first
+    if (trip.bench) delete reeceRoutes[id]
+    trip.step = trip.stall ? 'buying' : 'staying'
+    if (p) reeceDaysProp(who, trip, p)
+    trip.since = now
+  }
+  if (trip.step === 'buying') {
+    let stall = REECE_STALLS.filter(s => s.name === trip.stall)[0]
+    reeceDaysLook(who, stall.see)
+    reeceDaysWalk(who, stall.at, 0.4) // stays put
+    if (now - trip.since < REECE_AT_STALL) return
+    reeceDaysHold(who, stall.goods[Math.floor(Math.random() * stall.goods.length)])
+    return reeceDaysLeave(server, who, trip, now)
+  }
+  if (trip.step === 'staying') {
+    if (now - trip.since >= trip.stay || trip.bench && !global.REECE_SEATED(id)) return trip.bench && open ? reeceDaysDone(who, trip) : reeceDaysLeave(server, who, trip, now)
+    if (p) reeceDaysStay(who, trip, p, now)
+    return
+  }
+  if (reeceDaysFar(who, trip.home) > 3 && reeceDaysGoHome(who, trip.home, 0.5)) return
+  reeceDaysDone(who, trip)
+}
+
+// Who fell in the lake often finds no way up the bank, and swims on and on. After half a minute they climb out at the nearest
+// jetty; a little later if a player is watching.
+function reeceDaysSwim(who) {
+  let id = String(who.uuid)
+  if (!who.isInWater() || global.REECE_AFLOAT(id)) return delete reeceSwims[id]
+  if (!reeceSwims[id]) reeceSwims[id] = reeceDayTicks
+  let seen = who.level.getPlayers().some(p => p.distanceToEntity(who) < 24)
+  if (reeceDayTicks - reeceSwims[id] < (seen ? 1600 : 600)) return
+  let to = global.REECE_JETTY(who)
+  if (reeceDaysFar(who, to) > 200) return
+  console.info(`[reece] ${who.getName().getString()} out of the water at ${reeceDaysAt(who).join(' ')}, to ${to.join(' ')}`)
+  who.getNavigation().stop()
+  who.setPosition(to[0] + 0.5, to[1], to[2] + 0.5)
+  delete reeceSwims[id]
+  delete reeceRoutes[id]
+}
+
+function reeceDaysNext(server, level, who) {
+  if (who.isAlive()) reeceDaysSwim(who)
+  let time = Number(level.getDayTime())
+  let [day, hour] = [Math.floor(time / 24000), time % 24000]
+  reeceDaysOne(server, who, reeceDayTicks, day, hour, !level.isRaining())
+  reeceDaysHomeward(server, who, day, hour)
 }
 
 // ---- home for the night ----
 
-function reeceDaysHomeward(server, day, hour) {
+function reeceDaysHomeward(server, who, day, hour) {
   let evening = hour >= REECE_HOMEWARD[0] && hour < REECE_HOMEWARD[1]
-  reeceDaysPeople.residents.forEach(who => {
-    let id = String(who.uuid)
-    if (!who.isAlive() || reeceTrips[id] || id === reeceTeacher) return
-    let plan = evening && reeceEvened[id] !== day ? reeceDaysEvening(id, day) : null
-    if (plan && hour < plan.start) return // out later: no use going home first
-    let home = evening && !reeceDaysBusy(who) ? reeceDaysHome(server, who) : null
-    if (home && hour >= REECE_DARK) who.potionEffects.add('minecraft:resistance', 100, 4, true, false)
-    if (home && reeceDaysFar(who, home) > 3 && reeceDaysGoHome(who, home, 0.5)) return
-    if (!evening && reeceRoutes[id]) reeceDaysRest(who)
-  })
+  let id = String(who.uuid)
+  if (!who.isAlive() || reeceTrips[id] || id === reeceTeacher) return
+  let plan = evening && reeceEvened[id] !== day ? reeceDaysEvening(id, day) : null
+  if (plan && hour < plan.start) return // out later: no use going home first
+  let home = evening && !reeceDaysBusy(who) ? reeceDaysHome(server, who) : null
+  if (home && hour >= REECE_DARK) who.potionEffects.add('minecraft:resistance', 100, 4, true, false)
+  if (home && reeceDaysFar(who, home) > 3 && reeceDaysGoHome(who, home, 0.5)) return
+  if (!evening && reeceRoutes[id]) reeceDaysRest(who)
 }
 
 // ---- school ----
@@ -796,6 +897,7 @@ function reeceDaysPause(child, place) {
 
 function reeceDaysChildren(server, day, hour, dry) {
   let roster = global.REECE_ROSTER()
+  if (dry && hour >= REECE_PLAYTIME[0] && hour < REECE_PLAYTIME[1] - 1300) global.REECE_GAME_DUE(REECE_CHILDREN.map(c => reeceDaysPeople.children[c.name]).filter(child => child && child.isAlive()), REECE_PLAY[(day + (hour > 8200 ? 1 : 0)) % REECE_PLAY.length], day)
   REECE_CHILDREN.forEach(c => {
     let child = reeceDaysPeople.children[c.name]
     if (!child || !child.isAlive()) return
@@ -804,6 +906,7 @@ function reeceDaysChildren(server, day, hour, dry) {
     if (hour >= REECE_LESSONS[0] && hour < REECE_LESSONS[1]) return
     if (dry && hour >= REECE_PLAYTIME[0] && hour < REECE_PLAYTIME[1]) {
       let place = REECE_PLAY[(day + (hour > 8200 ? 1 : 0)) % REECE_PLAY.length]
+      if (global.REECE_PLAYING(String(child.uuid))) return delete reeceRoutes[String(child.uuid)]
       if (reeceDaysPause(child, place)) return
       if (reeceDaysFar(child, place) > REECE_PLAY_REACH) reeceDaysWalk(child, place, 0.6)
       return
@@ -879,11 +982,12 @@ ServerEvents.tick(event => {
     break
   }
   if (reeceDayTicks % 5 === 0) reeceDaysRemind()
-  if (reeceDayTicks % 20) return
   let server = event.server
   if (!server.persistentData.getBoolean('reeceTown')) return
   try {
     let level = server.overworld()
+    reeceDaysPeople.residents.forEach((who, n) => { if (n % 40 === reeceDayTicks % 40) reeceDaysNext(server, level, who) })
+    if (reeceDayTicks % 20) return
     if (reeceDayTicks % 200 === 0) reeceDaysRoll(level)
     if (reeceDayTicks % 1200 === 0) reeceDaysNewChildren(server)
     let time = Number(level.getDayTime())
@@ -895,7 +999,6 @@ ServerEvents.tick(event => {
     if (reeceDayTicks % 40) return
     let dry = !level.isRaining()
     reeceDaysOut(server, reeceDayTicks, day, hour, dry)
-    reeceDaysHomeward(server, day, hour)
     reeceDaysChildren(server, day, hour, dry)
   } catch (e) {
     if (reeceDayTicks > reeceDaysQuiet) console.error(`[reece] days failed: ${e}`)

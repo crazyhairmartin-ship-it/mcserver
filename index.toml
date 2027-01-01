@@ -3889,6 +3889,10 @@ file = "kubejs/data/fotf/loot_tables/chests/dungeon_weapon.json"
 hash = "7ba24e1a11f678a1dc981e68a3fbbe08386d07eace56cc0c735de873334e2a30"
 
 [[files]]
+file = "kubejs/data/fotf/reece/boats.json"
+hash = "e396e09de8fd05f74422d26c686d60a18015831838f1b2103ead4a5c37d9a775"
+
+[[files]]
 file = "kubejs/data/fotf/reece/roster.json"
 hash = "73febbe284089d1589a6f654e6987b0bed1c839b14401e4489ae9445f6d4ff73"
 
@@ -4649,6 +4653,10 @@ file = "kubejs/server_scripts/reece_beggars.js"
 hash = "92318064f6cd8e8a1e75c03d0b191d73e762129d86432dce2dea7d88c93460d0"
 
 [[files]]
+file = "kubejs/server_scripts/reece_boats.js"
+hash = "c9a7ba9592babde311261c9cf57657fd8df1d7623b0cc26fe0fd6c7ff42d53dc"
+
+[[files]]
 file = "kubejs/server_scripts/reece_cast_kin.js"
 hash = "85cd7a4b4db43b34260d2a2abbad6f829f7c108d6348a311a150f6b7e4141def"
 
@@ -4661,12 +4669,28 @@ file = "kubejs/server_scripts/reece_characters.js"
 hash = "19e0211e9c97500dcb4ca15eef9d1dacc295f164883a51c621743264b1c8a9ad"
 
 [[files]]
+file = "kubejs/server_scripts/reece_company.js"
+hash = "ab167b1fdb90f73e81cc8ff9d5583efa6666523f1d35d653d62d782ad8c824be"
+
+[[files]]
+file = "kubejs/server_scripts/reece_company_lines.js"
+hash = "df18b65f44cb7bc5db37d9366fa63747a7de0392f2d8e4d94917166c605036ef"
+
+[[files]]
 file = "kubejs/server_scripts/reece_days.js"
-hash = "e4ef337a230ccb60d60b2cc2b855f92178f41db2ef8bd2ec244e8f8ae8b7b01c"
+hash = "1f6ae77530d146d8f44de172425a06b821611fefbc367f826ce31cdc96a2a997"
 
 [[files]]
 file = "kubejs/server_scripts/reece_families.js"
 hash = "73c3aff0cd8cc9fddff7c697d4a11ea81f023b6694822ee8fc684de0059384bd"
+
+[[files]]
+file = "kubejs/server_scripts/reece_ferry.js"
+hash = "aa48d8c62ce6c557be10d7463378ebc2484e91d178cf81c6e6e069e8c79b6521"
+
+[[files]]
+file = "kubejs/server_scripts/reece_games.js"
+hash = "e01258552a7b2bcc93fa3bf1b6bd435617945da64bb43a6dea66eff7781b2999"
 
 [[files]]
 file = "kubejs/server_scripts/reece_hiring.js"
@@ -4710,7 +4734,7 @@ hash = "5f6bf9cb22169d33b48fa5f18d189c8dd84e6ed0ceee32f29159292fc9901f54"
 
 [[files]]
 file = "kubejs/server_scripts/reece_talk.js"
-hash = "b31cbcd7b25ca8fa3e9be638860f6aac6a877bc4469422c5248c5bda4f7aecf5"
+hash = "a93f02789affac535d7607b823fd8ae987af7e3d43caf0b952ab5037236169ac"
 
 [[files]]
 file = "kubejs/server_scripts/reece_talk_lines.js"
@@ -4718,7 +4742,7 @@ hash = "bd3ff6947c3a4bd1a11a18ef65463095183a2b16a08508faeee481060e6bb328"
 
 [[files]]
 file = "kubejs/server_scripts/reece_town.js"
-hash = "8d671341f8b73b7fad661d2011d94e9a38d7d7a5583b386662f387fe28f8bb2f"
+hash = "12bc21703abae16ca8dacbde922b20b0e6490a7e234c184e048fb0dcf79b6723"
 
 [[files]]
 file = "kubejs/server_scripts/reece_vintner.js"
@@ -4802,7 +4826,7 @@ hash = "8401f71d28bcb037ad3787668b01e855e49f61d2983bc9f78455b2eac57cfbe7"
 
 [[files]]
 file = "kubejs/startup_scripts/otter_boats.js"
-hash = "5fb0ffaaf2d9b5af84bd5e1ee898177433d576b1106cc342fd15664ed69a5a18"
+hash = "06fcf24444a351107eba02a803371d59ecdfa3685ba250be485e009e4335a8bd"
 
 [[files]]
 file = "kubejs/startup_scripts/protect_boats.js"
@@ -5103,7 +5127,7 @@ metafile = true
 
 [[files]]
 file = "mods/fotfmail.pw.toml"
-hash = "6a488f61ec10c9f117b591cc93a6720b9cf713dc31a398f1ddc9088821ccb9f2"
+hash = "f7dc838c1a443f97b341af830c4812fe940c2eed46446054642548a600105556"
 metafile = true
 
 [[files]]

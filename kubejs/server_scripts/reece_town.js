@@ -289,7 +289,7 @@ function reeceFooting(level, x, y, z) {
 // Whoever is in a well is lifted out beside it. The bucket hangs so low over the water that they can't climb out.
 const REECE_WELLS = [ // the north-west corner, the y of the ground around it, and the way out
   { box: [3280, 69, -4118], out: [3285, -4116] }, { box: [3359, 74, -4211], out: [3361, -4206] },
-  { box: [3433, 64, -4148], out: [3438, -4146] }, { box: [3503, 67, -4129], out: [3505, -4124] },
+  { box: [3433, 64, -4148], out: [3438, -4146] }, { box: [3503, 67, -4129], out: [3505, -4124] }, { box: [3411, 62, -4075], out: [3413, -4070] },
 ]
 const REECE_FOLK = ['reece_worker', 'reece_resident', 'reece_child', 'reece_guard', 'reece_beggar']
 function reeceWells(server) {
