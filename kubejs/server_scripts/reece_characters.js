@@ -51,7 +51,7 @@ function reeceCastRoll(level) {
     let data = e.persistentData
     let away = data.getBoolean('reeceAway')
     let post = data.contains('reecePost') ? JSON.parse(String(data.getString('reecePost'))) : null
-    if (!post || !away && Math.abs(post[0] - e.x) + Math.abs(post[1] - e.y) + Math.abs(post[2] - e.z) > 0.5) { // new here, or moved by hand
+    if (!post || !away && !e.isPassenger() && Math.abs(post[0] - e.x) + Math.abs(post[1] - e.y) + Math.abs(post[2] - e.z) > 0.5) { // new here, or moved by hand (not carried off by a boat)
       post = [Number(e.x), Number(e.y), Number(e.z), Number(e.yaw)]
       data.putString('reecePost', JSON.stringify(post))
     }
@@ -120,6 +120,7 @@ function reeceCastGo(c, step, to) {
 
 function reeceCastHome(c) { // exactly where they belong
   reeceCastStill(c)
+  c.who.stopRiding() // a moored boat takes along whoever brushes against it
   c.who.setPositionAndRotation(c.post[0], c.post[1], c.post[2], c.post[3], 0)
   reeceCastTurn(c.who, c.post[3])
   c.who.persistentData.remove('reeceAway')
