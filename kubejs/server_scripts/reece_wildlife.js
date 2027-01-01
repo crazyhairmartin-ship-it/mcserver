@@ -11,7 +11,7 @@
 // `/kubejs custom_command reece_wildlife` writes to the server log where they are.
 
 const REECE_WILD = {
-  'adorablehamsterpets:hamster': { want: 10, not: /SnackOnCrop|SnackOnItem|RedstoneFever/, caves: true },
+  'adorablehamsterpets:hamster': { want: 10, not: /SnackOnCrop|SnackOnItem|RedstoneFever/, pet: /Wander|Tag|HideAndSeek|SitGoal/, caves: true },
   'raccoons:raccoon': { want: 4, not: /StealFood|Pickpocket|DenGoal|DigGoal|Stash|TrashCan|OpenDoor/ },
 }
 const REECE_WILD_TAG = 'reece_wild'
@@ -31,7 +31,8 @@ global.REECE_MANNERS = animal => {
   let id = String(animal.uuid)
   if (!kind || reeceWildTaught[id] === animal.getId()) return
   reeceWildTaught[id] = animal.getId()
-  animal.goalSelector.removeAllGoals(goal => kind.not.test(String(goal)))
+  let pet = kind.pet != null && animal.tags.contains('reece_pet') // stays in its room; and by itself it sits down for good when its owner is no player
+  animal.goalSelector.removeAllGoals(goal => kind.not.test(String(goal)) || pet && kind.pet.test(String(goal)))
 }
 
 function reeceWildIn(x, z, more) {
