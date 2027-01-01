@@ -203,14 +203,12 @@ function reeceBedsMoved(server) {
 function reeceHomeRound(server, moving) {
   let level = server.overworld()
   let folk = {}
-  let all = []
   let villagers = []
   global.CREATURES_OF(level, 'minecraft:villager').forEach(e => {
     if (!e.isAlive()) return
     villagers.push(e)
     if (!e.tags.contains('reece_resident') && !e.tags.contains('reece_child') || !e.hasCustomName()) return
     let first = String(e.getName().getString()).split(' ')[0]
-    all.push(e)
     if (reeceBeds[first] && !folk[first]) folk[first] = e
   })
   let same = (pos, bed) => pos != null && pos.x === bed[0] && pos.y === bed[1] && pos.z === bed[2]
@@ -228,7 +226,7 @@ function reeceHomeRound(server, moving) {
     if (reeceBeds[first].gone || !near || !moving && !homeless || who.isSleeping() || same(reeceHomeOf(who), bed)) return
     let pos = new BlockPos(bed[0], bed[1], bed[2])
     if (!level.isLoaded(pos) || !/_bed$/.test(String(level.getBlock(pos).id)) || !reeceIsHome(level, bed)) return
-    all.filter(other => other !== who && same(reeceHomeOf(other), bed) && !other.isSleeping()).forEach(other => reeceHomeRelease(other))
+    villagers.filter(other => other !== who && same(reeceHomeOf(other), bed) && !other.isSleeping()).forEach(other => reeceHomeRelease(other)) // the nameless ones too
     let beds = level.getPoiManager()
     let take = () => beds.take(kind => true, (kind, at) => at.x === bed[0] && at.y === bed[1] && at.z === bed[2], pos, 1)
     let got = take()
