@@ -382,7 +382,7 @@ hash = "4d6199ff35d84cda391d070e67ff407e77eda90243d7475a848b903a7608dbd1"
 
 [[files]]
 file = "config/paxi/resourcepack_load_order.json"
-hash = "dbe25378b9e3bc648113d913833420fd7aa9029a960b95a3a8a005aa048632e6"
+hash = "1f0a08cbef347f2adde933e46db1215e1315fcab5aabfbd1c7ef2facb06ee2e9"
 
 [[files]]
 file = "config/paxi/resourcepacks/attribute-icons.pw.toml"
@@ -393,6 +393,22 @@ metafile = true
 file = "config/paxi/resourcepacks/brays-zombie-overhaul.pw.toml"
 hash = "988adcefca289dd3f6b9b42eaa6560e44c6a38b40a03476d382781864015e0b9"
 metafile = true
+
+[[files]]
+file = "config/paxi/resourcepacks/reece-emotes/assets/fotf/lang/en_us.json"
+hash = "7d286d7ab9e98246865a4a224fba777c3feba10fcf8a94fddfa3999d00858d84"
+
+[[files]]
+file = "config/paxi/resourcepacks/reece-emotes/assets/fotf/playeremotes/reece/emotes.json"
+hash = "d538d92d51cffd0b103186855d0a4d4f01523b7e2ce9b1b142cc7c848ca1eb3c"
+
+[[files]]
+file = "config/paxi/resourcepacks/reece-emotes/assets/fotf/playeremotes/reece/pack.json"
+hash = "a9c0816aeea0dc5401c9d653c912309e12dc3d99b1cb70d6af89680559865ada"
+
+[[files]]
+file = "config/paxi/resourcepacks/reece-emotes/pack.mcmeta"
+hash = "aafde7cf0bff205dc1e3b5df93678cee6f62077e78f4020a63e68aa2e7534d7d"
 
 [[files]]
 file = "config/paxi/resourcepacks/reece-villagers/assets/minecraft/optifine/cem/villager.properties"
@@ -3215,6 +3231,10 @@ hash = "1b9e4a5fd47f17d603ecee79ae3040507389f05e9f6500c74f80ba2a776768ef"
 [[files]]
 file = "kubejs/assets/wildernature/lang/en_us.json"
 hash = "ed1dd1560a6e7a900e61709af69801cd7f385751c934f7a2355bc4ed9ae0ed32"
+
+[[files]]
+file = "kubejs/client_scripts/emote_wheel.js"
+hash = "89561b828290c0fb9fed2033922c112ad0890c67679328ce1a071552ce0ba327"
 
 [[files]]
 file = "kubejs/client_scripts/hide_duplicates.js"

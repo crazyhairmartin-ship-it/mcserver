@@ -1,0 +1,88 @@
+{
+ "name": "Reece",
+ "description": "Tavern, court and street",
+ "author": "FOTF",
+ "emotes": {
+  "beckon": {
+   "look": false,
+   "order": 0
+  },
+  "think": {
+   "look": false,
+   "order": 1
+  },
+  "point": {
+   "look": true,
+   "order": 2
+  },
+  "warm_hands": {
+   "look": true,
+   "order": 3
+  },
+  "doze": {
+   "look": false,
+   "order": 4
+  },
+  "curtsy": {
+   "look": false,
+   "order": 5
+  },
+  "oath": {
+   "look": false,
+   "order": 6
+  },
+  "pray": {
+   "look": false,
+   "order": 7
+  },
+  "sword_salute": {
+   "look": false,
+   "order": 8,
+   "item": "minecraft:iron_sword"
+  },
+  "toast": {
+   "look": true,
+   "order": 9,
+   "item": "brewery:beer_mug",
+   "sound": {
+    "id": "minecraft:entity.villager.celebrate",
+    "volume": 0.6
+   }
+  },
+  "drink": {
+   "look": false,
+   "order": 10,
+   "item": "brewery:beer_mug",
+   "sound": {
+    "id": "minecraft:entity.generic.drink",
+    "volume": 0.6
+   }
+  },
+  "play_lute": {
+   "look": false,
+   "order": 11,
+   "item": "immersive_melodies:lute",
+   "sound": {
+    "id": "minecraft:block.note_block.guitar",
+    "volume": 0.5
+   }
+  },
+  "read": {
+   "look": false,
+   "order": 12,
+   "item": "minecraft:book"
+  },
+  "jig": {
+   "look": false,
+   "order": 13
+  },
+  "march": {
+   "look": true,
+   "order": 14
+  },
+  "stretch": {
+   "look": false,
+   "order": 15
+  }
+ }
+}
