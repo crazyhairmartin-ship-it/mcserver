@@ -1,5 +1,8 @@
 {
   "curios.identifier.lantern": "Lantern",
   "subtitles.fotf.reece.child.talk": "Child chatters",
-  "subtitles.fotf.reece.child.happy": "Child laughs"
+  "subtitles.fotf.reece.child.happy": "Child laughs",
+  "block.fotf.oak_monkey_bars": "Oak Monkey Bars",
+  "block.fotf.spruce_monkey_bars": "Spruce Monkey Bars",
+  "block.fotf.birch_monkey_bars": "Birch Monkey Bars"
 }

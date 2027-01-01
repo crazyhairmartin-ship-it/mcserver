@@ -10,8 +10,9 @@
 
 const REECE_SEAT_AREA = [3248, -4240, 3647, -4032] // x, z to x, z; from the beggars' camp to the last farm
 const REECE_SEAT_HEIGHTS = [3, 5] // sections, y 48 to 95
-const REECE_SEAT_IS = /[:_](chair|armchair|stool|bench|sofa|couch|loveseat|pew)(_|$)/
-const REECE_SEAT_ISNT = /work|craft|potting|saw/
+const REECE_SEAT_IS = /[:_](chair|armchair|stool|bench|sofa|couch|loveseat|pew|swing|spring_horse)(_|$)/
+const REECE_SEAT_ISNT = /work|craft|potting|saw|frame/
+const REECE_SEAT_PLAY = /^fotf:\w+_(swing|spring_horse)$/ // for children only (playground.js)
 const REECE_SEAT_LOW = 0.59 // how far a grown-up's feet are below the seat (thighs on it, legs bent: villager.jem)
 const REECE_SEAT_LOW_CHILD = 0.27
 
@@ -57,7 +58,7 @@ function reeceSeatAt(level, x, y, z) {
   })
   let facing = /facing=(\w+)/.exec(state)
   let yaw = facing ? { south: 0, west: 90, north: 180, east: -90 }[facing[1]] : null
-  return { x: x, y: y, z: z, yaw: yaw == null ? null : yaw, top: top > 0.8 || top < 0.1 ? 0.5 : top }
+  return { x: x, y: y, z: z, yaw: yaw == null ? null : yaw, top: top > 0.8 || top < 0.1 ? 0.5 : top, play: REECE_SEAT_PLAY.test(String(block.id)) }
 }
 
 function reeceSeatLook(level, number) { // one chunk
@@ -138,7 +139,7 @@ function reeceSeatTaken(level, seat) {
 
 global.REECE_SEAT_NEAR = (who, at, reach, box, not) => {
   let inside = (s, b) => s.x >= b[0] && s.x < b[0] + b[2] && s.z >= b[1] && s.z < b[1] + b[3]
-  let near = Object.keys(reeceSeatList).map(key => reeceSeatList[key]).filter(s => Math.abs(s.y - at[1]) < (box ? 3 : 12) && Math.abs(s.x - at[0]) <= reach && Math.abs(s.z - at[2]) <= reach &&
+  let near = Object.keys(reeceSeatList).map(key => reeceSeatList[key]).filter(s => (!s.play || who.isBaby()) && Math.abs(s.y - at[1]) < (box ? 3 : 12) && Math.abs(s.x - at[0]) <= reach && Math.abs(s.z - at[2]) <= reach &&
     (!box || inside(s, box)) && !(not || []).some(b => inside(s, b)))
   while (near.length) {
     let seat = near.splice(Math.floor(Math.random() * near.length), 1)[0]

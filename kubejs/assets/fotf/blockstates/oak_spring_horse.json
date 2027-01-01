@@ -1,0 +1,1 @@
+{"variants":{"facing=north":{"model":"fotf:block/oak_spring_horse"},"facing=east":{"model":"fotf:block/oak_spring_horse","y":90},"facing=south":{"model":"fotf:block/oak_spring_horse","y":180},"facing=west":{"model":"fotf:block/oak_spring_horse","y":270}}}

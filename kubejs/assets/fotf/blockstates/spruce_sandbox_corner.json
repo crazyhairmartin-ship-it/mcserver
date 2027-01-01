@@ -1,0 +1,1 @@
+{"variants":{"facing=north":{"model":"fotf:block/spruce_sandbox_corner"},"facing=east":{"model":"fotf:block/spruce_sandbox_corner","y":90},"facing=south":{"model":"fotf:block/spruce_sandbox_corner","y":180},"facing=west":{"model":"fotf:block/spruce_sandbox_corner","y":270}}}
