@@ -62,6 +62,7 @@ const REECE_KEEPERS = [ // trades: [emeralds, what for, how many]
 ]
 
 const REECE_KEEPER_OWN = 'reeceOwnTrades'
+const REECE_KEEPER_LOST = 1200 // ticks without a way to the counter before they go home
 let $ReeceOffers = Java.loadClass('net.minecraft.world.item.trading.MerchantOffers')
 let $ReeceOffersRead = $ReeceOffers['(net.minecraft.nbt.CompoundTag)']
 let $ReeceOffer = Java.loadClass('net.minecraft.world.item.trading.MerchantOffer')['(net.minecraft.world.item.ItemStack,net.minecraft.world.item.ItemStack,int,int,float)']
@@ -114,10 +115,24 @@ global.REECE_KEEPERS_STEP = (server, who, trip, open) => {
   let keeper = reeceKeeperOf(who)
   if (!keeper || !open || !reeceKeeperBuilt(server.overworld(), keeper)) {
     global.REECE_KEEPER_OFFERS(who, null)
+    who.removeEffect('minecraft:slowness')
     return false
   }
-  let there = global.REECE_DAYS_WALK(who, keeper.at, 0.5)
-  if (global.REECE_DAYS_FAR(who, keeper.at) > 1.3) return there
+  if (global.REECE_DAYS_FAR(who, keeper.at) > 1.3) {
+    who.removeEffect('minecraft:slowness')
+    if (global.REECE_DAYS_WALK(who, keeper.at, 0.5)) {
+      trip.lost = 0
+      return true
+    }
+    let now = server.tickCount
+    if (!trip.lost) trip.lost = now
+    if (now - trip.lost > REECE_KEEPER_LOST) return false
+    global.REECE_DAYS_REST(who) // one bad step doesn't shut the shop: look for a way again
+    return true
+  }
+  trip.lost = 0
+  global.REECE_DAYS_REST(who)
+  who.potionEffects.add('minecraft:slowness', 80, 9, true, false) // or they stroll off between two looks; wears off by itself
   if (trip.step === 'opening') {
     trip.step = 'keeping'
     global.REECE_KEEPER_OFFERS(who, keeper.trades)

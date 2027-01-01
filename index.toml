@@ -4658,7 +4658,7 @@ hash = "cace3d601c99353bdc941061eca07643edbdb9d46300b38c7dd22c35f2de2101"
 
 [[files]]
 file = "kubejs/server_scripts/reece_keepers.js"
-hash = "27a66a5ec0ac21c1cbd9bb2104f806e1ca1ca17cbd9c84eb41db2987b9f74900"
+hash = "43ba84f5487325248d0da82c07c71e375061e8c218bff8886c330678dfd07265"
 
 [[files]]
 file = "kubejs/server_scripts/reece_lock.js"
