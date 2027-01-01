@@ -4790,7 +4790,7 @@ hash = "df18b65f44cb7bc5db37d9366fa63747a7de0392f2d8e4d94917166c605036ef"
 
 [[files]]
 file = "kubejs/server_scripts/reece_days.js"
-hash = "aebd57acdf210e503be33be2e7787b09d041ea3671cbba93ea2f5d7210cd974a"
+hash = "ebdaa84b514184866dfcf9d5badb756e6fe9517550e9c33ee9c3c31a6013e11c"
 
 [[files]]
 file = "kubejs/server_scripts/reece_families.js"
@@ -4826,7 +4826,11 @@ hash = "411f510d5022bb53d4261f555a475e7b86d58cd3681cad0bcc56e0750a333714"
 
 [[files]]
 file = "kubejs/server_scripts/reece_pets.js"
-hash = "c1fb8dfeeedb45b544c7b1285620290667b47a123559bdd2e57498c4ad9303be"
+hash = "9bd860e240f509be831218cf1415ef7f7fb8db20f3f791113b5a5670bc8a5978"
+
+[[files]]
+file = "kubejs/server_scripts/reece_playground.js"
+hash = "d5d845220a7b00ecf45565f9a3c122b97e4c45256be4befc45fe31c4d1677654"
 
 [[files]]
 file = "kubejs/server_scripts/reece_safety.js"

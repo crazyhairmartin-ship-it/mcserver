@@ -4,7 +4,8 @@
 // for a moment, and carry home what they came for. Or they visit a place for a while, or rest on a bench (reece_seats.js). Every
 // day of the week has something people do more of (REECE_WEEK), and in the evening some go to the tavern, the guild or the
 // observatory before they go home. Those with kin at work bring them something to eat (REECE_VISIT). Nine children (tag reece_child, made and kept up here) have lessons in the
-// schoolhouse in the morning with one of the residents teaching, play on the picnic lawn or by the fountain afterwards,
+// schoolhouse in the morning with one of the residents teaching, play on the playground afterwards (reece_playground.js), later on
+// the picnic lawn or by the fountain on some days,
 // and go home for the evening, or when it rains. Towards nightfall everybody walks home.
 //
 // It works by setting the place a villager wants to walk to in its own memory, so they walk, open doors and flee as they
@@ -106,7 +107,7 @@ const REECE_LESSONS = [2000, 5600]
 const REECE_PLAYTIME = [5600, 10800]
 const REECE_BLACKBOARD = [3408, 65, -4132]
 const REECE_TEACHER = { at: [3407, 64, -4131], see: [3401, 65, -4131] }
-const REECE_PLAY = [[3403, 63, -4073], [3379, 67, -4129], [3409, 63, -4104]] // the picnic lawn, the fountain, the statue
+const REECE_PLAY = [[3403, 63, -4073], [3379, 67, -4129], [3399, 63, -4121]] // the picnic lawn, the fountain, the playground (REECE_PLAYGROUND in reece_playground.js)
 const REECE_PLAY_REACH = 10
 const REECE_HOMEWARD = [10800, 15800]
 const REECE_DARK = 12300 // from here on nothing can hurt whoever is still out
@@ -162,7 +163,7 @@ function reeceDaysFar(who, at) {
 
 function reeceDaysAway(who) {
   let brain = who.getBrain()
-  return reeceClimbs[String(who.uuid)] != null || who.isSleeping() || who.getTradingPlayer() != null || who.isPassenger() && !global.REECE_SEATED(String(who.uuid)) && !global.REECE_AFLOAT(String(who.uuid)) || who.isLeashed() ||
+  return reeceClimbs[String(who.uuid)] != null || reecePlayAloft(String(who.uuid)) || who.isSleeping() || who.getTradingPlayer() != null || who.isPassenger() && !global.REECE_SEATED(String(who.uuid)) && !global.REECE_AFLOAT(String(who.uuid)) || who.isLeashed() ||
     brain.isActive($ReeceActivity.PANIC) || brain.isActive($ReeceActivity.HIDE) || brain.isActive($ReeceActivity.RAID)
 }
 
@@ -918,17 +919,26 @@ function reeceDaysPause(child, place) {
   return false
 }
 
+// Out of school everybody runs to the playground. Later it goes by the day.
+function reeceDaysPlayground(day, hour) {
+  return hour <= 8200 || day % REECE_PLAY.length === 2
+}
+
 function reeceDaysChildren(server, day, hour, dry) {
   let roster = global.REECE_ROSTER()
-  if (dry && hour >= REECE_PLAYTIME[0] && hour < REECE_PLAYTIME[1] - 1300) global.REECE_GAME_DUE(REECE_CHILDREN.map(c => reeceDaysPeople.children[c.name]).filter(child => child && child.isAlive()), REECE_PLAY[(day + (hour > 8200 ? 1 : 0)) % REECE_PLAY.length], day)
+  let playground = reeceDaysPlayground(day, hour)
+  let place = REECE_PLAY[playground ? 2 : day % REECE_PLAY.length]
+  if (dry && playground && hour >= REECE_PLAYTIME[0] && hour < REECE_PLAYTIME[1]) global.REECE_PLAYGROUND_OPEN()
+  if (dry && !playground && hour < REECE_PLAYTIME[1] - 1300) global.REECE_GAME_DUE(REECE_CHILDREN.map(c => reeceDaysPeople.children[c.name]).filter(child => child && child.isAlive()), place, day)
   REECE_CHILDREN.forEach(c => {
     let child = reeceDaysPeople.children[c.name]
     if (!child || !child.isAlive()) return
     if (child.getAge() > -20000) child.setAge(-24000) // they stay children
+    if (global.REECE_ON_TURN(String(child.uuid)) && !(dry && playground && hour >= REECE_PLAYTIME[0] && hour < REECE_PLAYTIME[1])) return // they are about to stop
     if (reeceDaysBusy(child)) return
     if (hour >= REECE_LESSONS[0] && hour < REECE_LESSONS[1]) return
     if (dry && hour >= REECE_PLAYTIME[0] && hour < REECE_PLAYTIME[1]) {
-      let place = REECE_PLAY[(day + (hour > 8200 ? 1 : 0)) % REECE_PLAY.length]
+      if (playground) return global.REECE_PLAYGROUND_TURN(child)
       if (global.REECE_PLAYING(String(child.uuid))) return delete reeceRoutes[String(child.uuid)]
       if (reeceDaysPause(child, place)) return
       if (reeceDaysFar(child, place) > REECE_PLAY_REACH) reeceDaysWalk(child, place, 0.6)
