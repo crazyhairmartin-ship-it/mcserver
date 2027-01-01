@@ -13,7 +13,9 @@ from pathlib import Path
 
 HERE = Path(__file__).resolve().parent
 sys.path.insert(0, str(HERE))
-import homes  # noqa: E402
+import homes
+import lettering  # noqa: E402
+import shops  # noqa: E402
 import survey  # noqa: E402
 from homes import PATH, STONE  # noqa: E402
 from draft import DIRS  # noqa: E402
@@ -57,6 +59,13 @@ PLOTS = {
     "highstreet": dict(at=(3465, -4164), front="north", ground=67, old=[(3466, -4163, 9, 7)], start=[(6, 9), (11, 9)], signs=[((7, 3, 8), 3, "High Street"), ((10, 3, 8), 1, "High Street")]),
     "marsh": dict(at=(3418, -4100), front="west", ground=62, old=[(3419, -4098, 9, 9)], tweak=lake_front, signs=[((3, 3, 10), 2, "Lake Street")]),
     "morcar": dict(at=(3442, -4136), front="north", ground=63, old=[(3443, -4134, 7, 8)], start=[(5, 10)], signs=[((4, 3, 9), 5, "Carter Street")]),
+    "icecream": dict(at=(3382, -4067), front="north", ground=62, old=[(3383, -4067, 7, 7)], signs=[((6, 2, 8), 5, "Shore Street")], names=[((5, 4, 8), "The Merry Churn", "pixelify")]),
+    "wineshop": dict(at=(3423, -4162), front="south", ground=66, old=[(3426, -4161, 9, 7)], signs=[((5, 3, 8), 2, "Merchant Row")], names=[((6, 5, 8), "The Crooked Cork", "jacquard")]),
+    "teahouse": dict(at=(3381, -4124), front="south", ground=63, old=[(3381, -4125, 7, 8)], signs=[((3, 3, 6), 2, "School Lane")], names=[((4, 5, 6), "The Singing Kettle", "pixelify")]),
+    "cheesery": dict(at=(3462, -4149), front="north", ground=66, old=[(3463, -4149, 9, 7)], signs=[((4, 3, 7), 5, "Merchant Row")], names=[((5, 5, 7), "The Ripe Wheel", "silkscreen")]),
+    "flowershop": dict(at=(3478, -4132), front="west", ground=65, old=[(3478, -4131, 7, 7)], signs=[((3, 2, 8), 2, "Copperpot Lane")], names=[((4, 4, 8), "Petal & Thorn", "pixelify")]),
+    "bookshop": dict(at=(3351, -4119), front="south", ground=66, old=[(3351, -4119, 9, 9)], signs=[((3, 3, 8), 4, "Old Lane")], names=[((4, 5, 8), "The Turned Leaf", "jacquard")]),
+    "petshop": dict(at=(3358, -4105), front="east", ground=63, old=[(3360, -4105, 7, 9)], signs=[((1, 2, 8), 3, "Castle Street")], names=[((3, 4, 8), "Paw & Whisker", "pixelify")]),
 }
 # what was put right after Dylan had walked round them (2026-12-31): glass at the sides of the bays, no shelves or chimneys behind windows, landings before doors
 TOUCHUPS = {n: {(x, y, z): b for x, y, z, b in v} for n, v in json.loads((HERE / "home_touchups.json").read_text()).items()}
@@ -66,9 +75,7 @@ LATE = re.compile(r"lantern|torch|carpet|_door|bed\[|candle|chain|flower_box|shu
 
 def number_sign(number, street):
     """as lettering.py writes them: the number large, the street under it, black on plain canvas"""
-    size = {"Guild Street": ("15_m5h5", "9h5_2"), "North Street": ("15_m5h5", "9h5_2"), "Carter Street": ("15_m5h5", "9_2h5")}.get(street, ("15_m6", "10_2"))
-    lines = ['{"text":""}', f'{{"font":"fotf:s/silkscreen_{size[0]}","text":"{number}"}}', f'{{"font":"fotf:s/vt323_{size[1]}","text":"{street}"}}', '{"text":""}']
-    return "{is_waxed:1b,front_text:{color:\"black\",has_glowing_text:0b,messages:[" + ",".join(f"'{t}'" for t in lines) + "]}}"
+    return "{is_waxed:1b,front_text:{color:\"black\",has_glowing_text:0b,messages:" + lettering.number(str(number), street) + "}}"
 
 
 def around(p, n):
@@ -79,7 +86,7 @@ class Plan:
     def __init__(self, world, name):
         self.world, self.name, self.put, self.warn, self.laid = world, name, {}, [], False
         p = PLOTS[name]
-        home = homes.HOMES[name]().bare()
+        home = {**homes.HOMES, **shops.SHOPS}[name]().bare()
         if "tweak" in p:
             p["tweak"](home)
         self.r = next(r for r in range(4) if home.turned(r)[3] == p["front"])
@@ -104,6 +111,10 @@ class Plan:
             if soft(self.name_at(at[0] - i, at[1], at[2] - k)) or self.name_at(*at) != AIR:
                 self.warn.append((at, "no room for the number"))
             self.put[at] = f"farmersdelight:canvas_wall_sign[facing={p['front']}]" + number_sign(number, street)
+        for (a, b, c), text, face in p.get("names", ()):  # what a shop is called, on a board under the eaves over its door
+            a, c = self.cell(a, c)
+            says = f"{{color:\"black\",has_glowing_text:0b,messages:{lettering.messages(text, 'hanging', face)}}}"
+            self.put[self.x + a, self.y + b, self.z + c] = f"farmersdelight:hanging_canvas_sign[attached=false,rotation={4 * ['south', 'west', 'north', 'east'].index(p['front'])}]{{is_waxed:1b,front_text:{says},back_text:{says}}}"
         self.paths = [self.path(*cell) for cell in p.get("start", ())]
 
     def was(self, x, y, z):

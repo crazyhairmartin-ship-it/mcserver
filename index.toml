@@ -3214,7 +3214,7 @@ hash = "8c307ef8ef240e4f2aa097c715f7e30499299db75d77cbe232927751bd18b6ce"
 
 [[files]]
 file = "kubejs/data/carryon/tags/entity_types/entity_blacklist.json"
-hash = "d921638a92c449237aeb516564720c50c3fe2c5341353373c1fa506998b49ab4"
+hash = "6fa85917460754a0d8ed103899a56bbf595b40f6bef4d43f3960455de70da9d0"
 
 [[files]]
 file = "kubejs/data/cataclysm/curios/entities/slots.json"
@@ -4409,6 +4409,10 @@ file = "kubejs/server_scripts/fish_fillet_tags.js"
 hash = "80d3641f176a87625f5bda0d1e3dcb550fec30bc15cd800c28c0a6e459c00b59"
 
 [[files]]
+file = "kubejs/server_scripts/flat_pictures.js"
+hash = "532b63bc3ec2ae0f890619db71720eecc55114a9d4dbee2affcaf7ff0a71ac56"
+
+[[files]]
 file = "kubejs/server_scripts/furniture_tags.js"
 hash = "12426fe4a61f20ea6e7895a679eb63d4c723353af5a2d3fbcb1cd8ebcd0d5c77"
 
@@ -4510,7 +4514,7 @@ hash = "cf925f9f5f56ea96c30b37cd3b6ac3ef4f5c2cd2540d4ae71bb1b077d64ff588"
 
 [[files]]
 file = "kubejs/server_scripts/reece_days.js"
-hash = "9b9f60d1de0a7e8d78f975095aba8b8f5a2a0ae92b8d8929134564fb3510cebe"
+hash = "ae7136bf542582b23eec90976235cf711f0ec04b1d8dd11d7491d486587754b6"
 
 [[files]]
 file = "kubejs/server_scripts/reece_families.js"
@@ -4519,6 +4523,10 @@ hash = "8a102ffa610f75f96ef00660ee8744676310994b5eaabd7f8667cbfe7a5f4dd2"
 [[files]]
 file = "kubejs/server_scripts/reece_hiring.js"
 hash = "cace3d601c99353bdc941061eca07643edbdb9d46300b38c7dd22c35f2de2101"
+
+[[files]]
+file = "kubejs/server_scripts/reece_keepers.js"
+hash = "fae6f90ed39db225ed14446b90f2db2ec2c1d6428715bb4ba29b33f0792e080f"
 
 [[files]]
 file = "kubejs/server_scripts/reece_lock.js"
@@ -4550,7 +4558,7 @@ hash = "41b7f9884497fd35c3763103518de3be63ebdbeba5288ef99b76a12119d08ccd"
 
 [[files]]
 file = "kubejs/server_scripts/reece_talk.js"
-hash = "f3cdef6016190edbe456239d6d58b4c25660ee8b38a6216dde853011d1028509"
+hash = "b6613018411bc27128ed82c97b5630e9f36f7fa3314fbdbcc84b74aad46149ac"
 
 [[files]]
 file = "kubejs/server_scripts/reece_talk_lines.js"

@@ -183,7 +183,7 @@ function reeceTalkGoOn(talk) {
   }
   if (reeceTalkTicks < talk.at) return
   if (talk.next >= talk.lines.length) return reeceTalkEnd(talk)
-  let words = talk.lines[talk.next].replace('{a}', a.name).replace('{b}', b.name)
+  let words = talk.lines[talk.next].replace(/\{a\}/g, a.name).replace(/\{b\}/g, b.name)
   let ticks = reeceTalkTime(words)
   reeceTalkSay(talk.pair[talk.next % 2], words, ticks)
   talk.next++
@@ -304,8 +304,8 @@ function reeceTalkRound(server) {
     let home = global.REECE_KIN_OF(p.name).filter(one => one.kin !== 'elder' && one.kin !== 'grown')
     let asks = home.length && !wet && Math.random() < 0.2
     if (asks) lines = p.kind === 'child' ? hello.kinChild : hello.kin
-    let words = reeceTalkFresh(lines).replace('{player}', name)
-    if (asks) words = words.replace('{kin}', reeceTalkPick(home).name)
+    let words = reeceTalkFresh(lines).replace(/\{player\}/g, name)
+    if (asks) words = words.replace(/\{kin\}/g, reeceTalkPick(home).name)
     reeceTalkSay(p, words, reeceTalkTime(words))
     if (String(p.who.type) === 'minecraft:villager') global.REECE_DAYS_LOOK(p.who, player)
     reeceGreeted[name] = reeceTalkTicks + REECE_GREET_GAP
@@ -357,7 +357,7 @@ function reeceTalkRound(server) {
       let theirs = kin.length && a.kind !== 'child' && Math.random() < 0.15
       let words = reeceTalkFresh(theirs ? global.REECE_LINES.mutters.kin : global.REECE_LINES.mutters[a.trade] || global.REECE_LINES.mutters.resident)
       if (!theirs && reeceTalkManner(a) && Math.random() < REECE_TALK_OWN) words = reeceTalkFresh(global.REECE_VOICES[reeceTalkManner(a)].mutter)
-      if (theirs) words = words.replace('{kin}', reeceTalkPick(kin).name)
+      if (theirs) words = words.replace(/\{kin\}/g, reeceTalkPick(kin).name)
       reeceTalkSay(a, words, reeceTalkTime(words))
     }
   }

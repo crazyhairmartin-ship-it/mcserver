@@ -562,8 +562,10 @@ function reeceDaysOut(server, now, day, hour, dry) {
   let open = hour >= REECE_SHOP_HOURS[0] && hour < REECE_SHOP_HOURS[1]
   let out = Object.keys(reeceTrips).length
   let there = {}
+  let isFree = who => who.isAlive() && !who.isBaby() && !reeceTrips[String(who.uuid)] && String(who.uuid) !== reeceTeacher && !reeceDaysBusy(who)
+  global.REECE_KEEPERS_DUE(server, reeceDaysPeople.residents.filter(isFree), open, now).forEach(due => { reeceTrips[String(due.who.uuid)] = due.trip }) // the shops (reece_keepers.js)
   if (!Object.keys(reeceTrips).some(id => reeceTrips[id].grapes)) { // the grape harvest (reece_vintner.js)
-    let free = reeceDaysPeople.residents.filter(who => who.isAlive() && !who.isBaby() && !reeceTrips[String(who.uuid)] && String(who.uuid) !== reeceTeacher && !reeceDaysBusy(who))
+    let free = reeceDaysPeople.residents.filter(isFree)
     let harvest = global.REECE_GRAPES_TRIP(server, free, day, hour, dry, now)
     if (harvest) reeceTrips[String(harvest.who.uuid)] = harvest.trip
   }
@@ -593,6 +595,10 @@ function reeceDaysOut(server, now, day, hour, dry) {
     if (hour >= REECE_DARK) who.potionEffects.add('minecraft:resistance', 100, 4, true, false)
     if (trip.grapes && trip.step !== 'home') {
       if (!reeceDaysBusy(who) && !global.REECE_GRAPES_STEP(server, who, trip, hour, dry, now)) reeceDaysLeave(server, who, trip, now)
+      return
+    }
+    if (trip.keeper && trip.step !== 'home') {
+      if (!reeceDaysBusy(who) && !global.REECE_KEEPERS_STEP(server, who, trip, open)) reeceDaysLeave(server, who, trip, now)
       return
     }
     if (now - trip.since > REECE_TRIP_TICKS) return reeceDaysDone(who, trip)

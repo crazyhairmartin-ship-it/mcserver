@@ -4,6 +4,18 @@
     {
       "id": "adorablehamsterpets:hamster",
       "required": false
+    },
+    {
+      "id": "camerapture:picture_frame",
+      "required": false
+    },
+    {
+      "id": "minecraft:interaction",
+      "required": false
+    },
+    {
+      "id": "minecraft:item_display",
+      "required": false
     }
   ]
 }
