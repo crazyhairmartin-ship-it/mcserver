@@ -5571,6 +5571,11 @@ hash = "200f79b635a087841698c85ac7028f0a1fac2cc4ffae1d59ff3f07a94abfe70e"
 metafile = true
 
 [[files]]
+file = "mods/offgrid.pw.toml"
+hash = "1706917b53023fc6aed0bd9facf69315cbca76bb94247bd31d3f8521387e1624"
+metafile = true
+
+[[files]]
 file = "mods/open-parties-and-claims.pw.toml"
 hash = "886f3722a29c459baaf5fc3608be5e2bb0fad98bf963b0b8a4a0cb495474f9d2"
 metafile = true

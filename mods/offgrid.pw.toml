@@ -1,0 +1,13 @@
+name = "Offgrid"
+filename = "offgrid-forge-2.0.1-1.20.1.jar"
+side = "both"
+
+[download]
+hash-format = "sha1"
+hash = "01a7b9022d1070b6a78a71cd8262d94e74917098"
+mode = "metadata:curseforge"
+
+[update]
+[update.curseforge]
+file-id = 10754487
+project-id = 1722735
