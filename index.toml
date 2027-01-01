@@ -4573,6 +4573,10 @@ file = "kubejs/server_scripts/long_climbing_rope.js"
 hash = "08d0cf09fccbf79e3391e7496b483041a0d222102eb5955cc01f2124f0ebee73"
 
 [[files]]
+file = "kubejs/server_scripts/magnets_off.js"
+hash = "b47442a3067c01f90fa4ce19c54e8ca72a3da2f0f5628469b7221cf4546c1c1d"
+
+[[files]]
 file = "kubejs/server_scripts/mail_carrier_size.js"
 hash = "b9d8dc81aed4e21285f60681d9bc63407c663e6e0f0728391b8d92f3f4f8d489"
 
