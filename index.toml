@@ -3894,7 +3894,7 @@ hash = "e396e09de8fd05f74422d26c686d60a18015831838f1b2103ead4a5c37d9a775"
 
 [[files]]
 file = "kubejs/data/fotf/reece/roster.json"
-hash = "73febbe284089d1589a6f654e6987b0bed1c839b14401e4489ae9445f6d4ff73"
+hash = "c6ba3aae3afb42ab59195bd1333ef14e775c659ce4a7abfdbed4e49f9fd36069"
 
 [[files]]
 file = "kubejs/data/fotf/reece/streets.json"
@@ -4718,7 +4718,7 @@ hash = "c1fb8dfeeedb45b544c7b1285620290667b47a123559bdd2e57498c4ad9303be"
 
 [[files]]
 file = "kubejs/server_scripts/reece_safety.js"
-hash = "89c08c8f17b2825df1759a97e9d1fe43716b8672c321a4aba7c57049f3760d33"
+hash = "fa9e0d8cbe9c2247281fca0d3d553a2d5ad2acda0f8ff09cf6939104cee5425a"
 
 [[files]]
 file = "kubejs/server_scripts/reece_seats.js"
@@ -4754,7 +4754,7 @@ hash = "c8d0bd80aa09e3b29bbe87e3b3ae96e3170bb62958b738de7198baa8b32fadfa"
 
 [[files]]
 file = "kubejs/server_scripts/reece_wildlife.js"
-hash = "17b4e6222cb9f38e3865ce8732f75a39870c5edc8c9272a5a61cbc5e081ffc50"
+hash = "fbb2bd08dc8b27b5077fef9a6bbb224220d83f60b40fc2d942bb91972e3f71d3"
 
 [[files]]
 file = "kubejs/server_scripts/saddle_recipe.js"

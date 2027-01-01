@@ -2716,7 +2716,7 @@
    "id": "fisherman_1",
    "entity": "workers:fisherman",
    "name": "Fisher Fenwick",
-   "home": [3358, 65, -4058],
+   "home": [3356, 65, -4060],
    "store": "dock",
    "area": {
     "type": "workers:fishingarea",
@@ -3078,7 +3078,7 @@
    "id": "merchant_3",
    "entity": "workers:merchant",
    "name": "Butcher Hamo",
-   "home": [3449, 67, -4145],
+   "home": [3447, 67, -4145],
    "store": "market",
    "area": {
     "type": "workers:marketarea",

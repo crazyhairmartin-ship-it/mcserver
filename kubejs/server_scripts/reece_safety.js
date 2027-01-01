@@ -162,6 +162,20 @@ function reeceFeed(server, roster, entry, worker, crowded) {
   console.info(`[reece] fed ${entry.id} ${eaten}`)
 }
 
+// The mod puts a worker out of their home when nobody has been seen asleep in it for an hour of play, as when the nights are
+// skipped; and then no home is good enough for them, and at dusk they all stop wherever they are and stay there till morning.
+// So their home stays theirs, asleep or not.
+function reeceKeepHome(server, entry, worker) {
+  let home = global.REECE_FIND_AREA(server, 'workers:homearea', entry.home)
+  if (!home) return
+  if (!home.isResidentOf(worker.uuid)) {
+    home.setResident(worker.uuid, worker.getName().getString())
+    home.setPlayerHome(true)
+    console.info(`[reece] ${entry.id} has their home back`)
+  } else home.updateResidentSeen()
+  if (worker.homeAreaUUID == null || String(worker.homeAreaUUID) !== String(home.uuid)) worker.homeAreaUUID = home.uuid
+}
+
 function reeceWorkers(server, roster, state) {
   let level = server.overworld()
   let found = reeceSafetyWorkers(server, roster)
@@ -193,6 +207,7 @@ function reeceWorkers(server, roster, state) {
       missing.remove(id)
       let worker = copies.length > 1 ? reeceDedupe(server, entry, copies) : copies[0]
       uuids.putString(id, String(worker.uuid))
+      reeceKeepHome(server, entry, worker)
       if (worker.getHunger() <= REECE_SOON) peckish[entry.store] = (peckish[entry.store] || 0) + 1
       reeceFeed(server, roster, entry, worker, (peckish[entry.store] || 0) > REECE_AT_TABLE)
 
