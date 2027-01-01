@@ -323,6 +323,42 @@ function reeceBackToWork(entry, worker, roster) {
   if (!reeceStuck[entry.id] || !reeceStuck[entry.id][2]) console.info(`[reece] ${entry.id} back to work`)
 }
 
+// Animals crowd round a herder who holds their food. The one meant to be fed can end up behind the others, a hand's breadth
+// out of reach (2.4 blocks), and then the herder and the whole herd stand there for good: the herder has stopped and waits
+// for it, they have arrived and wait for the food. So elbow through towards it, and if that won't do, on to the next one.
+const REECE_ELBOW = 5 // seconds without getting at the same animal
+let reeceHerding = {} // id: [the animal, seconds standing there, x, z]
+function reeceHerdUnstick(level, id, worker) {
+  let goal = null
+  worker.goalSelector.getRunningGoals().forEach(running => {
+    if (String(running.getGoal().getClass().getSimpleName()) === 'AnimalFarmerWorkGoal') goal = running.getGoal()
+  })
+  let animal = goal && /^(BREED|SPECIAL_TASK|SLAUGHTER)$/.test(String(goal.state)) ? goal.animal : null
+  if (!animal) {
+    delete reeceHerding[id]
+    return
+  }
+  let before = reeceHerding[id]
+  if (!before || before[0] !== String(animal.uuid) || Math.abs(worker.x - before[2]) + Math.abs(worker.z - before[3]) > 0.7) {
+    reeceHerding[id] = [String(animal.uuid), 0, worker.x, worker.z]
+    return
+  }
+  if (++before[1] < REECE_ELBOW) return
+  let [dx, dz] = [animal.x - worker.x, animal.z - worker.z]
+  let off = Math.sqrt(dx * dx + dz * dz)
+  if (before[1] < REECE_ELBOW + 3 && off < 5) {
+    let step = Math.min(1, off - 1.8) / off
+    let rise = step <= 0 ? null : [0, 0.5, 1, -0.5, -1].filter(up => level.noCollision(worker, worker.getBoundingBox().move(dx * step, up, dz * step)))[0]
+    if (rise != null) worker.teleportTo(worker.x + dx * step, worker.y + rise, worker.z + dz * step)
+    before[2] = worker.x
+    before[3] = worker.z
+    return
+  }
+  goal.animal = null
+  delete reeceHerding[id]
+  console.info(`[reece] ${id} couldn't get at a ${animal.type}, on to the next`)
+}
+
 function reeceUnstick(server, roster) {
   let level = server.overworld()
   let uuids = server.persistentData.getCompound('reece').getCompound('uuid')
@@ -334,6 +370,7 @@ function reeceUnstick(server, roster) {
       worker.stopRiding()
       console.info(`[reece] ${entry.id} out of a vehicle`)
     }
+    if (entry.entity === 'workers:animal_farmer') reeceHerdUnstick(level, entry.id, worker)
     reeceBackToWork(entry, worker, roster)
     let last = reeceStuck[entry.id]
     if (!last || Math.abs(worker.x - last[0]) + Math.abs(worker.z - last[1]) > 0.7) {
