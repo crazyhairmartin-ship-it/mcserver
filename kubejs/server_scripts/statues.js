@@ -28,7 +28,7 @@ function statueSlot(gui, n, row) {
 function statueMenu(gui, level, at) {
   let carve = change => {
     let block = level.getBlock(at)
-    if (String(block.id) !== 'fotf:statue' || gui.player.distanceToSqr(at.x + 0.5, at.y + 0.5, at.z + 0.5) > 100) return
+    if (String(block.id) !== 'fotf:statue' || Math.hypot(gui.player.x - at.x - 0.5, gui.player.y - at.y, gui.player.z - at.z - 0.5) > 10) return
     block.set('fotf:statue', Object.assign({ facing: block.properties.facing, figure: block.properties.figure, pose: block.properties.pose }, change))
     level.server.runCommandSilent(`playsound minecraft:ui.stonecutter.take_result block @a[distance=..16] ${at.x} ${at.y} ${at.z} 0.7 0.9`)
     level.server.runCommandSilent(`particle minecraft:block minecraft:stone ${at.x + 0.5} ${at.y + 1} ${at.z + 0.5} 0.3 0.6 0.3 0 25`)

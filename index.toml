@@ -4906,7 +4906,7 @@ hash = "412bf83da2aa86b4baf7ae41144bcf05f8f4068bf7b32693f4dd5740f86299fb"
 
 [[files]]
 file = "kubejs/server_scripts/statues.js"
-hash = "0b2e31631edc946bf121ebc24e43120d1ffcb8ebf4d3bf2b3cc5848f8f07bc1c"
+hash = "d66ebeffc5c076ee17d0c0abc986197890ab8d494a7e2650ca727f96b9697cba"
 
 [[files]]
 file = "kubejs/server_scripts/stove_heat.js"
