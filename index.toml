@@ -412,7 +412,7 @@ hash = "aafde7cf0bff205dc1e3b5df93678cee6f62077e78f4020a63e68aa2e7534d7d"
 
 [[files]]
 file = "config/paxi/resourcepacks/reece-statues.zip"
-hash = "a9cf638d9b193a253f6ac409cafa1cc06b79e5dc74e2c61382720346e39785c9"
+hash = "b3ecd8c3ba38890c22496a5bf8065a4a3383bd77a0958b1fee43d53364fec578"
 
 [[files]]
 file = "config/paxi/resourcepacks/reece-villagers/assets/minecraft/optifine/cem/villager.properties"
@@ -1994,7 +1994,7 @@ hash = "6d370cb5667feb8296d6a9dd3589030dbd50e53e8093c1e0fee107f1ebf5fa23"
 
 [[files]]
 file = "kubejs/assets/fotf/blockstates/statue.json"
-hash = "3cc9136bcaa28677069138add11193ef39913a3ddc9dff954ac894883f4c236f"
+hash = "d1af5c350221c28036b679cb9e89812d5c1bb4152d7f958c41905f7b7db61eb6"
 
 [[files]]
 file = "kubejs/assets/fotf/blockstates/statue_dylan_guarding.json"
@@ -2506,7 +2506,7 @@ hash = "bfe448956604ac2836380f87aeb554f9e9b0cd4bc06bf653604c226a457aad5c"
 
 [[files]]
 file = "kubejs/assets/fotf/models/item/statue.json"
-hash = "9046546aca34ee04c674c84b3e5c03759b4ee992262c7b5f1796ef301cf39a7a"
+hash = "e9ca6e8b16ad8f810f22457b4f6ddf49cb9c02f63a5024c631975d65fd1163b8"
 
 [[files]]
 file = "kubejs/assets/fotf/models/item/statue_dylan_guarding.json"
@@ -5002,7 +5002,7 @@ hash = "3ad00bf5212c2233917d9fbfe5ea0debebd363d1906d8a36fa3f85bff89551d6"
 
 [[files]]
 file = "kubejs/startup_scripts/statue_list.js"
-hash = "38a094dc42eebd1c56e2d9a21923f44e122a741f7748a04f6a66e2212a8f8ca0"
+hash = "4a3c8f32a01d3d49dad59bd2c73f37afcae4f244fdaaabf3bda49b09f502065e"
 
 [[files]]
 file = "kubejs/startup_scripts/statues.js"

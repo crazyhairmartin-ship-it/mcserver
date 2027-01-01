@@ -17,6 +17,7 @@ KEY=[('Reece Castle',3374,-4092),('Reece Elementary',3406,-4131),('Market',3392,
 SQUARES=[('Library',3393,-4132),('Fountain Square',3372,-4130),('Playground',3400,-4120),('Tea Shop',3384,-4120),('Book Shop',3354,-4115),('Pet Shop',3361,-4100),('Ice Cream Shop',3386,-4071),('Wine Shop',3431,-4157),('Cheese Shop',3468,-4146),('Flower Shop',3481,-4122)]
 LEGEND='legend' in sys.argv  # Dylan, 2027-01-01: "just street names and no legend"; `town_pap.py legend` numbers the places and explains them
 if not LEGEND: KEY,SQUARES=[],[]
+BARE='bare' in sys.argv  # and not even the street names
 def tag(n,x,y):
     t=text(str(n)); k=3; tw=(t.shape[1]+4)*k; a=np.zeros((11,t.shape[1]+4,4),np.uint8); a[:]=(*INKC,255); a[1:-1,1:-1]=(244,224,178,255); a[2:10,2:-2][t]=(*RED,255); s.put(Image.fromarray(a),x,y,k,shadow=False); return tw/4,33/4
 for i,(n,x,z) in enumerate(KEY+SQUARES): p=at(x,z); used.append((p[0]-6,p[1]-4.5,p[0]+6,p[1]+4.5))
@@ -26,6 +27,7 @@ if LEGEND: used+=[(18,246,200,302),(226,222,362,274)]
 used.append((TITLE[0]-TITLE[2]/2-8,TITLE[1]-TITLE[3]/2-5,TITLE[0]+TITLE[2]/2+8,TITLE[1]+TITLE[3]/2+5))
 # street names, each along its own street where nothing else is written: those with least room choose first
 def legs(l): return sorted(((math.dist(a,b),a,b) for a,b in zip(l,l[1:])),reverse=True)
+if BARE: STREETS={}
 put,miss=[],[]; size=lambda n,k:(text(n).shape[1]+2)*k/4
 def place(n,k,over=1.0,off=(0,),pad=.5):
     tw,th=size(n,k),8*k/4
@@ -38,6 +40,7 @@ def place(n,k,over=1.0,off=(0,),pad=.5):
                 if clear(bx,pad): used.append(bx); put.append((n,x,y,0 if flat else 90,k)); return True
     return False
 FIX={'Fountain Street':(3382.5,-4146,0,2),'Garden Street':(3459,-4155,0,2),'Copperpot Lane':(3476,-4131,1,2),'Dock Lane':(3406,-4051,0,2),'High Street':(3496,-4167,1,3),'Merchant Row':(3423,-4151.5,1,2),'Carter Street':(3483,-4140,1,2),'Manor Row':(3440,-4175,0,2)}
+if BARE: FIX={}
 for n,(x,z,f,k) in FIX.items():
     x,y=at(x,z); a,b=size(n,k)/2,k; used.append((x-a,y-b,x+a,y+b) if f else (x-b,y-a,x+b,y+a)); put.append((n,x,y,0 if f else 90,k))
 big=[n for n in STREETS if n not in FIX and legs(STREETS[n])[0][0]-size(n,3)>34]; small=[n for n in STREETS if n not in big and n not in FIX]
@@ -64,7 +67,7 @@ for i,(n,x,z) in enumerate(KEY+SQUARES): tag(i+1,*at(x,z))
 for x,z in () if PLAIN else ((3297,-4161),(3368,-4257),(3443,-4270),(3538,-4284),(3594,-4070),(3241,-4089),(3652,-4116)):
     p=at(x,z); 
     if M+4<p[1]<H_-M: s.art([r for r in SPIRE],FILL,p[0],max(p[1]-3,M+8),3,shadow=False)
-x,y,a,b=TITLE; scroll(s,x,y,a,b); rm=(236,214,164); say(s,'Reece',x,y-4,10,col=RED,rim=rm,bold=False); say(s,'and all its streets',x,y+12.5,3,rim=rm)
+x,y,a,b=TITLE; scroll(s,x,y,a,b); rm=(236,214,164); say(s,'Reece',x,y-4,10,col=RED,rim=rm,bold=False); say(s,'by the lake' if BARE else 'and all its streets',x,y+12.5,3,rim=rm)
 # the key
 kx,ky,kw,kh=109,271,170,56
 s.im.save('town_papyrus.png'); print('lake key',kx,ky)
