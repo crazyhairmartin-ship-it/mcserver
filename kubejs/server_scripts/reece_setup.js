@@ -168,6 +168,30 @@ function reecePlaceArea(server, roster, area, index) {
 
 global.REECE_PLACE_AREA = (server, area) => reecePlaceArea(server, global.REECE_ROSTER(), area, reeceAreaIndex(server))
 
+// A work spot or store somebody removed (in creative a sneaking hit takes one away) comes back at the second check that misses
+// it. Not the mines, whose rooms change (reece_mines.js), and not the homes, which move along with a bed (reece_families.js).
+let reeceAreasMissed = {}
+global.REECE_AREAS_BACK = server => {
+  let roster = global.REECE_ROSTER()
+  let there = {}
+  let asked = {}
+  let missed = {}
+  let areas = roster.stores.map(s => ({ type: 'workers:storagearea', pos: s.pos, size: s.size }))
+  roster.workers.forEach(w => { if (!w.rooms) areas = areas.concat(global.REECE_WORK_AREAS(w)) })
+  areas.forEach(area => {
+    if (!asked[area.type]) {
+      asked[area.type] = true
+      global.CREATURES_OF(reeceLevel(server), area.type).forEach(e => { if (e.isAlive()) there[`${area.type}|${Math.floor(e.x)},${Math.floor(e.z)}`] = true })
+    }
+    let key = `${area.type}|${area.pos[0]},${area.pos[2]}` // two of the market's stand lower than the roster says
+    if (there[key]) return
+    if (!reeceAreasMissed[key]) return missed[key] = true
+    there[key] = true
+    reeceMakeArea(server, roster, area)
+  })
+  reeceAreasMissed = missed
+}
+
 // ---- workers ----
 
 // a block inside the home with room to stand, so nobody appears inside the bed or chest

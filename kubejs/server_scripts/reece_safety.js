@@ -489,6 +489,7 @@ global.REECE_TICK = server => {
       return
     }
     turn(() => reeceWorkers(server, roster, state))
+    turn(() => global.REECE_AREAS_BACK(server))
     turn(() => reeceMarketToStorage(server, roster))
     turn(() => global.REECE_MINES(server)) // first: what comes up by the lift counts for the stores
     turn(() => global.REECE_TOPUP(server, true))

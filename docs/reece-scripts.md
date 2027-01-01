@@ -8,7 +8,8 @@ All in `kubejs/server_scripts/`. Every file starts with what it does, its global
 | File | What it does |
 |---|---|
 | `creature_rounds.js` | Finds creatures cheaply (`CREATURES_OF`, `REECE_FOLK`) and spreads big jobs over ticks (`IN_TURN`). **Use these, never `level.getEntities()`, in anything that runs regularly** |
-| `reece_setup.js` | The roster, work areas, stores and crew; `/reece setup`, `status`, `teardown` |
+| `reece_setup.js` | The roster, work areas, stores and crew; `/reece setup`, `status`, `teardown`. A work spot or store that was removed comes back with the minute check (`REECE_AREAS_BACK`) |
+| `boat_fliers.js` | Dragonflies and the like out of moored boats, all over the overworld; every 200 ticks |
 
 ## The town at work
 
@@ -16,6 +17,7 @@ All in `kubejs/server_scripts/`. Every file starts with what it does, its global
 |---|---|---|
 | `reece_safety.js` | The minute check: missing or stray workers, meals, stores, hirelings | every 1200 ticks, spread over the next ones |
 | `reece_town.js` | Building; pens, guards, names (in the minute check); gates, wells, stuck workers; no nobles, creepers or lightning | 1200; 20; 100 |
+| `reece_woods.js` | Clears what the woodcutters leave hanging at their plots: wood that touches nothing (to the wood store) and leaves without a tree. Only what hung there two rounds running. `reece_woods` starts a round | 7200, 1 ms per tick |
 | `reece_mines.js` | Rooms, lifts, goods brought up | 1200 (in the minute check); 20; rides 4 |
 | `reece_hiring.js` | What the noble offers | on setup |
 | `reece_lock.js` | Players can't take from or break the crew's containers | on a click |
