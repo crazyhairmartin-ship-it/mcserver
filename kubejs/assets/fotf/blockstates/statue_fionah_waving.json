@@ -1,0 +1,1 @@
+{"variants":{"facing=north":{"model":"fotf:block/statue_fionah_waving"},"facing=east":{"model":"fotf:block/statue_fionah_waving","y":90},"facing=south":{"model":"fotf:block/statue_fionah_waving","y":180},"facing=west":{"model":"fotf:block/statue_fionah_waving","y":270}}}

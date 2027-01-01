@@ -1,0 +1,1 @@
+{"variants":{"facing=north":{"model":"fotf:block/statue_dylan_standing"},"facing=east":{"model":"fotf:block/statue_dylan_standing","y":90},"facing=south":{"model":"fotf:block/statue_dylan_standing","y":180},"facing=west":{"model":"fotf:block/statue_dylan_standing","y":270}}}

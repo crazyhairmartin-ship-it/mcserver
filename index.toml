@@ -1989,6 +1989,30 @@ file = "kubejs/assets/farmersdelight/lang/en_us.json"
 hash = "6d370cb5667feb8296d6a9dd3589030dbd50e53e8093c1e0fee107f1ebf5fa23"
 
 [[files]]
+file = "kubejs/assets/fotf/blockstates/statue_dylan_guarding.json"
+hash = "b2accc5d60e55a633b4a28caeaa37f92cf8368c808f8470b413e154bdbe89977"
+
+[[files]]
+file = "kubejs/assets/fotf/blockstates/statue_dylan_standing.json"
+hash = "9d7a37b6d4afb3404e73732ecfc8daac45989e35be77fa32def17e8be67da3c8"
+
+[[files]]
+file = "kubejs/assets/fotf/blockstates/statue_dylan_waving.json"
+hash = "dfcb9bb7bf93c7e98d309f3e602ea98281794283a069270f68cce60c2329d23f"
+
+[[files]]
+file = "kubejs/assets/fotf/blockstates/statue_fionah_guarding.json"
+hash = "0438d4adbf27bfa6158eeb83ee51624ccdfd254bdeba56404d9edc7aa6f94883"
+
+[[files]]
+file = "kubejs/assets/fotf/blockstates/statue_fionah_standing.json"
+hash = "e6e6bf56f88861a73379d82b8345259e4420018396bee9df164dc7a2143cbfda"
+
+[[files]]
+file = "kubejs/assets/fotf/blockstates/statue_fionah_waving.json"
+hash = "8a471f0f595e388e184f2e97b7790053bfba0a8539f5c43c20a457bb19a1b56d"
+
+[[files]]
 file = "kubejs/assets/fotf/font/jacquard12.ttf"
 hash = "b1560583565a37f3d3a25cf2572df3efd2d773ecdcbb459dcd7ea0398cb840d1"
 
@@ -2449,6 +2473,54 @@ file = "kubejs/assets/fotf/lang/en_us.json"
 hash = "48564f533f6476412da5ac77277137117d7961e9393251a20601f649ff8472aa"
 
 [[files]]
+file = "kubejs/assets/fotf/models/block/statue_dylan_guarding.json"
+hash = "772baa883220848684909c1a8323a42d1e8ed7ba5d49dafed7dee6e8e68080bb"
+
+[[files]]
+file = "kubejs/assets/fotf/models/block/statue_dylan_standing.json"
+hash = "ac6ff3046894f37eabce6fc100d2b228cbbaaf504c0390b937f09311ae55fca6"
+
+[[files]]
+file = "kubejs/assets/fotf/models/block/statue_dylan_waving.json"
+hash = "8df0fa869ceb47476c3265644f2bb749fea363e06e15c5762206dcbcf6b898c4"
+
+[[files]]
+file = "kubejs/assets/fotf/models/block/statue_fionah_guarding.json"
+hash = "ac13bcc5885ff523c94a647433919a0763497df708a8a39cedef784a97b083ad"
+
+[[files]]
+file = "kubejs/assets/fotf/models/block/statue_fionah_standing.json"
+hash = "fc3ea5c49da3335cf5bb0c70742e23c0ac4ce4c383572771a3ebafb96d55167c"
+
+[[files]]
+file = "kubejs/assets/fotf/models/block/statue_fionah_waving.json"
+hash = "bfe448956604ac2836380f87aeb554f9e9b0cd4bc06bf653604c226a457aad5c"
+
+[[files]]
+file = "kubejs/assets/fotf/models/item/statue_dylan_guarding.json"
+hash = "9c8983395a6cf5659101846395fc17a00e9c8175f909e39cd6792634aa3c5907"
+
+[[files]]
+file = "kubejs/assets/fotf/models/item/statue_dylan_standing.json"
+hash = "2f50c4dc8a19fe663dd8e67919551f8e399f50e536668506cfa07c49bbf51cf1"
+
+[[files]]
+file = "kubejs/assets/fotf/models/item/statue_dylan_waving.json"
+hash = "6d97a3ecbcb7bfd8c5dc10bb91c6ba9c04b5f4467881bbc636371497f01bc3af"
+
+[[files]]
+file = "kubejs/assets/fotf/models/item/statue_fionah_guarding.json"
+hash = "076f396114b073bdcf9ab57544b9a27699350de10f81110ee84952ec55c7b1f8"
+
+[[files]]
+file = "kubejs/assets/fotf/models/item/statue_fionah_standing.json"
+hash = "e64ad372299cd5116177158b07f25766cf2e0e593ad7e55f9bbd545ede3b3799"
+
+[[files]]
+file = "kubejs/assets/fotf/models/item/statue_fionah_waving.json"
+hash = "f415598db1b6be6937586ac97316ea6a7e7c97640fb38ff633ebb0276774d5dc"
+
+[[files]]
 file = "kubejs/assets/fotf/sounds.json"
 hash = "b1f8d8354af18dd4c3ce6f131f07e51cd6cb848d18b8cbef55325d3828994749"
 
@@ -2611,6 +2683,14 @@ hash = "2d4e8a763d959775d8a8ac5b4b8e8506f70b56842865971306797945c0ca7b53"
 [[files]]
 file = "kubejs/assets/fotf/sounds/reece_child/yes4.ogg"
 hash = "3a020c022444286f3509a30c29bd1943095b6f77694cc9b0a9ed57e2a4f60616"
+
+[[files]]
+file = "kubejs/assets/fotf/textures/block/statue_dylan.png"
+hash = "593aca84912db462864cd9a71d3b948549e8d476670a873aa0773c6d6af73473"
+
+[[files]]
+file = "kubejs/assets/fotf/textures/block/statue_fionah.png"
+hash = "dcdb8444846e13d11c00250e4ed926784bfa466eb18faff9b29e1d3a515b5194"
 
 [[files]]
 file = "kubejs/assets/fotf/textures/slot/lantern_slot.png"
@@ -4801,6 +4881,10 @@ file = "kubejs/server_scripts/saddle_recipe.js"
 hash = "412bf83da2aa86b4baf7ae41144bcf05f8f4068bf7b32693f4dd5740f86299fb"
 
 [[files]]
+file = "kubejs/server_scripts/statue_recipes.js"
+hash = "e0910967c5403a7b266deebf0931b979914b9ea8376b4212ff8c8040d79125eb"
+
+[[files]]
 file = "kubejs/server_scripts/stove_heat.js"
 hash = "9403bc8014705d6d2771c5aeba20f2f4dd5659473e24732a34b3dd6ae75987ba"
 
@@ -4895,6 +4979,10 @@ hash = "534daa4f869a15fe2935d98a5cecdefd616381fc416be79b862974fda44739d7"
 [[files]]
 file = "kubejs/startup_scripts/quest_items.generated.js"
 hash = "3ad00bf5212c2233917d9fbfe5ea0debebd363d1906d8a36fa3f85bff89551d6"
+
+[[files]]
+file = "kubejs/startup_scripts/statues.js"
+hash = "9f9db668e2eb9c650b331d4d821c34690367a8259b9cffd21810e700992158d0"
 
 [[files]]
 file = "kubejs/startup_scripts/trimmed_items.js"
