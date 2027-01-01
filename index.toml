@@ -98,7 +98,7 @@ hash = "7e4a94b234a117972dc6cc2dbd10db5074d2ea01d23faf50f4d2e29888a12e75"
 
 [[files]]
 file = "config/defaultoptions/keybindings.txt"
-hash = "2690593496bea1164f7840f0cea2dc169d83cc5f2d3bb5a7257f81b18f33c084"
+hash = "dc1a2841617a42dbcc3c390f3357490df618786a55a24a00762afb6c64dc28a6"
 
 [[files]]
 file = "config/domestication-innovation.toml"
@@ -3225,6 +3225,10 @@ file = "kubejs/client_scripts/mailbox_tooltip.js"
 hash = "4d0639005b0ad97a26b71ac1a74387e99bfb2ccb844e2edc7ed5169dd5d63fa8"
 
 [[files]]
+file = "kubejs/client_scripts/moved_keys.js"
+hash = "5d34e8086025175a979b69eee73736b291205c4b8815e3fa7ecda350523d4db5"
+
+[[files]]
 file = "kubejs/data/alexscaves/weapon_attributes/desolate_dagger.json"
 hash = "82cb2f71abd211506cc45a58fa8f46b80e33b1f3461ff2db922fe3ffe2ae0419"
 
@@ -5506,6 +5510,11 @@ metafile = true
 [[files]]
 file = "mods/pehkui.pw.toml"
 hash = "ff455d3439b8e4ffbf78dc1e8998c1b59200bd10c74c77f9fe90e98f606e0f0d"
+metafile = true
+
+[[files]]
+file = "mods/player-emotes.pw.toml"
+hash = "49206934819737b191fab7774cd2e65d16aacb1d803a4306bbdaf3cae9e8b5e5"
 metafile = true
 
 [[files]]

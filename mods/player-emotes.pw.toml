@@ -1,0 +1,13 @@
+name = "Player Emotes"
+filename = "playeremotes-forge-2.0.3-1.20.1.jar"
+side = "both"
+
+[download]
+hash-format = "sha1"
+hash = "3ab86c22569e38626d13df38f6c2d29560dae752"
+mode = "metadata:curseforge"
+
+[update]
+[update.curseforge]
+file-id = 9402762
+project-id = 1157644

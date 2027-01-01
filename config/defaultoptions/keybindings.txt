@@ -203,3 +203,7 @@ key_gui.xaero_pac_key_open_menu:key.keyboard.apostrophe:NONE
 key_key.camping.open:key.keyboard.unknown:NONE
 key_key.weaponmaster_ydm.opengui:key.keyboard.o:NONE
 key_key.adorablehamsterpets.throw_hamster:key.keyboard.y:NONE
+key_key.playeremotes.wheel:key.keyboard.j:NONE
+key_key.recruits.command_screen_key:key.keyboard.semicolon:NONE
+key_key.recruits.team_screen_key:key.keyboard.comma:NONE
+key_key.recruits.map_screen_key:key.keyboard.period:NONE
