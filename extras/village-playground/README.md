@@ -9,13 +9,17 @@ both the server and every player need it.
 | | Slides also come in iron, gold, copper (each age) and netherite. All materials join. Copper ages as vanilla's does: honeycomb stops it, an axe takes off the wax or one age |
 | Slide Curve | Takes a slide round a corner. It turns itself to the slides beside it; a right click with an empty hand turns it by hand |
 | Slide End | The level run-out, also good as a straight piece between curves |
-| Swing | Hangs from a beam, fence or any block above it; one block of ground. Right click to sit, sneak to get off |
+| Swing | Hangs from a beam, fence or any block above it; one block of ground. Right click to sit, jump to get off |
 | Seesaw | One seat at each end. Alone you sit low; with two it goes up and down |
 | Spring Horse | Rocks while someone sits on it |
 | Monkey Bars | Laid along either way, or upright. With ParCool you can hang from them |
 | Climbing Net | Climbs like a ladder |
 
-**Keys:** forward swings or rocks higher, back slows down, and without a key it slowly runs out. On a seesaw forward or jump pushes off
+**Keys on a swing:** hold forward while it goes forward and back while it goes back, and each time it goes higher and faster, until the
+chains are almost level. A key against the swing slows it down. Jump leaves it with all the speed it has (so does sneak while it goes
+fast); the landing is soft.
+
+**Other keys:** forward rocks the spring horse more, back less, and without a key it slowly runs out. On a seesaw forward or jump pushes off
 when your end is down. Villagers and animals go by themselves.
 
 **Longer swings:** put the swing right under what it hangs from, then right click it with chains: each lets the seat down one block,
@@ -28,7 +32,7 @@ Players, villagers and other creatures can sit. From another mod or a script:
 ## Building
 
 - `python tools/make_resources.py` writes the models, recipes, names and tags (needs Pillow).
-- `./build.sh` makes `build/village_playground-1.4.0.jar` without Gradle; its head says what it needs.
+- `./build.sh` makes `build/village_playground-1.5.0.jar` without Gradle; its head says what it needs.
   `tools-cache/client-mappings.txt` is Mojang's own name list for the 1.20.1 client; it isn't in the repository.
 - `./test.sh` runs `src/test` on an empty server of its own and prints what went wrong.
 
