@@ -4782,7 +4782,7 @@ hash = "921ed10459a92d42ac1169df0b8e10256c0ec9112bd187781f825884ae391ec2"
 
 [[files]]
 file = "kubejs/server_scripts/reece_company.js"
-hash = "ab167b1fdb90f73e81cc8ff9d5583efa6666523f1d35d653d62d782ad8c824be"
+hash = "212ca29cd43ca6b7324caf08c412b0028ad5f599da03807679ac4d2ecaa74ee6"
 
 [[files]]
 file = "kubejs/server_scripts/reece_company_lines.js"
@@ -5265,7 +5265,7 @@ metafile = true
 
 [[files]]
 file = "mods/fotfskills.pw.toml"
-hash = "f159430d8e051749c2bf653f382231dd6dc161e93f93ad6cc49c377c009c5002"
+hash = "9406e9a5b3e6667fd3c20b6e8f39b4dca081321a9206a651bce9bccb379f3ca7"
 metafile = true
 
 [[files]]

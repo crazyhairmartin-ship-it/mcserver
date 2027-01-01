@@ -8,7 +8,8 @@
 // Dylan, 2026-12-31: "add more variety to the villagers' activities with people doing things on different days and
 // interacting with one another".
 //
-// `/kubejs custom_command reece_company` writes who is at what to the server log; `reece_company_all` starts one of each.
+// `/kubejs custom_command reece_company` writes who is at what to the server log; `reece_company_all` starts one of each,
+// `reece_dance` a dance.
 
 const REECE_COMPANIES = 4 // at a time
 const REECE_COMPANY_CHANCE = 0.06 // that one starts, every two seconds
@@ -63,6 +64,15 @@ const REECE_STROLLS = [ // past which they may walk
 ]
 const REECE_PICNIC = ['minecraft:bread', 'minecraft:apple', 'minecraft:pumpkin_pie', 'minecraft:cookie', 'minecraft:baked_potato', 'farmersdelight:apple_cider', 'farmersdelight:fruit_salad'].filter(id => Item.exists(id))
 const REECE_DANCE = { radius: 2.3, pace: 0.13, turn: 110, long: 900 } // blocks a tick; ticks before they go round the other way
+// What is played for it (Immersive Melodies: whoever holds an instrument with a melody in it is heard), and how long each
+// tune is in ticks. Only the old folk dances of that mod, none of its film and game tunes.
+const REECE_INSTRUMENTS = ['lute', 'flute', 'vielle', 'bagpipe'].map(id => `immersive_melodies:${id}`).filter(id => Item.exists(id))
+const REECE_TUNES = {
+  '1st_turks_march': 1440, a_hunting_we_will_go: 775, allewander: 1105, ally_croker: 745, branda_schottisch: 620, chinder_vo_jaun: 1090,
+  chuchirast: 540, clog_waltz: 1000, cooleys: 1280, drunken_sailor: 420, elise_polka: 1120, en_alte_plaffeyer: 540, gallopede: 960,
+  hopser_walzer: 400, le_colosse: 630, les_180_pucelles: 430,
+}
+const $ReeceTune = Java.loadClass('net.minecraft.resources.ResourceLocation')
 
 let reeceCompanies = [] // { kind, members: [{ who, id, trip, spot, seat }], phase, since, begun, done, ... }
 let reeceCompanyTicks = 0
@@ -404,12 +414,35 @@ const REECE_COMPANY_DOES = {
   dance: (c, m, now) => { // the steps: reeceCompanyDance, every tick
     if (c.phase === 'gather') return reeceCompanyGather(c, m, now, 'on', 4)
     if (m === c.members[0]) {
-      if (!m.horn) m.horn = global.REECE_DAYS_HOLD(m.who, 'minecraft:goat_horn') || true
       reeceCompanyStill(m, reeceCompanyPos(c.members[1].who))
+      if (m.tuneEnds > reeceCompanyTicks) return
+      if (now - c.since > c.long) c.done = true // never in the middle of a tune
+      else reeceCompanyTune(m)
     }
-    if (now - c.since > c.long) c.done = true
   },
 }
+
+// The next tune, on the instrument they brought.
+function reeceCompanyTune(m) {
+  let tunes = Object.keys(REECE_TUNES).filter(name => name !== m.tune)
+  m.tune = reeceCompanyAny(tunes)
+  m.tuneEnds = reeceCompanyTicks + REECE_TUNES[m.tune]
+  if (!REECE_INSTRUMENTS.length) return
+  if (!m.plays) m.plays = reeceCompanyAny(REECE_INSTRUMENTS)
+  let instrument = Item.of(m.plays)
+  instrument.getItem().play(instrument, new $ReeceTune('immersive_melodies', m.tune), m.who.level, m.who)
+  global.REECE_DAYS_HOLD(m.who, instrument)
+}
+
+// A right-click would hand the instrument to the player (the mod's own way with creatures that play). The player's own game
+// has already taken it out of their hands by now, so it is sent again.
+ItemEvents.entityInteracted(event => {
+  let m = reeceCompanies.filter(c => c.kind === 'dance' && !c.done).map(c => c.members[0]).filter(o => o.plays && o.id === String(event.target.uuid))[0]
+  if (!m) return
+  let held = m.who.getMainHandItem()
+  if (String(held.id) === m.plays) held.getOrCreateTag().putInt('again', held.getOrCreateTag().getInt('again') + 1)
+  event.cancel()
+})
 
 function reeceCompanyDance(c) {
   let [x, y, z] = c.at
@@ -434,8 +467,6 @@ function reeceCompanyDance(c) {
     who.setYBodyRot(yaw)
     who.setYHeadRot(yaw)
   })
-  let piper = c.members[0].who
-  if (t % 8 === 0) c.members[0].who.level.sendParticles('minecraft:note', piper.x, piper.y + 2.2, piper.z, 1, 0.5, 0.2, 0.5, 1)
 }
 
 // For reece_days.js: what this one does next, every two seconds. False when it is over for them.
@@ -472,6 +503,11 @@ ServerEvents.customCommand('reece_company', event => {
   console.info(`[reece] ${lines.length} companies`)
   lines.forEach(line => console.info(`[reece] ${line}`))
   console.info(`[reece] the children: ${global.REECE_GAME_DEBUG()}`)
+})
+
+ServerEvents.customCommand('reece_dance', event => {
+  let started = reeceCompanyStart(event.server, 'dance', global.REECE_DAYS_IDLE(), global.REECE_DAYS_NOW())
+  console.info(`[reece] dance: ${started ? 'set out' : 'not now'}`)
 })
 
 ServerEvents.customCommand('reece_company_all', event => {
