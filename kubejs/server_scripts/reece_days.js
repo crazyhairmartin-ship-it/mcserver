@@ -114,9 +114,10 @@ const REECE_DARK = 12300 // from here on nothing can hurt whoever is still out
 // The ladders to the bedrooms: x, z, the floor below, the floor above. An outside stair with a railing is one too (the game
 // takes the railing for the height of the step, and finds no way up): then also where one walks, from the first step to the landing.
 const REECE_LADDERS = [
-  [3373, -4182, 70, 74], [3394, -4135, 64, 69], [3479, -4118, 65, 70], [3419, -4190, 69, 74],
+  [3373, -4182, 70, 74], [3394, -4135, 64, 69], [3419, -4190, 69, 74],
   [3435, -4190, 68, 72], [3435, -4212, 70, 75], [3496, -4114, 65, 70],
   [3405, -4172, 68, 72, [[3406.5, 68.8, -4171.5], [3407.5, 69.3, -4171.5], [3407.5, 69.8, -4172.5], [3407.5, 70.8, -4173.5], [3407.5, 71.8, -4174.5], [3407.5, 72, -4175.5], [3408.5, 72, -4175.5]]],
+  [3474, -4118, 65, 70, [[3475.5, 65.8, -4117.5], [3476.5, 66.8, -4117.5], [3477.5, 67.8, -4117.5], [3478.5, 68.8, -4117.5], [3479.5, 69.8, -4117.5], [3480.5, 70, -4117.5]]], // was a ladder
 ]
 const REECE_UPSTAIRS_REACH = 10 // from the ladder to the furthest corner of its upstairs
 const REECE_CLIMB = 0.12 // blocks per tick

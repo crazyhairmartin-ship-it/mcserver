@@ -270,14 +270,19 @@ function reeceBoatTidy(level) {
   let { berths } = reeceBoats()
   let all = reeceBoatAll(level)
   let seen = at => level.getPlayers().some(p => Math.hypot(p.x - at[0], p.z - at[1]) < 32)
+  // Out of any boat, whoever it belongs to and whatever wood it is of, unless a player is taking them somewhere.
+  global.REECE_FOLK(level).forEach(p => {
+    let boat = p.isAlive() && p.isPassenger() ? p.getVehicle() : null
+    if (!boat || !/boat/.test(String(boat.type)) || boat.tags.contains('reece_ferry') || reeceAfloat[String(p.uuid)]) return
+    if (!REECE_BOAT_FOLK.some(tag => p.tags.contains(tag)) || boat.getPassengers().some(o => o.isPlayer())) return
+    let berth = berths.slice().sort((a, b) => Math.hypot(a.at[0] - boat.x, a.at[1] - boat.z) - Math.hypot(b.at[0] - boat.x, b.at[1] - boat.z))[0]
+    if (Math.hypot(berth.at[0] - boat.x, berth.at[1] - boat.z) > 100) return
+    let to = berth.stand
+    p.stopRiding()
+    p.setPosition(to[0] + 0.5, to[1], to[2] + 0.5)
+    console.info(`[reece] ${p.getName().getString()} put ashore at ${to.join(' ')}`)
+  })
   all.filter(b => !reeceBoatUsed(b)).forEach(boat => {
-    boat.getPassengers().forEach(p => {
-      if (!REECE_BOAT_FOLK.some(tag => p.tags.contains(tag))) return
-      let to = berths.slice().sort((a, b) => Math.hypot(a.at[0] - boat.x, a.at[1] - boat.z) - Math.hypot(b.at[0] - boat.x, b.at[1] - boat.z))[0].stand
-      p.stopRiding()
-      p.setPosition(to[0] + 0.5, to[1], to[2] + 0.5)
-      console.info(`[reece] ${p.getName().getString()} put ashore at ${to.join(' ')}`)
-    })
     if (boat.getPassengers().length || seen([boat.x, boat.z])) return
     let near = berths.filter(b => Math.hypot(b.at[0] - boat.x, b.at[1] - boat.z) < 1.5)[0]
     if (near && !near.guest) return
