@@ -5,14 +5,14 @@ global.PLAY_WOODS = { oak: 'Oak', spruce: 'Spruce', birch: 'Birch' }
 // piece: [name, its boxes in pixels]
 global.PLAY_PIECES = {
   slide: ['Slide', [0, 1, 2, 3, 4, 5, 6, 7].map(n => [0, 0, 2 * n, 16, 2 * n + 2, 2 * n + 2])],
-  slide_end: ['Slide End', [[0, 0, 2, 16, 1, 16]]],
-  swing: ['Swing', [[2, 7, 5, 14, 9.5, 11]]],
-  swing_frame: ['Swing Frame', [[6, 0, 0, 10, 32, 16]]],
-  seesaw: ['Seesaw', [[5, 0, 0, 11, 8, 16]]],
+  slide_end: ['Slide End', [[0, 0, 0, 16, 1, 16]]],
+  slide_curve: ['Slide Curve', [[0, 0, 0, 16, 1, 16]]], // open at the front and to the right of that
+  swing: ['Swing', [[1, 8, 4, 15, 10, 12]]],
+  seesaw: ['Seesaw', [[4, 0, 0, 12, 9, 16]]],
   climbing_net: ['Climbing Net', [[0, 0, 14, 16, 16, 16]]],
-  sandbox_edge: ['Sandbox Edge', [[0, 0, 0, 16, 5, 3], [0, 0, 3, 16, 3, 16]]],
-  sandbox_corner: ['Sandbox Corner', [[0, 0, 0, 16, 5, 3], [0, 0, 3, 3, 5, 16], [3, 0, 3, 16, 3, 16]]],
-  spring_horse: ['Spring Horse', [[4, 0, 2, 12, 12, 15]]]
+  sandbox_edge: ['Sandbox Edge', [[0, 0, 0, 16, 6, 4], [0, 0, 4, 16, 4, 16]]],
+  sandbox_corner: ['Sandbox Corner', [[0, 0, 0, 16, 6, 4], [0, 0, 4, 4, 6, 16], [4, 0, 4, 16, 4, 16]]],
+  spring_horse: ['Spring Horse', [[4, 0, 1, 12, 12, 15]]]
 }
 const PLAY_SLIDE_PUSH = 0.07 // blocks per tick, every tick
 const PLAY_SLIDE_FAST = 0.42
@@ -24,6 +24,26 @@ global.PLAY_SLIDE = ctx => {
   let move = who.getDeltaMovement()
   let along = Math.min(PLAY_SLIDE_FAST, move.x() * down.getStepX() + move.z() * down.getStepZ() + PLAY_SLIDE_PUSH)
   who.setDeltaMovement(new Vec3d(down.getStepX() ? down.getStepX() * along : move.x() * 0.5, -Math.abs(along), down.getStepZ() ? down.getStepZ() * along : move.z() * 0.5))
+}
+
+// Round the corner: towards the middle line of the way out. Out is the side one doesn't come from.
+global.PLAY_CURVE = ctx => {
+  let who = ctx.entity
+  let move = who.getDeltaMovement()
+  let speed = Math.hypot(move.x(), move.z())
+  if (speed < 0.03) return
+  let a = ctx.state.getValue(BlockProperties.HORIZONTAL_FACING)
+  let b = a.getClockWise()
+  let to = side => move.x() * side.getStepX() + move.z() * side.getStepZ()
+  let fromA = to(a) < -0.02 || to(b) < -0.02 ? to(a) <= to(b) : to(b) >= to(a)
+  let out = fromA ? b : a
+  let back = fromA ? a : b
+  let late = (who.x - ctx.pos.x - 0.5) * back.getStepX() + (who.z - ctx.pos.z - 0.5) * back.getStepZ()
+  let turn = -Math.max(-1, Math.min(1, late * 2.5))
+  let x = out.getStepX() + back.getStepX() * turn
+  let z = out.getStepZ() + back.getStepZ() * turn
+  let k = Math.min(PLAY_SLIDE_FAST, Math.max(0.24, speed)) / Math.hypot(x, z)
+  who.setDeltaMovement(new Vec3d(x * k, move.y(), z * k))
 }
 
 StartupEvents.registry('block', event => {
@@ -46,9 +66,12 @@ StartupEvents.registry('block', event => {
       if (piece === 'swing') block.noCollision()
       if (piece === 'climbing_net') block.tagBlock('minecraft:climbable')
       if (piece === 'slide') block.slipperiness(0.98).steppedOn(ctx => global.PLAY_SLIDE(ctx))
-      if (piece === 'slide_end') block.slipperiness(0.9)
+      if (piece === 'slide_end') block.slipperiness(0.94)
+      if (piece === 'slide_curve') block.slipperiness(0.98).steppedOn(ctx => global.PLAY_CURVE(ctx))
+      // lit: it moves, and a block display shows the part that does (server_scripts/playground.js)
+      if (piece === 'swing' || piece === 'spring_horse') block.property(BlockProperties.LIT).defaultState(state => state.set(BlockProperties.LIT, false))
       // the front end is down; with power on, the back end is
-      if (piece === 'seesaw') block.property(BlockProperties.POWERED).defaultState(state => state.set(BlockProperties.POWERED, false))
+      if (piece === 'seesaw') block.property(BlockProperties.LIT).property(BlockProperties.POWERED).defaultState(state => state.set(BlockProperties.LIT, false).set(BlockProperties.POWERED, false))
     })
     // A chain by its class: ParCool lets you hang from those.
     let $ChainBlock = Java.loadClass('net.minecraft.world.level.block.ChainBlock')
@@ -56,7 +79,7 @@ StartupEvents.registry('block', event => {
     event.createCustom(`fotf:${wood}_monkey_bars`, () => new $ChainBlock($BlockProperties.of().strength(1, 3).sound(SoundType.WOOD).noOcclusion()))
   })
   event.create('fotf:sandbox_middle').displayName(Text.of('Sandbox Middle')).model('fotf:block/sandbox_middle').sandSoundType().hardness(0.6)
-    .box(0, 0, 0, 16, 3, 16).fullBlock(false).notSolid().redstoneConductor(false).suffocating(false).viewBlocking(false).tagBlock('minecraft:mineable/shovel')
+    .box(0, 0, 0, 16, 4, 16).fullBlock(false).notSolid().redstoneConductor(false).suffocating(false).viewBlocking(false).tagBlock('minecraft:mineable/shovel')
 })
 
 StartupEvents.registry('item', event => {

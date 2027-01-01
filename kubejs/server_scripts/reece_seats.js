@@ -11,7 +11,7 @@
 const REECE_SEAT_AREA = [3248, -4240, 3647, -4032] // x, z to x, z; from the beggars' camp to the last farm
 const REECE_SEAT_HEIGHTS = [3, 5] // sections, y 48 to 95
 const REECE_SEAT_IS = /[:_](chair|armchair|stool|bench|sofa|couch|loveseat|pew|swing|spring_horse)(_|$)/
-const REECE_SEAT_ISNT = /work|craft|potting|saw|frame/
+const REECE_SEAT_ISNT = /work|craft|potting|saw/
 const REECE_SEAT_PLAY = /^fotf:\w+_(swing|spring_horse)$/ // for children only (playground.js)
 const REECE_SEAT_LOW = 0.59 // how far a grown-up's feet are below the seat (thighs on it, legs bent: villager.jem)
 const REECE_SEAT_LOW_CHILD = 0.27
@@ -182,6 +182,7 @@ function reeceSeatPut(who, at, stand, yaw, up) {
     thing.discard()
     return false
   }
+  if (global.PLAY_RIDE) global.PLAY_RIDE(level, at, thing) // a swing swings
   reeceSeated[String(who.uuid)] = { who: who, thing: thing, key: at.join(' '), at: at, from: from, yaw: yaw }
   return true
 }

@@ -1,1 +1,0 @@
-{"variants":{"facing=north":{"model":"fotf:block/birch_swing_frame"},"facing=east":{"model":"fotf:block/birch_swing_frame","y":90},"facing=south":{"model":"fotf:block/birch_swing_frame","y":180},"facing=west":{"model":"fotf:block/birch_swing_frame","y":270}}}
