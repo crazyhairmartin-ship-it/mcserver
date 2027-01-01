@@ -415,6 +415,42 @@ function reeceUnstick(server, roster) {
   })
 }
 
+// The same for the guards, who are on a beat: caught on something (Ludolf on the ropes of the playground's tree, 2027-01-01) they are
+// set three steps further on; standing about for long away from where they should be, they are put there, if nobody is near to see it.
+const REECE_GUARD_IDLE = 50 // seconds
+let reeceGuardStuck = {} // tag: [x, z, seconds there]
+let reeceGuardHelped = {} // tag: { x, z, times } helped on hereabouts
+function reeceGuardsUnstick(server) {
+  let level = server.overworld()
+  global.REECE_FOLK(level).forEach(e => {
+    if (!e.isAlive() || !e.tags.contains('reece_guard') || reeceTownQuest(e)) return
+    let id = null
+    e.tags.forEach(tag => { if (String(tag).startsWith('reece_guard.')) id = String(tag) })
+    let last = reeceGuardStuck[id]
+    if (!last || e.getTarget() || e.isPassenger() || Math.abs(e.x - last[0]) + Math.abs(e.z - last[1]) > 0.7) {
+      reeceGuardStuck[id] = [e.x, e.z, 0]
+      return
+    }
+    last[2]++
+    let on = null
+    let way = e.getNavigation().getPath()
+    let helped = reeceGuardHelped[id]
+    if (!helped || reeceTownFlat(e, helped.x, helped.z) > 6) helped = reeceGuardHelped[id] = { x: e.x, z: e.z, times: 0 }
+    if (helped.times < 3 && way && !e.getNavigation().isDone() && way.getNodeCount() - way.getNextNodeIndex() > 2) {
+      if (last[2] >= REECE_PATIENCE) on = way.getNodePos(Math.min(way.getNextNodeIndex() + 3, way.getNodeCount() - 1))
+    } else if (last[2] >= REECE_GUARD_IDLE) {
+      let to = e.getPatrolPos()
+      if (to && reeceTownFlat(e, to.x + 0.5, to.z + 0.5) > 5 && !level.getPlayers().some(p => Math.hypot(p.x - e.x, p.z - e.z) < 24 || Math.hypot(p.x - to.x, p.z - to.z) < 24)) on = reeceFooting(level, to.x, to.y, to.z)
+      last[2] = 0
+    }
+    if (!on) return
+    helped.times++
+    delete reeceGuardStuck[id]
+    e.teleportTo(on.x + 0.5, on.y, on.z + 0.5)
+    console.info(`[reece] freed ${e.getName().getString()} at ${Math.floor(last[0])} ${Math.floor(last[1])}, now ${on.x} ${on.y} ${on.z}`)
+  })
+}
+
 let reeceTownTicks = 0
 ServerEvents.tick(event => {
   if (++reeceTownTicks % 20) return
@@ -424,6 +460,7 @@ ServerEvents.tick(event => {
     reeceGates(event.server, roster)
     reeceFishers(event.server, roster)
     reeceUnstick(event.server, roster)
+    reeceGuardsUnstick(event.server)
     reeceWells(event.server)
   } catch (e) {
     if (reeceTownTicks % 1200 === 0) console.error(`[reece] town tick failed: ${e}`)

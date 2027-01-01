@@ -270,6 +270,23 @@ function reecePlayFort() {
   return way.concat(REECE_FORT_BACK)
 }
 
+// Who still sits on something, or is up in the tree, from before the scripts were loaded again: nobody would ever call them down,
+// and they'd be there all night.
+function reecePlayLeft(level) {
+  global.CREATURES_OF(level, 'minecraft:villager').forEach(who => {
+    let id = String(who.uuid)
+    if (!who.isAlive() || !who.tags.contains('reece_child') || reecePlayTurns[id] || global.REECE_SEATED(id)) return
+    let [x0, y0, z0, x1, y1, z1] = REECE_PLAYGROUND_AREA
+    if (who.x < x0 || who.x > x1 + 1 || who.z < z0 || who.z > z1 + 1) return
+    let seat = who.getVehicle()
+    let up = who.y > REECE_PLAYGROUND[1] + 1.5
+    if (seat ? !String(seat.type).startsWith('village_playground:') : !up) return
+    if (seat) who.stopRiding()
+    if (up) reecePlayLand(who)
+    console.info(`[reece] ${who.getName().getString()} was still on the playground, now at ${who.x.toFixed(1)} ${who.y.toFixed(1)} ${who.z.toFixed(1)}`)
+  })
+}
+
 // twice a second
 function reecePlayRound(level) {
   let open = reecePlayTicks - reecePlayOpen < 100
@@ -429,6 +446,7 @@ ServerEvents.tick(event => {
     if (reecePlayTicks % 2) for (let id in reecePlayTurns) if (reecePlayTurns[id].kind === 'seesaw' && reecePlayTurns[id].step === 'on') reeceSeatNeck(reecePlayTurns[id].who)
     for (let id in reecePlayTurns) if (/^(up|top)$/.test(reecePlayTurns[id].step)) reecePlayUp(id, reecePlayTurns[id])
     if (reecePlayTicks % 10 === 3) reecePlayRound(event.server.overworld())
+    if (reecePlayTicks % 200 === 63) reecePlayLeft(event.server.overworld())
   } catch (e) {
     if (reecePlayTicks > reecePlayQuiet) {
       console.error(`[reece] playground failed: ${e}`)

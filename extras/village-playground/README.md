@@ -26,6 +26,8 @@ both the server and every player need it.
 chains are almost level. A key against the swing slows it down. Jump leaves it with all the speed it has (so does sneak while it goes
 fast); the landing is soft.
 
+**Getting on:** from an arm's length (2.5 blocks from your eyes). From farther off a click goes by it.
+
 **Other keys:** forward rocks the spring horse more, back less, and without a key it slowly runs out. On a seesaw forward or jump pushes off
 when your end is down. Villagers and animals go by themselves.
 
@@ -39,7 +41,7 @@ Players, villagers and other creatures can sit. From another mod or a script:
 ## Building
 
 - `python tools/make_resources.py` writes the models, recipes, names and tags (needs Pillow).
-- `./build.sh` makes `build/village_playground-1.8.0.jar` without Gradle; its head says what it needs.
+- `./build.sh` makes `build/village_playground-1.8.1.jar` without Gradle; its head says what it needs.
   `tools-cache/client-mappings.txt` is Mojang's own name list for the 1.20.1 client; it isn't in the repository.
 - `./test.sh` runs `src/test` on an empty server of its own and prints what went wrong.
 
