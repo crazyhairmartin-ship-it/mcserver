@@ -1,8 +1,10 @@
-// The named characters of Reece move about a little, but only round their own place: a few steps this way, a seat near by, back
-// again, and they turn to whoever comes close. They never go further than REECE_CAST_REACH from their post, so players always
-// find them where the quests say they are; Elder Maren stays right by the spawn.
+// The named characters of Reece go about their own place: here and there, a seat near by, back again, and they turn to whoever
+// comes close. They go no further than REECE_CAST_REACH from their post, so players always find them where the quests say they
+// are; Elder Maren stays right by the spawn. They walk all the way, home too, and are only put back when they are lost.
 // Dylan, 2026-12-31: "id also liek to add a bit of movement and routines to quest npcs"; then, after they had been going to the
-// market and the tavern: "some moved too far away from where they need to be like elder maren who should stay at spawn".
+// market and the tavern: "some moved too far away from where they need to be like elder maren who should stay at spawn". 2027-01-01: "able to walk around
+// their areas without immediately being teleported back": the street map (reece_days.js) had sent them round by the road, out of
+// their own reach; now they find their way by themselves.
 //
 // They stay what they are (tags fq_npc, fq_npc.<id>; quest_npcs.js): invulnerable, silent, same trade, and a right-click talks to
 // them wherever they are. They have no mind of their own (NoAI) except while they walk; then it is switched on, and off again on
@@ -11,16 +13,20 @@
 // `/kubejs custom_command reece_characters` writes where they are to the server log; `reece_characters_home` sends all of
 // them back to their posts at once.
 
-const REECE_CAST_REACH = 7 // blocks from their post, either way
+const REECE_CAST_REACH = 12 // blocks from their post, either way
 const REECE_CAST_NEARER = { maren: 4, orla: 4, tobiah: 4 }
 const REECE_CAST_STILL = /ender_mailman/ // these would teleport: they only turn their heads
-const REECE_CAST_STEPS = 16 // no longer way round than this
+const REECE_CAST_STEPS = 28 // no longer way round than this
 const REECE_STEP_CHANCE = 0.06 // per second at their post
 const REECE_STEP_CHANCE_NIGHT = 0.02
 const REECE_SEAT_SHARE = 0.25 // of the times they go somewhere, to a seat if there is one
 const REECE_HEED = 3 // they turn to a player this near, and don't walk off
 const REECE_HEED_TICKS = 300 // but not for ever
-const REECE_WALK_TICKS = 500 // then they are put back
+const REECE_WALK_TICKS = 700 // then they give it up
+const REECE_CAST_ON = 0.7 // of the times they have stood somewhere, they go on to the next place instead of home
+const REECE_CAST_LOST = [40, 12] // this far from their post, across and up or down, something has carried them off: put back
+const REECE_CAST_PATIENCE = [8, 40] // seconds without a way home before they are put back, when nobody is near and when somebody is
+const REECE_CAST_GLIDE = 0.06 // blocks a tick, for the last step to the very spot
 
 let $ReeceCharMemory = Java.loadClass('net.minecraft.world.entity.ai.memory.MemoryModuleType')
 let $ReeceCharSchedule = Java.loadClass('net.minecraft.world.entity.schedule.Schedule')
@@ -116,6 +122,36 @@ function reeceCastGo(c, step, to) {
   c.to = to
   reeceCastForget(c, true)
   c.since = reeceCastTicks
+  c.was = null
+}
+
+// The last step to the very spot, still on their feet.
+function reeceCastSettle(c) {
+  reeceCastStill(c)
+  c.step = 'settling'
+  c.since = reeceCastTicks
+}
+
+function reeceCastGlide(c) {
+  let who = c.who
+  let [x, y, z] = [c.post[0] - who.x, c.post[1] - who.y, c.post[2] - who.z]
+  let far = Math.sqrt(x * x + y * y + z * z)
+  if (far <= REECE_CAST_GLIDE || reeceCastTicks - c.since > 80) return reeceCastHome(c)
+  let part = REECE_CAST_GLIDE / far
+  if (x * x + z * z > 0.01) reeceCastTurn(who, reeceCastYaw(who, c.post[0], c.post[2]))
+  who.setPosition(who.x + x * part, who.y + y * part, who.z + z * part)
+}
+
+// One more second of walking there. False when they get no further.
+function reeceCastWalk(c) {
+  let who = c.who
+  if (!c.was || Math.abs(who.x - c.was[0]) + Math.abs(who.z - c.was[1]) > 0.6) {
+    c.was = [who.x, who.z]
+    c.stuck = 0
+  } else if (++c.stuck > 5) return false
+  if (c.villager) global.REECE_DAYS_AIM(who, c.to, 0.45, 0, 60)
+  else who.getNavigation().moveTo(c.to[0] + 0.5, c.to[1], c.to[2] + 0.5, 0.6)
+  return true
 }
 
 function reeceCastHome(c) { // exactly where they belong
@@ -126,6 +162,11 @@ function reeceCastHome(c) { // exactly where they belong
   c.who.persistentData.remove('reeceAway')
   c.step = 'post'
   c.since = reeceCastTicks
+}
+
+function reeceCastFetch(c) {
+  console.info(`[reece] put ${c.id} back from ${Math.floor(c.who.x)} ${Math.floor(c.who.y)} ${Math.floor(c.who.z)}`)
+  reeceCastHome(c)
 }
 
 // somewhere to go round their post; false if there is nothing this time
@@ -144,9 +185,10 @@ function reeceCastStroll(c, level) {
   }
   if (!to) {
     let side = () => Math.floor(Math.random() * (2 * reach + 1)) - reach
-    to = global.REECE_OPEN_SPOT(level, post[0] + side(), post[1], post[2] + side())
+    let [x, z] = [post[0] + side(), post[2] + side()]
+    to = global.REECE_OPEN_SPOT(level, x, post[1], z) || global.REECE_OPEN_SPOT(level, x, post[1] + 2, z) || global.REECE_OPEN_SPOT(level, x, post[1] - 2, z)
   }
-  if (!to || Math.abs(to[1] - post[1]) > 1 || global.REECE_DAYS_FAR(who, to) < 2) return false
+  if (!to || Math.abs(to[1] - post[1]) > 3 || global.REECE_DAYS_FAR(who, to) < 2) return false
   global.REECE_STAND(String(who.uuid))
   reeceCastWake(c)
   who.setOnGround(true) // without a mind they never touched it, and nobody finds a way from the air
@@ -168,10 +210,10 @@ function reeceCastOne(c, level, players, hour) {
   if (near) c.heeded++
   else if (c.heeded > 0) c.heeded = Math.max(0, c.heeded - 3)
   let heeds = near && c.heeded * 20 < REECE_HEED_TICKS
-  let reach = REECE_CAST_NEARER[c.id] || REECE_CAST_REACH
-  if (Math.abs(who.x - c.post[0]) > reach + 4 || Math.abs(who.z - c.post[2]) > reach + 4 || Math.abs(who.y - c.post[1]) > 4) {
+  if (c.step === 'settling') return
+  if (Math.abs(who.x - c.post[0]) > REECE_CAST_LOST[0] || Math.abs(who.z - c.post[2]) > REECE_CAST_LOST[0] || Math.abs(who.y - c.post[1]) > REECE_CAST_LOST[1]) {
     global.REECE_STAND(id)
-    return reeceCastHome(c)
+    return reeceCastFetch(c)
   }
 
   if (c.step === 'post' || c.step === 'there') { // standing or sitting somewhere
@@ -183,7 +225,7 @@ function reeceCastOne(c, level, players, hour) {
     if (heeds || REECE_CAST_STILL.test(String(who.type))) return
     if (c.step === 'there') {
       if (reeceCastTicks < c.until) return
-      if (Math.random() < 0.5 && reeceCastStroll(c, level)) return
+      if (Math.random() < REECE_CAST_ON && reeceCastStroll(c, level)) return
       return reeceCastGo(c, 'back', post)
     }
     if (Math.random() < (hour > 13000 && hour < 23000 ? REECE_STEP_CHANCE_NIGHT : REECE_STEP_CHANCE)) {
@@ -204,7 +246,7 @@ function reeceCastOne(c, level, players, hour) {
     return
   }
   if (global.REECE_DAYS_FAR(who, c.to) < (c.step === 'back' ? 1.8 : 1.3)) {
-    if (c.step === 'back') return reeceCastHome(c)
+    if (c.step === 'back') return reeceCastSettle(c)
     reeceCastStill(c)
     c.step = 'there'
     c.until = reeceCastTicks + 160 + Math.floor(Math.random() * 400) + (c.seat ? 800 : 0)
@@ -212,11 +254,11 @@ function reeceCastOne(c, level, players, hour) {
     return
   }
   who.setNoAi(false)
-  let going = c.villager ? global.REECE_DAYS_WALK(who, c.to, 0.45, c.step === 'back' ? 1 : 0) : who.getNavigation().moveTo(c.to[0] + 0.5, c.to[1], c.to[2] + 0.5, 0.6)
-  if (going && reeceCastTicks - c.since < REECE_WALK_TICKS) return c.lost = 0
+  if (reeceCastWalk(c) && reeceCastTicks - c.since < REECE_WALK_TICKS) return c.lost = 0
   if (c.step === 'back') {
     c.lost = (c.lost || 0) + 1
-    if (c.lost > 3 || reeceCastTicks - c.since >= REECE_WALK_TICKS) reeceCastHome(c)
+    if (c.lost % 8 === 4) c.stuck = 0 // another try
+    if (c.lost > REECE_CAST_PATIENCE[players.some(p => p.distanceToEntity(who) < 24) ? 1 : 0]) reeceCastFetch(c)
     return
   }
   reeceCastGo(c, 'back', post)
@@ -242,7 +284,9 @@ ServerEvents.customCommand('reece_characters_home', event => {
 })
 
 ServerEvents.tick(event => {
-  if (++reeceCastTicks % 20 !== 10) return
+  reeceCastTicks++
+  for (let id in reeceCast) if (reeceCast[id].step === 'settling' && reeceCast[id].who.isAlive() && !reeceCast[id].who.isRemoved()) reeceCastGlide(reeceCast[id])
+  if (reeceCastTicks % 20 !== 10) return
   if (!event.server.persistentData.getBoolean('reeceTown')) return
   let level = event.server.overworld()
   if (reeceCastTicks % 200 === 10) reeceCastRoll(level)

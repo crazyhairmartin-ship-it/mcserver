@@ -1989,6 +1989,22 @@ file = "kubejs/assets/farmersdelight/lang/en_us.json"
 hash = "6d370cb5667feb8296d6a9dd3589030dbd50e53e8093c1e0fee107f1ebf5fa23"
 
 [[files]]
+file = "kubejs/assets/fotf/blockstates/statue.json"
+hash = "3d4565626f986826ec75d6975fe0433e55c15a2482f12e1fd0f834087d9f7e1e"
+
+[[files]]
+file = "kubejs/assets/fotf/blockstates/statue_alex_guarding.json"
+hash = "28d9e196617edd46f99b529e46899de07c5a7b2b50ffa8a979e46df22a51d0dc"
+
+[[files]]
+file = "kubejs/assets/fotf/blockstates/statue_alex_standing.json"
+hash = "86a9cb8ee5a97c197dabf51fa7b6e5c87ca0dcf96b2a6ba29144cd1d515889be"
+
+[[files]]
+file = "kubejs/assets/fotf/blockstates/statue_alex_waving.json"
+hash = "26e46dc6270c0b03ef9db14644a691b2fcd3ca0e9974bdb5fc3c311681b6a4e3"
+
+[[files]]
 file = "kubejs/assets/fotf/blockstates/statue_dylan_guarding.json"
 hash = "b2accc5d60e55a633b4a28caeaa37f92cf8368c808f8470b413e154bdbe89977"
 
@@ -2011,6 +2027,70 @@ hash = "e6e6bf56f88861a73379d82b8345259e4420018396bee9df164dc7a2143cbfda"
 [[files]]
 file = "kubejs/assets/fotf/blockstates/statue_fionah_waving.json"
 hash = "8a471f0f595e388e184f2e97b7790053bfba0a8539f5c43c20a457bb19a1b56d"
+
+[[files]]
+file = "kubejs/assets/fotf/blockstates/statue_guard_lantern.json"
+hash = "bb7af8ab89950c182f8509cefa65bec4aaf7de70c1eed6e883ced692b28c07f8"
+
+[[files]]
+file = "kubejs/assets/fotf/blockstates/statue_guard_spear.json"
+hash = "1c9b7654321f89ec1982cea42d5264072e9bba2c190025d78d9fad3e9cb11bd6"
+
+[[files]]
+file = "kubejs/assets/fotf/blockstates/statue_herobrine_guarding.json"
+hash = "ba37a67129ad33444328122bb8bf9d533509b3cd4b00312fd623a266ee22015c"
+
+[[files]]
+file = "kubejs/assets/fotf/blockstates/statue_herobrine_standing.json"
+hash = "08cc190694c336952294e15ffd59b813c151b6214716034164594ce76c9cd0dd"
+
+[[files]]
+file = "kubejs/assets/fotf/blockstates/statue_herobrine_waving.json"
+hash = "e475ac30dd4de8f9f16c78b25021cbac584e0b677ddd1045d5b931dd25b6944f"
+
+[[files]]
+file = "kubejs/assets/fotf/blockstates/statue_knight_kneeling.json"
+hash = "2eace08532608b70a716d55f4b540285c7c164f00f92720932bff155ec4ba784"
+
+[[files]]
+file = "kubejs/assets/fotf/blockstates/statue_knight_shield.json"
+hash = "1e6ebb7f0d03556d9957771d8d5769a33bfaf3e61933bb86efa1676383f44549"
+
+[[files]]
+file = "kubejs/assets/fotf/blockstates/statue_knight_sword.json"
+hash = "4f9bd922d11904769e465e2ffef63a539c0cf7c761e944b8d55aa8c812e1cd32"
+
+[[files]]
+file = "kubejs/assets/fotf/blockstates/statue_steve_guarding.json"
+hash = "84d112daf5510ebd233cccb6729c9407982fbe1d547aa69bf98579e2cbdd02e7"
+
+[[files]]
+file = "kubejs/assets/fotf/blockstates/statue_steve_standing.json"
+hash = "3d4565626f986826ec75d6975fe0433e55c15a2482f12e1fd0f834087d9f7e1e"
+
+[[files]]
+file = "kubejs/assets/fotf/blockstates/statue_steve_waving.json"
+hash = "99a88de3a092b7e1264929233384991d682fdb3d43cb4221adbddc1d69640bb2"
+
+[[files]]
+file = "kubejs/assets/fotf/blockstates/statue_villager_basket.json"
+hash = "d5349027cc7917d88ae0a8d497039e2a068568061489676b6a13397026d2f4da"
+
+[[files]]
+file = "kubejs/assets/fotf/blockstates/statue_villager_child.json"
+hash = "0cefebfff44186bebeff9b3b4a1c51933cf02e44892512789121ca26527ec918"
+
+[[files]]
+file = "kubejs/assets/fotf/blockstates/statue_villager_elder.json"
+hash = "d8c3a5193bb623ce7b94869dcc9dd0c841fb424ea5613f7eb588b0c1ed7d1a0b"
+
+[[files]]
+file = "kubejs/assets/fotf/blockstates/statue_villager_farmer.json"
+hash = "da624d1f80ff04cc7945a034c62787f880f099e8084b182cf3520169b271e0db"
+
+[[files]]
+file = "kubejs/assets/fotf/blockstates/statue_villager_folded.json"
+hash = "91afbb16b6d8a4acf3b8ef10b0fa5bcbb965b1402f1c2dec629e1ef0f29b3b7c"
 
 [[files]]
 file = "kubejs/assets/fotf/font/jacquard12.ttf"
@@ -2473,6 +2553,18 @@ file = "kubejs/assets/fotf/lang/en_us.json"
 hash = "48564f533f6476412da5ac77277137117d7961e9393251a20601f649ff8472aa"
 
 [[files]]
+file = "kubejs/assets/fotf/models/block/statue_alex_guarding.json"
+hash = "6364755df9932e356e9ec6d893a29b2ff299da4e4b9d7442302d5420424540e1"
+
+[[files]]
+file = "kubejs/assets/fotf/models/block/statue_alex_standing.json"
+hash = "7f998ac8cd0b528729217918a9db3d553443c14020e4ddad7fd5ad7127039a16"
+
+[[files]]
+file = "kubejs/assets/fotf/models/block/statue_alex_waving.json"
+hash = "240fcd02dcbea5de7c68deac4392bfd086ceb18038b7a0ee1a7a5cc1cadac9b1"
+
+[[files]]
 file = "kubejs/assets/fotf/models/block/statue_dylan_guarding.json"
 hash = "772baa883220848684909c1a8323a42d1e8ed7ba5d49dafed7dee6e8e68080bb"
 
@@ -2497,6 +2589,86 @@ file = "kubejs/assets/fotf/models/block/statue_fionah_waving.json"
 hash = "bfe448956604ac2836380f87aeb554f9e9b0cd4bc06bf653604c226a457aad5c"
 
 [[files]]
+file = "kubejs/assets/fotf/models/block/statue_guard_lantern.json"
+hash = "263672ce2e4540cc5a52ae181db486926e4a791ffcc0e69b45e61fdc2f163725"
+
+[[files]]
+file = "kubejs/assets/fotf/models/block/statue_guard_spear.json"
+hash = "0d71d6a7b9709ece9cab025b5a0eb92f43bb9744865575b64bcba97e6ed3675c"
+
+[[files]]
+file = "kubejs/assets/fotf/models/block/statue_herobrine_guarding.json"
+hash = "6f24eacf7a08703555b142652dbd01f5b71df99ef3482f95343a112b98aea707"
+
+[[files]]
+file = "kubejs/assets/fotf/models/block/statue_herobrine_standing.json"
+hash = "b2c0d95be842a13c880b3c0508004d5ac9a14c120ddd87914fe8326a6224ebb0"
+
+[[files]]
+file = "kubejs/assets/fotf/models/block/statue_herobrine_waving.json"
+hash = "fa0314de692c724c258a74e458468093e84f861b8c953fdace6b370d3eea6b4a"
+
+[[files]]
+file = "kubejs/assets/fotf/models/block/statue_knight_kneeling.json"
+hash = "f7671aa2d2f75dce1baa57f744b1351e47c2cab9ecaabed9b2cbe5a2f9d4ec4b"
+
+[[files]]
+file = "kubejs/assets/fotf/models/block/statue_knight_shield.json"
+hash = "e4682b704319b874bc795f5564f320d26da1d00cc6983a2f78fdde6d347508b8"
+
+[[files]]
+file = "kubejs/assets/fotf/models/block/statue_knight_sword.json"
+hash = "34a2fe1f053d9d4ffb7a845db5a0e61d618f0416b6104740885519d87ee45e40"
+
+[[files]]
+file = "kubejs/assets/fotf/models/block/statue_steve_guarding.json"
+hash = "3491d73453e05bce8a66fbbf2f89583957d2a3eac49c83f8cd661d55a06e324c"
+
+[[files]]
+file = "kubejs/assets/fotf/models/block/statue_steve_standing.json"
+hash = "1c63ded986e2b1d3ffbef1b0aad70e214dd060e424ab9b221defdc469722e2e4"
+
+[[files]]
+file = "kubejs/assets/fotf/models/block/statue_steve_waving.json"
+hash = "7ab833045c0fb928ff29af67d847dcd2cd36cbb741707baeef865f2ec086745b"
+
+[[files]]
+file = "kubejs/assets/fotf/models/block/statue_villager_basket.json"
+hash = "160025d9c4b92ebd06eea05ef40e02cca48a4c84d1145da8df8150e97eef0ce7"
+
+[[files]]
+file = "kubejs/assets/fotf/models/block/statue_villager_child.json"
+hash = "c687a5952f46540d4c840a03ca8519b69042ecc8f6a2ede0cc01f9349bbfbc40"
+
+[[files]]
+file = "kubejs/assets/fotf/models/block/statue_villager_elder.json"
+hash = "ef4cf682dd3d2315ab45ffa2d570ea0c1aa2e16097caf46fd963ce2983064174"
+
+[[files]]
+file = "kubejs/assets/fotf/models/block/statue_villager_farmer.json"
+hash = "84d7f20bb1b41e142b3c467efab9ce3458d872889d3be1203b1f7a76cf06fefb"
+
+[[files]]
+file = "kubejs/assets/fotf/models/block/statue_villager_folded.json"
+hash = "f654a252b82e7d7c938e537f5d9b07eb6ea7ec9b89f8b79334e13613340cdb6c"
+
+[[files]]
+file = "kubejs/assets/fotf/models/item/statue.json"
+hash = "9b1978a2db1e6d7b91de23c2b42e215f3313d9c856de8cf28fe82ee72bb6d9b8"
+
+[[files]]
+file = "kubejs/assets/fotf/models/item/statue_alex_guarding.json"
+hash = "5edeeb006de51d47d17e41369b05adad974b4ab662fc35e1904cf680cb7fab78"
+
+[[files]]
+file = "kubejs/assets/fotf/models/item/statue_alex_standing.json"
+hash = "852ab5de519a928ab3fcdc61e92198d1498e4295fb47ef8556b50e236f68f9fe"
+
+[[files]]
+file = "kubejs/assets/fotf/models/item/statue_alex_waving.json"
+hash = "4349763f91600fa60fe7e285991aaf2bb3b8111bf652575798301be06c5f9df7"
+
+[[files]]
 file = "kubejs/assets/fotf/models/item/statue_dylan_guarding.json"
 hash = "9c8983395a6cf5659101846395fc17a00e9c8175f909e39cd6792634aa3c5907"
 
@@ -2519,6 +2691,70 @@ hash = "e64ad372299cd5116177158b07f25766cf2e0e593ad7e55f9bbd545ede3b3799"
 [[files]]
 file = "kubejs/assets/fotf/models/item/statue_fionah_waving.json"
 hash = "f415598db1b6be6937586ac97316ea6a7e7c97640fb38ff633ebb0276774d5dc"
+
+[[files]]
+file = "kubejs/assets/fotf/models/item/statue_guard_lantern.json"
+hash = "9466efee106acd5664e58ca94a89db7eb9bf39200c0cd8791d2aa76b41c694bc"
+
+[[files]]
+file = "kubejs/assets/fotf/models/item/statue_guard_spear.json"
+hash = "cd46cb753f94640da884a248daca21ce7b1549c06733a184f23e4e29334fae8c"
+
+[[files]]
+file = "kubejs/assets/fotf/models/item/statue_herobrine_guarding.json"
+hash = "f6db739385b6777769c5d26a6173d22a8278cf81022be7a768df77371588a730"
+
+[[files]]
+file = "kubejs/assets/fotf/models/item/statue_herobrine_standing.json"
+hash = "5dbf1188ffa9447217a361cec6d7abc8ab5cabc01170f26b4875b1c0939543d6"
+
+[[files]]
+file = "kubejs/assets/fotf/models/item/statue_herobrine_waving.json"
+hash = "a3715eaaf3e82dca14162fe75b559a8db88eb414f2a24b6d45ecca7d04d68bd1"
+
+[[files]]
+file = "kubejs/assets/fotf/models/item/statue_knight_kneeling.json"
+hash = "1095a0ede80cb8b31c3e0e10d34b63ca864613c09d5be5e945792f3e4b36abd6"
+
+[[files]]
+file = "kubejs/assets/fotf/models/item/statue_knight_shield.json"
+hash = "d86a7e218e6befa1fc54425c1f0d3765ae9b4f609998a5703a43080c4b395fe7"
+
+[[files]]
+file = "kubejs/assets/fotf/models/item/statue_knight_sword.json"
+hash = "7657b6cfda15144d42b667f1121a664a46b173518b722dd0f2ff17c22b12cec1"
+
+[[files]]
+file = "kubejs/assets/fotf/models/item/statue_steve_guarding.json"
+hash = "416bd80f1878b7e8b374718c953e9bc478c46702352e2042427bf51000a63378"
+
+[[files]]
+file = "kubejs/assets/fotf/models/item/statue_steve_standing.json"
+hash = "9b1978a2db1e6d7b91de23c2b42e215f3313d9c856de8cf28fe82ee72bb6d9b8"
+
+[[files]]
+file = "kubejs/assets/fotf/models/item/statue_steve_waving.json"
+hash = "b713a431e038fa3571e1df3de2ae56490b301016fef30d834793b295130eef89"
+
+[[files]]
+file = "kubejs/assets/fotf/models/item/statue_villager_basket.json"
+hash = "344ea182ec267755fe0f92c46bb7bf7d1b8ea5cf03ca8bef35e83d75932eacdf"
+
+[[files]]
+file = "kubejs/assets/fotf/models/item/statue_villager_child.json"
+hash = "6aa2c91c3c273b41592fc731b4530972ca14cc635d19c1005d9edeef367f5ed0"
+
+[[files]]
+file = "kubejs/assets/fotf/models/item/statue_villager_elder.json"
+hash = "1359e08089ae2ec284cc1528b58422dbed0a344a0ef68239a9adc0350f1ccc9f"
+
+[[files]]
+file = "kubejs/assets/fotf/models/item/statue_villager_farmer.json"
+hash = "d77b6097877b85d66a0c67c4691f057725cfaaa12a304acada373098e5bf56c5"
+
+[[files]]
+file = "kubejs/assets/fotf/models/item/statue_villager_folded.json"
+hash = "78f64ba320099bfd543f7366a67022604f67a2615f4d397e673af630b5f7c0e1"
 
 [[files]]
 file = "kubejs/assets/fotf/sounds.json"
@@ -2685,12 +2921,64 @@ file = "kubejs/assets/fotf/sounds/reece_child/yes4.ogg"
 hash = "3a020c022444286f3509a30c29bd1943095b6f77694cc9b0a9ed57e2a4f60616"
 
 [[files]]
+file = "kubejs/assets/fotf/textures/block/statue_alex.png"
+hash = "af8e1a83b697e1bf68ddb61f95b8a3bedc3c29d650026f1331aea5586356a52e"
+
+[[files]]
 file = "kubejs/assets/fotf/textures/block/statue_dylan.png"
 hash = "593aca84912db462864cd9a71d3b948549e8d476670a873aa0773c6d6af73473"
 
 [[files]]
 file = "kubejs/assets/fotf/textures/block/statue_fionah.png"
 hash = "dcdb8444846e13d11c00250e4ed926784bfa466eb18faff9b29e1d3a515b5194"
+
+[[files]]
+file = "kubejs/assets/fotf/textures/block/statue_guard_lantern.png"
+hash = "fd37a06c042301f42c0a013a1494186f1552809aa1a79521ead6b9ccf5b0879b"
+
+[[files]]
+file = "kubejs/assets/fotf/textures/block/statue_guard_spear.png"
+hash = "1d045c6af14a043ca78738d2bbcfb534f863b72f526379d4061760d81d45ff15"
+
+[[files]]
+file = "kubejs/assets/fotf/textures/block/statue_herobrine.png"
+hash = "fc2082604094a7c88fcc6316315e4a24d3ce7da0fd6c0309cf5dcebe623114cb"
+
+[[files]]
+file = "kubejs/assets/fotf/textures/block/statue_knight_kneeling.png"
+hash = "185b5694fb4c3279daa2294f5e3d22768889642f45ed78ecafd13be64b6d920c"
+
+[[files]]
+file = "kubejs/assets/fotf/textures/block/statue_knight_shield.png"
+hash = "54b8a0c9b819c9806b2a26324d59546c38b9f978df28c0e42108d8a0c7a2ed1f"
+
+[[files]]
+file = "kubejs/assets/fotf/textures/block/statue_knight_sword.png"
+hash = "a08d61e4c7a2b6102eb5ddc403ba51bd7cc2b1cced33808a869b2b099808e8da"
+
+[[files]]
+file = "kubejs/assets/fotf/textures/block/statue_steve.png"
+hash = "8d6dc7d6a5a9e4e56c5d54e2e4a052c079956e1d96b96f270e06377f823947fe"
+
+[[files]]
+file = "kubejs/assets/fotf/textures/block/statue_villager_basket.png"
+hash = "66488da5957d8de9b4511905fc129ae25df197a3ac6fd2975b3c94293c453cd8"
+
+[[files]]
+file = "kubejs/assets/fotf/textures/block/statue_villager_child.png"
+hash = "96f7235180691f985f5986beb0c5c70d008fe7639d6df291f0d74be9ae9a1c22"
+
+[[files]]
+file = "kubejs/assets/fotf/textures/block/statue_villager_elder.png"
+hash = "1fce1c47a4dcac1e794f3cffda40c7ac2e9a0070dd1de0e033931eea71f5c926"
+
+[[files]]
+file = "kubejs/assets/fotf/textures/block/statue_villager_farmer.png"
+hash = "78e1ac4ec88662e643db5ca1c0bb1c67b408229a406ac2315c1351344ebe90c9"
+
+[[files]]
+file = "kubejs/assets/fotf/textures/block/statue_villager_folded.png"
+hash = "52a50420fd32a474f39b5e1bd7244206e5c41b31f3e91a5fece17bd442ede8f8"
 
 [[files]]
 file = "kubejs/assets/fotf/textures/slot/lantern_slot.png"
@@ -3339,6 +3627,10 @@ hash = "4d0639005b0ad97a26b71ac1a74387e99bfb2ccb844e2edc7ed5169dd5d63fa8"
 [[files]]
 file = "kubejs/client_scripts/moved_keys.js"
 hash = "5d34e8086025175a979b69eee73736b291205c4b8815e3fa7ecda350523d4db5"
+
+[[files]]
+file = "kubejs/client_scripts/statues.js"
+hash = "90bacda53b60ffb729f0c659f91f025de960b8c8aefe94b899f478d7f656c72e"
 
 [[files]]
 file = "kubejs/data/alexscaves/weapon_attributes/desolate_dagger.json"
@@ -4778,7 +5070,7 @@ hash = "5bf92e164d9b660b16f3e4d4ea152b1142523bd5c23a0e5c15dfa3db2fa553e0"
 
 [[files]]
 file = "kubejs/server_scripts/reece_characters.js"
-hash = "921ed10459a92d42ac1169df0b8e10256c0ec9112bd187781f825884ae391ec2"
+hash = "59473e8ae087a2b92b8005fdabbe0f6042450c7b7b971cc6f0cf51c35011a52d"
 
 [[files]]
 file = "kubejs/server_scripts/reece_company.js"
@@ -4886,7 +5178,7 @@ hash = "412bf83da2aa86b4baf7ae41144bcf05f8f4068bf7b32693f4dd5740f86299fb"
 
 [[files]]
 file = "kubejs/server_scripts/statue_recipes.js"
-hash = "e0910967c5403a7b266deebf0931b979914b9ea8376b4212ff8c8040d79125eb"
+hash = "a7c42e3d3e43e5b02077e468d94baeb2f1e70c24e25242da46c4c6e55cc5843f"
 
 [[files]]
 file = "kubejs/server_scripts/stove_heat.js"
@@ -4986,7 +5278,7 @@ hash = "3ad00bf5212c2233917d9fbfe5ea0debebd363d1906d8a36fa3f85bff89551d6"
 
 [[files]]
 file = "kubejs/startup_scripts/statues.js"
-hash = "74909c6580bcb92975182feabacd71063e019afb160e2425df90f374b6fc6d65"
+hash = "f4e69a378625d3d9ea578a91cb7fca903c12855572e573412ee722a357dff9c5"
 
 [[files]]
 file = "kubejs/startup_scripts/trimmed_items.js"

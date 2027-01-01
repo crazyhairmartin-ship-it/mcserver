@@ -1,0 +1,1 @@
+{"variants":{"facing=north":{"model":"fotf:block/statue_knight_sword"},"facing=east":{"model":"fotf:block/statue_knight_sword","y":90},"facing=south":{"model":"fotf:block/statue_knight_sword","y":180},"facing=west":{"model":"fotf:block/statue_knight_sword","y":270}}}

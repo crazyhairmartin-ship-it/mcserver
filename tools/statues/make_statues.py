@@ -4,7 +4,8 @@ usage: make_statues.py NAME=SKIN.png[:slim] ...
 
 Writes to kubejs/assets/fotf: a stone-coloured texture per name and, for each name and pose, a block model,
 a blockstate and an item model. kubejs/startup_scripts/statues.js registers the blocks, so a new name or pose
-has to be added to the lists there as well.
+has to be added to the lists there as well. (Knights, guards and villagers: make_folk.py.)
+Herobrine is Steve with white eyes and a shadow over them. The one statue there is an item for, fotf:statue, looks like PLAIN.
 """
 import json, random, sys
 from pathlib import Path
@@ -12,6 +13,7 @@ from PIL import Image
 
 OUT = Path(__file__).resolve().parents[2] / 'kubejs/assets/fotf'
 SCALE = 0.9375                      # a player stands 30 pixels tall, and a model may not rise above 32
+PLAIN = 'steve_standing'
 POSES = ('standing', 'waving', 'guarding')
 
 
@@ -101,7 +103,10 @@ def main():
         skin = Image.open(src)
         if skin.size != (64, 64): sys.exit(f'{src}: needs a 64x64 skin')
         tex = OUT / f'textures/block/statue_{name}.png'; tex.parent.mkdir(parents=True, exist_ok=True)
-        stone(skin).save(tex)
+        cut = stone(skin)
+        for x in range(9, 15) if name == 'herobrine' else ():   # the eyes, in deep sockets
+            for y in (11, 12, 13): cut.putpixel((x, y), (250, 250, 250, 255) if y == 12 and x not in (11, 12) else (74, 74, 73, 255) if x not in (11, 12) or y == 11 else cut.getpixel((x, y)))
+        cut.save(tex)
         for pose in POSES:
             id_ = f'statue_{name}_{pose}'
             save(OUT / f'models/block/{id_}.json', {'parent': 'minecraft:block/block', 'ambientocclusion': False, 'render_type': 'minecraft:cutout',
@@ -111,6 +116,9 @@ def main():
             save(OUT / f'blockstates/{id_}.json', {'variants': {f'facing={f}': {'model': f'fotf:block/{id_}', **({'y': y} if y else {})}
                  for f, y in (('north', 0), ('east', 90), ('south', 180), ('west', 270))}})
             print(id_)
+            if f'{name}_{pose}' == PLAIN:
+                save(OUT / 'models/item/statue.json', {'parent': f'fotf:block/{id_}'})
+                (OUT / 'blockstates/statue.json').write_bytes((OUT / f'blockstates/{id_}.json').read_bytes())
 
 
 if __name__ == '__main__': main()
