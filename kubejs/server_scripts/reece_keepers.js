@@ -25,7 +25,7 @@ const REECE_KEEPERS = [ // trades: [emeralds, what for, how many]
     ],
   },
   {
-    shop: 'The Singing Kettle', name: 'Eloise', at: [3387, 65, -4120], see: [3385, 66, -4120], built: [3386, 65, -4120, 'handcrafted:spruce_counter'],
+    shop: 'The Singing Kettle', name: 'Eloise', at: [3384, 65, -4120], see: [3382, 66, -4120], built: [3383, 65, -4120, 'handcrafted:spruce_counter'],
     trades: [
       [1, 'herbalbrews:green_tea', 2], [1, 'herbalbrews:black_tea', 2], [1, 'herbalbrews:hibiscus_tea', 2], [1, 'herbalbrews:lavender_tea', 2], [1, 'herbalbrews:rooibos_tea', 2],
       [1, 'herbalbrews:coffee', 2], [1, 'herbalbrews:milk_coffee', 2], [1, 'herbalbrews:dried_green_tea', 6], [1, 'herbalbrews:dried_black_tea', 6], [3, 'herbalbrews:tea_kettle', 1],

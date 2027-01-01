@@ -61,7 +61,7 @@ PLOTS = {
     "morcar": dict(at=(3442, -4136), front="north", ground=63, old=[(3443, -4134, 7, 8)], start=[(5, 10)], signs=[((4, 3, 9), 5, "Carter Street")]),
     "icecream": dict(at=(3382, -4067), front="north", ground=62, old=[(3383, -4067, 7, 7)], signs=[((6, 2, 8), 5, "Shore Street")], names=[((5, 4, 8), "The Merry Churn", "pixelify")]),
     "wineshop": dict(at=(3423, -4162), front="south", ground=66, old=[(3426, -4161, 9, 7)], signs=[((5, 3, 8), 2, "Merchant Row")], names=[((6, 5, 8), "The Crooked Cork", "jacquard")]),
-    "teahouse": dict(at=(3381, -4124), front="south", ground=63, old=[(3381, -4125, 7, 8)], signs=[((3, 3, 6), 2, "School Lane")], names=[((4, 5, 6), "The Singing Kettle", "pixelify")]),
+    "teahouse": dict(at=(3378, -4124), front="south", ground=63, old=[(3381, -4125, 7, 8)], signs=[((3, 3, 6), 2, "School Lane")], names=[((4, 5, 6), "The Singing Kettle", "pixelify")]),
     "cheesery": dict(at=(3462, -4149), front="north", ground=66, old=[(3463, -4149, 9, 7)], signs=[((4, 3, 7), 5, "Merchant Row")], names=[((5, 5, 7), "The Ripe Wheel", "silkscreen")]),
     "flowershop": dict(at=(3478, -4132), front="west", ground=65, old=[(3478, -4131, 7, 7)], signs=[((3, 2, 8), 2, "Copperpot Lane")], names=[((4, 4, 8), "Petal & Thorn", "pixelify")]),
     "bookshop": dict(at=(3351, -4119), front="south", ground=66, old=[(3351, -4119, 9, 9)], signs=[((3, 3, 8), 4, "Old Lane")], names=[((4, 5, 8), "The Turned Leaf", "jacquard")]),

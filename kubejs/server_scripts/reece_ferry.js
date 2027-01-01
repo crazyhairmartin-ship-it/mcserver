@@ -54,7 +54,7 @@ function reeceFerryFind(level) {
 
 function reeceFerryPut(ship, berth) {
   ship.setMotion(0, 0, 0)
-  ship.setPositionAndRotation(berth.at[0], 62.1, berth.at[1], berth.at[2], 0)
+  ship.setPositionAndRotation(berth.at[0], 62.1, berth.at[1], reeceFerryHeading(berth.at[2]), 0)
 }
 
 // The ferry, a new one if it is gone; null while it can't be had.
@@ -224,9 +224,19 @@ function reeceFerryArrived(c) {
   c.until = c.since + REECE_FERRY_STAY[0] + Math.floor(Math.random() * (REECE_FERRY_STAY[1] - REECE_FERRY_STAY[0]))
 }
 
+// -180 to 180. Small Ships has the players' games hold a ship that lies still at its exact heading, and Minecraft cuts headings
+// to one turn: a ship at 900 degrees was seen spinning at its mooring.
+function reeceFerryHeading(yaw) {
+  let off = ((yaw % 360) + 540) % 360 - 180
+  return off === -180 ? 180 : off
+}
+
+function reeceFerryOff(from, to) {
+  return ((to - from) % 360 + 540) % 360 - 180
+}
+
 function reeceFerryTurn(from, to, most) {
-  let off = ((to - from) % 360 + 540) % 360 - 180
-  return from + Math.max(-most, Math.min(most, off))
+  return reeceFerryHeading(from + Math.max(-most, Math.min(most, reeceFerryOff(from, to))))
 }
 
 // one tick of sailing
@@ -243,7 +253,7 @@ function reeceFerryGo(c) {
     ship.setRotSpeed(0)
     let pace = Math.min(far, REECE_FERRY_SLIDE)
     if (leg.yaw != null) ship.setYaw(reeceFerryTurn(ship.getYaw(), leg.yaw, far < 4 ? REECE_FERRY_TURN : 0.8))
-    let off = leg.yaw == null ? 0 : Math.abs(reeceFerryTurn(ship.getYaw(), leg.yaw, 180) - ship.getYaw())
+    let off = leg.yaw == null ? 0 : Math.abs(reeceFerryOff(ship.getYaw(), leg.yaw))
     if (leg.yaw != null && off > 12) pace = 0 // it turns before it comes near the planks
     if (far > 0.02 && pace) ship.setPosition(ship.x + dx / far * pace, ship.y, ship.z + dz / far * pace)
     if (far > 0.06 || off > 1) return
@@ -255,7 +265,7 @@ function reeceFerryGo(c) {
   reeceFerrySails(ship, true)
   let to = Math.atan2(-dx, dz) * 180 / REECE_PI
   let yaw = reeceFerryTurn(ship.getYaw(), to, REECE_FERRY_TURN)
-  let off = Math.abs(reeceFerryTurn(yaw, to, 180) - yaw)
+  let off = Math.abs(reeceFerryOff(yaw, to))
   ship.setRotSpeed(0)
   ship.setYaw(yaw)
   ship.setSpeed(REECE_FERRY_SPEED * (off > 50 ? 0.1 : off > 15 ? 0.5 : 1) * (leg.last && far < 9 ? 0.3 + far * 0.078 : 1))
@@ -287,6 +297,7 @@ function reeceFerryWatch(level) {
     else if (ROUNDS_FOLK.test(String(p.tags))) p.setPosition(near.stand[0] + 0.5, near.stand[1], near.stand[2] + 0.5)
   })
   if (trip) return
+  if (ship.getYaw() !== reeceFerryHeading(ship.getYaw())) ship.setYaw(reeceFerryHeading(ship.getYaw()))
   if ($ReeceShip.getSailState(ship) > 0) reeceFerrySails(ship, false)
   if (Math.hypot(ship.x - home.at[0], ship.z - home.at[1]) > 0.5 && !level.getPlayers().some(p => p.distanceToEntity(ship) < 48 || Math.hypot(p.x - home.at[0], p.z - home.at[1]) < 48)) reeceFerryPut(ship, home)
 }
