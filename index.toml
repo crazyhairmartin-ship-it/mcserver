@@ -4018,7 +4018,7 @@ hash = "8283f410f6cefb01e01ea541402d433bdd525d780fd5a4f3796a3b688a9d8736"
 
 [[files]]
 file = "kubejs/data/fotf/reece/roster.json"
-hash = "77123708cd39d24d5177a5aa7550ee227a44fb2c33d8150dd8c8f4252a3f2128"
+hash = "414856e9bf8f10a825acbbeeafceb7c6b3758ea4b37bbc7a04be3e897dfe712f"
 
 [[files]]
 file = "kubejs/data/fotf/reece/sewer.json"
@@ -4850,7 +4850,7 @@ hash = "f438989777945ee1503121aa365758357fe36788e50589d46cc12c2e2d1e04e3"
 
 [[files]]
 file = "kubejs/server_scripts/reece_playground.js"
-hash = "384bbbceb95cc5565837835d3c1b00dd3049906eb537aa6ff3e19b8ddd7ddf81"
+hash = "b5ded962fee9743c98b77321383e65f010d3c10b09987685fac4e4ab1ccafe70"
 
 [[files]]
 file = "kubejs/server_scripts/reece_safety.js"
@@ -4878,7 +4878,7 @@ hash = "e959364b8de46b2ee41bbf1b9f851ad887851664a6fbdc01ea598a1cf191cbe6"
 
 [[files]]
 file = "kubejs/server_scripts/reece_town.js"
-hash = "95c51dea5353a37711f1f5301377b0ab011edf40b524633a2ae7549846928b03"
+hash = "74facc0ec35541e5c5b5aa6267ea8efc8a84768d02bf47ce4756d3d0245822e8"
 
 [[files]]
 file = "kubejs/server_scripts/reece_trades.js"
@@ -4906,7 +4906,7 @@ hash = "412bf83da2aa86b4baf7ae41144bcf05f8f4068bf7b32693f4dd5740f86299fb"
 
 [[files]]
 file = "kubejs/server_scripts/statues.js"
-hash = "d66ebeffc5c076ee17d0c0abc986197890ab8d494a7e2650ca727f96b9697cba"
+hash = "e355621e19471c2d4e2d36e9b666a69ccb9e16458a657606ec53cf18c00277e3"
 
 [[files]]
 file = "kubejs/server_scripts/stove_heat.js"
@@ -5947,7 +5947,7 @@ metafile = true
 
 [[files]]
 file = "mods/village-playground.pw.toml"
-hash = "9a21abcec46cc939e7ddde29daa248137adc85c4175b82e52490027973e74dd6"
+hash = "4dc4ff0c27f91c241c933e4f6a459ffb2e4570e4f58657d32951bb00ac5ff725"
 metafile = true
 
 [[files]]
