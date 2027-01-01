@@ -4734,7 +4734,7 @@ hash = "5f6bf9cb22169d33b48fa5f18d189c8dd84e6ed0ceee32f29159292fc9901f54"
 
 [[files]]
 file = "kubejs/server_scripts/reece_talk.js"
-hash = "a93f02789affac535d7607b823fd8ae987af7e3d43caf0b952ab5037236169ac"
+hash = "d55c453042fa2b2bb54e7cbad1363224731249eb6051a9a4f6abfa0ece6877f1"
 
 [[files]]
 file = "kubejs/server_scripts/reece_talk_lines.js"

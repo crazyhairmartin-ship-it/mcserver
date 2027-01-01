@@ -37,7 +37,7 @@ let reeceTalking = {} // uuid: the conversation they are in
 let reeceTalks = [] // { pair: [a, b], lines, next, at, hold, start }
 let reeceTalkRest = {} // uuid: tick from which they may start again
 let reeceGreeted = {} // uuid + player: tick
-let reeceTalkBubbles = {} // uuid: { who, shown, seen, until }
+let reeceTalkBubbles = {} // uuid: { who, p, said, shown, faint, seen, until }
 let reeceTalkUsed = [] // what was said lately
 
 // for reece_days.js: they stand still while they talk
@@ -55,7 +55,7 @@ function reeceTalkPick(list) {
 
 function reeceTalkRoll(level) {
   let shown = {}
-  Object.keys(reeceTalkBubbles).forEach(id => { shown[String(reeceTalkBubbles[id].shown.uuid)] = true })
+  Object.keys(reeceTalkBubbles).forEach(id => [reeceTalkBubbles[id].shown, reeceTalkBubbles[id].faint].forEach(box => { if (box) shown[String(box.uuid)] = true }))
   let folk = []
   global.REECE_FOLK(level).forEach(e => {
     if (!e.isAlive()) return
@@ -111,20 +111,31 @@ function reeceTalkSeen(who) {
   return who.level.getPlayers().some(player => !player.isSpectator() && player.distanceToEntity(who) < REECE_TALK_NEAR + 4 && who.hasLineOfSight(player))
 }
 
-function reeceTalkSay(p, words, ticks) {
-  reeceTalkHush(p.id)
+// What is drawn over everything leaves no depth, so clouds (the shader's too) would be painted over the words. So once the
+// speaker is seen there are two boxes in the same place: one over everything, and a fainter plain one that keeps clouds off.
+const REECE_BOX = { plain: 'see_through:0b,background:1711276032', over: 'see_through:1b,background:1291845632', faint: 'see_through:0b,background:637534208' }
+
+function reeceTalkBox(p, said, look) {
   let who = p.who
-  let seen = reeceTalkSeen(who)
   let small = p.kind === 'child'
-  let said = JSON.stringify({ text: words }).replace(/\\/g, '\\\\').replace(/'/g, "\\'")
   let shown = who.level.createEntity('minecraft:text_display')
-  shown.mergeNbt($ReeceTalkParser.parseTag(`{Tags:["reece_speech"],text:'${said}',billboard:"center",line_width:150,view_range:0.4f,see_through:${seen ? 1 : 0}b,background:1711276032,` +
+  shown.mergeNbt($ReeceTalkParser.parseTag(`{Tags:["reece_speech"],text:'${said}',billboard:"center",line_width:150,view_range:0.4f,${REECE_BOX[look]},` +
     `brightness:{sky:15,block:15},transformation:{left_rotation:[0f,0f,0f,1f],right_rotation:[0f,0f,0f,1f],translation:[0f,${small ? '0.95' : p.kind === 'cast' ? '1.5' : '1.2'}f,0f],scale:[0.8f,0.8f,0.8f]}}`))
   shown.setPosition(who.x, who.y + (small ? 0.73 : 1.46), who.z)
   shown.spawn()
   shown.startRiding(who, true)
+  return shown
+}
+
+function reeceTalkSay(p, words, ticks) {
+  reeceTalkHush(p.id)
+  let who = p.who
+  let seen = reeceTalkSeen(who)
+  let said = JSON.stringify({ text: words }).replace(/\\/g, '\\\\').replace(/'/g, "\\'")
+  let shown = reeceTalkBox(p, said, seen ? 'over' : 'plain')
+  let faint = seen ? reeceTalkBox(p, said, 'faint') : null
   reeceTalkVoice(p, words)
-  reeceTalkBubbles[p.id] = { who: who, shown: shown, seen: seen, until: reeceTalkTicks + ticks }
+  reeceTalkBubbles[p.id] = { who: who, p: p, said: said, shown: shown, faint: faint, seen: seen, until: reeceTalkTicks + ticks }
 }
 
 // for reece_beggars.js
@@ -154,6 +165,7 @@ function reeceTalkHush(id) {
   let bubble = reeceTalkBubbles[id]
   if (!bubble) return
   bubble.shown.discard()
+  if (bubble.faint) bubble.faint.discard()
   delete reeceTalkBubbles[id]
 }
 
@@ -298,7 +310,8 @@ function reeceTalkRound(server) {
     if (reeceTalkTicks >= bubble.until || !bubble.shown.isPassenger()) return reeceTalkHush(id)
     if (!bubble.seen && reeceTalkSeen(bubble.who)) {
       bubble.seen = true
-      bubble.shown.mergeNbt($ReeceTalkParser.parseTag('{see_through:1b}'))
+      bubble.shown.mergeNbt($ReeceTalkParser.parseTag(`{${REECE_BOX.over}}`))
+      bubble.faint = reeceTalkBox(bubble.p, bubble.said, 'faint')
     }
   })
   reeceTalks.slice().forEach(talk => reeceTalkGoOn(talk))
