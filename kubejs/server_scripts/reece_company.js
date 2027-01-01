@@ -9,7 +9,7 @@
 // interacting with one another".
 //
 // `/kubejs custom_command reece_company` writes who is at what to the server log; `reece_company_all` starts one of each,
-// `reece_dance` a dance.
+// `reece_dance` a dance, `reece_inn` the music at the inn.
 
 const REECE_COMPANIES = 4 // at a time
 const REECE_COMPANY_CHANCE = 0.06 // that one starts, every two seconds
@@ -30,6 +30,7 @@ const REECE_COMPANY_KINDS = {
   cross: { weight: 1, hours: [2000, 11000], people: [1, 2], reach: 80, boat: true },
   ferry: { weight: 2, hours: [2000, 10500], people: [2, 4], reach: 90, ship: true },
   sail: { weight: 1, hours: [2000, 9500], people: [3, 5], reach: 90, ship: true },
+  inn: { weight: 0, hours: [0, 0], people: [1, 1], reach: 0 }, // REECE_INN_DUE
 }
 
 const REECE_PARCELS = [ // where it is fetched, and what it is
@@ -64,19 +65,21 @@ const REECE_STROLLS = [ // past which they may walk
 ]
 const REECE_PICNIC = ['minecraft:bread', 'minecraft:apple', 'minecraft:pumpkin_pie', 'minecraft:cookie', 'minecraft:baked_potato', 'farmersdelight:apple_cider', 'farmersdelight:fruit_salad'].filter(id => Item.exists(id))
 const REECE_DANCE = { radius: 2.3, pace: 0.13, turn: 110, long: 900 } // blocks a tick; ticks before they go round the other way
-// What is played for it (Immersive Melodies: whoever holds an instrument with a melody in it is heard), and how long each
-// tune is in ticks. Only the old folk dances of that mod, none of its film and game tunes.
+// What is played for it, and at the inn of an evening (Immersive Melodies: whoever holds an instrument with a melody in it is
+// heard). Only the old folk dances of that mod, none of its film and game tunes.
 const REECE_INSTRUMENTS = ['lute', 'flute', 'vielle', 'bagpipe'].map(id => `immersive_melodies:${id}`).filter(id => Item.exists(id))
-const REECE_TUNES = {
-  '1st_turks_march': 1440, a_hunting_we_will_go: 775, allewander: 1105, ally_croker: 745, branda_schottisch: 620, chinder_vo_jaun: 1090,
-  chuchirast: 540, clog_waltz: 1000, cooleys: 1280, drunken_sailor: 420, elise_polka: 1120, en_alte_plaffeyer: 540, gallopede: 960,
-  hopser_walzer: 400, le_colosse: 630, les_180_pucelles: 430,
-}
+const REECE_TUNES = ['1st_turks_march', 'a_hunting_we_will_go', 'allewander', 'ally_croker', 'branda_schottisch', 'chinder_vo_jaun', 'chuchirast', 'clog_waltz',
+  'cooleys', 'drunken_sailor', 'elise_polka', 'en_alte_plaffeyer', 'gallopede', 'hopser_walzer', 'le_colosse', 'les_180_pucelles']
 const $ReeceTune = Java.loadClass('net.minecraft.resources.ResourceLocation')
+const $ReeceTunes = REECE_INSTRUMENTS.length ? Java.loadClass('immersive_melodies.resources.ServerMelodyManager') : null
+// At the inn (Dylan, 2027-01-01: "have someone play at the inn in the evenings"): one of three who take turns, each with an
+// instrument of their own, by the fire.
+const REECE_INN = { spots: [[3478, 65, -4113], [3478, 65, -4116], [3475, 65, -4117]], see: [3469, 65, -4115], players: 3, from: [10300, 12600], until: 13500, rest: [160, 400] }
 
 let reeceCompanies = [] // { kind, members: [{ who, id, trip, spot, seat }], phase, since, begun, done, ... }
 let reeceCompanyTicks = 0
 let reeceCompanyQuiet = 0
+let reeceInn = { day: -1, tried: [] } // the evening it is about, and who was asked to play
 
 function reeceCompanyAny(list) {
   return list[Math.floor(Math.random() * list.length)]
@@ -164,6 +167,10 @@ const REECE_COMPANY_PLANS = {
     let ring = reeceCompanyRing(level, folk[0], REECE_MEETING.dance, folk.length - 1, REECE_DANCE.radius, true)
     return ring ? { at: ring.at, spots: [ring.at].concat(ring.spots), long: REECE_DANCE.long } : null
   },
+  inn: (level, folk) => {
+    let spot = REECE_INN.spots.filter(at => reeceCompanyAlive(level, at)).map(at => global.REECE_OPEN_SPOT(level, at[0], at[1], at[2])).filter(at => at)[0]
+    return spot && REECE_INSTRUMENTS.length ? { at: spot, spots: [spot], indoor: true } : null
+  },
 }
 
 // Starts one of this kind with whoever is free. Returns whether it did.
@@ -214,6 +221,21 @@ global.REECE_COMPANY_DUE = (server, free, hour, dry, now) => {
     at -= all[i][0]
     if (at < 0) return reeceCompanyStart(server, all[i][1], free, now)
   }
+}
+
+// For reece_days.js, every two seconds: towards evening someone goes to the inn to play. The same three all along, in turn; if
+// none of them can, whoever is next.
+global.REECE_INN_DUE = (server, people, day, hour, now) => {
+  if (hour < REECE_INN.from[0] || hour >= REECE_INN.from[1] || reeceCompanies.some(c => c.kind === 'inn' && !c.done)) return
+  if (reeceInn.day !== day) reeceInn = { day: day, tried: [] }
+  if (reeceInn.played) return
+  let order = people.map(who => [global.REECE_CHANCE(String(who.uuid), 0), who]).sort((a, b) => a[0] - b[0]).map(o => o[1])
+  let players = order.slice(0, REECE_INN.players)
+  let first = players[day % REECE_INN.players]
+  let who = [first].concat(players.filter(o => o !== first), order.slice(REECE_INN.players))
+    .filter(o => o && reeceInn.tried.indexOf(String(o.uuid)) < 0 && global.REECE_DAYS_IS_FREE(o))[0]
+  if (!who) return
+  if (reeceCompanyStart(server, 'inn', [who], now)) reeceInn.tried.push(String(who.uuid))
 }
 
 // ---- what they do ----
@@ -415,29 +437,55 @@ const REECE_COMPANY_DOES = {
     if (c.phase === 'gather') return reeceCompanyGather(c, m, now, 'on', 4)
     if (m === c.members[0]) {
       reeceCompanyStill(m, reeceCompanyPos(c.members[1].who))
-      if (m.tuneEnds > reeceCompanyTicks) return
+      if (m.nextTune > reeceCompanyTicks) return
       if (now - c.since > c.long) c.done = true // never in the middle of a tune
-      else reeceCompanyTune(m)
+      else reeceCompanyTune(m, 0)
     }
+  },
+
+  inn: (c, m, now, hour) => {
+    if (c.phase === 'gather') {
+      if (!reeceCompanyGo(c, m, m.spot, 1.2)) return
+      c.phase = 'on'
+      c.since = now
+      reeceInn.played = true
+    }
+    if (!reeceCompanyGo(c, m, m.spot, 1.6, 0.4)) return // pushed aside
+    reeceCompanyStill(m, REECE_INN.see)
+    if (m.nextTune > reeceCompanyTicks) return
+    if (hour >= REECE_INN.until) return c.done = true
+    if (!m.plays) m.plays = REECE_INSTRUMENTS[global.REECE_CHANCE(m.id, 0) % REECE_INSTRUMENTS.length] // always the same one
+    reeceCompanyTune(m, REECE_INN.rest[0] + Math.floor(Math.random() * (REECE_INN.rest[1] - REECE_INN.rest[0])))
   },
 }
 
-// The next tune, on the instrument they brought.
-function reeceCompanyTune(m) {
-  let tunes = Object.keys(REECE_TUNES).filter(name => name !== m.tune)
-  m.tune = reeceCompanyAny(tunes)
-  m.tuneEnds = reeceCompanyTicks + REECE_TUNES[m.tune]
+// The next tune, on the instrument they brought, and how many ticks of quiet after it.
+function reeceCompanyTune(m, rest) {
+  m.tune = reeceCompanyAny(REECE_TUNES.filter(name => name !== m.tune))
+  m.tuneEnds = m.nextTune = reeceCompanyTicks + 600
   if (!REECE_INSTRUMENTS.length) return
   if (!m.plays) m.plays = reeceCompanyAny(REECE_INSTRUMENTS)
+  let tune = new $ReeceTune('immersive_melodies', `melodies/${m.tune}.midi`) // the mod's own names have the folder and ending
+  m.tuneEnds = reeceCompanyTicks + Math.max(40, Math.floor($ReeceTunes.getMelody(tune).getLength() / 50) - 2) // milliseconds; then it would begin again
+  m.nextTune = m.tuneEnds + rest
+  m.sounds = true
   let instrument = Item.of(m.plays)
-  instrument.getItem().play(instrument, new $ReeceTune('immersive_melodies', m.tune), m.who.level, m.who)
+  instrument.getItem().play(instrument, tune, m.who.level, m.who)
   global.REECE_DAYS_HOLD(m.who, instrument)
+}
+
+// Every tick: quiet after the last note.
+function reeceCompanyHush(m) {
+  if (!m.sounds || reeceCompanyTicks < m.tuneEnds) return
+  m.sounds = false
+  let held = m.who.getMainHandItem()
+  if (String(held.id) === m.plays) held.getItem().pause(held, m.who.level)
 }
 
 // A right-click would hand the instrument to the player (the mod's own way with creatures that play). The player's own game
 // has already taken it out of their hands by now, so it is sent again.
 ItemEvents.entityInteracted(event => {
-  let m = reeceCompanies.filter(c => c.kind === 'dance' && !c.done).map(c => c.members[0]).filter(o => o.plays && o.id === String(event.target.uuid))[0]
+  let m = reeceCompanies.filter(c => (c.kind === 'dance' || c.kind === 'inn') && !c.done).map(c => c.members[0]).filter(o => o.plays && o.id === String(event.target.uuid))[0]
   if (!m) return
   let held = m.who.getMainHandItem()
   if (String(held.id) === m.plays) held.getOrCreateTag().putInt('again', held.getOrCreateTag().getInt('again') + 1)
@@ -473,11 +521,11 @@ function reeceCompanyDance(c) {
 global.REECE_COMPANY_STEP = (server, who, trip, hour, dry, now) => {
   let c = trip.company
   let m = trip.member
-  if (!c.done && (!dry && !c.boat && !c.ship || now - c.begun > REECE_COMPANY_LONG || c.members.some(o => !o.who.isAlive() || o.who.isRemoved()))) c.done = true
+  if (!c.done && (!dry && !c.boat && !c.ship && !c.indoor || now - c.begun > REECE_COMPANY_LONG || c.members.some(o => !o.who.isAlive() || o.who.isRemoved()))) c.done = true
   if (!c.done && !m.out) {
     if (c.ship) global.REECE_FERRY_STEP(server, c, m, hour, dry, now)
     else if (c.boat) global.REECE_BOAT_STEP(server, c, m, hour, dry, now)
-    else REECE_COMPANY_DOES[c.kind](c, m, now)
+    else REECE_COMPANY_DOES[c.kind](c, m, now, hour)
   }
   if (!c.done && !m.out) return true
   if ((c.boat || c.ship) && (c.done || c.members.every(o => o.out))) { // the others row on without whoever didn't come
@@ -510,6 +558,11 @@ ServerEvents.customCommand('reece_dance', event => {
   console.info(`[reece] dance: ${started ? 'set out' : 'not now'}`)
 })
 
+ServerEvents.customCommand('reece_inn', event => {
+  let started = reeceCompanyStart(event.server, 'inn', global.REECE_DAYS_IDLE(), global.REECE_DAYS_NOW())
+  console.info(`[reece] inn: ${started ? 'on the way' : 'not now'}`)
+})
+
 ServerEvents.customCommand('reece_company_all', event => {
   Object.keys(REECE_COMPANY_KINDS).forEach(kind => {
     let started = reeceCompanyStart(event.server, kind, global.REECE_DAYS_IDLE(), global.REECE_DAYS_NOW())
@@ -522,6 +575,7 @@ ServerEvents.tick(event => {
   if (!reeceCompanies.length) return
   try {
     reeceCompanyHold()
+    reeceCompanies.forEach(c => { if (!c.done) reeceCompanyHush(c.members[0]) })
     reeceCompanies.forEach(c => { if (c.kind === 'dance' && c.phase === 'on' && !c.done) reeceCompanyDance(c) })
   } catch (e) {
     if (reeceCompanyTicks > reeceCompanyQuiet) {

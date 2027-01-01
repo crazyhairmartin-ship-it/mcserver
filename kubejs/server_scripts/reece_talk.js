@@ -344,7 +344,7 @@ function reeceTalkRound(server) {
     reeceGreeted[p.id + name] = reeceTalkTicks + REECE_GREET_REST
   })
 
-  let ready = near.filter(p => !/^(story|dance)$/.test(global.REECE_DAYS_OF(p.id).doing) && (reeceTalkRest[p.id] || 0) <= reeceTalkTicks && !reeceTalkBubbles[p.id])
+  let ready = near.filter(p => !/^(story|dance|inn)$/.test(global.REECE_DAYS_OF(p.id).doing) && (reeceTalkRest[p.id] || 0) <= reeceTalkTicks && !reeceTalkBubbles[p.id])
   for (let i = 0; i < ready.length && reeceTalks.length < REECE_TALKS; i++) {
     let a = ready[i]
     if (reeceTalking[a.id]) continue

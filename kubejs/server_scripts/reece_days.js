@@ -188,6 +188,7 @@ global.REECE_DAYS_NOW = () => reeceDayTicks
 global.REECE_DAYS_WEIGHT = what => reeceDaysWeight(what)
 global.REECE_DAYS_FREE = who => reeceDaysFree(who)
 global.REECE_DAYS_IDLE = () => reeceDaysPeople.residents.filter(reeceDaysFree)
+global.REECE_DAYS_IS_FREE = who => reeceDaysFree(who)
 global.REECE_DAYS_TRIP = (who, trip) => {
   global.REECE_STAND(String(who.uuid))
   delete reeceRoutes[String(who.uuid)]
@@ -700,6 +701,7 @@ function reeceDaysOut(server, now, day, hour, dry) {
     let harvest = global.REECE_GRAPES_TRIP(server, free, day, hour, dry, now)
     if (harvest) reeceTrips[String(harvest.who.uuid)] = harvest.trip
   }
+  global.REECE_INN_DUE(server, reeceDaysPeople.residents, day, hour, now) // music at the inn (reece_company.js)
   if (Object.keys(reeceTrips).length < REECE_OUT_ALL) global.REECE_COMPANY_DUE(server, reeceDaysPeople.residents.filter(reeceDaysFree), hour, dry, now)
   reeceDaysPeople.residents.forEach(who => there[String(who.uuid)] = true)
   Object.keys(reeceTrips).forEach(id => { if (!there[id]) delete reeceTrips[id] }) // gone, or out of sight
