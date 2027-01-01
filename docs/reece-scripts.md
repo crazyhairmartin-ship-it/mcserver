@@ -29,6 +29,7 @@ All in `kubejs/server_scripts/`. Every file starts with what it does, its global
 | `reece_days.js` | Where residents and children go, and the ways there | 40; school 20; reminders 5; ladders 1 |
 | `reece_streets.js` | The street map: the next corner on the way across town | with `reece_days.js`; about 1 ms per stretch |
 | `reece_families.js` | Who belongs together, and whose bed is whose | 600 |
+| `reece_trades.js` | Each resident's one trade, which never changes; no children but the town's own. The teacher is always Thurstan (`reece_days.js`) | 600 |
 | `reece_company.js` | What people do together: strolls, parcels, gardening, fishing, stories, picnics, dances, trips by water. Which and how often depends on the day of the week (`REECE_WEEK` in `reece_days.js`) | with `reece_days.js`; every tick for who stands still or dances |
 | `reece_boats.js`, `reece_ferry.js` | The rowing boats and the ferry | every tick while someone is afloat; else 20 and 400 |
 | `reece_games.js` | The children's tag and all-in-a-row | 10 during a game |

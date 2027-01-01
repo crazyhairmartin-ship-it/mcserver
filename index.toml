@@ -3890,7 +3890,7 @@ hash = "7ba24e1a11f678a1dc981e68a3fbbe08386d07eace56cc0c735de873334e2a30"
 
 [[files]]
 file = "kubejs/data/fotf/reece/boats.json"
-hash = "e396e09de8fd05f74422d26c686d60a18015831838f1b2103ead4a5c37d9a775"
+hash = "8283f410f6cefb01e01ea541402d433bdd525d780fd5a4f3796a3b688a9d8736"
 
 [[files]]
 file = "kubejs/data/fotf/reece/roster.json"
@@ -4654,7 +4654,7 @@ hash = "92318064f6cd8e8a1e75c03d0b191d73e762129d86432dce2dea7d88c93460d0"
 
 [[files]]
 file = "kubejs/server_scripts/reece_boats.js"
-hash = "a70e777ce57c1511aa108196a1f4522d7cd0db2d885d86a9c7e035931bff68ad"
+hash = "1f9474d859d790595197fd7f99c119341e0eac85503a9d4b112538580a6d05f4"
 
 [[files]]
 file = "kubejs/server_scripts/reece_cast_kin.js"
@@ -4678,7 +4678,7 @@ hash = "df18b65f44cb7bc5db37d9366fa63747a7de0392f2d8e4d94917166c605036ef"
 
 [[files]]
 file = "kubejs/server_scripts/reece_days.js"
-hash = "1f6ae77530d146d8f44de172425a06b821611fefbc367f826ce31cdc96a2a997"
+hash = "cac3a5202431a4da77c5c3209aa39cc2b89074efbf4cfb29bb758cbffd8b6929"
 
 [[files]]
 file = "kubejs/server_scripts/reece_families.js"
@@ -4686,7 +4686,7 @@ hash = "73c3aff0cd8cc9fddff7c697d4a11ea81f023b6694822ee8fc684de0059384bd"
 
 [[files]]
 file = "kubejs/server_scripts/reece_ferry.js"
-hash = "aa48d8c62ce6c557be10d7463378ebc2484e91d178cf81c6e6e069e8c79b6521"
+hash = "34391d1ded2f9d94ddff517065accc048a25c6db3df525b6b65e2246ff2e3520"
 
 [[files]]
 file = "kubejs/server_scripts/reece_games.js"
@@ -4743,6 +4743,10 @@ hash = "bd3ff6947c3a4bd1a11a18ef65463095183a2b16a08508faeee481060e6bb328"
 [[files]]
 file = "kubejs/server_scripts/reece_town.js"
 hash = "95c51dea5353a37711f1f5301377b0ab011edf40b524633a2ae7549846928b03"
+
+[[files]]
+file = "kubejs/server_scripts/reece_trades.js"
+hash = "ea69caf5f3cb0bfa9897e622c5fa360bb5626e1b8940a7a244d0310383b04641"
 
 [[files]]
 file = "kubejs/server_scripts/reece_vintner.js"

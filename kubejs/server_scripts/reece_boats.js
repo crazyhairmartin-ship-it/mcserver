@@ -10,6 +10,7 @@ const REECE_BOAT_SPEED = 0.16 // blocks a tick
 const REECE_BOAT_TURN = 3.5 // degrees a tick
 const REECE_BOAT_ASHORE = { // where those go who land here, with how long they stay (ticks); places of reece_days.js
   dock: ['dock', 'lawn'],
+  landing: ['landing', 'lawn'],
 }
 const REECE_BOAT_STAY = [900, 2200]
 const REECE_BOAT_FISHING = [900, 1800]

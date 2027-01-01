@@ -114,6 +114,7 @@ function reeceFerrySail(c, stops) {
 
 // where each of them stands on the jetty: two abreast
 function reeceFerryStand(berth, n) {
+  if (berth.places) return [berth.places[n % berth.places.length][0], berth.stand[1], berth.places[n % berth.places.length][1]]
   return [berth.stand[0] + (n % 2 ? 1.1 : -0.1), berth.stand[1], berth.stand[2] + 0.5 - Math.floor(n / 2) % 2]
 }
 

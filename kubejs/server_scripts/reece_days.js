@@ -34,6 +34,8 @@ const REECE_STALLS = [ // where a customer stands, where they look, and what the
 const REECE_ERRAND_REACH = 150 // no further than this from where they are
 const REECE_ERRAND_PICK = 7 // one of this many, the nearest
 const REECE_TEACHER_REACH = 100
+const REECE_TEACHER_NAME = 'Thurstan'
+const REECE_TEACHER_WAIT = 900 // how far into the lessons somebody else takes over
 const REECE_SHOP_HOURS = [1500, 10500]
 const REECE_OUT = 10 // out at a time by day, each on their own
 const REECE_OUT_ALL = 17 // and with those who do something together (reece_company.js)
@@ -668,8 +670,13 @@ function reeceDaysCall(who, trip, now) {
   return true
 }
 
+// The teacher doesn't wander off before school, or there would be nobody to give the lesson.
+function reeceDaysTeaches(who) {
+  return String(who.getName().getString()).split(' ')[0] === REECE_TEACHER_NAME && Number(who.level.getDayTime()) % 24000 < REECE_LESSONS[1]
+}
+
 function reeceDaysFree(who) {
-  return who.isAlive() && !who.isBaby() && !who.isSleeping() && !reeceTrips[String(who.uuid)] && String(who.uuid) !== reeceTeacher && !reeceDaysBusy(who)
+  return who.isAlive() && !who.isBaby() && !who.isSleeping() && !reeceTrips[String(who.uuid)] && String(who.uuid) !== reeceTeacher && !reeceDaysTeaches(who) && !reeceDaysBusy(who)
 }
 
 // What they do in company; if that goes wrong it is over for them, not for everyone in town.
@@ -705,7 +712,7 @@ function reeceDaysOne(server, who, now, day, hour, dry) {
   let trip = reeceTrips[id]
   if (!trip) {
     if (who.tags.contains('reece_shopping') && id !== reeceTeacher) reeceDaysHold(who, null) // the server stopped half way
-    if (id === reeceTeacher || who.isBaby() || reeceDaysBusy(who)) return
+    if (id === reeceTeacher || who.isBaby() || reeceDaysTeaches(who) || reeceDaysBusy(who)) return
     let evening = reeceEvened[id] === day ? null : reeceDaysEvening(id, day)
     if (evening && hour >= evening.start && hour < evening.start + 1500) {
       reeceEvened[id] = day
@@ -846,7 +853,7 @@ function reeceDaysSchool(hour) {
   }
 }
 
-// a different resident each day, of those who live near enough
+// Thurstan. Only when they aren't there, or can't come, does one of those who live near enough stand in, another each day.
 function reeceDaysChooseTeacher(day, hour) {
   if (hour < REECE_LESSONS[0] - 200 || hour >= REECE_LESSONS[1]) {
     if (reeceTeacher) {
@@ -857,6 +864,18 @@ function reeceDaysChooseTeacher(day, hour) {
   }
   if (reeceTeacher && reeceDaysPeople.residents.some(who => String(who.uuid) === reeceTeacher && who.isAlive())) return
   let near = reeceDaysPeople.residents.filter(who => who.isAlive() && !who.isBaby() && !global.REECE_KEEPER(who) && !reeceTrips[String(who.uuid)] && !reeceDaysBusy(who) && reeceDaysFar(who, REECE_TEACHER.at) < REECE_TEACHER_REACH)
+  let own = reeceDaysPeople.residents.filter(who => who.isAlive() && String(who.getName().getString()).split(' ')[0] === REECE_TEACHER_NAME)[0]
+  if (own) {
+    if (!own.isSleeping() && !reeceTrips[String(own.uuid)] && !reeceDaysBusy(own)) {
+      if (reeceDaysRoute(own, REECE_TEACHER.at, 0)) {
+        reeceTeacher = String(own.uuid)
+        return
+      }
+      reeceDaysRest(own)
+    }
+    if (hour < REECE_LESSONS[0] + REECE_TEACHER_WAIT) return
+    near = near.filter(who => who !== own)
+  }
   if (!near.length) return
   near.sort((a, b) => String(a.uuid) < String(b.uuid) ? -1 : 1)
   for (let i = 0; i < near.length; i++) {

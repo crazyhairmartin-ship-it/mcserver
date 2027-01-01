@@ -8,7 +8,7 @@ Save the world first. Writes kubejs/data/fotf/reece/boats.json:
   spots   places out on the water to row to
   ways    {"from to": [[x, z], ...]} between any two of those, one direction; the corners only
   ship    the same for the ferry, which needs more room: {"berths": {name: {"at", "off", "stand"}}, "ways"}; "off" is where it turns,
-          clear of the jetty. The first berth is where it lies when it isn't sailing.
+          clear of the jetty; "places", if any, are where they stand on it. The first berth is where it lies when it isn't sailing.
 """
 import heapq
 import json
@@ -29,11 +29,14 @@ BERTHS = [
     {"name": "landing 1", "jetty": "landing", "at": [3424.1, -4061.5, 0], "stand": [3426, 63, -4062]},
     {"name": "landing 2", "jetty": "landing", "at": [3431.5, -4061.5, 0], "stand": [3428, 63, -4062]},
     {"name": "landing 3", "jetty": "landing", "at": [3439.0, -4061.5, 0], "stand": [3436, 63, -4062]},
+    {"name": "landing 4", "jetty": "landing", "at": [3427.5, -4056.2, 90], "stand": [3427, 63, -4060], "guest": True},
+    {"name": "landing 5", "jetty": "landing", "at": [3435.5, -4056.2, 90], "stand": [3435, 63, -4060]},
     {"name": "tavern 1", "jetty": "tavern", "at": [3469.0, -4099.5, 0], "stand": [3470, 63, -4100]},
     {"name": "tavern 2", "jetty": "tavern", "at": [3474.0, -4099.5, 0], "stand": [3472, 63, -4100]},
 ]
-SHIP_BERTHS = {  # along the ends of the jetties
-    "landing": {"at": [3426.5, -4055.4, 270], "off": [3426.5, -4048.5], "stand": [3427, 63, -4060]},
+SHIP_BERTHS = {  # along the ends of the jetties; the landing's is the one Dylan built for it
+    "landing": {"at": [3446.6, -4068.5, 180], "off": [3453.5, -4068.5], "stand": [3441, 63, -4069],
+                "places": [[3441.5, -4068.5], [3442.6, -4068.5], [3441.5, -4069.5], [3442.6, -4069.5]]},
     "tavern": {"at": [3471.5, -4096.4, 270], "off": [3471.5, -4089.5], "stand": [3471, 63, -4099]},
 }
 SHIP_LONG, SHIP_HIGH = 5, 10  # half the length, the height of the mast (a cog)
@@ -89,10 +92,17 @@ class Water:
         return [[x + .5, z + .5] for x, z in out[1:-1]]
 
 
+def lying(at, half, side):
+    """the cells under a ship there: this far fore and aft, and to either side"""
+    x, z = CELL(at)
+    long, wide = range(-half, half), range(-side, side + 1)
+    return [(x + i, z + k) for i in long for k in wide] if at[2] % 180 == 90 else [(x + k, z + i) for i in long for k in wide]
+
+
 def main():
     survey.WORLD = Path(sys.argv[1])
     world = survey.World()
-    moored = {(x, z) for b in SHIP_BERTHS.values() for x in range(int(b["at"][0]) - 4, int(b["at"][0]) + 4) for z in range(int(b["at"][1] // 1) - 1, int(b["at"][1] // 1) + 2)}
+    moored = {c for b in SHIP_BERTHS.values() for c in lying(b["at"], 4, 1)}
     small, large = Water(world, 3, 1, 3, moored), Water(world, SHIP_HIGH, 3, 6)
     stands = [(b["name"], b["stand"]) for b in BERTHS] + [(n, b["stand"]) for n, b in SHIP_BERTHS.items()]
     for name, (x, y, z) in stands:
@@ -100,10 +110,10 @@ def main():
     for b in BERTHS:
         assert CELL(b["at"]) in small.open, (b, "not on water")
     for name, b in SHIP_BERTHS.items():
-        (x, z), (_, z2) = CELL(b["at"]), CELL(b["off"])
-        for i in range(-SHIP_LONG, SHIP_LONG):
-            for k in range(min(z, z2) - 1, max(z, z2) + 1):
-                assert (x + i, k) in large.open, (name, "the ferry doesn't fit", x + i, k)
+        (x, z), (x2, z2) = b["at"][:2], b["off"]
+        for n in range(21):  # all the way from the jetty to where it turns
+            for c in lying([x + (x2 - x) * n / 20, z + (z2 - z) * n / 20, b["at"][2]], SHIP_LONG, 1):
+                assert c in large.open, (name, "the ferry doesn't fit", c)
         assert large.room[CELL(b["off"])] >= large.least, (name, "no room to turn")
     for name, p in SPOTS.items():
         assert small.room.get(p, 0) >= 2, (name, "not open water")
