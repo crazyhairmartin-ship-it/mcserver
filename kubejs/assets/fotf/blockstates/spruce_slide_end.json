@@ -1,1 +1,0 @@
-{"variants":{"facing=north":{"model":"fotf:block/spruce_slide_end"},"facing=east":{"model":"fotf:block/spruce_slide_end","y":90},"facing=south":{"model":"fotf:block/spruce_slide_end","y":180},"facing=west":{"model":"fotf:block/spruce_slide_end","y":270}}}

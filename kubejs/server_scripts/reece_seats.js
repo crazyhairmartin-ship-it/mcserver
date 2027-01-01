@@ -12,11 +12,13 @@ const REECE_SEAT_AREA = [3248, -4240, 3647, -4032] // x, z to x, z; from the beg
 const REECE_SEAT_HEIGHTS = [3, 5] // sections, y 48 to 95
 const REECE_SEAT_IS = /[:_](chair|armchair|stool|bench|sofa|couch|loveseat|pew|swing|spring_horse)(_|$)/
 const REECE_SEAT_ISNT = /work|craft|potting|saw/
-const REECE_SEAT_PLAY = /^fotf:\w+_(swing|spring_horse)$/ // for children only (playground.js)
+const REECE_SEAT_PLAY = /^village_playground:\w+_(swing|spring_horse)$/ // for children only; the mod has seats of its own for these
 const REECE_SEAT_LOW = 0.59 // how far a grown-up's feet are below the seat (thighs on it, legs bent: villager.jem)
 const REECE_SEAT_LOW_CHILD = 0.27
 
 let $ReeceSeatBox = Java.loadClass('net.minecraft.world.phys.AABB')
+let $ReecePlaySeat = null
+if (Platform.isLoaded('village_playground')) $ReecePlaySeat = Java.loadClass('villageplayground.PlaySeat')
 
 let reeceSeatList = {} // 'x y z': { x, y, z, yaw, top }
 let reeceSeatKnown = {} // block id: is it one
@@ -168,21 +170,25 @@ global.REECE_SIT = (who, at, stand) => {
 function reeceSeatPut(who, at, stand, yaw, up) {
   let level = who.level
   let from = [who.x, who.y, who.z] // they got there on foot, so they can leave from there
+  let play = REECE_SEAT_PLAY.test(String(level.getBlock(at[0], at[1], at[2]).id))
+  let moving = play && $ReecePlaySeat ? $ReecePlaySeat.take(level, new BlockPos(at[0], at[1], at[2]), 0) : null // a swing swings
+  if (play && !moving) return false
   who.getNavigation().stop()
   who.setMotion(0, 0, 0)
   who.setYaw(yaw)
   who.setYBodyRot(yaw)
   who.setYHeadRot(yaw)
-  let thing = level.createEntity('minecraft:block_display')
-  thing.addTag('reece_seat')
-  thing.persistentData.putString('from', from.join(' '))
-  thing.setPositionAndRotation(at[0] + 0.5, at[1] + up, at[2] + 0.5, yaw, 0)
-  thing.spawn()
+  let thing = moving || level.createEntity('minecraft:block_display')
+  if (!moving) {
+    thing.addTag('reece_seat')
+    thing.persistentData.putString('from', from.join(' '))
+    thing.setPositionAndRotation(at[0] + 0.5, at[1] + up, at[2] + 0.5, yaw, 0)
+    thing.spawn()
+  }
   if (!who.startRiding(thing, true)) {
     thing.discard()
     return false
   }
-  if (global.PLAY_RIDE) global.PLAY_RIDE(level, at, thing) // a swing swings
   reeceSeated[String(who.uuid)] = { who: who, thing: thing, key: at.join(' '), at: at, from: from, yaw: yaw }
   return true
 }

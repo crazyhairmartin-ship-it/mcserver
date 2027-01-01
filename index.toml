@@ -1989,130 +1989,6 @@ file = "kubejs/assets/farmersdelight/lang/en_us.json"
 hash = "6d370cb5667feb8296d6a9dd3589030dbd50e53e8093c1e0fee107f1ebf5fa23"
 
 [[files]]
-file = "kubejs/assets/fotf/blockstates/birch_climbing_net.json"
-hash = "5fc5d595b59ba37d34fb7a01c71a7510d99c0f87f943ba220132bd1f109265c6"
-
-[[files]]
-file = "kubejs/assets/fotf/blockstates/birch_monkey_bars.json"
-hash = "51b7373d602a4f9c45f44172850de3caa2483c82de6aa83823aeb35ee98410fc"
-
-[[files]]
-file = "kubejs/assets/fotf/blockstates/birch_sandbox_corner.json"
-hash = "d709cad330fd9fa9a799527f0c36d2331b7e68240c965566673032da60fd9bb1"
-
-[[files]]
-file = "kubejs/assets/fotf/blockstates/birch_sandbox_edge.json"
-hash = "e89ac96c4a801760c1ef0606a37e1d469a9af1da6d28183668ff74164071851c"
-
-[[files]]
-file = "kubejs/assets/fotf/blockstates/birch_seesaw.json"
-hash = "22c145781ecca4395b791bcfa22daef8c8b7a9c696371a34be0f29df1ff2463e"
-
-[[files]]
-file = "kubejs/assets/fotf/blockstates/birch_slide.json"
-hash = "66343ef32982f89165c7d925199f1b29dd74df97f50853b989a8f6ea7c6e01ab"
-
-[[files]]
-file = "kubejs/assets/fotf/blockstates/birch_slide_curve.json"
-hash = "f8b01035fb77153955855f218212e8c6b22b3c7d0435125d0a86b47669602803"
-
-[[files]]
-file = "kubejs/assets/fotf/blockstates/birch_slide_end.json"
-hash = "0fc8fd805c7036e8f5060b306ec012c365a1a9565f99f4f1352517c42bc23fc5"
-
-[[files]]
-file = "kubejs/assets/fotf/blockstates/birch_spring_horse.json"
-hash = "91001ea391927a0217a7652691144af8261347fb290cbf7685d088ec63e21c6d"
-
-[[files]]
-file = "kubejs/assets/fotf/blockstates/birch_swing.json"
-hash = "3b0f6537676bc7aa17599a3ed8edf7875b4c33a8b103864cf8f14cb2a890af26"
-
-[[files]]
-file = "kubejs/assets/fotf/blockstates/oak_climbing_net.json"
-hash = "f8e2f6698f1516c93f960eaaaa5fc23f57cdfe5353ac36fbc1165123eced0602"
-
-[[files]]
-file = "kubejs/assets/fotf/blockstates/oak_monkey_bars.json"
-hash = "416a4e72dd5f168783c18d8ebf1182af4b3345a6c6addb31c05b576cd7140d6e"
-
-[[files]]
-file = "kubejs/assets/fotf/blockstates/oak_sandbox_corner.json"
-hash = "e0f9627640c1081f8023bdae491e57b0200cc435e976ed85c46ccd69ea4ad279"
-
-[[files]]
-file = "kubejs/assets/fotf/blockstates/oak_sandbox_edge.json"
-hash = "8a4d7ec2000eae2ad79284b13bdef05e4d5eaacfd85b16b04fa5d667163270ed"
-
-[[files]]
-file = "kubejs/assets/fotf/blockstates/oak_seesaw.json"
-hash = "d43a8512bce1bbbea875440645a38a2679afc4e3669851713c0f4689f9551370"
-
-[[files]]
-file = "kubejs/assets/fotf/blockstates/oak_slide.json"
-hash = "1f8f72e8c5febec4d44fc7fdd963720db66581774974aa47602aabf639702a02"
-
-[[files]]
-file = "kubejs/assets/fotf/blockstates/oak_slide_curve.json"
-hash = "4383f5076a93f331a28abb454e2aaef713a3bae17b9f96ea9336418cd1e77c26"
-
-[[files]]
-file = "kubejs/assets/fotf/blockstates/oak_slide_end.json"
-hash = "222c71364f68afca24be7ea0232dffcf535a1d21d8b3752ec7b002b3961f3270"
-
-[[files]]
-file = "kubejs/assets/fotf/blockstates/oak_spring_horse.json"
-hash = "67cfd67708ffd8c3a37ba36efcf0bbeec1a7850a9c87cf42d7bd17752803dd87"
-
-[[files]]
-file = "kubejs/assets/fotf/blockstates/oak_swing.json"
-hash = "b3c888eb65f972b2b35524ae880d933bf426aced955fcda4d458354c5c326f53"
-
-[[files]]
-file = "kubejs/assets/fotf/blockstates/sandbox_middle.json"
-hash = "d764a3d19aa7f83a67004a88543a74e432d47e7856a7a76a3621d83ecb86f36c"
-
-[[files]]
-file = "kubejs/assets/fotf/blockstates/spruce_climbing_net.json"
-hash = "4c57561cb15b3e4e8bb551553a69954d905bc9d5eac07cd48180ca833e3ccbcb"
-
-[[files]]
-file = "kubejs/assets/fotf/blockstates/spruce_monkey_bars.json"
-hash = "73110c0fa4ab3b5b217682ecadadc878745afce48e85e979802deb741fafae8c"
-
-[[files]]
-file = "kubejs/assets/fotf/blockstates/spruce_sandbox_corner.json"
-hash = "be725fb8771afd6634f64e2f2837a0f7933d50b47657aa18241c80cd83552bae"
-
-[[files]]
-file = "kubejs/assets/fotf/blockstates/spruce_sandbox_edge.json"
-hash = "fed1819f7ed5074d92b4487fb4a98721e609e95d70c727acd9ec67c22a85381b"
-
-[[files]]
-file = "kubejs/assets/fotf/blockstates/spruce_seesaw.json"
-hash = "f22005a3499b0f1ae7f6a957262ec18eda747f91e237042664b9249e4e6f9e1e"
-
-[[files]]
-file = "kubejs/assets/fotf/blockstates/spruce_slide.json"
-hash = "474b249af746bc3cfde9bfb2ae3766505e8ca335607d5a37454a5f8c000a21a9"
-
-[[files]]
-file = "kubejs/assets/fotf/blockstates/spruce_slide_curve.json"
-hash = "85bacbb86553f5b2cbeb1d9974ce751b112c26b6dfd1472ba887f246fb1b5bd5"
-
-[[files]]
-file = "kubejs/assets/fotf/blockstates/spruce_slide_end.json"
-hash = "3f4eeb1cfccc07eea294d36996bb0347f26ac5e8032ae0f4faf87732af49ee81"
-
-[[files]]
-file = "kubejs/assets/fotf/blockstates/spruce_spring_horse.json"
-hash = "3533f486453f638136efda271f9b5cd2616aef974ed426830173028d69a06ec2"
-
-[[files]]
-file = "kubejs/assets/fotf/blockstates/spruce_swing.json"
-hash = "b22852781160acb527ba1f0a723d0be1f53683c9d54644e9e11b8d62f9c20add"
-
-[[files]]
 file = "kubejs/assets/fotf/blockstates/statue_dylan_guarding.json"
 hash = "b2accc5d60e55a633b4a28caeaa37f92cf8368c808f8470b413e154bdbe89977"
 
@@ -2594,191 +2470,7 @@ hash = "27d9af34210253e7ca1251fbace86c6f65b40031d6ce1a75493a1b2093631298"
 
 [[files]]
 file = "kubejs/assets/fotf/lang/en_us.json"
-hash = "97eb17f7a3ac024de587007fb502acf4d69ca4b3a20f5ba3f29c3cd90cb18725"
-
-[[files]]
-file = "kubejs/assets/fotf/models/block/birch_climbing_net.json"
-hash = "f1e217b3a81062a83e8dbcb2ea3c13d4044b4d6bd02ff04128bfb8619475c221"
-
-[[files]]
-file = "kubejs/assets/fotf/models/block/birch_monkey_bars.json"
-hash = "f5251aef51ffd19729bc71cb0c7e1f18107c1e6d41f0a51c28be8d6fa90ba7da"
-
-[[files]]
-file = "kubejs/assets/fotf/models/block/birch_sandbox_corner.json"
-hash = "c70e23bbf1c330de43234cef719bc3e3f3a37098cf256a14f5eb1c85889e1a3f"
-
-[[files]]
-file = "kubejs/assets/fotf/models/block/birch_sandbox_edge.json"
-hash = "e6a8aba100221a222a87d84cb4b91fab732f32c5d96fa29fdd4fbe33a63e87cd"
-
-[[files]]
-file = "kubejs/assets/fotf/models/block/birch_seesaw.json"
-hash = "848846b1063e0f148d490e00439be149002c0fa9910ba900247708ff29f31716"
-
-[[files]]
-file = "kubejs/assets/fotf/models/block/birch_seesaw_base.json"
-hash = "f6ef5a60ff4eac878376d07dcff0008cf5187a7d4d34e0e2a1a8af1d15db6096"
-
-[[files]]
-file = "kubejs/assets/fotf/models/block/birch_seesaw_plank.json"
-hash = "c69026208f3d8b509e465b87ecc43ffb8e6ad406e2fe5c07ff54dccedaaeef85"
-
-[[files]]
-file = "kubejs/assets/fotf/models/block/birch_seesaw_up.json"
-hash = "b1f70ad252fec798321caea54c4cadaac0be76e82fb3bb7e5dcd7df584b5fb38"
-
-[[files]]
-file = "kubejs/assets/fotf/models/block/birch_slide.json"
-hash = "b0a2ee5baaa4281dc5adb3f6c5a4c26e64b8dc62f82aca9cbe0c4ac247f7ad5c"
-
-[[files]]
-file = "kubejs/assets/fotf/models/block/birch_slide_curve.json"
-hash = "c358f61f176c53cad68c9c3e05d0051bd7a6e07c641a6344bedeb791cfd4b792"
-
-[[files]]
-file = "kubejs/assets/fotf/models/block/birch_slide_end.json"
-hash = "1c74db5254d857cab0d6e3e14e81bdc242dca6bfe1fda6843da6d2c85e068404"
-
-[[files]]
-file = "kubejs/assets/fotf/models/block/birch_spring_horse.json"
-hash = "aa1b7c5b1ddae9556f3c9a97e6cecd43c79bedc290e4f546ebaf6b143f787ed4"
-
-[[files]]
-file = "kubejs/assets/fotf/models/block/birch_spring_horse_empty.json"
-hash = "8f1dafa031f90d5bf5d04df9540aad92001e7e7943da49bea9e50240bc14f532"
-
-[[files]]
-file = "kubejs/assets/fotf/models/block/birch_swing.json"
-hash = "e46959b5b318ba788cd57531de3d22bbf1a621ab822ecd09ad0a1879a975ff05"
-
-[[files]]
-file = "kubejs/assets/fotf/models/block/birch_swing_empty.json"
-hash = "8f1dafa031f90d5bf5d04df9540aad92001e7e7943da49bea9e50240bc14f532"
-
-[[files]]
-file = "kubejs/assets/fotf/models/block/oak_climbing_net.json"
-hash = "f1e217b3a81062a83e8dbcb2ea3c13d4044b4d6bd02ff04128bfb8619475c221"
-
-[[files]]
-file = "kubejs/assets/fotf/models/block/oak_monkey_bars.json"
-hash = "e50d589c4bc5ca0a8e530f023674e8a3e32c96d6c355d1a1e7663c9e56d5b489"
-
-[[files]]
-file = "kubejs/assets/fotf/models/block/oak_sandbox_corner.json"
-hash = "94e6fbfbc0f189237f7b87872aff90c79f91656b06ca91b126b39f750bf74ec9"
-
-[[files]]
-file = "kubejs/assets/fotf/models/block/oak_sandbox_edge.json"
-hash = "a62b125306f34f5f90f43b2311d27c07a3e4f8e46ab0a5f50ce2fe77de67a398"
-
-[[files]]
-file = "kubejs/assets/fotf/models/block/oak_seesaw.json"
-hash = "982033a1728cb89207252c2956778675a19dab875b4dbcc5f4877ff910d402fc"
-
-[[files]]
-file = "kubejs/assets/fotf/models/block/oak_seesaw_base.json"
-hash = "c58fbeba8b08986d33da2693c32ad57569e3e48d0c6fa7b4fa0089be2d8cd43f"
-
-[[files]]
-file = "kubejs/assets/fotf/models/block/oak_seesaw_plank.json"
-hash = "0961a8718ffc2729a998a299426d4d2348ffbd5479bab701112c5a15e444123e"
-
-[[files]]
-file = "kubejs/assets/fotf/models/block/oak_seesaw_up.json"
-hash = "ee0f86164c88267edf3764fd6839a074627c09c3adb263ae207f68472c53f634"
-
-[[files]]
-file = "kubejs/assets/fotf/models/block/oak_slide.json"
-hash = "4348988113f61b48ed0f465c14238209b06e90090458e5e5903c1015fcd63cad"
-
-[[files]]
-file = "kubejs/assets/fotf/models/block/oak_slide_curve.json"
-hash = "403c95aa733547ba9f35126e89f89dc1d63fef09921e19f8a5c3e6991eed23b6"
-
-[[files]]
-file = "kubejs/assets/fotf/models/block/oak_slide_end.json"
-hash = "7ef4f53e3de03741be13987102ef54585554f5311d0981fa38123317523d2fb0"
-
-[[files]]
-file = "kubejs/assets/fotf/models/block/oak_spring_horse.json"
-hash = "4f9779dd3eb4c255e41ba240572dd81b51478c863c5bfc56a5829fa845db7788"
-
-[[files]]
-file = "kubejs/assets/fotf/models/block/oak_spring_horse_empty.json"
-hash = "ba07d025ef1d38ecdde21519fe6ff5572a51ca47b064df80942741e1f7e2bf9f"
-
-[[files]]
-file = "kubejs/assets/fotf/models/block/oak_swing.json"
-hash = "10ed760fb38188a1d803f1a40949cdea357c4df4f5723300dd4574f31aa6b1e8"
-
-[[files]]
-file = "kubejs/assets/fotf/models/block/oak_swing_empty.json"
-hash = "ba07d025ef1d38ecdde21519fe6ff5572a51ca47b064df80942741e1f7e2bf9f"
-
-[[files]]
-file = "kubejs/assets/fotf/models/block/sandbox_middle.json"
-hash = "c923887f0994c3de5f0fca0800c7b29a89795c8e0559055b86c1ec992d24aeab"
-
-[[files]]
-file = "kubejs/assets/fotf/models/block/spruce_climbing_net.json"
-hash = "f1e217b3a81062a83e8dbcb2ea3c13d4044b4d6bd02ff04128bfb8619475c221"
-
-[[files]]
-file = "kubejs/assets/fotf/models/block/spruce_monkey_bars.json"
-hash = "0b0fee749551337187caff4d8e841a60f8ec84f4bb3d503e6cf1aceca86fa160"
-
-[[files]]
-file = "kubejs/assets/fotf/models/block/spruce_sandbox_corner.json"
-hash = "a5bd140a88791733d1ba44640bb9cdd23e7ca2a796407dce38b18555b88a5852"
-
-[[files]]
-file = "kubejs/assets/fotf/models/block/spruce_sandbox_edge.json"
-hash = "f059dff66fedc265fb9e46fe2e7f1dc436ce1755d5242140470bc0fb38b0ef86"
-
-[[files]]
-file = "kubejs/assets/fotf/models/block/spruce_seesaw.json"
-hash = "7bd3e7639d12e07bbce3842102108e5937fa4174c1ef377c9a9d9e18d23adf54"
-
-[[files]]
-file = "kubejs/assets/fotf/models/block/spruce_seesaw_base.json"
-hash = "439adf50984bcf3fc427d2a75f150fcc0a47d96372776c33f5c47cc5f588f23a"
-
-[[files]]
-file = "kubejs/assets/fotf/models/block/spruce_seesaw_plank.json"
-hash = "4aae182cc3b5f77af677342685d532cc322e9c5044b2b3e96ed2c772b1fc9c5a"
-
-[[files]]
-file = "kubejs/assets/fotf/models/block/spruce_seesaw_up.json"
-hash = "75f7351de9e017c33c058b30842ce95cfd331601ec29b6833c43d459ecc44d72"
-
-[[files]]
-file = "kubejs/assets/fotf/models/block/spruce_slide.json"
-hash = "6ad60d72014584017effb8dd8787c6bcbdf014807808e8df5a4a8faf2adb6e59"
-
-[[files]]
-file = "kubejs/assets/fotf/models/block/spruce_slide_curve.json"
-hash = "28c99ec02a5aefc0b60cce9e145ad90959248e01dd9c4cb040ea2277ce3cea56"
-
-[[files]]
-file = "kubejs/assets/fotf/models/block/spruce_slide_end.json"
-hash = "5e5eb9ef8ce99ec5a1373c86063b5108c8ba665eb603c7b1c63116f27d39fe63"
-
-[[files]]
-file = "kubejs/assets/fotf/models/block/spruce_spring_horse.json"
-hash = "7fba63d0f40de6f6cc944f86a23301db34e68207bd1a748debdf05c6ebc952ed"
-
-[[files]]
-file = "kubejs/assets/fotf/models/block/spruce_spring_horse_empty.json"
-hash = "f54b4e7b201851a5f63d1c95790938189d42606e5ec53d5b686dc547ba1765ae"
-
-[[files]]
-file = "kubejs/assets/fotf/models/block/spruce_swing.json"
-hash = "4e4328fdebb3ecd814d377964b1e269fcfc2ec9496094302048d85d7f687ae05"
-
-[[files]]
-file = "kubejs/assets/fotf/models/block/spruce_swing_empty.json"
-hash = "f54b4e7b201851a5f63d1c95790938189d42606e5ec53d5b686dc547ba1765ae"
+hash = "48564f533f6476412da5ac77277137117d7961e9393251a20601f649ff8472aa"
 
 [[files]]
 file = "kubejs/assets/fotf/models/block/statue_dylan_guarding.json"
@@ -2803,130 +2495,6 @@ hash = "fc3ea5c49da3335cf5bb0c70742e23c0ac4ce4c383572771a3ebafb96d55167c"
 [[files]]
 file = "kubejs/assets/fotf/models/block/statue_fionah_waving.json"
 hash = "bfe448956604ac2836380f87aeb554f9e9b0cd4bc06bf653604c226a457aad5c"
-
-[[files]]
-file = "kubejs/assets/fotf/models/item/birch_climbing_net.json"
-hash = "1222ca62a65e21410efec3bbef33695dfc74d80884161ae1014e5b1b90c4c603"
-
-[[files]]
-file = "kubejs/assets/fotf/models/item/birch_monkey_bars.json"
-hash = "5e5c0461c1ab6063c0f58d532c71818e84ce65cde0776a940621467426f5fdec"
-
-[[files]]
-file = "kubejs/assets/fotf/models/item/birch_sandbox_corner.json"
-hash = "61ad070bc3fd7c3b665d7003132de97b84062d56f166413435ad4d836e493066"
-
-[[files]]
-file = "kubejs/assets/fotf/models/item/birch_sandbox_edge.json"
-hash = "d7db3d7ad5918dd2cda2fe8c1247515216c04cc7f2bf88245aac46d24bb764d5"
-
-[[files]]
-file = "kubejs/assets/fotf/models/item/birch_seesaw.json"
-hash = "40e9da1f7b164d16d497bbf5b3ffd8fe190aedeaf9b9cb53d5b6c6304444c178"
-
-[[files]]
-file = "kubejs/assets/fotf/models/item/birch_slide.json"
-hash = "8314cb47925b95c0023e0e2b184530badd935c03b40637f5c37c3446d5e04c58"
-
-[[files]]
-file = "kubejs/assets/fotf/models/item/birch_slide_curve.json"
-hash = "7f3f2c60b4fb33b735d062088ade934ee9c012f0226b0c820bf9f2574d5394c6"
-
-[[files]]
-file = "kubejs/assets/fotf/models/item/birch_slide_end.json"
-hash = "d9fea8ba6e601117b9851515a3dc94a0e482e88fbdc3955cfc4502974922a210"
-
-[[files]]
-file = "kubejs/assets/fotf/models/item/birch_spring_horse.json"
-hash = "587a6c335e20403340c731f87fd599af32cf7d04168cc37e403a641bd3c1f897"
-
-[[files]]
-file = "kubejs/assets/fotf/models/item/birch_swing.json"
-hash = "4c1d83005d420b859183e2138e311cce6a13ddf461f8c00c77b327c0bbe1c6f1"
-
-[[files]]
-file = "kubejs/assets/fotf/models/item/oak_climbing_net.json"
-hash = "3c1baf23a87b13bd0811c77c445a3553dbd8a1118140d555d8e98f3c38547e57"
-
-[[files]]
-file = "kubejs/assets/fotf/models/item/oak_monkey_bars.json"
-hash = "e476ce6fd2e4513248e2e32888bbc9cdd2c05971a1771be32a3b05d7349bd726"
-
-[[files]]
-file = "kubejs/assets/fotf/models/item/oak_sandbox_corner.json"
-hash = "3b0f8651ddaa670ad7038f354caaad5b8615cb1e8f1c2dd4342f294d596fb32a"
-
-[[files]]
-file = "kubejs/assets/fotf/models/item/oak_sandbox_edge.json"
-hash = "3b6ae7800f5b52b9c95f8975c0276243d80a1ff99201ebf319d4fa330f0be0f6"
-
-[[files]]
-file = "kubejs/assets/fotf/models/item/oak_seesaw.json"
-hash = "75438a27cc6b9140df17796c1c5ee362c1cfa98192623f18fa93e35cd5691247"
-
-[[files]]
-file = "kubejs/assets/fotf/models/item/oak_slide.json"
-hash = "9625a4dc377db026c0d0d8a5d9013594b701971d8289ed43019cafa189222bcd"
-
-[[files]]
-file = "kubejs/assets/fotf/models/item/oak_slide_curve.json"
-hash = "555db843cd4caa2a64c1aa18f6907a97a25e63fb137fd4faae3e6fb98a3c5303"
-
-[[files]]
-file = "kubejs/assets/fotf/models/item/oak_slide_end.json"
-hash = "8954cfed88bf05ddfd18b6606c3eed1f2f9a92fda07d89ab910fff30153e9900"
-
-[[files]]
-file = "kubejs/assets/fotf/models/item/oak_spring_horse.json"
-hash = "3f8e386c4c1ec722f4e8aded8b99a81cadbd8723a85269cd9e8000d315358ed6"
-
-[[files]]
-file = "kubejs/assets/fotf/models/item/oak_swing.json"
-hash = "741e7e1e64f561468cf36e7695d697ef84c750cf5c2bff7d76b3872180fbb319"
-
-[[files]]
-file = "kubejs/assets/fotf/models/item/sandbox_middle.json"
-hash = "7ffe021daf0fcb97a23a215218d3fe7672a1ea5c184f67b9ee28f7bad7b51b73"
-
-[[files]]
-file = "kubejs/assets/fotf/models/item/spruce_climbing_net.json"
-hash = "1b34b30e9e1ab237f7de1bc503cb325a24ddda57009d791dcd2d0f7cf4fa1e49"
-
-[[files]]
-file = "kubejs/assets/fotf/models/item/spruce_monkey_bars.json"
-hash = "9953f25ba297d93b4bbfa608506f09ddef4eeef1a801e915c207e5ac4021b206"
-
-[[files]]
-file = "kubejs/assets/fotf/models/item/spruce_sandbox_corner.json"
-hash = "a94687fcdac10f58668c4e5a97ec45700b6e86c301aac5a15e1b93ae6612142f"
-
-[[files]]
-file = "kubejs/assets/fotf/models/item/spruce_sandbox_edge.json"
-hash = "c10138bee7869c00ca4d9505bf27213c980523893045de2a1188d89a797928e9"
-
-[[files]]
-file = "kubejs/assets/fotf/models/item/spruce_seesaw.json"
-hash = "10263f1d0e96a22efcd78bf386ee23961bd0138721f5cb0bcd0bb03769dad932"
-
-[[files]]
-file = "kubejs/assets/fotf/models/item/spruce_slide.json"
-hash = "b928b447c4c0dbff815547ce98196454fc9d2fa590b04bf3a2f6689d15fc33f4"
-
-[[files]]
-file = "kubejs/assets/fotf/models/item/spruce_slide_curve.json"
-hash = "e4e2f49000790fcb516f2cd5238460bbefdc0515230f1c3dcc0f17168c3f8206"
-
-[[files]]
-file = "kubejs/assets/fotf/models/item/spruce_slide_end.json"
-hash = "3484aff6d78c03773eee3dbfe00f22c46cfd9b200a21c45f67dc094d3f2ddcc2"
-
-[[files]]
-file = "kubejs/assets/fotf/models/item/spruce_spring_horse.json"
-hash = "7ba6f642e63e2428db30c2b1a39a7178bbfc037bb9b68dea7bbac5640c7f1242"
-
-[[files]]
-file = "kubejs/assets/fotf/models/item/spruce_swing.json"
-hash = "50d31ced0e1c6424301acbe2175a5cb4e625b7980588e3f7d8a8b109641071de"
 
 [[files]]
 file = "kubejs/assets/fotf/models/item/statue_dylan_guarding.json"
@@ -3115,10 +2683,6 @@ hash = "2d4e8a763d959775d8a8ac5b4b8e8506f70b56842865971306797945c0ca7b53"
 [[files]]
 file = "kubejs/assets/fotf/sounds/reece_child/yes4.ogg"
 hash = "3a020c022444286f3509a30c29bd1943095b6f77694cc9b0a9ed57e2a4f60616"
-
-[[files]]
-file = "kubejs/assets/fotf/textures/block/climbing_net.png"
-hash = "864d07029ec08910245a0f487043e9bb086fb48189c20ec69eb9deba3bfad12a"
 
 [[files]]
 file = "kubejs/assets/fotf/textures/block/statue_dylan.png"
@@ -4429,18 +3993,6 @@ file = "kubejs/data/fotf/loot_modifiers/dungeon_weapons.json"
 hash = "ea598a2a481dcd5246392a46e8b7c7888875e20db2380f4defbb574e7f5b2b81"
 
 [[files]]
-file = "kubejs/data/fotf/loot_tables/blocks/birch_monkey_bars.json"
-hash = "38587a67087e549ede70070672c3cb9ca9eb1865d6060b0d67aa62a0e111e045"
-
-[[files]]
-file = "kubejs/data/fotf/loot_tables/blocks/oak_monkey_bars.json"
-hash = "c2f3414554f59a9410e1899b1daff30a6aa03daa2cd9d0b73489c8ebe6b609c9"
-
-[[files]]
-file = "kubejs/data/fotf/loot_tables/blocks/spruce_monkey_bars.json"
-hash = "44d1f1550e002a8b10c6f298e6df4298ad6f57a04c0debd793512d2aeed607a7"
-
-[[files]]
 file = "kubejs/data/fotf/loot_tables/chests/dungeon_weapon.json"
 hash = "7ba24e1a11f678a1dc981e68a3fbbe08386d07eace56cc0c735de873334e2a30"
 
@@ -5173,10 +4725,6 @@ file = "kubejs/server_scripts/pet_foods.js"
 hash = "3db2c4cc35abf3ba0d581c10f21e30f9595607cea45f62a75df20e519afa8a32"
 
 [[files]]
-file = "kubejs/server_scripts/playground.js"
-hash = "697a50e4636f2c3797c06adbde753d87710fb143db260c9131452a716d87f952"
-
-[[files]]
 file = "kubejs/server_scripts/pots_cook_everything.js"
 hash = "fc69406c3439b23cae2b68b1d72380214852087708631569712fee63cbef1b63"
 
@@ -5286,7 +4834,7 @@ hash = "6fb080264e061aabd1b48b8a8ddc6563d81eb1d589172769ae1da3074051ac6c"
 
 [[files]]
 file = "kubejs/server_scripts/reece_seats.js"
-hash = "d2ad68423f3f7ae043ff3805cfc974b6d21eb53cfce4eeaaf6169bf02b1e9249"
+hash = "e5859f4df271212e1c0ecfdb7c652a00ec526c574dc361654b9e33ad2663577c"
 
 [[files]]
 file = "kubejs/server_scripts/reece_setup.js"
@@ -5405,10 +4953,6 @@ file = "kubejs/startup_scripts/otter_boats.js"
 hash = "893d1f82be073a7e144fe98840e568a70a04a9b36cfdac66442e79e7d4e90a9e"
 
 [[files]]
-file = "kubejs/startup_scripts/playground.js"
-hash = "51653d08536010ee7aada1047da7b0cb25dccb5685dcee2c49b37213a1953d37"
-
-[[files]]
 file = "kubejs/startup_scripts/protect_boats.js"
 hash = "0ac3f4830ae662594212d16289846b25c7cd89bd61c79263da0082127c66aeb4"
 
@@ -5438,7 +4982,7 @@ hash = "3ad00bf5212c2233917d9fbfe5ea0debebd363d1906d8a36fa3f85bff89551d6"
 
 [[files]]
 file = "kubejs/startup_scripts/statues.js"
-hash = "9f9db668e2eb9c650b331d4d821c34690367a8259b9cffd21810e700992158d0"
+hash = "74909c6580bcb92975182feabacd71063e019afb160e2425df90f374b6fc6d65"
 
 [[files]]
 file = "kubejs/startup_scripts/trimmed_items.js"

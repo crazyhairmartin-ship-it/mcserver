@@ -25,3 +25,11 @@ StartupEvents.registry('block', event => {
     })
   })
 })
+
+StartupEvents.registry('creative_mode_tab', event => {
+  event.create('fotf:aa_statues').displayName(Text.of('Statues')).icon(() => 'fotf:statue_dylan_guarding').content(() => {
+    let ids = []
+    Object.keys(global.STATUES).forEach(who => Object.keys(global.STATUE_POSES).forEach(pose => ids.push(`fotf:statue_${who}_${pose}`)))
+    return ids
+  })
+})

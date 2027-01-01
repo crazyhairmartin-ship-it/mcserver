@@ -9,7 +9,6 @@ All in `kubejs/server_scripts/`. Every file starts with what it does, its global
 |---|---|
 | `creature_rounds.js` | Finds creatures cheaply (`CREATURES_OF`, `REECE_FOLK`) and spreads big jobs over ticks (`IN_TURN`). **Use these, never `level.getEntities()`, in anything that runs regularly** |
 | `reece_setup.js` | The roster, work areas, stores and crew; `/reece setup`, `status`, `teardown`. A work spot or store that was removed comes back with the minute check (`REECE_AREAS_BACK`) |
-| `playground.js` | Recipes of the playground blocks and seats for players on them; the blocks are in `startup_scripts/playground.js`, models in `tools/playground`. Children find the swings through `reece_seats.js` | 5, only while someone sits |
 | `boat_fliers.js` | Dragonflies and the like out of moored boats, all over the overworld; every 200 ticks |
 
 ## The town at work
