@@ -1,5 +1,6 @@
 package fotfskills.client;
 
+import fotfskills.world.BanisterForm;
 import java.util.ArrayList;
 import java.util.List;
 import java.util.Map;
@@ -27,13 +28,12 @@ import net.minecraftforge.registries.ForgeRegistries;
  * corner block state comes from mixin/BanisterBlockMixin; blockstates that don't list it map corner states to the
  * straight model, which is replaced here.
  *   inner (an L): the straight banister plus the one facing the side, its rail trimmed where it meets the first
- *   outer (a corner post): the straight banister cut down to the side's last 4 pixels, its nearer post moved into the
- *   corner
+ *   low: only the rail of the short one, on the ground
  */
 public final class BanisterCornerModels {
     private static final float BAND = 0.25f;
     private static final float NEAR_POST = 9.0f / 16;   // between the two posts (5.5 and 10.5 px)
-    private static final float POST_SHIFT = 2.5f / 16;
+    private static final float RAIL_FOOT = 4.0f / 16;   // where a short banister's rail begins
     private static final float EPS = 1.0e-4f;
 
     private BanisterCornerModels() {
@@ -47,27 +47,73 @@ public final class BanisterCornerModels {
                 continue;
             }
             Property<?> prop = block.m_49965_().m_61081_("corner");
-            if (!(prop instanceof EnumProperty<?> p) || p.m_61709_() != StairsShape.class) {
+            if (!(prop instanceof EnumProperty<?> p) || p.m_61709_() != BanisterForm.class) {
                 continue;
             }
-            EnumProperty<StairsShape> corner = (EnumProperty<StairsShape>) p;
+            EnumProperty<BanisterForm> corner = (EnumProperty<BanisterForm>) p;
             for (BlockState state : block.m_49965_().m_61056_()) {
-                StairsShape shape = state.m_61143_(corner);
-                if (shape == StairsShape.STRAIGHT) {
+                if (state.m_61143_(corner) == BanisterForm.LOW) {          // first: the low corners are made of these
+                    BlockState shorter = state.m_61124_(corner, BanisterForm.STRAIGHT).m_61124_(twilightforest.block.BanisterBlock.SHAPE, twilightforest.enums.BanisterShape.SHORT);
+                    BakedModel model = models.get(BlockModelShaper.m_110895_(shorter));
+                    if (model != null && !(model instanceof Low)) {
+                        models.put(BlockModelShaper.m_110895_(state), new Low(model, shorter));
+                    }
+                }
+            }
+            for (BlockState state : block.m_49965_().m_61056_()) {
+                BanisterForm form = state.m_61143_(corner);
+                if (form.straight()) {
                     continue;
                 }
                 Direction facing = state.m_61143_(HorizontalDirectionalBlock.f_54117_);
-                boolean left = shape == StairsShape.INNER_LEFT || shape == StairsShape.OUTER_LEFT;
-                Direction side = left ? facing.m_122428_() : facing.m_122427_();
-                BlockState straight = state.m_61124_(corner, StairsShape.STRAIGHT);
+                Direction side = form.corner == StairsShape.INNER_LEFT ? facing.m_122428_() : facing.m_122427_();
+                BlockState straight = state.m_61124_(corner, BanisterForm.of(form.low, StairsShape.STRAIGHT));
                 BlockState beside = straight.m_61124_(HorizontalDirectionalBlock.f_54117_, side);
                 BakedModel main = models.get(BlockModelShaper.m_110895_(straight));
                 BakedModel other = models.get(BlockModelShaper.m_110895_(beside));
                 if (main != null && other != null) {
-                    boolean inner = shape == StairsShape.INNER_LEFT || shape == StairsShape.INNER_RIGHT;
-                    models.put(BlockModelShaper.m_110895_(state), new Corner(main, other, straight, beside, facing, side, inner));
+                    models.put(BlockModelShaper.m_110895_(state), new Corner(main, other, straight, beside, facing));
                 }
             }
+        }
+    }
+
+    /** Only the rail of the short banister, let down to the ground. */
+    private static final class Low extends BakedModelWrapper<BakedModel> {
+        private final BlockState shorter;
+
+        Low(BakedModel shortModel, BlockState shorter) {
+            super(shortModel);
+            this.shorter = shorter;
+        }
+
+        @Override
+        public List<BakedQuad> m_213637_(BlockState state, Direction dir, RandomSource rand) {
+            return getQuads(state, dir, rand, ModelData.EMPTY, null);
+        }
+
+        @Override
+        public List<BakedQuad> getQuads(BlockState state, Direction dir, RandomSource rand, ModelData data, RenderType type) {
+            List<BakedQuad> out = new ArrayList<>();
+            for (int n = -1; n < 6; n++) {                               // its faces may be hidden by other sides now
+                for (BakedQuad q : Corner.faces(originalModel, shorter, n < 0 ? null : Direction.values()[n], data, type)) {
+                    float[][] rail = QuadGeometry.letDown(read(q), RAIL_FOOT);
+                    if (rail == null) {
+                        continue;
+                    }
+                    BakedQuad low = write(q, rail);
+                    Direction edge = null;
+                    for (Direction d : Direction.values()) {
+                        if (Corner.flush(low, d)) {
+                            edge = d;
+                        }
+                    }
+                    if (edge == dir) {
+                        out.add(low);
+                    }
+                }
+            }
+            return out;
         }
     }
 
@@ -76,18 +122,13 @@ public final class BanisterCornerModels {
         private final BlockState straight;
         private final BlockState beside;
         private final Direction facing;
-        private final Direction side;
-        private final boolean inner;
 
-        Corner(BakedModel main, BakedModel other, BlockState straight, BlockState beside, Direction facing, Direction side,
-               boolean inner) {
+        Corner(BakedModel main, BakedModel other, BlockState straight, BlockState beside, Direction facing) {
             super(main);
             this.other = other;
             this.straight = straight;
             this.beside = beside;
             this.facing = facing;
-            this.side = side;
-            this.inner = inner;
         }
 
         @Override
@@ -98,19 +139,11 @@ public final class BanisterCornerModels {
         @Override
         public List<BakedQuad> getQuads(BlockState state, Direction dir, RandomSource rand, ModelData data, RenderType type) {
             // the same plank pick for both halves (woods with random plank textures)
-            List<BakedQuad> out = new ArrayList<>();
-            for (BakedQuad q : faces(originalModel, straight, dir, data, type)) {
-                BakedQuad kept = inner ? q : stub(q);
+            List<BakedQuad> out = new ArrayList<>(faces(originalModel, straight, dir, data, type));
+            for (BakedQuad q : faces(other, beside, dir, data, type)) {
+                BakedQuad kept = trimmed(q);
                 if (kept != null) {
                     out.add(kept);
-                }
-            }
-            if (inner) {
-                for (BakedQuad q : faces(other, beside, dir, data, type)) {
-                    BakedQuad kept = trimmed(q);
-                    if (kept != null) {
-                        out.add(kept);
-                    }
                 }
             }
             return out;
@@ -171,22 +204,6 @@ public final class BanisterCornerModels {
                 : QuadGeometry.reaches(f, axis, 0, 1 - NEAR_POST);
             return nearCorner ? null : q;
         }
-
-        /** Outer corner: only the side's corner of the straight banister, with its nearer post moved into the corner. */
-        private BakedQuad stub(BakedQuad q) {
-            int axis = axis(side);
-            float[][] f = read(q);
-            float ext = QuadGeometry.extent(f, axis);
-            float centre = QuadGeometry.centre(f, axis);
-            if (ext > 0.5f) {
-                return write(q, positive(side) ? QuadGeometry.clip(f, axis, 1 - BAND, 1) : QuadGeometry.clip(f, axis, 0, BAND));
-            }
-            if (ext < EPS && onEdge(centre)) {
-                return inBand(centre, side) ? q : null;      // keep the rail's outer end cap only
-            }
-            boolean nearer = positive(side) ? centre > 0.5f : centre < 0.5f;
-            return nearer ? write(q, QuadGeometry.shift(f, axis, positive(side) ? POST_SHIFT : -POST_SHIFT)) : null;
-        }
     }
 
     private static int axis(Direction d) {
@@ -195,14 +212,6 @@ public final class BanisterCornerModels {
 
     private static boolean positive(Direction d) {
         return d.m_122421_() == Direction.AxisDirection.POSITIVE;
-    }
-
-    private static boolean onEdge(float c) {
-        return c < EPS || c > 1 - EPS;
-    }
-
-    private static boolean inBand(float c, Direction d) {
-        return positive(d) ? c >= 1 - BAND - EPS : c <= BAND + EPS;
     }
 
     /** BakedQuad vertex data (block format: x, y, z, colour, u, v, light, normal per corner) to {x, y, z, u, v}. */

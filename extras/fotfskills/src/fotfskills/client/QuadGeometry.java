@@ -69,6 +69,16 @@ public final class QuadGeometry {
         return out;
     }
 
+    /**
+     * A face of a banister's rail let down so that it lies on the ground; null for the faces of the posts below it. The rail
+     * is all that is above foot, and its underside, which is far longer than a post is wide.
+     */
+    public static float[][] letDown(float[][] quad, float foot) {
+        float lo = min(quad, Y), hi = max(quad, Y);
+        boolean under = hi - lo < EPS && Math.abs(lo - foot) < EPS && Math.max(extent(quad, X), extent(quad, Z)) > 0.5f;
+        return under || lo > foot - EPS && hi > foot + EPS ? shift(quad, Y, -foot) : null;
+    }
+
     /** The corner across the face from corner i along the axis (same position on the other two axes). */
     private static float[] partner(float[][] quad, int i, int axis) {
         for (int j = 0; j < 4; j++) {

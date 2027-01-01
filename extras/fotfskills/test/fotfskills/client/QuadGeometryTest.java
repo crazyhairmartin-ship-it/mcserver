@@ -29,6 +29,14 @@ public final class QuadGeometryTest {
         check(!QuadGeometry.reaches(farPost, QuadGeometry.Z, 0.75f, 1), "far post stays clear of the rail band");
         check(QuadGeometry.reaches(cap, QuadGeometry.X, 0.75f, 1), "an end cap on the band's edge counts as inside");
         check(!QuadGeometry.reaches(cap, QuadGeometry.X, 0, 0.75f), "touching the band's edge from outside doesn't");
+        // the low banister: only the short one's rail (y 4..8 px), let down to the ground
+        float[][] side = {{0, 0.5f, 1, 0, 0}, {0, 0.25f, 1, 0, 4}, {1, 0.25f, 1, 16, 4}, {1, 0.5f, 1, 16, 0}};
+        float[][] under = {{0, 0.25f, 0.75f, 0, 0}, {0, 0.25f, 1, 0, 4}, {1, 0.25f, 1, 16, 4}, {1, 0.25f, 0.75f, 16, 0}};
+        float[][] post = {{0.2f, 0.25f, 1, 0, 0}, {0.2f, 0, 1, 0, 4}, {0.4f, 0, 1, 3, 4}, {0.4f, 0.25f, 1, 3, 0}};
+        check(QuadGeometry.letDown(side, 0.25f) != null && min(QuadGeometry.letDown(side, 0.25f), 1) == 0
+                && max(QuadGeometry.letDown(side, 0.25f), 1) == 0.25f, "the rail's side lies on the ground, 4 px high");
+        check(QuadGeometry.letDown(under, 0.25f) != null && max(QuadGeometry.letDown(under, 0.25f), 1) == 0, "its underside comes along");
+        check(QuadGeometry.letDown(post, 0.25f) == null, "the posts go");
         System.out.println("QuadGeometryTest ok");
     }
 
