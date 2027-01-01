@@ -24,7 +24,7 @@ def main():
     owners = re.findall(r"kind: '\w+', family: \['(\w+)'", (SCRIPTS / 'reece_pets.js').read_text(encoding='utf-8'))
     cache = json.loads(CACHE.read_text(encoding='utf-8'))
     for first in owners:
-        cache[owner_id(first)] = f'{first} {surname[first]}'
+        cache[owner_id(first)] = 'Mother Rue' if first == 'Rue' else f'{first} {surname[first]}'
         print(owner_id(first), cache[owner_id(first)])
     CACHE.write_text(json.dumps(cache, indent=2), encoding='utf-8')
 

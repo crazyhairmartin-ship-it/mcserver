@@ -412,7 +412,7 @@ hash = "aafde7cf0bff205dc1e3b5df93678cee6f62077e78f4020a63e68aa2e7534d7d"
 
 [[files]]
 file = "config/paxi/resourcepacks/reece-statues.zip"
-hash = "88ddb2da8c2b7475ab53a39a183a40fcea877c9d8153a9c8b8a9a664b65c6c0f"
+hash = "a9cf638d9b193a253f6ac409cafa1cc06b79e5dc74e2c61382720346e39785c9"
 
 [[files]]
 file = "config/paxi/resourcepacks/reece-villagers/assets/minecraft/optifine/cem/villager.properties"
@@ -4842,7 +4842,7 @@ hash = "411f510d5022bb53d4261f555a475e7b86d58cd3681cad0bcc56e0750a333714"
 
 [[files]]
 file = "kubejs/server_scripts/reece_pets.js"
-hash = "9bd860e240f509be831218cf1415ef7f7fb8db20f3f791113b5a5670bc8a5978"
+hash = "f438989777945ee1503121aa365758357fe36788e50589d46cc12c2e2d1e04e3"
 
 [[files]]
 file = "kubejs/server_scripts/reece_playground.js"

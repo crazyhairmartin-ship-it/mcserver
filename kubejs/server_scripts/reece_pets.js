@@ -1,4 +1,5 @@
-// The pets of Reece's families (reece_families.js): cats, dogs and hamsters. (No raccoons: Dylan wants those wild only.)
+// The pets of Reece's families (reece_families.js): cats, dogs and hamsters. No raccoons for families, Dylan wants those wild;
+// only Mother Rue has one (2027-01-01: "can you give mother rue a pet raccoon"), which mostly stays by the stump and with Rue.
 //
 // By day cats and dogs roam the town by its streets (reece_streets.js): to some corner, a while there, and on. Now and then a dog
 // goes along with one of the family who is out of doors instead, a child if there is one about, and lies down when they stay in
@@ -25,12 +26,13 @@ const REECE_PETS = [ // family: whose names, the owner first; home: the spot by 
   { name: 'Dumpling', kind: 'hamster', family: ['Colm', 'Pernel', 'Yorick'], home: [3426, 69, -4134], look: 'HamsterGenome:{basePaletteId:"white",wildOverlayPattern:0,breedingOverlayPattern:0,eyeGenotype:0}' },
   { name: 'Teasel', kind: 'hamster', family: ['Tam', 'Gytha', 'Robin'], home: [3341, 72, -4104], look: 'HamsterGenome:{basePaletteId:"dark_gray",wildOverlayPattern:0,breedingOverlayPattern:0,eyeGenotype:0}' },
   { name: 'Crumb', kind: 'cat', family: ['Posy', 'Thurstan', 'Marjory'], home: [3505, 70, -4160], look: 'variant:"minecraft:red",CollarColor:5b' },
+  { name: 'Scamp', kind: 'raccoon', family: ['Rue'], home: [3321, 68, -4131], look: 'ColorVariant:9b,CollarColor:13b,ScarfColor:13,BehaviorMode:1b' },
 ]
-const REECE_PET_TYPES = { dog: 'minecraft:wolf', cat: 'minecraft:cat', hamster: 'adorablehamsterpets:hamster' }
+const REECE_PET_TYPES = { dog: 'minecraft:wolf', cat: 'minecraft:cat', hamster: 'adorablehamsterpets:hamster', raccoon: 'raccoons:raccoon' }
 const REECE_PET_HOURS = [1000, 11800]
 const REECE_PET_FOLLOW = 40 // a dog joins whoever of the family is this near
-const REECE_PET_ROAM = { cat: 60, dog: 90, hamster: 4 } // from home
-const REECE_PET_ALONG = 0.35 // how often a dog goes with the family rather than by itself
+const REECE_PET_ROAM = { cat: 60, dog: 90, hamster: 4, raccoon: 30 } // from home
+const REECE_PET_ALONG = { dog: 0.35, raccoon: 0.6 } // how often it goes with the family rather than by itself
 const REECE_PET_UNSEEN = 32 // no player this near: one that finds no way home is put there
 const REECE_PET_SIGHT = 48 // blocks it plans ahead, as a villager does; a cat's or dog's own 16 don't reach the next corner
 const REECE_PET_OWNER = '52656563-6500-4000-8000-' // and the owner's name in numbers: not a player
@@ -101,7 +103,7 @@ function reecePetRoll(level) {
       let words = String(e.getName().getString()).split(' ')
       let name = e.tags.contains('reece_worker') ? words[words.length - 1] : words[0]
       if (wanted[name]) folk[name] = e
-    }
+    } else if (e.tags.contains('fq_npc.rue')) folk.Rue = e
   })
   reecePetsHere = here
   reecePetFolk = folk
@@ -246,7 +248,7 @@ function reecePetStep(level, pet, animal, hour, dry) {
     if (spot && reeceStreetGoes(animal, spot, 0)) reecePetGo(animal, spot, 0.7) // has a look round
     return
   }
-  if (pet.kind === 'dog' && Math.random() < REECE_PET_ALONG && reecePetFriend(level, pet, animal)) {
+  if (Math.random() < (REECE_PET_ALONG[pet.kind] || 0) && reecePetFriend(level, pet, animal)) {
     does.along = true
     does.still = 0
     does.until = reecePetTicks + 1200 + Math.floor(Math.random() * 1800)
@@ -257,7 +259,7 @@ function reecePetStep(level, pet, animal, hour, dry) {
 }
 
 function reecePetOwnerName(pet) {
-  return pet.family[0] + ' ' + (reeceBeds[pet.family[0]] || { surname: '' }).surname
+  return pet.family[0] === 'Rue' ? 'Mother Rue' : pet.family[0] + ' ' + (reeceBeds[pet.family[0]] || { surname: '' }).surname
 }
 
 ServerEvents.customCommand('reece_pets', event => {

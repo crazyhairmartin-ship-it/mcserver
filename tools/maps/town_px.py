@@ -1,6 +1,15 @@
 import pickle,re,sys
 from px import *
-X0,Z0,top,H,leaf=pickle.load(open('town.pkl','rb')); M=14; W_,H_=480,320; x0,z0=3214+4,-4288
+X0,Z0,top,H,leaf=pickle.load(open('town.pkl','rb')); 
+TOWERS=((3297,-4161),(3368,-4257),(3443,-4270),(3538,-4284),(3594,-4070),(3241,-4089),(3652,-4116))
+if 'plain' in sys.argv:  # without the watchtowers and the street lights: what stands next to them goes on there
+    from scipy import ndimage as nd
+    is_=lambda p: np.array([[bool(q and re.search(p,q)) for q in r] for r in top])
+    lamp=is_('lantern|lightning_rod'); gone=lamp|(is_('fence$|_wall$|chain|trapdoor')&nd.binary_dilation(lamp,iterations=3))
+    for x,z in TOWERS:
+        b=np.zeros(top.shape,bool); b[max(0,z-Z0-8):z-Z0+6,max(0,x-X0-5):x-X0+6]=True; gone|=nd.binary_dilation(b&is_('^brick_|stone_brick|cracked|ladder|red_wall|banner|lantern'),iterations=1)&b
+    i,j=nd.distance_transform_edt(gone,return_distances=False,return_indices=True); top,H,leaf=top[i,j],H[i,j],leaf[i,j]; print('left out',gone.sum())
+M=14; W_,H_=480,320; x0,z0=3214+4,-4288
 w,h=W_-2*M,H_-2*M; c=np.s_[z0-Z0:z0-Z0+h,x0-X0:x0-X0+w]; t=top[c]; hh=H[c].astype(float); lf=leaf[c]; print(t.shape,'x',x0,x0+w,'z',z0,z0+h)
 RULES=[('water|seagrass|kelp|lily_pad|waterdrop','WATER'),('grass_block|^grass$|medium_grass|tall_grass|fern|bush|clover|petals|azalea$|sprout|shrub|dandelion|poppy|daisy|bluet|allium|tulip|peony|lilac|flower|rose|buttercup|wild_|moss_c|nettle|lily|ribwort|violet','GRASS'),('desert_grass|sand|beach|tent.*brown','SAND'),
  ('podzol','PODZOL'),('coarse_dirt|^dirt|farmland|rooted|mud','DIRT'),('dirt_path|packed_mud','SAND'),('wheat|barley|oat_crop|hay|emmer','YELLOW'),('corn','GOLD'),('carrots|ginger','ORANGE'),('potatoes|onions|cabbage|lettuce|tea|coffee|flax|vine|leaves|sapling|bamboo|scaffold','LIME'),('strawberr|beetroot|tomato','RED'),
