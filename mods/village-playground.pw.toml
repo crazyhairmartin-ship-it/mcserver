@@ -1,8 +1,8 @@
 name = "Village Playground"
-filename = "village_playground-1.4.0.jar"
+filename = "village_playground-1.5.0.jar"
 side = "both"
 
 [download]
-url = "https://raw.githubusercontent.com/crazyhairmartin-ship-it/mcserver/036b160075d18d2093d3a4f8c89fb852021a6dbf/extras/village-playground/village_playground-1.4.0.jar"
+url = "https://raw.githubusercontent.com/crazyhairmartin-ship-it/mcserver/e59ed7230d66f24de0de619e01d46965bcc43bd4/extras/village-playground/village_playground-1.5.0.jar"
 hash-format = "sha512"
-hash = "35c9073d3110b9ea6e6a8e139a3690e84fa4be4fd793a7bf5d067fc31897ba6eb5953168f12649c3ad18e8c4a6cc5b20a384c873596da7fd743d4e088c957ce9"
+hash = "395de932d1c0d59b5953631345fde669ed307407bb6ef3db9d50c1bb16f9ce65096866f1d9a88145539bee9b8f22e23942413da13b0613a75bcea8c7b938adcf"
