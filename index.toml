@@ -4654,7 +4654,7 @@ hash = "92318064f6cd8e8a1e75c03d0b191d73e762129d86432dce2dea7d88c93460d0"
 
 [[files]]
 file = "kubejs/server_scripts/reece_boats.js"
-hash = "c9a7ba9592babde311261c9cf57657fd8df1d7623b0cc26fe0fd6c7ff42d53dc"
+hash = "a70e777ce57c1511aa108196a1f4522d7cd0db2d885d86a9c7e035931bff68ad"
 
 [[files]]
 file = "kubejs/server_scripts/reece_cast_kin.js"
@@ -4826,7 +4826,7 @@ hash = "8401f71d28bcb037ad3787668b01e855e49f61d2983bc9f78455b2eac57cfbe7"
 
 [[files]]
 file = "kubejs/startup_scripts/otter_boats.js"
-hash = "06fcf24444a351107eba02a803371d59ecdfa3685ba250be485e009e4335a8bd"
+hash = "0a99db36b30259dcbcfa1da2c6aa1b769595a331c0939634530c8bea22dbae6f"
 
 [[files]]
 file = "kubejs/startup_scripts/protect_boats.js"

@@ -5,7 +5,7 @@
 // for any villager and a ship (Small Ships): they may take a helm now (reece_ferry.js), and would sit down at yours. Once you
 // are aboard they come along as ever. Aboard the ferry of Reece there is nobody but its own people and players.
 const $OtterPlayer = Java.loadClass('net.minecraft.world.entity.player.Player')
-const OTTER_FOLK = ['reece_resident', 'reece_child', 'reece_worker', 'reece_guard', 'reece_beggar']
+const OTTER_FOLK = ['reece_resident', 'reece_child', 'reece_worker', 'reece_guard', 'reece_beggar', 'fq_npc']
 
 ForgeEvents.onEvent('net.minecraftforge.event.entity.EntityMountEvent', event => {
   if (!event.isMounting() || event.getLevel().isClientSide()) return

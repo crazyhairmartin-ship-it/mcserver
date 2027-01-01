@@ -13,6 +13,7 @@ const REECE_BOAT_ASHORE = { // where those go who land here, with how long they 
 }
 const REECE_BOAT_STAY = [900, 2200]
 const REECE_BOAT_FISHING = [900, 1800]
+const REECE_BOAT_FOLK = ['reece_resident', 'reece_child', 'reece_worker', 'reece_guard', 'reece_beggar', 'fq_npc'] // a moored boat takes along whoever brushes against it
 const REECE_BOAT_WAIT = 2000 // ticks the boat waits for the second one
 
 let reeceBoatMap = null
@@ -270,7 +271,7 @@ function reeceBoatTidy(level) {
   let seen = at => level.getPlayers().some(p => Math.hypot(p.x - at[0], p.z - at[1]) < 32)
   all.filter(b => !reeceBoatUsed(b)).forEach(boat => {
     boat.getPassengers().forEach(p => {
-      if (!p.tags.contains('reece_resident') && !p.tags.contains('reece_child') && !p.tags.contains('reece_worker')) return
+      if (!REECE_BOAT_FOLK.some(tag => p.tags.contains(tag))) return
       let to = berths.slice().sort((a, b) => Math.hypot(a.at[0] - boat.x, a.at[1] - boat.z) - Math.hypot(b.at[0] - boat.x, b.at[1] - boat.z))[0].stand
       p.stopRiding()
       p.setPosition(to[0] + 0.5, to[1], to[2] + 0.5)
