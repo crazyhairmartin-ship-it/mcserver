@@ -143,7 +143,7 @@ def school():
     d.flowerbed(11, 9, 16, 9)
     d.fill(11, 0, 9, 16, 0, 9, "rooted_dirt")
     d.put(23, 1, 10, "hay_block"), d.put(22, 1, 11, "oak_stairs[facing=south]"), d.put(23, 1, 11, "oak_stairs[facing=south]")
-    d.sign(18, 3, 9, "west", "", "Reece School", "& Library", "", wood="oak", hanging=True)
+    d.sign(18, 3, 9, "west", "", "Reece", "Elementary", "", wood="oak", hanging=True)
     return d
 
 
