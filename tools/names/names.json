@@ -159,7 +159,19 @@
     "naturalist:rattlesnake_spawn_egg": "Desert Rattlesnake Spawn Egg",
     "crittersandcompanions:snail_spawn_egg": "Garden Snail Spawn Egg",
     "twilightforest:squirrel_spawn_egg": "Twilight Squirrel Spawn Egg",
-    "farmersdelight:stove": "Stovetop Grill"
+    "farmersdelight:stove": "Stovetop Grill",
+    "naturalist:piranha": "Red-Bellied Piranha",
+    "naturalist:cooked_piranha": "Cooked Red-Bellied Piranha",
+    "naturalist:piranha_bucket": "Bucket of Red-Bellied Piranha",
+    "naturalist:piranha_spawn_egg": "Red-Bellied Piranha Spawn Egg",
+    "raccoons:seashell": "Scallop Shell",
+    "adorablehamsterpets:acorn_hat": "Hamster Acorn Hat",
+    "lilis_lucky_lures:anglers_hat": "Lucky Fishing Hat",
+    "meadow:camera": "Tripod Camera",
+    "raccoons:raccoon_hat": "Raccoon's Straw Hat",
+    "naturalist:firefly": "Meadow Firefly",
+    "naturalist:jellyfish_bucket": "Bucket of Drifting Jellyfish",
+    "rainbowreef:spotted_eagle_ray_bucket": "Bucket of Spotted Eagle Ray"
   },
   "skip": [
     "geckolib:fertilizer",

@@ -1,8 +1,13 @@
 {
   "block.naturalist.cattail": "Marsh Cattail",
   "block.naturalist.duckweed": "Pond Duckweed",
-  "item.naturalist.bluejay_spawn_egg": "Forest Bluejay Spawn Egg",
+  "entity.naturalist.piranha": "Red-Bellied Piranha",
   "item.naturalist.catfish_spawn_egg": "River Catfish Spawn Egg",
+  "item.naturalist.cooked_piranha": "Cooked Red-Bellied Piranha",
   "item.naturalist.elephant_spawn_egg": "Savanna Elephant Spawn Egg",
-  "item.naturalist.rattlesnake_spawn_egg": "Desert Rattlesnake Spawn Egg"
+  "item.naturalist.firefly": "Meadow Firefly",
+  "item.naturalist.jellyfish_bucket": "Bucket of Drifting Jellyfish",
+  "item.naturalist.piranha": "Red-Bellied Piranha",
+  "item.naturalist.piranha_bucket": "Bucket of Red-Bellied Piranha",
+  "item.naturalist.piranha_spawn_egg": "Red-Bellied Piranha Spawn Egg"
 }
