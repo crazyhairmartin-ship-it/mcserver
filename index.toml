@@ -5914,6 +5914,11 @@ hash = "546925f67d4dd17ea5f2717efde7991e8c61540e81319507f1fe1daa016a819f"
 metafile = true
 
 [[files]]
+file = "mods/village-playground.pw.toml"
+hash = "e37762bbd9ed39c017fcbc3fec4e5578eb31aa317492c8cfd544cd671d248e0c"
+metafile = true
+
+[[files]]
 file = "mods/villager-recruits.pw.toml"
 hash = "67d1d671f8246b013531c0991e2c3a97453667533252642c9daa55dda5a166d6"
 metafile = true
