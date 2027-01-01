@@ -373,6 +373,10 @@ file = "config/inventoryprofilesnext/inventoryprofiles.json"
 hash = "ac4d12ad830308fd01718547e7bc8dc6252f2cfddde88f78e58004b1b2ba7e0a"
 
 [[files]]
+file = "config/lithium.properties"
+hash = "f24038c3f76f3b985d4e63ac8ef65a08234e4547c7d309f88eb2a6c772a6df8f"
+
+[[files]]
 file = "config/naturalist.json"
 hash = "4d6199ff35d84cda391d070e67ff407e77eda90243d7475a848b903a7608dbd1"
 
@@ -5548,6 +5552,11 @@ metafile = true
 [[files]]
 file = "mods/raccoons-tapkamc.pw.toml"
 hash = "9c36fbc6d7f8da98c06ccc7543a2f2be02021dee510894d4e01bdb9ad5bb83e8"
+metafile = true
+
+[[files]]
+file = "mods/radium-reforged.pw.toml"
+hash = "87325e5fe14b348211649836474940e7021b273a72e2ebabae404e26cf413269"
 metafile = true
 
 [[files]]
