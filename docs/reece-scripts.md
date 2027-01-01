@@ -52,6 +52,16 @@ All in `kubejs/server_scripts/`. Every file starts with what it does, its global
 | `reece_pets.js` | The families' dogs, cats and hamsters | 40 |
 | `reece_wildlife.js` | Wild hamsters and raccoons above ground | 200 |
 
+## Under the town
+
+| File | What it does | How often |
+|---|---|---|
+| `under_reece.js` | The sewer's hidden doors and hatches, its gators and rats, and the seven folk down there | doors on a click; 10, 20, 40 and 200 |
+
+The tunnels are drawn by `tools/reece/sewer.py` (which also writes `kubejs/data/fotf/reece/sewer.json`) and dug by
+`tools/reece/build_sewer.py`; how to run them, and how to undo it, is at the top of each. Streets that move don't move the sewer.
+`/kubejs custom_command under_reece` writes how it stands to the server log.
+
 ## What it costs
 
 Measured 2026-12-31 on a copy of the world without players, about 1100 creatures loaded, a stopwatch on every handler:

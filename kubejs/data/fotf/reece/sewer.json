@@ -1,0 +1,47 @@
+{
+  "doors": [
+    {"name": "tavern", "cells": [[3382, 53, -4084, "minecraft:mossy_stone_bricks"], [3382, 53, -4083, "minecraft:mossy_stone_bricks"], [3382, 54, -4084, "minecraft:cracked_stone_bricks"], [3382, 54, -4083, "minecraft:cracked_stone_bricks"]], "knock": [[3383, 54, -4084], [3383, 54, -4083]]},
+    {"name": "black market", "cells": [[3412, 53, -4100, "minecraft:mossy_stone_bricks"], [3413, 53, -4100, "minecraft:mossy_stone_bricks"], [3412, 54, -4100, "minecraft:cracked_stone_bricks"], [3413, 54, -4100, "minecraft:cracked_stone_bricks"]], "knock": [[3413, 54, -4101], [3412, 54, -4101]]},
+    {"name": "mint", "cells": [[3351, 53, -4098, "minecraft:mossy_stone_bricks"], [3352, 53, -4098, "minecraft:mossy_stone_bricks"], [3351, 54, -4098, "minecraft:cracked_stone_bricks"], [3352, 54, -4098, "minecraft:cracked_stone_bricks"]], "knock": [[3351, 54, -4099], [3352, 54, -4099]]},
+    {"name": "den", "cells": [[3406, 53, -4145, "minecraft:mossy_stone_bricks"], [3407, 53, -4145, "minecraft:mossy_stone_bricks"], [3406, 54, -4145, "minecraft:cracked_stone_bricks"], [3407, 54, -4145, "minecraft:cracked_stone_bricks"]], "knock": [[3406, 54, -4146], [3407, 54, -4146]]},
+    {"name": "cellar", "cells": [[3435, 59, -4090, "minecraft:cracked_stone_bricks"], [3435, 60, -4090, "minecraft:cracked_stone_bricks"]], "knock": [[3435, 60, -4089], [3434, 60, -4091]]},
+    {"name": "crypt", "cells": [[3300, 53, -4106, "minecraft:mossy_stone_bricks"], [3300, 53, -4105, "minecraft:mossy_stone_bricks"], [3300, 54, -4106, "minecraft:cracked_stone_bricks"], [3300, 54, -4105, "minecraft:cracked_stone_bricks"]], "knock": [[3301, 54, -4105], [3301, 54, -4106]]},
+    {"name": "old works", "cells": [[3318, 53, -4108, "minecraft:bricks"], [3318, 54, -4108, "minecraft:bricks"]], "knock": [[3318, 54, -4109]]},
+    {"name": "statue", "cells": [[3296, 70, -4141, "minecraft:mossy_cobblestone"]], "knock": [[3296, 72, -4139], [3295, 68, -4141]], "flat": true}
+  ],
+  "hatches": [
+    [3380, 66, -4130],
+    [3347, 67, -4089],
+    [3445, 67, -4169],
+    [3486, 68, -4142],
+    [3553, 70, -4187]
+  ],
+  "gators": [
+    {"at": [3390, 49, -4077], "box": [3386, -4080, 3392, -4075], "pit": true},
+    {"at": [3296, 52, -4131], "box": [3284, -4145, 3310, -4116]},
+    {"at": [3297, 52, -4128], "box": [3284, -4145, 3310, -4116]},
+    {"at": [3500, 51, -4167], "box": [3470, -4172, 3532, -4164]},
+    {"at": [3400, 51, -4087], "box": [3370, -4090, 3432, -4084]},
+    {"at": [3565, 51, -4189], "box": [3530, -4192, 3602, -4186]},
+    {"at": [3440, 51, -4138], "box": [3414, -4141, 3500, -4136]}
+  ],
+  "rats": [
+    [3382, 53, -4140],
+    [3350, 53, -4089],
+    [3366, 53, -4100],
+    [3430, 53, -4136],
+    [3460, 53, -4165],
+    [3405, 53, -4170],
+    [3391, 53, -4074],
+    [3400, 53, -4099]
+  ],
+  "folk": [
+    ["Skarn", [3375, 53, -4078], [3378, 54, -4078]],
+    ["Hob", [3383, 53, -4077], [3386, 53, -4077]],
+    ["Moll", [3396, 53, -4104], [3396, 54, -4101]],
+    ["Grig", [3403, 53, -4104], [3403, 54, -4101]],
+    ["Osk", [3398, 53, -4095], [3398, 54, -4098]],
+    ["Coll", [3358, 53, -4099], [3359, 53, -4100]],
+    ["Tibb", [3428, 53, -4092], [3428, 53, -4088]]
+  ]
+}
