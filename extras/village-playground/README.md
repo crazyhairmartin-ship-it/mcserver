@@ -13,7 +13,11 @@ both the server and every player need it.
 | Swing | Hangs from a beam, fence or any block above it; one block of ground. Right click to sit, jump to get off |
 | Seesaw | One seat at each end. Alone you sit low; with two it goes up and down |
 | Spring Horse | Rocks while someone sits on it |
-| Monkey Bars | Laid along either way, or upright. With ParCool you can hang from them |
+| Monkey Bars | They stand or lie. Upright ones climb like a ladder |
+| | On the ground they stand: at the side of the block you aim at, or in its middle, facing you |
+| | On a wall, aim at its middle third to stand them against it, above or below that to lay them at the top or the bottom of the block |
+| | Sneak for the other way: lying on the ground or on upright bars, for one. On other bars they go on as those do |
+| | With ParCool you can hang from lying ones |
 | Climbing Net | Climbs like a ladder |
 
 **Keys on a swing:** hold forward while it goes forward and back while it goes back, and each time it goes higher and faster, until the
@@ -33,7 +37,7 @@ Players, villagers and other creatures can sit. From another mod or a script:
 ## Building
 
 - `python tools/make_resources.py` writes the models, recipes, names and tags (needs Pillow).
-- `./build.sh` makes `build/village_playground-1.6.0.jar` without Gradle; its head says what it needs.
+- `./build.sh` makes `build/village_playground-1.7.0.jar` without Gradle; its head says what it needs.
   `tools-cache/client-mappings.txt` is Mojang's own name list for the 1.20.1 client; it isn't in the repository.
 - `./test.sh` runs `src/test` on an empty server of its own and prints what went wrong.
 
