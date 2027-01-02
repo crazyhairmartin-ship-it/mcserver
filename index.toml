@@ -4118,11 +4118,11 @@ hash = "8283f410f6cefb01e01ea541402d433bdd525d780fd5a4f3796a3b688a9d8736"
 
 [[files]]
 file = "kubejs/data/fotf/reece/roster.json"
-hash = "b94153ca45827c9cc7cd9f43f00d4e7977ea4eca44adcbcc3e050dd21f12323a"
+hash = "278dce0e79052cfb558f2e5ed8247a8ca14b953805929deadd5dabca19e8aee1"
 
 [[files]]
 file = "kubejs/data/fotf/reece/sewer.json"
-hash = "ee730f29b46a21a5414d66813883065b78b831ee4b95abe5b9302e501f77c8d8"
+hash = "926d1ae9ba494141079d72b1329bfd203075372eb716b0198fda099b3c121668"
 
 [[files]]
 file = "kubejs/data/fotf/reece/streets.json"

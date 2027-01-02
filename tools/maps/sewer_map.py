@@ -76,9 +76,9 @@ rimmed(MUG, 3379, -4077, 3); rimmed(GEM, 3400, -4099, 3); rimmed(BOAT, 3427, -40
 def name(t, x, z, k=3, col=INKC): say(s, t, *at(x, z), k, col=col, rim=rm)
 for t, x, z in (('The Sink', 3568, -4151), ('Cistern', 3515, -4138), ('The Drowned Rat', 3352, -4062), ('Night Market', 3402, -4110), ('The Landing', 3456, -4077), ('Old Works', 3303, -4093), ('Old Graves', 3418, -4218), ('Webs', 3640, -4236)): name(t, x, z, 3)
 # the ways in: a red cross, a number of steps of red ink to its name
-# Dylan, 2027-01-01: "use cryptic nicknames or actual store names for the locations marked with x's"
-WAYS = [('Under the Gulls', 3423, -4069, 3436, -4050), ('The Weeping Stone', 3502, -4114, 3530, -4120), ('The Thirsty Well', 3343, -4140, 3331, -4126), ('Moon at Noon', 3435, -4146, 3446, -4128 + 2), ('Hold Your Breath', 3445, -4087, 3486, -4087), ("The King's Shadow", 3296, -4141, 3300, -4152),
-        ('The Crooked Cork', 3430, -4160, 3425, -4180 + 2), ('The Copper Pot', 3463, -4117, 3488, -4108), ('Reece Library', 3394, -4129, 3399, -4119), ('The First Two', 3371, -4097, 3387, -4094), ("Hesk's Mill", 3440, -4092, 3468, -4097), ('The Great Barn', 3526, -4223, 3526, -4235), ('Ivy Moss', 3521, -4164, 3513, -4177), ('Reece Observatory', 3586, -4168, 3604, -4157), ('The Long Drop', 3626, -4108, 3600, -4098), ("The Fox's Door", 3660, -4156, 3642, -4143)]
+# Dylan, 2027-01-01: real shop names, and plain names for the rest ("i dont like the nicknames")
+WAYS = [('Main Dock', 3423, -4069, 3436, -4050), ('Open Drain', 3502, -4114, 3530, -4120), ('Dry Well', 3343, -4140, 3331, -4126), ('Well on Manor Row', 3435, -4146, 3446, -4128 + 2), ('Lake Bed', 3445, -4087, 3474, -4087), ('Old Statue', 3296, -4141, 3300, -4152),
+        ('The Crooked Cork', 3430, -4160, 3425, -4180 + 2), ('The Copper Pot', 3463, -4117, 3488, -4108), ('Reece Library', 3394, -4129, 3399, -4119), ('Church Crypt', 3371, -4097, 3387, -4094), ("Hesk's Mill", 3440, -4092, 3468, -4097), ('The Great Barn', 3526, -4223, 3526, -4235), ('Ivy Moss', 3521, -4164, 3513, -4177), ('Reece Observatory', 3586, -4168, 3604, -4157), ('The Gorge', 3626, -4108, 3600, -4098), ('Ridge Cave', 3660, -4156, 3642, -4143)]
 B = np.asarray(s.im).copy()
 def stroke(B, a, b, col, r=2):
     n = int(max(abs(b[0] - a[0]), abs(b[1] - a[1]))) + 1
