@@ -83,7 +83,7 @@ class East:
         self.set(x + 4, y + 1, front, r.choice(["iron_bars", "iron_bars", "glass_pane", f"spruce_trapdoor[facing={out},half=bottom,open=true]"]))
         b0, b1, b2 = back, back + s, back + 2 * s; L, M, N, R = x + 1, x + 2, x + 3, x + 4; table = "another_furniture:spruce_table[facing=north]"; candle = lambda n=2: f"supplementaries:candle_holder[face=floor,facing={out},candles={n},lit=true]"
         put = lambda a, h, z, b: self.set(a, y + h, z, b)
-        def bag(z, colour): put(L, 0, z, f"comforts:sleeping_bag_{colour}[facing=west,part=head,waterlogged=false]"); put(M, 0, z, f"comforts:sleeping_bag_{colour}[facing=west,part=foot,waterlogged=false]")
+        def bag(z, colour): put(L, 0, z, f"camping:sleeping_bag_{colour}[facing=west,part=head]"); put(M, 0, z, f"camping:sleeping_bag_{colour}[facing=west,part=foot]")
         if kind == "home":
             bag(b0, r.choice(["brown", "gray", "green", "red"])); put(R, 0, b0, "barrel[facing=up]"); put(R, 1, b0, candle()); put(R, 0, b2, table); put(R, 1, b2, r.choice(["handcrafted:wood_crockery_combo[facing=west]", "brewery:beer_mug[facing=west]", "supplementaries:jar"])); put(N, 0, b2, "another_furniture:spruce_chair[facing=east]"); put(L, 0, b1, r.choice(["supplementaries:sack", "farmersdelight:wooden_basket[facing=up]", "flower_pot"])); put(N, 0, b1, r.choice(["brown_carpet", "gray_carpet", "farmersdelight:canvas_rug"]))
         elif kind == "bunks":
@@ -224,7 +224,7 @@ class East:
         for x, b in ((3610, "brewery:beer_mug[facing=north]"), (3612, "supplementaries:candle_holder[face=floor,facing=north,candles=3,lit=true]"), (3613, "supplementaries:goblet"), (3614, "handcrafted:stackable_book[books=2,facing=north,seed=1]")): self.set(x, F + 1, -4180, b)
         for x in (3610, 3612, 3614): self.set(x, F, -4179, "another_furniture:dark_oak_chair[facing=north]")
         self.set(3612, F, -4181, "another_furniture:dark_oak_chair[facing=south]")
-        for z, c in ((-4178, "red"), (-4176, "brown")): self.set(3619, F, z, f"comforts:sleeping_bag_{c}[facing=east,part=head,waterlogged=false]"); self.set(3618, F, z, f"comforts:sleeping_bag_{c}[facing=east,part=foot,waterlogged=false]")
+        for z, c in ((-4178, "red"), (-4176, "brown")): self.set(3619, F, z, f"camping:sleeping_bag_{c}[facing=east,part=head]"); self.set(3618, F, z, f"camping:sleeping_bag_{c}[facing=east,part=foot]")
         self.set(3606, F, -4177, "target"); self.set(3606, F + 1, -4177, "target"); self.set(3606, F, -4176, "supplementaries:sack"); self.set(3606, F, -4180, "supplementaries:cage"); self.set(3606, F, -4181, "decorated_pot[facing=east]")
         for x in (3609, 3616): self.set(x, F + 4, -4178, "chain"); self.set(x, F + 3, -4178, SOUL)
         self.sign(3608, F + 1, -4175, "north", "Take from one,", "never from all.", "Never twice", "the same door.", wood="dark_oak")

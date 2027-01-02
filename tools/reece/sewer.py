@@ -294,7 +294,7 @@ class Sewer(sewer_east.East):
         x1, z1, x2, z2 = 3408, -4148, 3420, -4143
         self.room(x1, z1, x2, z2, 4, floor=lambda: self.r.choice(["spruce_planks", "spruce_planks", "packed_mud", "coarse_dirt"]))
         self.secret("den", [(x, y, -4145) for y in (F, F + 1) for x in (3406, 3407)], (3406, F + 1, -4146), (3407, F + 1, -4146))
-        for z, c in ((-4148, "brown"), (-4146, "gray"), (-4144, "green")): self.set(3420, F, z, f"comforts:sleeping_bag_{c}[facing=east,part=head,waterlogged=false]"); self.set(3419, F, z, f"comforts:sleeping_bag_{c}[facing=east,part=foot,waterlogged=false]")
+        for z, c in ((-4148, "brown"), (-4146, "gray"), (-4144, "green")): self.set(3420, F, z, f"camping:sleeping_bag_{c}[facing=east,part=head]"); self.set(3419, F, z, f"camping:sleeping_bag_{c}[facing=east,part=foot]")
         self.set(3412, F, -4146, "another_furniture:spruce_table[facing=north]"); self.set(3413, F, -4146, "another_furniture:spruce_table[facing=north]"); self.set(3412, F + 1, -4146, "supplementaries:candle_holder[face=floor,facing=north,candles=2,lit=true]"); self.set(3413, F + 1, -4146, "brewery:beer_mug[facing=west]")
         for x, f in ((3411, "west"), (3414, "east")): self.set(x, F, -4146, f"spruce_stairs[facing={f}]")
         self.chest(3410, F, -4148, "south", "minecraft:chests/shipwreck_treasure"); self.set(3411, F, -4148, "barrel[facing=up]"); self.set(3412, F, -4148, "supplementaries:sack"); self.set(3416, F, -4143, "barrel[facing=up]"); self.set(3415, F, -4143, "supplementaries:safe[facing=north,open=false]"); self.set(3417, F, -4148, "target"); self.set(3417, F + 1, -4148, "target")
