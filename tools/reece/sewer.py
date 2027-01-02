@@ -625,15 +625,13 @@ class Sewer:
         self.notes.append(f"signposts: {len(self.posted)} {dict(used)}")
 
     def open_up(self):
-        """"i also dont want every entrance to be behind a hidden door": the tavern, the market and the inn's cellar are open to whoever finds them"""
-        self.doors = [d for d in self.doors if d["name"] not in ("tavern", "black market", "inn")]
+        """"i also dont want every entrance to be behind a hidden door": the tavern and the market are open to whoever finds them (the wall in the inn's cellar stays hidden, as Dylan said after)"""
+        self.doors = [d for d in self.doors if d["name"] not in ("tavern", "black market")]
         self.fill(3381, F, -4084, 3384, F + 2, -4083, "spruce_log"); self.fill(3382, F, -4084, 3383, F + 1, -4083, "air"); self.fill(3381, F + 2, -4084, 3384, F + 2, -4083, "spruce_log[axis=x]")
         self.sign(3382, F + 2, -4085, "north", "", "THE DROWNED", "RAT", wood="dark_oak")
         for x in (3381, 3384): self.set(x, F + 1, -4085, "supplementaries:sconce_wall[facing=north,lit=true]")
         self.fill(3412, F, -4101, 3413, F + 2, -4098, "spruce_log[axis=y]"); self.fill(3412, F, -4100, 3413, F + 1, -4099, "air"); self.fill(3412, F + 2, -4101, 3413, F + 2, -4098, "spruce_log[axis=z]")
         for z in (-4101, -4098): self.set(3414, F + 1, z, "supplementaries:sconce_wall_green[facing=east,lit=true]")
-        for y, h in ((60, "lower"), (61, "upper")): self.set(3473, y, -4118, f"spruce_door[facing=north,half={h},hinge=left,open=false]")
-        self.set(3472, 61, -4118, "stone_bricks"); self.set(3474, 61, -4119, "stone_bricks")
 
     def blood(self):
         """somebody was dragged: to the gators' nest, to the spiders' cave, and to a wall under the graves that isn't one"""

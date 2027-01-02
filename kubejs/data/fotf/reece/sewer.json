@@ -8,6 +8,7 @@
     {"name": "crypt", "cells": [[3418, 53, -4198, "minecraft:mossy_stone_bricks"], [3418, 54, -4198, "minecraft:cracked_stone_bricks"]], "knock": [[3419, 54, -4198], [3417, 54, -4199]]},
     {"name": "wine shop", "cells": [[3430, 67, -4160, "minecraft:stone_bricks"]], "knock": [[3430, 69, -4160], [3429, 64, -4161]], "flat": true},
     {"name": "wine cellar", "cells": [[3429, 62, -4155, "minecraft:cracked_stone_bricks"], [3429, 63, -4155, "minecraft:cracked_stone_bricks"]], "knock": [[3430, 63, -4155], [3428, 63, -4154]]},
+    {"name": "inn", "cells": [[3473, 60, -4118, "minecraft:cracked_stone_bricks"], [3473, 61, -4118, "minecraft:cracked_stone_bricks"]], "knock": [[3472, 61, -4118], [3474, 61, -4119]]},
     {"name": "library", "cells": [[3394, 64, -4129, "minecraft:bookshelf"], [3394, 65, -4129, "minecraft:bookshelf"]], "knock": [[3394, 64, -4129], [3394, 65, -4129]]},
     {"name": "library vault", "cells": [[3386, 58, -4131, "minecraft:cracked_stone_bricks"], [3386, 59, -4131, "minecraft:cracked_stone_bricks"]], "knock": [[3386, 59, -4130], [3385, 59, -4130]]}
   ],
