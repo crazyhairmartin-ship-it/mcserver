@@ -5,6 +5,8 @@
 The room there was stays as it is. A stair in its north wall goes down to the burial hall, level with the sewers: the first two of Reece on
 their tomb, a place in the wall for every family, an altar, a bone room, and a stone that opens on Fountain Street's tunnel. Behind a heavy door in
 the bone room a stair goes down to the old dead: galleries nobody has lit, a king's tomb, and black water. What comes up by itself comes up only there.
+West of the old room a long empty tunnel lay ("im not sure whe i put it there, you can use it"): the walk of the trades, and at its end, where the
+floor has gone, a way down into the old works of the sewer.
 DOOR and CALM go into kubejs/data/fotf/reece/sewer.json along with the sewer's own (sewer.py)."""
 import json
 import pickle
@@ -15,7 +17,7 @@ from pathlib import Path
 sys.path.insert(0, str(Path(__file__).parent))
 
 F, D = 53, 42  # where one stands: in the hall, and below
-CALM = [[x, z] for x in range(3373 >> 3, (3391 >> 3) + 1) for z in range(-4111 >> 3, (-4092 >> 3) + 1)]
+CALM = [[x, z] for x in range(3373 >> 3, (3391 >> 3) + 1) for z in range(-4111 >> 3, (-4092 >> 3) + 1)] + [[x, -4102 >> 3] for x in range(3328 >> 3, 3373 >> 3)]
 NICHE = {"south": (0, 1), "north": (0, -1)}
 STATUE = {"caped": 14, "goodwife": 9, "elder": 10, "king": 12, "dark": 15}
 LYING, PRAYING, HANDS = 20, 15, 3
@@ -24,6 +26,8 @@ FAMILIES = [("south", 3375, ("Thatcher", "Under a roof", "that won't leak"), ("H
             ("south", 3383, ("Lindley", "Said little.", "Meant all of it"), ("Barrow", "Well named, as", "it turned out")), ("south", 3387, ("Moss", "Slow to come,", "slow to leave"), ("Reed", "Bent, and never", "broke")),
             ("north", 3375, ("Wickham", "Three to a room,", "even now"), ("Marsh", "Mind your feet", "")), ("north", 3379, ("Flint", "Struck once.", "Lit the house"), ("Greenwood", "Bring no flowers.", "Plant something")),
             ("north", 3387, ("Barley", "There's bread", "in the morning"), ("Appleby", "Not far from", "the tree"))]
+TRADES = [("MINERS", "Deep enough"), ("BAKERS", "Up early. Now", "let them lie"), ("FISHERS", "The lake gave", "some of us back"), ("SMITHS", "The fire's out"), ("SHEPHERDS", "Counted, and", "all in"),
+          ("FERRYFOLK", "Paid both ways"), ("THE WATCH", "Off duty"), ("WOODCUTTERS", "Down it came"), ("MASONS", "Built this.", "Moved in"), ("STRANGERS", "No name given.", "Welcome anyway")]
 BOOK = ["The Count of the Crypt\n\nKept by whoever keeps the keys.\n\nIf you can read this you've a light. Leave it burning for the next one.",
         "First came two, by water, with a goat. The goat isn't buried here. It wandered off and did very well.\n\nAfter them, every name on these walls.",
         "We're asked why the bones are in the side room. 'Tis because folk kept dying and the hall didn't grow.\n\nThey don't mind. They're in company.",
@@ -200,6 +204,45 @@ class Crypt:
         self.set(3391, D, -4105, "mossy_cobblestone"); self.set(3391, D + 2, -4107, "cobblestone")
         self.notes = dict(n)
 
+    def trades(self):
+        """the walk of the trades: x 3316 to 3368, two high under the houses, three where the ground above allows"""
+        W, N_, S_ = 61, -4104, -4100; high = lambda x: 3 if x <= 3356 else 2
+        for x in range(3315, 3370):
+            old = x < 3336; wall = self.worn if old else self.brick; h = high(x)
+            for z in (N_, S_): self.fill(x, W - 1, z, x, W + h - 1, z, wall)
+            if h == 3: self.fill(x, W + 3, N_, x, W + 3, S_, wall)
+            if x < 3369: self.fill(x, W - 1, -4103, x, W - 1, -4101, lambda: self.r.choice(["cobblestone", "mossy_cobblestone", "cracked_stone_bricks", "coarse_dirt"] if old else ["stone_bricks", "stone_bricks", "cracked_stone_bricks", "cobblestone", "andesite"])); self.fill(x, W, -4103, x, W + h - 1, -4101, "air")
+        # a door to the old room
+        self.fill(3369, W - 1, -4103, 3369, W + 1, -4101, self.brick); self.fill(3369, W, -4102, 3369, W + 1, -4102, "air"); self.set(3370, W - 1, -4102, "cobblestone")
+        for y, half in ((W, "lower"), (W + 1, "upper")): self.set(3370, y, -4102, f"dark_oak_door[facing=west,half={half},hinge=left,open=false]")
+        # bays of three with a pier between
+        names = list(TRADES); n = 0
+        for x in range(3326, 3368, 4):
+            h = high(x + 4)
+            for z, d, face in ((N_, -1, "south"), (S_, 1, "north")):
+                self.fill(x, W, z, x, W + h - 1, z, "polished_andesite")
+                if h == 3: self.set(x, W + 2, z - d, f"stone_brick_stairs[facing={'north' if d < 0 else 'south'},half=top]")
+                if x + 3 > 3368: continue
+                self.fill(x + 1, W - 1, z + d, x + 3, W + h - 1, z + d, self.worn if x < 3336 else self.brick)
+                for y in (W, W + 2)[:h - 1]:
+                    what = ["supplementaries:urn", "supplementaries:urn", f"skeleton_skull[rotation={8 if d > 0 else 0}]", f"skeleton_skull[rotation={9 if d > 0 else 1}]", "potted_fern", "air", "cobweb" if x < 3336 else "air"]; self.r.shuffle(what)
+                    for k in (1, 3): self.set(x + k, y, z, what[k])
+                    lit = y == W and (n + (d > 0)) % 2 == 0; self.candle(x + 2, y, z, 2, facing=face) if lit else self.set(x + 2, y, z, what[2])
+                self.fill(x + 1, W + 1, z, x + 3, W + 1, z, "stone_bricks")
+                if (n + (d > 0)) % 2 and names: self.sign(x + 2, W + 1, z - d, face, *names.pop())
+            if h == 3 and n % 2 == 1: self.set(x + 2, W + 2, -4102, "soul_lantern[hanging=true]")
+            n += 1
+        # the floor has gone: rubble to go down by, and through the wall into Miners' Rise
+        self.fill(3315, F - 1, N_, 3324, W - 1, N_, self.worn); self.fill(3315, F - 1, S_, 3324, W - 1, S_, self.worn); self.fill(3315, F + 3, -4103, 3315, W + 3, -4101, self.worn)
+        for k in range(8):
+            x, y = 3323 - k, 60 - k
+            self.fill(x, y + 1, -4103, x, 63, -4101, "air"); self.fill(x, y - 1, -4103, x, y - 1, -4101, self.worn)
+            for z in (-4103, -4102, -4101): self.set(x, y, z, self.r.choice(["cobblestone_stairs", "mossy_cobblestone_stairs", "stone_brick_stairs"]) + "[facing=east]")
+        for x in (3314, 3315): self.fill(x, F, -4103, x, F + 2, -4101, "air"); self.fill(x, F - 1, -4103, x, F - 1, -4101, "mossy_cobblestone")
+        self.set(3314, F + 2, -4103, "mossy_stone_bricks"); self.set(3315, F, -4101, "cobblestone"); self.set(3315, F + 2, -4101, "cracked_stone_bricks"); self.set(3314, F, -4101, "mossy_cobblestone_slab[type=bottom]")
+        for x, y in ((3319, 62), (3316, 59)): self.set(x, y, -4103, "cobweb")
+        self.sign(3325, W + 1, -4103, "south", "FLOOR'S GONE", "past here.", "Goes down to", "the old works")
+
     def tight(self):
         """no water let in from the side or from above, no gravel let down"""
         for (x, y, z), b in list(self.put.items()):
@@ -208,7 +251,7 @@ class Crypt:
                 p = (x + d[0], y + d[1], z + d[2])
                 if p not in self.put and self.was(*p).split("[")[0] in ("water", "lava", "bubble_column", "gravel", "sand"): self.set(*p, "stone"); self.notes["stopped up"] = self.notes.get("stopped up", 0) + 1
 
-    def all(self): self.stair(); self.hall(); self.bones(); self.below(); self.tight()
+    def all(self): self.stair(); self.hall(); self.bones(); self.below(); self.trades(); self.tight()
 
 DOOR = {"name": "church crypt", "cells": [[x, y, -4098, "minecraft:" + ("mossy_stone_bricks" if y == F else "cracked_stone_bricks")] for x in (3373, 3372, 3371) for y in (F, F + 1)], "knock": [[3373, F + 1, -4097], [3371, F + 1, -4097]]}
 
