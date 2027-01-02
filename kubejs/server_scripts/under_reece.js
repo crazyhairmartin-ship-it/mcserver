@@ -140,7 +140,7 @@ function underShut(level, door) {
   if (!free) return level.server.scheduleInTicks(20, () => underShut(level, door))
   door.cells.forEach(c => {
     let block = level.getBlock(c[0], c[1], c[2])
-    if (['minecraft:air', 'minecraft:ladder', 'minecraft:water'].includes(String(block.id))) block.set(c[3])
+    if (['minecraft:air', 'minecraft:ladder', 'minecraft:water'].includes(String(block.id))) { if (c[4]) block.set(c[3], c[4]); else block.set(c[3]) }
   })
   underSound(level.server, door.cells[0], underNoise(door), 0.5, 0.6)
   delete underOpen[door.name]
@@ -149,7 +149,7 @@ function underShut(level, door) {
 function underKnock(level, door) {
   if (underOpen[door.name]) return
   underOpen[door.name] = true
-  door.cells.forEach(c => {
+  door.cells.slice().reverse().forEach(c => { // from the top: the cloth before the altar under it, or it would drop
     level.server.runCommandSilent(`particle minecraft:block ${c[3]} ${c[0] + 0.5} ${c[1] + 0.5} ${c[2] + 0.5} 0.3 0.3 0.3 0 15`)
     let below = level.getBlock(c[0], c[1] - 1, c[2]) // a stone over a ladder: the ladder goes on through it
     if (door.water) level.getBlock(c[0], c[1], c[2]).set('minecraft:water') // the bottom of a well
