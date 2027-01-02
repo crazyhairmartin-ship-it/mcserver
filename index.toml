@@ -4118,11 +4118,11 @@ hash = "8283f410f6cefb01e01ea541402d433bdd525d780fd5a4f3796a3b688a9d8736"
 
 [[files]]
 file = "kubejs/data/fotf/reece/roster.json"
-hash = "b35261337977a854531c8c3e1400b0f7f3765e56d7690babee1996eeda600f11"
+hash = "b94153ca45827c9cc7cd9f43f00d4e7977ea4eca44adcbcc3e050dd21f12323a"
 
 [[files]]
 file = "kubejs/data/fotf/reece/sewer.json"
-hash = "8a76431b105117162c6a8b059d6a371ed86deb86e78da1631c5f69635c5e715c"
+hash = "daac68ead179ad81ac9acc1c16ae9a1d8ed1a85321341bdd21ab4aaf48a0bdb9"
 
 [[files]]
 file = "kubejs/data/fotf/reece/streets.json"
@@ -4877,6 +4877,10 @@ file = "kubejs/server_scripts/quest_shops.js"
 hash = "8e217cd37f136f07e0229950605abcaef240ffcbaf197baa837bfa3d36327929"
 
 [[files]]
+file = "kubejs/server_scripts/quiet_building.js"
+hash = "4355d698e6b1c3db75386304a53fe78726aca1b3e48c2ea102ec32f2c90ecc7d"
+
+[[files]]
 file = "kubejs/server_scripts/raccoon_swap.js"
 hash = "62e87243aeedc78eb8647a7b0c3abfdc6fad43c1f0e1dba6ad94002f16931df5"
 
@@ -5038,7 +5042,7 @@ hash = "e598c8153780284631e13db05c5577817c3cb828227bac642681a6e07a904cbb"
 
 [[files]]
 file = "kubejs/server_scripts/under_reece.js"
-hash = "0eef8bdd7da388e525a2212f638214db5c6d1bc6f0dc8831db19c2a157c4e5ff"
+hash = "6d68c269729c21c5cfbbc7bd7e5ae3abc606f2d735e8934ffcdb2ff93d5a443c"
 
 [[files]]
 file = "kubejs/server_scripts/unify_duplicates.js"

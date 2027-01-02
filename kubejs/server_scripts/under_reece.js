@@ -138,7 +138,7 @@ function underShut(level, door) {
   if (!free) return level.server.scheduleInTicks(20, () => underShut(level, door))
   door.cells.forEach(c => {
     let block = level.getBlock(c[0], c[1], c[2])
-    if (String(block.id) === 'minecraft:air') block.set(c[3])
+    if (['minecraft:air', 'minecraft:ladder', 'minecraft:water'].includes(String(block.id))) block.set(c[3])
   })
   underSound(level.server, door.cells[0], underNoise(door), 0.5, 0.6)
   delete underOpen[door.name]
@@ -149,7 +149,10 @@ function underKnock(level, door) {
   underOpen[door.name] = true
   door.cells.forEach(c => {
     level.server.runCommandSilent(`particle minecraft:block ${c[3]} ${c[0] + 0.5} ${c[1] + 0.5} ${c[2] + 0.5} 0.3 0.3 0.3 0 15`)
-    level.getBlock(c[0], c[1], c[2]).set('minecraft:air')
+    let below = level.getBlock(c[0], c[1] - 1, c[2]) // a stone over a ladder: the ladder goes on through it
+    if (door.water) level.getBlock(c[0], c[1], c[2]).set('minecraft:water') // the bottom of a well
+    else if (door.cells.length === 1 && String(below.id) === 'minecraft:ladder') level.getBlock(c[0], c[1], c[2]).set('minecraft:ladder', { facing: String(below.properties.facing) })
+    else level.getBlock(c[0], c[1], c[2]).set('minecraft:air')
   })
   underSound(level.server, door.cells[0], underNoise(door), 0.7, 0.5)
   level.server.scheduleInTicks(UNDER_OPEN, () => underShut(level, door))
@@ -389,3 +392,11 @@ ServerEvents.tick(event => {
     }
   }
 })
+
+// opens a hidden door, to try it without going there: /kubejs custom_command under_knock_crypt, under_knock_well
+function underTry(command, name) {
+  ServerEvents.customCommand(command, event => underKnock(event.server.overworld(), underData().doors.find(d => d.name === name)))
+}
+
+underTry('under_knock_crypt', 'church crypt')
+underTry('under_knock_well', 'manor well')

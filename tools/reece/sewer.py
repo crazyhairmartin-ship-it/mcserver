@@ -431,6 +431,8 @@ class Sewer(sewer_east.East):
         # the well by Manor Row: its bottom has a hole, and the water goes on down and over into the drain under the street
         self.fill(3434, F - 4, -4147, 3441, F - 2, -4145, lambda: self.brick(low=True)); self.fill(3434, F - 1, -4147, 3436, 60, -4145, lambda: self.brick(low=True))
         self.fill(3435, F - 3, -4146, 3435, 61, -4146, "water"); self.fill(3436, F - 3, -4146, 3440, F - 2, -4146, "water"); self.set(3440, F - 1, -4146, "water"); self.set(3435, F - 4, -4146, "glowstone")
+        # a chiseled stone in the hole ("put a chiseled block hidden door on the well at manor row"): pressed, it lets water and swimmers through
+        self.set(3435, 61, -4146, "chiseled_stone_bricks"); self.doors.append({"name": "manor well", "cells": [[3435, 61, -4146, "minecraft:chiseled_stone_bricks"]], "knock": [[3435, 61, -4146]], "flat": True, "water": True})
         # the statue at the west end of Westridge Lane: touch it, and the flag before its plinth slides away
         y = self.ground(3296, -4141); self.shaft(3296, -4141, "south", y - 1)
         self.set(3296, y, -4141, "mossy_cobblestone"); self.doors.append({"name": "statue", "cells": [[3296, y, -4141, "minecraft:mossy_cobblestone"]], "knock": [[3296, 72, -4139]], "flat": True}); self.hand((3295, y - 2, -4141), "statue")

@@ -15,6 +15,8 @@ LATE = re.compile(r"torch|lantern|ladder|vine|lichen|carpet|mushroom|sign|sconce
 
 
 def rcon(box, lines):
+    """without a line in the operators' chat for each command (kubejs/server_scripts/quiet_building.js)"""
+    lines = ["gamerule sendCommandFeedback false", *lines, "kubejs custom_command feedback_on"]
     return subprocess.run(["docker", "exec", "-i", box, "rcon-cli"], input="\n".join(lines) + "\n", capture_output=True, text=True, encoding="utf-8").stdout
 
 
