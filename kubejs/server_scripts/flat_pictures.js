@@ -74,7 +74,9 @@ function flatPictureSet(display, lies) {
   let pair = flatPicturePairTag(display)
   let old = flatPictureTagged(display, 'fotf_flat_is_')
   let spots = flatPictureSpots(display)
-  let sides = flatPictureSides(server, flatPictureHeld(display))
+  let held = flatPictureHeld(display)
+  let sides = flatPictureSides(server, held)
+  let name = JSON.stringify({ text: String(held.getHoverName().getString()) }).replace(/\\/g, '\\\\').replace(/'/g, "\\'") // what one reads on looking at it
   if (old) display.removeTag(old)
   display.addTag('fotf_flat_is_' + [lies.w, lies.h, lies.x, lies.y, lies.turn, lies.glowing, lies.fixed].join('_'))
   run(`data merge entity ${display.uuid} {${flatPictureShape(lies, sides)}${lies.glowing ? ',brightness:{sky:15,block:15}' : ''}}`)
@@ -89,9 +91,23 @@ function flatPictureSet(display, lies) {
       let right = lies.x - 0.5 + size / 2 + (columns > 1 ? i * (lies.w - size) / (columns - 1) : 0)
       let ahead = lies.y - 0.5 + size / 2 + (rows > 1 ? j * (lies.h - size) / (rows - 1) : 0)
       let [x, z] = [display.x - sin * ahead - cos * right, display.z + cos * ahead - sin * right]
-      run(`summon minecraft:interaction ${x.toFixed(3)} ${display.y.toFixed(3)} ${z.toFixed(3)} {Tags:["${FLAT_PICTURE_TAG}","${pair}"],width:${(size - 0.05).toFixed(2)}f,height:0.12f,response:1b}`)
+      run(`summon minecraft:interaction ${x.toFixed(3)} ${display.y.toFixed(3)} ${z.toFixed(3)} {Tags:["${FLAT_PICTURE_TAG}","${pair}"],CustomName:'${name}',width:${(size - 0.05).toFixed(2)}f,height:0.12f,response:1b}`)
     }
   }
+}
+
+// Dylan, 2027-01-02: "can you rename the pictures i've placed to maps". A new upload is a new picture: add it here, or name it on an anvil.
+const FLAT_PICTURE_MAPS = {
+  'b0c0bdde-28ab-4871-bb89-e9c5a1a012f9': 'Map of Reece',
+  'd104372c-c40b-4b50-91c8-1a5b5983d1d0': 'Map of the Lands about Reece',
+  'cdee4b96-e445-437b-9129-fe7945326993': 'Map of the Sewers',
+  '6708bbb1-f3a0-4183-a5fa-553d07cf5e79': 'Map of the Sewers'
+}
+function flatPictureNamed(item) {
+  let data = $FlatPictureItem.getPictureData(item)
+  let name = data ? FLAT_PICTURE_MAPS[String(data.id())] : null
+  if (name && !item.hasCustomHoverName()) item.setHoverName(Text.of(name).italic(false))
+  return item
 }
 
 // how high the top of a block is, or null if nothing can lie on it
@@ -200,7 +216,9 @@ global.FLAT_PICTURE_TAKE = (spot, player) => {
 
 BlockEvents.rightClicked(event => {
   let { player, item, level, block } = event
-  if (String(item.id) !== 'camerapture:picture' || !player.isCrouching() || String(event.facing) !== 'up') return
+  if (String(item.id) !== 'camerapture:picture') return
+  flatPictureNamed(item) // on a wall too
+  if (!player.isCrouching() || String(event.facing) !== 'up') return
   let top = flatPictureTop(level, block.pos)
   if (top == null) return
   let [x, z] = [block.x + 0.5, block.z + 0.5]
@@ -236,7 +254,7 @@ ServerEvents.tick(event => { // punches: the game only writes down who it was
   event.server.players.forEach(player => {
     player.level.getEntitiesWithin(player.getBoundingBox().inflate(6)).forEach(e => {
       if (String(e.type) !== 'minecraft:interaction' || !e.getTags().contains(FLAT_PICTURE_TAG)) return
-      if (flatPictureTagged(e, 'fotf_flat_size_')) { // from before there was the screen
+      if (flatPictureTagged(e, 'fotf_flat_size_') || !e.hasCustomName()) { // from before there was the screen, or its name
         let old = flatPicturePair(e)
         if (old) return flatPictureSet(old, flatPictureLies(old))
       }
