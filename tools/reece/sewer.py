@@ -569,14 +569,19 @@ class Sewer(sewer_east.East):
             self.set(lx, f, lz, "stone_bricks"); self.set(lx, f + 3, lz, "stone_bricks"); self.fill(lx, f + 1, lz, lx, f + 2, lz, "air")
         self.fill(lx, F, lz, lx, f, lz, "mossy_stone_bricks"); self.fill(x, F, z, x, f, z, f"ladder[facing={face}]"); self.fill(x, f + 1, z, x, f + 2, z, "air"); self.hand(hand, door)
 
+    def hay(self, name, x, y, z, *more):
+        """a bale over a ladder that gives way when touched, and some that don't ("hidden doors in the hay")"""
+        self.set(x, y, z, "hay_block"); self.doors.append({"name": name, "cells": [[x, y, z, "minecraft:hay_block"]], "knock": [[x, y, z]]})
+        for p in more: self.set(*p, f"hay_block[axis={'xz'[sum(p) % 2]}]")
+
     def mill(self):
-        """the cellar of Hesk's mill, over the landing ("add some decoration to the miller basement"), and a hatch to it from the mill.
+        """the cellar of Hesk's mill, over the landing ("add some decoration to the miller basement"), and a ladder to it from the mill, under the hay.
         The way to the hidden wall (3435, -4090) stays free, and so does Dylan's soul lantern"""
         f = 59
         for x in range(3436, 3441):
             for z in range(-4092, -4083): self.set(x, f - 1, z, "spruce_planks" if (x + z) % 3 else "cobblestone") if (x, z) != (3438, -4085) else None
-        for y in range(f, 63): self.set(3440, y, -4092, "ladder[facing=west]")
-        self.set(3440, 63, -4092, "spruce_trapdoor[facing=west,half=top,open=false]"); self.hatches.append([3440, 63, -4092])
+        for y in range(f, 64): self.set(3440, y, -4092, "ladder[facing=west]")
+        self.hay("mill", 3440, 64, -4092, (3440, 64, -4091), (3440, 65, -4091))
         put = lambda x, y, z, b: self.set(x, f + y, z, b)
         for x, z in ((3437, -4084), (3438, -4084), (3439, -4084), (3437, -4085), (3439, -4085), (3437, -4086), (3438, -4086), (3439, -4086)): put(x, 0, z, "smooth_stone_slab[type=bottom]")  # the lower stone, round the shaft of the wheel
         for z, b in ((-4088, "barrel[facing=up]"), (-4087, "farmersdelight:rice_bag"), (-4086, "supplementaries:sack[open=false]"), (-4085, "farmersdelight:rice_bag"), (-4084, "barrel[facing=up]")): put(3436, 0, z, b)

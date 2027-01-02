@@ -6,7 +6,7 @@ Part of sewer.py (class Sewer): the third round, after everything that stood bef
   the cistern   drowned pillars between Barn Street and Harvest Road; something swims in it
   the nest      behind a wall off Under Lane: where what goes missing in Reece is kept
   the drop      Cowherd Lane breaks off over the gorge
-Ways in from above: a hatch in the Great Barn, a bookcase at the alchemist's, a bookcase in the observatory.
+Ways in from above: a bale of hay in the Great Barn, a bookcase at the alchemist's, a bookcase in the observatory.
 Who lives there and what they get up to: kubejs/server_scripts/under_life.js."""
 import random
 
@@ -230,10 +230,10 @@ class East:
         self.sign(3608, F + 1, -4175, "north", "Take from one,", "never from all.", "Never twice", "the same door.", wood="dark_oak")
 
     def ways_up(self):
-        # the Great Barn: a plain hatch at the back of the aisle
+        # the Great Barn: under the hay at the back of the aisle
         y = 71; self.pipe(3526, -4223, "north", F, y - 1)
         for q in range(F, F + 3): self.set(3526, q, -4224, "mossy_stone_bricks")
-        self.set(3526, y, -4223, "spruce_trapdoor[facing=south,half=top,open=false]"); self.hatches.append([3526, y, -4223])
+        self.set(3526, y, -4223, "ladder[facing=south]"); self.hay("barn", 3526, y + 1, -4223, (3526, y + 1, -4224), (3526, y + 2, -4225))
         # the observatory: a bookcase again, and a long ladder to the Sink
         self.doors.append({"name": "observatory", "cells": [[3586, y, -4168, self.was(3586, y, -4168)] for y in (78, 79)], "knock": [[3586, 78, -4168], [3586, 79, -4168]]})
         self.pipe(3586, -4168, "east", F, 77); self.fill(3585, F, -4168, 3585, F + 1, -4168, "air"); self.set(3586, F - 1, -4168, "stone_bricks")

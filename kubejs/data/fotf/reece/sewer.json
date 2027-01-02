@@ -11,14 +11,14 @@
     {"name": "inn", "cells": [[3473, 60, -4118, "minecraft:cracked_stone_bricks"], [3473, 61, -4118, "minecraft:cracked_stone_bricks"]], "knock": [[3472, 61, -4118], [3474, 61, -4119]]},
     {"name": "library", "cells": [[3394, 64, -4129, "minecraft:bookshelf"], [3394, 65, -4129, "minecraft:bookshelf"]], "knock": [[3394, 64, -4129], [3394, 65, -4129]]},
     {"name": "library vault", "cells": [[3386, 58, -4131, "minecraft:cracked_stone_bricks"], [3386, 59, -4131, "minecraft:cracked_stone_bricks"]], "knock": [[3386, 59, -4130], [3385, 59, -4130]]},
+    {"name": "mill", "cells": [[3440, 64, -4092, "minecraft:hay_block"]], "knock": [[3440, 64, -4092]]},
     {"name": "alchemist", "cells": [[3521, 71, -4164, "minecraft:bookshelf"], [3521, 72, -4164, "minecraft:bookshelf"]], "knock": [[3521, 71, -4164], [3521, 72, -4164]]},
     {"name": "magpies", "cells": [[3612, 53, -4174, "minecraft:mossy_stone_bricks"], [3612, 53, -4173, "minecraft:mossy_stone_bricks"], [3612, 54, -4174, "minecraft:cracked_stone_bricks"], [3612, 54, -4173, "minecraft:cracked_stone_bricks"]], "knock": [[3613, 54, -4173], [3613, 54, -4174]]},
+    {"name": "barn", "cells": [[3526, 72, -4223, "minecraft:hay_block"]], "knock": [[3526, 72, -4223]]},
     {"name": "observatory", "cells": [[3586, 78, -4168, "minecraft:bookshelf"], [3586, 79, -4168, "minecraft:bookshelf"]], "knock": [[3586, 78, -4168], [3586, 79, -4168]]}
   ],
   "hatches": [
-    [3463, 64, -4117],
-    [3440, 63, -4092],
-    [3526, 71, -4223]
+    [3463, 64, -4117]
   ],
   "gators": [
     {"at": [3390, 49, -4077], "box": [3386, -4080, 3392, -4075], "pit": true},

@@ -2,7 +2,7 @@
 //
 // The tunnels and rooms are drawn by tools/reece/sewer.py, which also writes kubejs/data/fotf/reece/sewer.json: where the doors,
 // hatches, gators, rats and folk are. A hidden door is a piece of wall beside a chiseled stone at eye level: press the stone, and the
-// wall gives way for a moment. One opens by touching a statue, one by a lamp in the wine shop, one by a bookcase in the library.
+// wall gives way for a moment. One opens by touching a statue, one by a lamp in the wine shop, one by a bookcase in the library, two are bales of hay (the mill, the Great Barn).
 // The hatch behind the inn's bar falls shut by itself. Where tunnels meet, blank arrow boards hang on the walls, the wood is the colour: red
 // (mangrove) the tavern, pink (cherry) the market, teal (warped) the landing, orange (acacia) the Sink, pale (birch) a way up. Blood leads to where one had better not go.
 // The gators keep to their stretch of water and go for a player who comes close; one killed is followed by another a day later.
@@ -124,6 +124,10 @@ function underSound(server, at, sound, loud, pitch) {
 
 // ---- hidden doors and hatches ----
 
+function underNoise(door) { // stone grinds, hay rustles
+  return String(door.cells[0][3]) === 'minecraft:hay_block' ? 'minecraft:block.grass.break' : 'minecraft:block.grindstone.use'
+}
+
 function underShut(level, door) {
   let free = door.cells.every(c => {
     let inside = false
@@ -135,7 +139,7 @@ function underShut(level, door) {
     let block = level.getBlock(c[0], c[1], c[2])
     if (String(block.id) === 'minecraft:air') block.set(c[3])
   })
-  underSound(level.server, door.cells[0], 'minecraft:block.grindstone.use', 0.5, 0.6)
+  underSound(level.server, door.cells[0], underNoise(door), 0.5, 0.6)
   delete underOpen[door.name]
 }
 
@@ -146,7 +150,7 @@ function underKnock(level, door) {
     level.server.runCommandSilent(`particle minecraft:block ${c[3]} ${c[0] + 0.5} ${c[1] + 0.5} ${c[2] + 0.5} 0.3 0.3 0.3 0 15`)
     level.getBlock(c[0], c[1], c[2]).set('minecraft:air')
   })
-  underSound(level.server, door.cells[0], 'minecraft:block.grindstone.use', 0.7, 0.5)
+  underSound(level.server, door.cells[0], underNoise(door), 0.7, 0.5)
   level.server.scheduleInTicks(UNDER_OPEN, () => underShut(level, door))
 }
 
