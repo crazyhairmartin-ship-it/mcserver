@@ -466,8 +466,15 @@ class Sewer(sewer_east.East):
             for d in (-1, 0, 1):
                 a, b = (x, z + d) if ax else (x + d, z)
                 for y in range(h, min(h + 3, self.top(a, b))): self.set(a, y, b, "air")
-                if d and i and feet[i - 1] > h: self.set(a, h, b, f"{self.r2.choice(['stone_brick', 'mossy_stone_brick'])}_stairs[facing={up},waterlogged=false]")
+                if d and i and feet[i - 1] > h: self.r2.choice([0, 1])  # (a stair stood here, a block too high: the chances that follow stay as they were)
             self.set(x, h - 1, z, "water"); self.set(x, h - 2, z, "mossy_stone_bricks")
+        # the walks are stairs level with the gutter, and the vault slopes along with them, or one's head is in the way (Dylan, 2027-01-01)
+        r = random.Random(f"steps {line[0]}"); down = {"east": "west", "west": "east", "south": "north", "north": "south"}[up]; kind = lambda: r.choice(["stone_brick", "stone_brick", "mossy_stone_brick"])
+        for i, ((x, z), h) in enumerate(zip(line, feet)):
+            for d in (-1, 0, 1):
+                a, b = (x, z + d) if ax else (x + d, z)
+                if d and i + 1 < len(feet) and feet[i + 1] < h: self.set(a, h - 1, b, f"{kind()}_stairs[facing={up},waterlogged=false]")
+                if i and feet[i - 1] > h and h + 3 < self.top(a, b): self.set(a, h + 3, b, f"{kind()}_stairs[facing={down},half=top,waterlogged=false]")
 
     def outfall(self):
         """under the main dock: a drowned arch, and steps down beside the falling water"""
