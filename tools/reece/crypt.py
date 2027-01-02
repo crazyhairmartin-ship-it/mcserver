@@ -17,8 +17,8 @@ F = 60  # where one stands
 X1, Z1, X2, Z2 = 3363, -4106, 3379, -4096; MID = -4101; PIERS = (3368, 3372, 3376)
 church = lambda x, z: 3371 <= x <= 3379 and -4103 <= z <= -4099  # inside its foundations: up to its floor
 CALM = [[x, z] for x in range(X1 >> 3, (X2 >> 3) + 1) for z in range(Z1 >> 3, (Z2 >> 3) + 1)]
-STONE = (3371, F - 1, -4097)
-DOOR = {"name": "church crypt", "cells": [[*STONE, "minecraft:cracked_stone_bricks"]], "knock": [list(STONE), [3372, F + 1, -4095]], "flat": True}
+STONE = (3363, F - 1, MID)  # the floor between the altar and who prays behind it: touch the statue (or, from the ladder, the stone itself)
+DOOR = {"name": "church crypt", "cells": [[*STONE, "minecraft:polished_andesite"]], "knock": [[3362, F, MID], list(STONE)], "flat": True}
 STATUE = {"caped": 14, "goodwife": 9}
 LYING = 20
 BOOK = ["The Count of the Crypt\n\nKept by whoever keeps the keys.\n\nIf you can read this you've a light. Leave it burning for the next one.",
@@ -73,11 +73,15 @@ class Crypt:
         for z in (MID - 2, MID + 2): self.set(3363, F + 1, z, "supplementaries:sconce_wall_soul[facing=east,lit=true]")
         pages = ",".join("'" + json.dumps({"text": p}).replace("\\", "\\\\").replace("'", "\\'") + "'" for p in BOOK)
         self.set(3365, F, MID + 3, "lectern[facing=east,has_book=true]", '{Page:0,Book:{id:"minecraft:written_book",Count:1b,tag:{title:"The Count of the Crypt",author:"the keeper of the keys",pages:[%s]}}}' % pages)
-        # the flagstone and its ladder, two longer; the mark is in the wall beside it
+        self.passage()
+
+    def passage(self):
+        """down behind the altar, a step east (the coin makers' wall is right below), down again and out behind the vines of Fountain Street's tunnel"""
         x, y, z = STONE
-        for a in (-1, 0, 1):
-            for b in (-1, 0, 1): self.fill(x + a, y - 2, z + b, x + a, y - 1, z + b, self.brick)
-        self.fill(x, y - 2, z, x, y - 1, z, "ladder[facing=west]"); self.set(*STONE, "cracked_stone_bricks"); self.set(*DOOR["knock"][1], "chiseled_stone_bricks")
+        self.fill(x, y - 2, z, x, y - 1, z, "ladder[facing=east]"); self.fill(x + 1, y - 6, z, x + 1, y - 1, z, "ladder[facing=north]")
+        self.fill(x + 2, y - 6, z, x + 2, y - 5, z, "air"); self.set(*STONE, "polished_andesite")
+        # where it was at first, in the south aisle: closed
+        self.fill(3371, 53, -4097, 3371, F - 2, -4097, self.brick); self.set(3371, F - 1, -4097, "stone_bricks"); self.set(3372, F + 1, -4095, "stone_bricks")
 
 
 if __name__ == "__main__":
