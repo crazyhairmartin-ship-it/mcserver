@@ -32,7 +32,7 @@ const UNDER_FOLK = { // trades: [what they want, how many, what they give, how m
       ['minecraft:emerald', 1, 'brewery:beer_wheat', 2], ['minecraft:emerald', 1, 'brewery:beer_barley', 2], ['minecraft:emerald', 1, 'brewery:beer_nettle', 2], ['minecraft:emerald', 3, 'brewery:whiskey_highland_hearth', 1],
       ['minecraft:emerald', 1, 'minecraft:rabbit_stew', 2], ['minecraft:emerald', 1, 'naturalist:cooked_catfish', 4],
     ],
-    lines: ['Drink up, or clear out.', 'You ne\'er saw this place. Nor did I see you.', 'The ale\'s honest. \'Tis the only thing here that is.', 'Mind the pit. We shan\'t fish you out.', 'Watchmen? They\'ve good boots. They\'ll not bring \'em down here.', 'That stool\'s Hob\'s. So\'s the debt that goes with it.', 'Lost? Follow the red boards. They all point to drink.'],
+    lines: ['There\'s a carved stone for them as look. Them as don\'t look drink elsewhere.', 'Drink up, or clear out.', 'You ne\'er saw this place. Nor did I see you.', 'The ale\'s honest. \'Tis the only thing here that is.', 'Mind the pit. We shan\'t fish you out.', 'Watchmen? They\'ve good boots. They\'ll not bring \'em down here.', 'That stool\'s Hob\'s. So\'s the debt that goes with it.', 'Lost? Follow the red boards. They all point to drink.'],
   },
   Hob: {
     job: 'minecraft:nitwit', type: 'swamp', trades: [],
@@ -46,7 +46,7 @@ const UNDER_FOLK = { // trades: [what they want, how many, what they give, how m
       ['minecraft:emerald', 3, 'minecraft:ender_pearl', 1], ['minecraft:emerald', 4, 'minecraft:name_tag', 1], ['minecraft:emerald', 5, 'minecraft:saddle', 1], ['minecraft:emerald', 2, 'minecraft:spyglass', 1],
       ['minecraft:emerald', 2, 'minecraft:gunpowder', 4], ['minecraft:emerald', 3, 'supplementaries:bomb', 2], ['minecraft:emerald', 2, 'supplementaries:rope_arrow', 1], ['minecraft:emerald', 2, 'minecraft:lead', 2],
     ],
-    lines: ['It fell off a cart. Carts are dreadful unsteady things.', 'No names, no questions, no coming back with it.', 'For you? The same as for everyone. Too much.', 'If \'tis missed above, \'tis found below.', 'Keep your hood up and your voice down.', 'Pink boards on the walls point to me. There\'s places no board points to, and don\'t ask.', 'Pale board means up and out. Learn that one first.'],
+    lines: ['Carved stone at the height of your eyes. Press it, and mind your toes.', 'I\'ve a way out through a place you\'d ne\'er think to dust.', 'It fell off a cart. Carts are dreadful unsteady things.', 'No names, no questions, no coming back with it.', 'For you? The same as for everyone. Too much.', 'If \'tis missed above, \'tis found below.', 'Keep your hood up and your voice down.', 'Pink boards on the walls point to me. There\'s places no board points to, and don\'t ask.', 'Pale board means up and out. Learn that one first.'],
   },
   Grig: {
     job: 'minecraft:cleric', type: 'swamp',
@@ -69,14 +69,14 @@ const UNDER_FOLK = { // trades: [what they want, how many, what they give, how m
     trades: [
       ['minecraft:copper_ingot', 16, 'minecraft:emerald', 1], ['minecraft:iron_ingot', 5, 'minecraft:emerald', 1], ['minecraft:gold_ingot', 3, 'minecraft:emerald', 1], ['minecraft:emerald', 2, 'minecraft:gold_ingot', 3],
     ],
-    lines: ['Bite it. Go on. You\'ll not tell it from the true.', 'The Guild strikes a hundred a day. I strike a hundred and ten.', 'Hush, and hear it ring. Isn\'t that a pretty lie?', 'Don\'t lean on that. \'Tis hot, and \'tis evidence.', 'How\'d you find the stone? ...No matter. Shut the wall behind you.'],
+    lines: ['A mason owed me a favour. Now half the walls down here have manners.', 'Bite it. Go on. You\'ll not tell it from the true.', 'The Guild strikes a hundred a day. I strike a hundred and ten.', 'Hush, and hear it ring. Isn\'t that a pretty lie?', 'Don\'t lean on that. \'Tis hot, and \'tis evidence.', 'How\'d you find the stone? ...No matter. Shut the wall behind you.'],
   },
   Tibb: {
     job: 'minecraft:fisherman', type: 'swamp',
     trades: [
       ['minecraft:emerald', 1, 'minecraft:spruce_boat', 1], ['minecraft:emerald', 2, 'minecraft:nautilus_shell', 1], ['minecraft:emerald', 1, 'minecraft:tropical_fish', 4], ['minecraft:emerald', 1, 'minecraft:glow_ink_sac', 3], ['minecraft:emerald', 3, 'minecraft:chest_minecart', 1],
     ],
-    lines: ['Boat goes out at dark o\' the moon. You never heard it.', 'Under the sill, along, and up. Hold your breath and don\'t dawdle.', 'The lake keeps a secret better than folk do.', 'If the barrels knock, don\'t knock back.', 'Something long went by just now. Keep your fingers out o\' the water.'],
+    lines: ['Some wells are for water. Some are for folk who can hold their breath.', 'Boat goes out at dark o\' the moon. You never heard it.', 'Under the sill, along, and up. Hold your breath and don\'t dawdle.', 'The lake keeps a secret better than folk do.', 'If the barrels knock, don\'t knock back.', 'Something long went by just now. Keep your fingers out o\' the water.'],
   },
 }
 
@@ -403,3 +403,4 @@ function underTry(command, name) {
 underTry('under_knock_crypt', 'church crypt')
 underTry('under_knock_well', 'manor well')
 underTry('under_knock_wine', 'wine shop')
+underTry('under_knock_alchemist', 'alchemist')

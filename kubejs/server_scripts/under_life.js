@@ -92,6 +92,49 @@ global.REECE_LINES.guards.push(
   'Something\'s moving under the grate. / Rats. / Rats don\'t cough.',
   'Did you look into that matter of the drains? / Aye. I looked. / And? / And they gave me soup.',
   'Another window, another thing gone. / One a day. Ne\'er two. / \'Tis almost courteous.')
+
+// of hidden doors, and the chiseled stones that open them: never quite said, and never where
+// Dylan, 2027-01-01: "i want characters to be able to allude to the hidden passages and chiseled stone blocks"
+global.REECE_LINES.neighbours.push(
+  'There\'s a carved stone in the old wall, all by itself. / So? / So who carves one stone and leaves the rest plain?',
+  'My grandfather laid stone in this town. / Fine work it is. / He used to say, a mason ne\'er carves a stone for naught.',
+  'I leaned on a wall last night, and it grumbled at me. / Had you been at the cider? / A little. But the wall had had none.',
+  'Whoever reads all those books? / Some aren\'t for reading, I\'m told. / What else would one do with a book? / Lean on it, {a}.',
+  'I saw somebody go into the cellar at dusk. / And? / And nobody came out. I waited until the lamps burned low.',
+  'This town has more doors than it has doorways. / You speak in riddles, {a}. / I only count them, {b}.',
+  'The hay in there never gets any lower. / Then nobody\'s feeding from it. / So why are there boots about it every morning?',
+  'One board on the old well isn\'t like the others. / Somebody mended it, I dare say. / A dry well, {b}? Whatever for?',
+  'Can you hear that? Like a millstone, but under the floor. / I hear nothing. / It has stopped now. It always stops.',
+  'I dropped a coin in the well and saw a pattern at the bottom. / The moon, surely. / At noon?',
+  'They say the old folk could walk from the church to the lake in the rain, and come out dry. / How? / They only ever smiled, and patted the wall.')
+global.REECE_LINES.guards.push(
+  'I chased a thief into a blind alley last night. / So you have them! / I have a blind alley.',
+  'The captain wants a list of every carved stone in town. / What for? / I asked. I\'m to stop asking.',
+  'If a wall gives way beneath your hand, what does the book say? / It says to call for help. / And what do you say? / I say I ne\'er touched it.')
+global.REECE_LINES.children.push(
+  'I know a stone that\'s a button! / Stones aren\'t buttons. / This one has a pattern on it. And it is so!',
+  'Let\'s press every stone in the wall! / All of them? / Only the pretty ones. The plain ones don\'t do anything.',
+  'I found a secret door! / Where? / If I tell, \'tisn\'t secret. / Then give me a hint! / It looks just like a wall.')
+global.REECE_LINES.child.push(
+  'Why is that one stone fancy? / Some mason was proud of it, little one. / I pushed it and the wall growled. / ...Come away from there.')
+global.REECE_LINES.beggars.push(
+  'Where did you sleep, in all that rain? / Behind a wall. / In front of it, you mean. / I know what I said, friend.')
+global.REECE_LINES.greetings.resident.push(
+  'You\'ve keen eyes, {player}. Have you ne\'er wondered at the carved stones?', 'If a wall looks back at you, {player}, give it a push.', 'Not every way in this town has a lamp over it, {player}.')
+global.REECE_LINES.greetings.guard.push('If you see a carved stone where none should be, {player}, you saw nothing.')
+global.REECE_LINES.greetings.child.push('{player}! Do you know about the stone that\'s a button?')
+global.REECE_LINES.mutters.resident.push('Now who would carve a stone down there?', 'I could swear that wall was open yesterday.', 'There\'s a draught from behind that shelf again.')
+global.REECE_LINES.mutters.guard.push('That wall again. I could swear it moved.')
+global.REECE_LINES.mutters.beggar.push('Plain stone, plain stone, carved stone. Aye. Still there.')
+global.REECE_LINES.mutters.courier.push('There\'s a shorter way. But I gave my word.')
+Object.entries({
+  Nan: ['Hay\'s a fine thing. Hides a needle. Hides a good deal more than that.'],
+  Sib: ['I see a stone with a pattern in it. I see you walking past it. Twice.'],
+  Pim: ['They bar the door and the window, bless them. They ne\'er think o\' the bookcase.'],
+  Jem: ['Some ways down have no lid at all. For the rest, you have to ask the wall.'],
+  Brack: ['Shut it behind you. A wall that stands open is only a hole.'],
+}).forEach(([name, more]) => { UNDER_DWELLERS[name].lines = UNDER_DWELLERS[name].lines.concat(more) })
+
 const UNDER_GUEST_LINES = ['You haven\'t seen me here.', 'I came in for the quiet. The inn is so... bright.', 'Nobody asks after your day down here. \'Tis a rest.', 'If anyone asks, I\'m abed.', 'The ale is dreadful. I come every week.', 'One game. I told them at home, one game.', 'That one by the bar? Lovely manners. Don\'t lend them anything.']
 const UNDER_MISSING_LINES = ['Has anyone seen my {thing}? \'Twas on the sill last night.', 'My {thing}! Gone! And the door still barred!', 'I\'d pay good emeralds to have my {thing} back.', 'First the spoons at the neighbours\', now my {thing}.', 'They say what goes missing here turns up below. I\'d not know where to look.']
 const UNDER_BACK_LINES = ['My {thing}! Where ever did you... Nay. I shan\'t ask. Here, and my thanks.', 'You found it! Bless you, friend. Take this, I\'ll not hear a no.']

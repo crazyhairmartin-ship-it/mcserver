@@ -198,8 +198,8 @@ class East:
                     for y in range(F, F + 3): self.set(x, y, z, "air")
         self.gators.append({"at": [3515, F - 2, -4152], "box": [x1, z1, x2, z2]}); self.rats.append([3507, F, -4150])
         # the alchemist's: the bookcase, down to a ledge, and down the wall of the cistern
-        self.doors.append({"name": "alchemist", "cells": [[3521, y, -4164, self.was(3521, y, -4164)] for y in (71, 72)], "knock": [[3521, 71, -4164], [3521, 72, -4164]]})
-        self.pipe(3521, -4164, "west", F + 6, 70); self.set(3521, F + 5, -4164, "stone_bricks"); self.fill(3521, F + 6, -4163, 3521, F + 7, -4163, "air"); self.set(3521, F + 5, -4163, "stone_bricks")
+        self.doors.append({"name": "alchemist", "cells": [[3521, y, -4164, self.was(3521, y, -4164)] for y in (70, 71)], "knock": [[3521, 70, -4164], [3521, 71, -4164]]})
+        self.pipe(3521, -4164, "west", F + 6, 69); self.set(3521, F + 5, -4164, "stone_bricks"); self.fill(3521, F + 6, -4163, 3521, F + 7, -4163, "air"); self.set(3521, F + 5, -4163, "stone_bricks")
         self.fill(3521, F, -4162, 3521, F + 5, -4162, "ladder[facing=south]")
 
     def pipe(self, x, z, wall, low, high):
