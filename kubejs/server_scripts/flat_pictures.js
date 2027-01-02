@@ -212,18 +212,22 @@ BlockEvents.rightClicked(event => {
   event.cancel()
 })
 
-ItemEvents.entityInteracted(event => {
-  let spot = event.target
-  if (String(event.hand) !== 'MAIN_HAND' || String(spot.type) !== 'minecraft:interaction' || !spot.getTags().contains(FLAT_PICTURE_TAG)) return
-  event.cancel()
+function flatPictureClicked(player, spot) {
   let display = flatPicturePair(spot)
   if (!display) return
-  if (event.player.isCrouching()) return flatPictureOpen(event.player, display)
+  if (player.isCrouching()) return flatPictureOpen(player, display)
   let lies = flatPictureLies(display)
   if (lies.fixed) return
   lies.turn = (lies.turn + 1) % 4
   flatPictureSet(display, lies)
-  event.server.runCommandSilent(`execute in ${display.level.dimension} run playsound minecraft:entity.item_frame.rotate_item neutral @a ${display.x} ${display.y} ${display.z}`)
+  display.server.runCommandSilent(`execute in ${display.level.dimension} run playsound minecraft:entity.item_frame.rotate_item neutral @a ${display.x} ${display.y} ${display.z}`)
+}
+
+ItemEvents.entityInteracted(event => {
+  let spot = event.target
+  if (String(event.hand) !== 'MAIN_HAND' || String(spot.type) !== 'minecraft:interaction' || !spot.getTags().contains(FLAT_PICTURE_TAG)) return
+  flatPictureClicked(event.player, spot)
+  event.cancel() // last: nothing after it is run
 })
 
 ServerEvents.tick(event => { // punches: the game only writes down who it was

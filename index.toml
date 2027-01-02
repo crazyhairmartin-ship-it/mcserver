@@ -4790,7 +4790,7 @@ hash = "80d3641f176a87625f5bda0d1e3dcb550fec30bc15cd800c28c0a6e459c00b59"
 
 [[files]]
 file = "kubejs/server_scripts/flat_pictures.js"
-hash = "a7fd4812d5dbbd2a0fc7c3dbe87fe36c1d6cc13e5eeacb0d3de087bbdd5db1d0"
+hash = "940e204a48a4c785b22f6de21a9d6a00f01c08235e17ab65075ba91ac983c66e"
 
 [[files]]
 file = "kubejs/server_scripts/furniture_tags.js"
