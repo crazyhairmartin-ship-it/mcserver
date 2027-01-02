@@ -675,7 +675,7 @@ class Sewer(sewer_east.East):
     def all(self):
         self.tunnels(); self.lamps(); self.holes(); self.dress(); self.tavern(); self.market(); self.mint(); self.den(); self.landing(); self.nest(); self.crypt(); self.seals(); self.openings(); self.more_light(); self.loose()
         for at, box in (((3500, F - 2, -4167), [3470, -4172, 3532, -4164]), ((3400, F - 2, -4087), [3370, -4090, 3432, -4084]), ((3565, F - 2, -4189), [3530, -4192, 3602, -4186]), ((3440, F - 2, -4138), [3414, -4141, 3500, -4136])): self.gators.append({"at": list(at), "box": box})
-        self.rats = [[3382, F, -4140], [3350, F, -4089], [3366, F, -4100], [3430, F, -4136], [3460, F, -4165], [3405, F, -4170], [3391, F, -4074], [3400, F, -4099]]
+        self.rats = [[3382, F, -4140], [3350, F, -4089], [3366, F, -4100], [3430, F, -4136], [3460, F, -4165], [3405, F, -4170], [3400, F, -4099]]
         self.second()
 
     def loose(self):

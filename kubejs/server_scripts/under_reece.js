@@ -230,9 +230,19 @@ function underBeastRound(level) {
 }
 
 // they climb as spiders do, and then hang under the vault for good
+// no rats round Old Snapper's pit: what falls in can't get out, and they crowd in the corners of the gallery. Out of the gallery only while nobody is near to see it
+function underByPit(level, e) {
+  let pit = underData().gators.find(g => g.pit)
+  if (!pit) return false
+  let [x1, z1, x2, z2] = pit.box
+  let within = by => e.x >= x1 - by && e.x < x2 + 1 + by && e.z >= z1 - by && e.z < z2 + 1 + by && e.y < UNDER_FLOOR + 4
+  return within(0) || (within(4) && underAlone(level, [e.x, e.y, e.z]))
+}
+
 function underRatStep(level) {
   global.CREATURES_OF(level, 'naturalist:rat').forEach(e => {
     if (!e.isAlive() || !e.tags.contains('under_rat')) return
+    if (underByPit(level, e)) return e.discard() // another comes up elsewhere (underBeastRound)
     let high = e.y > UNDER_FLOOR + 0.6
     if (!high || e.onGround()) return
     e.getNavigation().stop()
