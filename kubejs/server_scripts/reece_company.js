@@ -38,7 +38,7 @@ const REECE_PARCELS = [ // where it is fetched, and what it is
   { at: [3427, 67, -4187], goods: ['minecraft:white_wool', 'minecraft:leather', 'minecraft:string', 'minecraft:blue_wool'] },
   { at: [3343, 69, -4164], goods: ['minecraft:oak_planks', 'minecraft:stick', 'minecraft:bowl'] },
   { at: [3375, 67, -4147], goods: ['minecraft:bread', 'minecraft:pumpkin_pie', 'minecraft:cake'] },
-  { at: [3404, 64, -4131], goods: ['minecraft:book', 'minecraft:map', 'minecraft:paper'] },
+  { at: [3405, 63, -4125], goods: ['minecraft:book', 'minecraft:map', 'minecraft:paper'] },
   { at: [3301, 70, -4144], goods: ['minecraft:apple', 'minecraft:honey_bottle', 'minecraft:poppy'] },
 ].map(p => ({ at: p.at, goods: p.goods.filter(id => Item.exists(id)) }))
 const REECE_GARDENS = [ // where, how far around, what they carry, what is seen when they bend down

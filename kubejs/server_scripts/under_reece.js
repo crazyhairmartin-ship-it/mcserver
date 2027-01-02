@@ -124,8 +124,9 @@ function underSound(server, at, sound, loud, pitch) {
 
 // ---- hidden doors and hatches ----
 
-function underNoise(door) { // stone grinds, hay rustles
-  return String(door.cells[0][3]) === 'minecraft:hay_block' ? 'minecraft:block.grass.break' : 'minecraft:block.grindstone.use'
+function underNoise(door) { // stone grinds, hay rustles, a board creaks
+  let id = String(door.cells[0][3])
+  return id === 'minecraft:hay_block' ? 'minecraft:block.grass.break' : id === 'minecraft:oak_slab' ? 'minecraft:block.wooden_trapdoor.open' : 'minecraft:block.grindstone.use'
 }
 
 function underShut(level, door) {

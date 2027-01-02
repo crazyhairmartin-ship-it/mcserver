@@ -61,7 +61,7 @@ const REECE_PLACES = {
   tavern: { at: [3471, 65, -4118], box: [3461, -4121, 21, 12], indoor: true, hours: [9000, 13900], crowd: 9, stay: [1200, 2800] },
   guild: { at: [3413, 69, -4191], box: [3406, -4194, 15, 13], indoor: true, hours: [6000, 13600], crowd: 7, stay: [900, 2400] },
   observatory: { at: [3590, 78, -4161], box: [3583, -4173, 15, 15], indoor: true, hours: [10800, 14600], crowd: 6, stay: [1200, 2400] },
-  library: { at: [3391, 64, -4132], box: [3385, -4136, 11, 12], indoor: true, hours: [1500, 12000], crowd: 4, stay: [800, 2000] }, // the new wing
+  library: { at: [3391, 64, -4132], box: [3385, -4136, 11, 12], indoor: true, hours: [5900, 12000], crowd: 4, stay: [800, 2000] }, // the new wing: one gets there through the school, so when that is out
   readingroom: { at: [3399, 69, -4132], box: [3396, -4134, 9, 5], indoor: true, hours: [5900, 12000], crowd: 5, stay: [900, 2200] }, // over the school, when that is out
   fountain: { at: [3374, 67, -4129], around: 7, hours: [1500, 12400], crowd: 6, stay: [400, 1400] }, // the square
   green: { at: [3387, 67, -4154], around: 3, hours: [1500, 11500], crowd: 3, stay: [300, 800] }, // the statues across from the market
@@ -853,6 +853,27 @@ function reeceDaysHomeward(server, who, day, hour) {
 
 // ---- school ----
 
+// In lessons the room is for the children and who teaches them: whoever else has strayed in, on two legs or four, is shown out.
+// Dylan, 2027-01-01: "too many people walk through school while its in session", "including pets".
+const REECE_SCHOOL = [3386, 64, -4135, 3409, 68.5, -4127.5] // with the library behind it, on the ground floor
+const REECE_SCHOOL_YARD = [3405, 63, -4125]
+global.REECE_IN_SCHOOL = at => at[0] >= REECE_SCHOOL[0] && at[0] < REECE_SCHOOL[3] && at[1] >= REECE_SCHOOL[1] && at[1] < REECE_SCHOOL[4] && at[2] >= REECE_SCHOOL[2] && at[2] < REECE_SCHOOL[5]
+
+function reeceDaysHush(level, hour) {
+  if (hour < REECE_LESSONS[0] - 300 || hour >= REECE_LESSONS[1]) return
+  level.getEntitiesWithin(AABB.of(REECE_SCHOOL[0], REECE_SCHOOL[1], REECE_SCHOOL[2], REECE_SCHOOL[3], REECE_SCHOOL[4], REECE_SCHOOL[5])).forEach(e => {
+    if (!e.isLiving() || e.isPlayer() || !e.isAlive() || e.tags.contains('reece_child') || String(e.uuid) === reeceTeacher || !e.getNavigation) return
+    if (e.tags.contains('reece_resident')) {
+      if (String(e.getName().getString()).split(' ')[0] === REECE_TEACHER_NAME || reeceDaysBusy(e)) return
+      reeceDaysWalk(e, REECE_SCHOOL_YARD, 0.6, 1)
+      return
+    }
+    if (e.isLeashed && e.isLeashed()) return
+    if (e.tags.contains('reece_pet')) global.REECE_PET_UP(e)
+    e.getNavigation().moveTo(REECE_SCHOOL_YARD[0] + 0.5, REECE_SCHOOL_YARD[1], REECE_SCHOOL_YARD[2] + 0.5, e.tags.contains('reece_pet') ? 1 : 0.7)
+  })
+}
+
 function reeceDaysSchool(hour) {
   let lesson = hour >= REECE_LESSONS[0] && hour < REECE_LESSONS[1]
   REECE_CHILDREN.forEach(c => {
@@ -1057,6 +1078,7 @@ ServerEvents.tick(event => {
     reeceToday = REECE_WEEK[day % 7]
     reeceDaysChooseTeacher(day, hour)
     reeceDaysSchool(hour)
+    reeceDaysHush(level, hour)
     if (reeceDayTicks % 40) return
     let dry = !level.isRaining()
     reeceDaysOut(server, reeceDayTicks, day, hour, dry)

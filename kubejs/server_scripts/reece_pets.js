@@ -77,6 +77,12 @@ function reecePetSit(animal, sit) {
   if (sit) animal.getNavigation().stop()
 }
 
+global.REECE_PET_UP = animal => { // on their feet, with nowhere to go
+  let does = reecePetDoes[String(animal.getName().getString())]
+  if (does) does.to = null
+  reecePetSit(animal, false)
+}
+
 function reecePetGo(animal, at, speed) {
   reecePetSit(animal, false)
   animal.getNavigation().moveTo(at[0] + 0.5, at[1], at[2] + 0.5, speed)
@@ -245,7 +251,7 @@ function reecePetStep(level, pet, animal, hour, dry) {
     if (animal.isOrderedToSit() || Math.random() > 0.15 || !animal.getNavigation().isDone()) return
     let turn = () => Math.floor(Math.random() * 11) - 5
     let spot = global.REECE_OPEN_SPOT(level, Math.floor(animal.x) + turn(), Math.floor(animal.y), Math.floor(animal.z) + turn())
-    if (spot && reeceStreetGoes(animal, spot, 0)) reecePetGo(animal, spot, 0.7) // has a look round
+    if (spot && level.canSeeSky(new BlockPos(spot[0], spot[1] + 1, spot[2])) && reeceStreetGoes(animal, spot, 0)) reecePetGo(animal, spot, 0.7) // has a look round
     return
   }
   if (Math.random() < (REECE_PET_ALONG[pet.kind] || 0) && reecePetFriend(level, pet, animal)) {
@@ -254,7 +260,7 @@ function reecePetStep(level, pet, animal, hour, dry) {
     does.until = reecePetTicks + 1200 + Math.floor(Math.random() * 1800)
     return
   }
-  let corners = reeceStreets().spots.filter(spot => reecePetFar({ x: spot[0] + 0.5, y: pet.home[1], z: spot[2] + 0.5 }, pet.home) < REECE_PET_ROAM[pet.kind] && reecePetFar(animal, spot) > 12)
+  let corners = reeceStreets().spots.filter(spot => !global.REECE_IN_SCHOOL(spot) && reecePetFar({ x: spot[0] + 0.5, y: pet.home[1], z: spot[2] + 0.5 }, pet.home) < REECE_PET_ROAM[pet.kind] && reecePetFar(animal, spot) > 12)
   if (corners.length) reecePetSetOut(does, corners[Math.floor(Math.random() * corners.length)])
 }
 

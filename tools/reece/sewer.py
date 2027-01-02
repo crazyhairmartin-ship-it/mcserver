@@ -12,6 +12,7 @@ import sys
 from collections import Counter, defaultdict
 from pathlib import Path
 sys.path.insert(0, str(Path(__file__).parent))
+import crypt
 import sewer_east
 
 F = 53
@@ -508,7 +509,7 @@ class Sewer(sewer_east.East):
         self.fill(3501, F, -4123, 3501, F + 1, -4123, "air")
 
     def dry_well(self):
-        """boarded up by Stump Lane, but one board is gone"""
+        """boarded up by Stump Lane. One board is of another wood ("add a hidden door to the dried well with a different colored slab"): press it"""
         cx, cz = 3343, -4140
         for x in range(cx - 2, cx + 3):
             for z in range(cz - 2, cz + 3):
@@ -517,7 +518,8 @@ class Sewer(sewer_east.East):
                 self.set(x, 66, z, self.r2.choice(["cobblestone", "mossy_cobblestone", "stone_bricks", "mossy_stone_bricks"]) if rim else "spruce_slab[type=bottom]")
                 if not rim: self.set(x, F - 1, z, self.r2.choice(["mud", "gravel", "coarse_dirt", "mossy_cobblestone"]))
         for x, z in ((cx - 2, cz - 2), (cx + 2, cz + 2)): self.fill(x, 67, z, x, 68 if x < cx else 67, z, "stone_brick_wall")
-        self.fill(cx + 1, F, cz - 1, cx + 1, 65, cz - 1, "ladder[facing=west]"); self.set(cx + 1, 66, cz - 1, "air")
+        self.fill(cx + 1, F, cz - 1, cx + 1, 65, cz - 1, "ladder[facing=west]"); self.set(cx + 1, 66, cz - 1, "oak_slab[type=bottom]")
+        self.doors.append({"name": "dry well", "cells": [[cx + 1, 66, cz - 1, "minecraft:oak_slab"]], "knock": [[cx + 1, 66, cz - 1]], "flat": True})
         self.set(cx - 1, F, cz + 1, "skeleton_skull[rotation=6]"); self.set(cx, 64, cz - 1, "cobweb"); self.set(cx - 1, 65, cz + 1, "cobweb")
         self.fill(cx + 3, F - 1, cz - 1, cx + 4, F + 2, cz + 1, lambda: self.brick(low=True)); self.fill(cx + 2, F, cz, cx + 5, F + 1, cz, "air")
         self.sign(cx + 3, 66, cz, "east", "DRY", "Keep off", "the boards")
@@ -715,6 +717,6 @@ if __name__ == "__main__":
     for n, at in sorted(s.clash().items(), key=lambda q: -len(q[1])): print("  over", n, len(at), at[:4])
     pickle.dump({k: getattr(s, k) for k in ("put", "nbt", "doors", "hatches", "gators", "rats", "folk", "breaks", "calm", "patrols")}, open(sys.argv[2], "wb"))
     import json
-    from pathlib import Path
+    s.doors.append(crypt.DOOR); s.calm = sorted({tuple(c) for c in s.calm + crypt.CALM})  # under the church
     rows = lambda l: "[\n    " + ",\n    ".join(json.dumps(e) for e in l) + "\n  ]"
     (Path(__file__).parents[2] / "kubejs/data/fotf/reece/sewer.json").write_text("{\n  " + ",\n  ".join(f'"{k}": {rows(getattr(s, k))}' for k in ("doors", "hatches", "gators", "rats", "folk", "calm", "patrols")) + "\n}\n", encoding="utf-8", newline="\n")

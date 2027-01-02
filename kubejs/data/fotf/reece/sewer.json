@@ -15,7 +15,9 @@
     {"name": "alchemist", "cells": [[3521, 71, -4164, "minecraft:bookshelf"], [3521, 72, -4164, "minecraft:bookshelf"]], "knock": [[3521, 71, -4164], [3521, 72, -4164]]},
     {"name": "magpies", "cells": [[3612, 53, -4174, "minecraft:mossy_stone_bricks"], [3612, 53, -4173, "minecraft:mossy_stone_bricks"], [3612, 54, -4174, "minecraft:cracked_stone_bricks"], [3612, 54, -4173, "minecraft:cracked_stone_bricks"]], "knock": [[3613, 54, -4173], [3613, 54, -4174]]},
     {"name": "barn", "cells": [[3526, 72, -4223, "minecraft:hay_block"]], "knock": [[3526, 72, -4223]]},
-    {"name": "observatory", "cells": [[3586, 78, -4168, "minecraft:bookshelf"], [3586, 79, -4168, "minecraft:bookshelf"]], "knock": [[3586, 78, -4168], [3586, 79, -4168]]}
+    {"name": "observatory", "cells": [[3586, 78, -4168, "minecraft:bookshelf"], [3586, 79, -4168, "minecraft:bookshelf"]], "knock": [[3586, 78, -4168], [3586, 79, -4168]]},
+    {"name": "church crypt", "cells": [[3373, 53, -4098, "minecraft:mossy_stone_bricks"], [3373, 54, -4098, "minecraft:cracked_stone_bricks"], [3372, 53, -4098, "minecraft:mossy_stone_bricks"], [3372, 54, -4098, "minecraft:cracked_stone_bricks"], [3371, 53, -4098, "minecraft:mossy_stone_bricks"], [3371, 54, -4098, "minecraft:cracked_stone_bricks"]], "knock": [[3373, 54, -4097], [3371, 54, -4097]]},
+    {"name": "dry well", "cells": [[3344, 66, -4141, "minecraft:oak_slab"]], "knock": [[3344, 66, -4141]], "flat": true}
   ],
   "hatches": [
     [3463, 64, -4117]
@@ -136,6 +138,8 @@
     [422, -517],
     [422, -516],
     [422, -515],
+    [422, -514],
+    [422, -513],
     [422, -512],
     [422, -511],
     [422, -510],
@@ -151,6 +155,8 @@
     [423, -517],
     [423, -516],
     [423, -515],
+    [423, -514],
+    [423, -513],
     [423, -512],
     [423, -511],
     [423, -510],
