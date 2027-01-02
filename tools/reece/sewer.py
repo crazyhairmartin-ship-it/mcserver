@@ -10,6 +10,9 @@ import pickle
 import random
 import sys
 from collections import Counter, defaultdict
+from pathlib import Path
+sys.path.insert(0, str(Path(__file__).parent))
+import sewer_east
 
 F = 53
 MAINS = {
@@ -34,14 +37,16 @@ CALM = (3336, -4160, 3424, -4064)  # the middle of town: no holes into caves
 LAMP = "lantern[hanging=true]"
 
 
+sewer_east.sewer_MAINS.update(MAINS); sewer_east.sewer_DRAINS.update(DRAINS)
 def old(x, z): return OLD[0] <= x <= OLD[2] and OLD[1] <= z <= OLD[3]
 
 
-class Sewer:
+class Sewer(sewer_east.East):
+    old = staticmethod(old)
     def __init__(self, grid):
         self.X0, self.Y0, self.Z0, self.G, self.N = pickle.load(open(grid, "rb"))
         self.r = random.Random("sewer"); self.put = {}; self.nbt = {}; self.notes = []
-        self.doors, self.hatches, self.gators, self.rats, self.folk = [], [], [], [], []; self.gloom = (0, 0, 0, 0); self.row_doors, self.posted = [], []
+        self.doors, self.hatches, self.gators, self.rats, self.folk = [], [], [], [], []; self.gloom = (0, 0, 0, 0); self.posted = []; self.line_sets = [(MAINS, DRAINS)]; self.calm = []
 
     def was(self, x, y, z): return self.N[self.G[y - self.Y0, z - self.Z0, x - self.X0]]
     def airy(self, x, y, z): return self.was(x, y, z).split("[")[0] in ("minecraft:air", "minecraft:cave_air")
@@ -99,7 +104,8 @@ class Sewer:
 
     def lines(self):
         """every straight piece: (name, main?, axis, (x, z) of each step)"""
-        for main, lines in ((True, MAINS), (False, DRAINS)):
+        sets = self.line_sets or [(MAINS, DRAINS), (sewer_east.MAINS, sewer_east.DRAINS)]; self_sets = [(m, l) for a, b in sets for m, l in ((True, a), (False, b))]
+        for main, lines in self_sets:
             for name, line in lines.items():
                 for (xa, za), (xb, zb) in zip(line, line[1:]):
                     if xa != xb and za != zb: continue
@@ -121,7 +127,7 @@ class Sewer:
                             a, b = (x, z + side * d) if axis == "x" else (x + side * d, z)
                             if (a, b) not in self.inside:
                                 for y2 in range(F - 1, F + 4): self.set(a, y2, b, "polished_andesite" if y2 < F + 3 else "chiseled_stone_bricks")
-        self.lit = lit
+        self.lit = self.lit + lit if hasattr(self, "lit") else lit
 
     def dress(self):
         """niches behind bars, moss, webs, vines, drips"""
@@ -556,6 +562,27 @@ class Sewer:
             self.set(lx, f, lz, "stone_bricks"); self.set(lx, f + 3, lz, "stone_bricks"); self.fill(lx, f + 1, lz, lx, f + 2, lz, "air")
         self.fill(lx, F, lz, lx, f, lz, "mossy_stone_bricks"); self.fill(x, F, z, x, f, z, f"ladder[facing={face}]"); self.fill(x, f + 1, z, x, f + 2, z, "air"); self.hand(hand, door)
 
+    def mill(self):
+        """the cellar of Hesk's mill, over the landing ("add some decoration to the miller basement"), and a hatch to it from the mill.
+        The way to the hidden wall (3435, -4090) stays free, and so does Dylan's soul lantern"""
+        f = 59
+        for x in range(3436, 3441):
+            for z in range(-4092, -4083): self.set(x, f - 1, z, "spruce_planks" if (x + z) % 3 else "cobblestone") if (x, z) != (3438, -4085) else None
+        for y in range(f, 63): self.set(3440, y, -4092, "ladder[facing=west]")
+        self.set(3440, 63, -4092, "spruce_trapdoor[facing=west,half=top,open=false]"); self.hatches.append([3440, 63, -4092])
+        put = lambda x, y, z, b: self.set(x, f + y, z, b)
+        for x, z in ((3437, -4084), (3438, -4084), (3439, -4084), (3437, -4085), (3439, -4085), (3437, -4086), (3438, -4086), (3439, -4086)): put(x, 0, z, "smooth_stone_slab[type=bottom]")  # the lower stone, round the shaft of the wheel
+        for z, b in ((-4088, "barrel[facing=up]"), (-4087, "farmersdelight:rice_bag"), (-4086, "supplementaries:sack[open=false]"), (-4085, "farmersdelight:rice_bag"), (-4084, "barrel[facing=up]")): put(3436, 0, z, b)
+        put(3436, 1, -4087, "supplementaries:sack[open=true]"); put(3436, 1, -4085, "farmersdelight:rice_bag"); put(3436, 1, -4088, "supplementaries:jar[facing=east]")
+        put(3436, 0, -4092, "hay_block[axis=x]"); put(3437, 0, -4092, "hay_block[axis=z]"); put(3436, 1, -4092, "hay_block[axis=z]"); put(3436, 0, -4091, "supplementaries:sack[open=false]")
+        put(3438, 0, -4092, "farmersdelight:wooden_basket[facing=up]")
+        put(3440, 0, -4090, "handcrafted:spruce_cupboard[facing=west,type=1]"); put(3440, 1, -4090, "supplementaries:candle_holder[face=floor,facing=west,candles=2,lit=true]")
+        put(3440, 0, -4089, "another_furniture:spruce_table[facing=north]"); put(3440, 1, -4089, "handcrafted:wood_crockery_combo[facing=west]"); put(3439, 0, -4089, "another_furniture:spruce_chair[facing=east]")
+        put(3440, 0, -4087, "barrel[facing=west]"); put(3440, 1, -4087, "barrel[facing=west]"); put(3440, 0, -4086, "supplementaries:flax_block[facing=west]"); put(3440, 0, -4085, "hay_block[axis=x]"); put(3440, 0, -4084, "hay_block[axis=x]"); put(3440, 1, -4084, "hay_block[axis=z]")
+        for z in (-4088, -4087, -4086): put(3436, 2, z, "another_furniture:spruce_shelf[facing=east,horizontal=%s]" % {-4088: "left", -4087: "middle", -4086: "right"}[z])
+        put(3437, 0, -4090, "farmersdelight:canvas_rug"); put(3438, 0, -4090, "farmersdelight:canvas_rug"); put(3438, 0, -4089, "farmersdelight:canvas_rug")
+        for x, y, z in ((3440, 3, -4084), (3436, 3, -4092), (3436, 3, -4084)): put(x, y, z, "cobweb")
+
     def hide(self):
         """the hatches in the streets were too plain: only grates like the others now, and no ladders under them"""
         for x, y, z in self.hatches:
@@ -589,41 +616,6 @@ class Sewer:
 
     def walk_near(self, x, z): return min((c for c in self.inside - self.channel), key=lambda c: abs(c[0] - x) + abs(c[1] - z))
 
-    def posts(self):
-        """signposts standing in the water where tunnels meet, their arms blank: the wood is the colour ("use sign posts to denote directions").
-        Only for what is open to all; nobody puts up a post to the mint or the den"""
-        meet = {c for line in list(MAINS.values()) + list(DRAINS.values()) for c in line}
-        spines = [set(steps) for _, _, _, steps in self.lines()]; meet |= {c for i, a in enumerate(spines) for b in spines[:i] for c in a & b}
-        marks = {"mangrove": (140, [(3383, -4085)]), "cherry": (140, [(3414, -4100)]), "warped": (140, [(3418, -4087)]), "acacia": (140, self.row_doors), "birch": (70, [(3429, -4153), (3473, -4123), (3384, -4131), (3348, -4140), (3501, -4123), (3411, -4070)])}
-        ways = {w: (far, self.ways([self.walk_near(*g) for g in goals])) for w, (far, goals) in marks.items() if goals}
-        self.posted, used = [], Counter()
-        for m in sorted(meet):
-            x, z = m; exits = sum((x + 5 * a, z + 5 * b) in self.channel for a, b in ((1, 0), (-1, 0), (0, 1), (0, -1)))
-            if old(x, z) or exits < 3 or m not in self.channel or m in self.bridge or any(abs(x - a) + abs(z - b) < 9 for a, b in self.posted): continue
-            c0 = self.walk_near(x, z); arms = []
-            for wood, (far, way) in ways.items():
-                if c0 not in way or not 7 < way[c0][0] < far: continue
-                c = c0
-                while way[c][1] and max(abs(c[0] - x), abs(c[1] - z)) < 5: c = way[c][1]
-                i, k = c[0] - x, c[1] - z; arms.append((way[c0][0], wood, (0, 1 if k > 0 else -1) if abs(k) > abs(i) else (1 if i > 0 else -1, 0)))
-            if not arms: continue
-            arms = [a[1:] for a in sorted(arms)[:4]]; self.posted.append(m)
-            def arm(wood, side, left):
-                yaw = {(0, 1): 0, (1, 0): 90, (0, -1): 180, (-1, 0): -90}[side] - (180 if left else 0)
-                return f"{{Active:1b,Left:{int(left)}b,Yaw:{yaw + 360 if yaw < -180 else yaw}.0f,WoodType:\"minecraft:{wood}\"}}"
-            if m in self.deep: self.set(x, F - 2, z, "oak_fence[waterlogged=true]")
-            self.set(x, F - 1, z, "oak_fence[waterlogged=true]"); self.set(x, F, z, "oak_fence")
-            pairs = [arms[:2], arms[2:]] if len(arms) > 2 else [arms]
-            for n, pair in enumerate(reversed(pairs)):
-                self.set(x, F + 1 + n, z, "supplementaries:sign_post", '{Mimic:{Name:"minecraft:oak_fence"},Waxed:1b,SignUp:' + arm(*pair[0], True) + (",SignDown:" + arm(*pair[1], False) if len(pair) > 1 else "") + "}")
-            y = F + 1 + len(pairs)
-            if m in self.deep:
-                if y < F + 3: self.set(x, y, z, "chain")
-                self.set(x, F + 3, z, LAMP)
-            elif y < F + 3: self.set(x, y, z, LAMP)
-            for w, _ in arms: used[w] += 1
-        self.notes.append(f"signposts: {len(self.posted)} {dict(used)}")
-
     def open_up(self):
         """"i also dont want every entrance to be behind a hidden door": the tavern and the market are open to whoever finds them (the wall in the inn's cellar stays hidden, as Dylan said after)"""
         self.doors = [d for d in self.doors if d["name"] not in ("tavern", "black market")]
@@ -647,22 +639,6 @@ class Sewer:
                     self.set(x, F, z, "redstone_wire"); n += 1
         self.notes.append(f"blood: {n}")
 
-    def dim(self):
-        """a lantern now and then; between them only so much light, from nowhere, that nothing dark comes up"""
-        lamps = [p for p, b in self.put.items() if b == LAMP and (p[0], p[2]) in self.inside and (p[0], p[2]) not in self.posted]; keep = [(x, F + 2, z) for x, z in self.posted]
-        for p in sorted(lamps, key=lambda p: (self.near[p[0], p[2]][3] > 1, p)):
-            if min((abs(p[0] - a) + abs(p[2] - c) for a, _, c in keep), default=99) >= (36 if self.near[p[0], p[2]][3] <= 1 else 44): keep.append(p)
-            else: self.set(*p, "air")
-        n = 0
-        while True:
-            dark = self.dark()
-            if not dark: break
-            took = []
-            for x, y, z in sorted(dark):
-                if any(abs(x - a) + abs(y - b) + abs(z - c) < 6 for a, b, c in took): continue
-                took.append((x, y, z)); up = (x, y + 1, z) if self.put.get((x, y + 1, z)) == "air" else (x, y, z); self.set(*up, "light[level=5]"); n += 1
-        self.notes.append(f"lanterns kept {len(keep)} of {len(lamps)}, faint lights {n}")
-
     def move_crypt(self):
         """it lay right beside the gators' nest ("i dont like that the gator pit and the monster room are right next to each other"): now under the
         graves by the Miners' Guild, off Guild Street. What was there before closes up again"""
@@ -677,7 +653,8 @@ class Sewer:
 
     def second(self):
         self.r2 = random.Random("sewer, second round"); self.r = random.Random("bricks, second round")
-        self.move_crypt(); self.hide(); self.clear_walks(); self.outfall(); self.open_drain(); self.dry_well(); self.cellars(); self.open_up(); self.posts(); self.blood(); self.dim(); self.loose()
+        self.move_crypt(); self.hide(); self.clear_walks(); self.outfall(); self.open_drain(); self.dry_well(); self.cellars(); self.mill(); self.open_up(); self.blood(); self.third()
+        self.line_sets = [(MAINS, DRAINS), (sewer_east.MAINS, sewer_east.DRAINS)]; self.boards(); self.soul_light(); self.moss(); self.leaves(); self.quiet(); self.loose()
 
     def all(self):
         self.tunnels(); self.lamps(); self.holes(); self.dress(); self.tavern(); self.market(); self.mint(); self.den(); self.landing(); self.nest(); self.crypt(); self.seals(); self.openings(); self.more_light(); self.loose()
@@ -724,8 +701,8 @@ if __name__ == "__main__":
     print(len(s.put), "blocks", Counter(b.split("[")[0] for b in s.put.values()).most_common(12))
     d = s.dark(); print("dark", len(d), d[:12])
     for n, at in sorted(s.clash().items(), key=lambda q: -len(q[1])): print("  over", n, len(at), at[:4])
-    pickle.dump({k: getattr(s, k) for k in ("put", "nbt", "doors", "hatches", "gators", "rats", "folk", "breaks")}, open(sys.argv[2], "wb"))
+    pickle.dump({k: getattr(s, k) for k in ("put", "nbt", "doors", "hatches", "gators", "rats", "folk", "breaks", "calm")}, open(sys.argv[2], "wb"))
     import json
     from pathlib import Path
     rows = lambda l: "[\n    " + ",\n    ".join(json.dumps(e) for e in l) + "\n  ]"
-    (Path(__file__).parents[2] / "kubejs/data/fotf/reece/sewer.json").write_text("{\n  " + ",\n  ".join(f'"{k}": {rows(getattr(s, k))}' for k in ("doors", "hatches", "gators", "rats", "folk")) + "\n}\n", encoding="utf-8", newline="\n")
+    (Path(__file__).parents[2] / "kubejs/data/fotf/reece/sewer.json").write_text("{\n  " + ",\n  ".join(f'"{k}": {rows(getattr(s, k))}' for k in ("doors", "hatches", "gators", "rats", "folk", "calm")) + "\n}\n", encoding="utf-8", newline="\n")

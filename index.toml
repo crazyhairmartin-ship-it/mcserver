@@ -4022,7 +4022,7 @@ hash = "414856e9bf8f10a825acbbeeafceb7c6b3758ea4b37bbc7a04be3e897dfe712f"
 
 [[files]]
 file = "kubejs/data/fotf/reece/sewer.json"
-hash = "ebc877be169d9fd93b171ff048ce83aad25d76b7a78e920210000b15242f4c5d"
+hash = "4ea755dbec20a878e6086761d1a1179d4313e5c3deb534d01027c721240daffe"
 
 [[files]]
 file = "kubejs/data/fotf/reece/streets.json"
@@ -4933,8 +4933,12 @@ file = "kubejs/server_scripts/trim_supplementaries.js"
 hash = "a020fbcfad25cb9f85481ab086209bb80f221c80f5ad9f7e24c33ae1750d3cd2"
 
 [[files]]
+file = "kubejs/server_scripts/under_life.js"
+hash = "54523f911abad120e9cbae6369031b1455dd8aadcf8611914fec3facb716d90e"
+
+[[files]]
 file = "kubejs/server_scripts/under_reece.js"
-hash = "ea20a7f8b7d78de6b76d3b5cb4911a99e1692ca876439e038f82d08869ff0d51"
+hash = "fc3fea6734a70eb2a5f0cd060a88a41c4822dff1ed6da57216213f1c3c8425a5"
 
 [[files]]
 file = "kubejs/server_scripts/unify_duplicates.js"

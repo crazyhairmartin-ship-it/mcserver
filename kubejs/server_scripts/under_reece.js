@@ -3,12 +3,14 @@
 // The tunnels and rooms are drawn by tools/reece/sewer.py, which also writes kubejs/data/fotf/reece/sewer.json: where the doors,
 // hatches, gators, rats and folk are. A hidden door is a piece of wall beside a chiseled stone at eye level: press the stone, and the
 // wall gives way for a moment. One opens by touching a statue, one by a lamp in the wine shop, one by a bookcase in the library.
-// The hatch behind the inn's bar falls shut by itself. Signposts where tunnels meet have blank arms, the wood is the colour: red
-// (mangrove) the tavern, pink (cherry) the market, teal (warped) the landing, pale (birch) a way up. Blood leads to where one had better not go.
+// The hatch behind the inn's bar falls shut by itself. Where tunnels meet, blank arrow boards hang on the walls, the wood is the colour: red
+// (mangrove) the tavern, pink (cherry) the market, teal (warped) the landing, orange (acacia) the Sink, pale (birch) a way up. Blood leads to where one had better not go.
 // The gators keep to their stretch of water and go for a player who comes close; one killed is followed by another a day later.
 // The folk stay at their trade, sell (and buy) for emeralds, and mutter at whoever comes near. Hob takes wagers on the gator in the pit.
 // They aren't of the town (their tag is under_folk, not reece_...), so the town's scripts leave them alone, and nothing hurts them.
 // Dylan, 2027-01-01: "follow the road plan like a real sewer and have seedy operations, hidden entrances, some parts that lead to danger and a few sewer gators".
+//
+// Those who live in the Sink, and what goes on between them and the town: under_life.js.
 //
 // `/kubejs custom_command under_reece` writes to the server log how it all stands.
 
@@ -30,7 +32,7 @@ const UNDER_FOLK = { // trades: [what they want, how many, what they give, how m
       ['minecraft:emerald', 1, 'brewery:beer_wheat', 2], ['minecraft:emerald', 1, 'brewery:beer_barley', 2], ['minecraft:emerald', 1, 'brewery:beer_nettle', 2], ['minecraft:emerald', 3, 'brewery:whiskey_highland_hearth', 1],
       ['minecraft:emerald', 1, 'minecraft:rabbit_stew', 2], ['minecraft:emerald', 1, 'naturalist:cooked_catfish', 4],
     ],
-    lines: ['Drink up, or clear out.', 'You ne\'er saw this place. Nor did I see you.', 'The ale\'s honest. \'Tis the only thing here that is.', 'Mind the pit. We shan\'t fish you out.', 'Watchmen? They\'ve good boots. They\'ll not bring \'em down here.', 'That stool\'s Hob\'s. So\'s the debt that goes with it.', 'Lost? Follow the red arms. They all point to drink.'],
+    lines: ['Drink up, or clear out.', 'You ne\'er saw this place. Nor did I see you.', 'The ale\'s honest. \'Tis the only thing here that is.', 'Mind the pit. We shan\'t fish you out.', 'Watchmen? They\'ve good boots. They\'ll not bring \'em down here.', 'That stool\'s Hob\'s. So\'s the debt that goes with it.', 'Lost? Follow the red boards. They all point to drink.'],
   },
   Hob: {
     job: 'minecraft:nitwit', type: 'swamp', trades: [],
@@ -44,7 +46,7 @@ const UNDER_FOLK = { // trades: [what they want, how many, what they give, how m
       ['minecraft:emerald', 3, 'minecraft:ender_pearl', 1], ['minecraft:emerald', 4, 'minecraft:name_tag', 1], ['minecraft:emerald', 5, 'minecraft:saddle', 1], ['minecraft:emerald', 2, 'minecraft:spyglass', 1],
       ['minecraft:emerald', 2, 'minecraft:gunpowder', 4], ['minecraft:emerald', 3, 'supplementaries:bomb', 2], ['minecraft:emerald', 2, 'supplementaries:rope_arrow', 1], ['minecraft:emerald', 2, 'minecraft:lead', 2],
     ],
-    lines: ['It fell off a cart. Carts are dreadful unsteady things.', 'No names, no questions, no coming back with it.', 'For you? The same as for everyone. Too much.', 'If \'tis missed above, \'tis found below.', 'Keep your hood up and your voice down.', 'Pink arms on the posts point to me. There\'s places no arm points to, and don\'t ask.', 'Pale arm means up and out. Learn that one first.'],
+    lines: ['It fell off a cart. Carts are dreadful unsteady things.', 'No names, no questions, no coming back with it.', 'For you? The same as for everyone. Too much.', 'If \'tis missed above, \'tis found below.', 'Keep your hood up and your voice down.', 'Pink boards on the walls point to me. There\'s places no board points to, and don\'t ask.', 'Pale board means up and out. Learn that one first.'],
   },
   Grig: {
     job: 'minecraft:cleric', type: 'swamp',
@@ -274,17 +276,18 @@ function underFolkRound(level) {
   global.CREATURES_OF(level, 'minecraft:villager').forEach(e => {
     if (!e.isAlive() || !e.tags.contains('under_folk')) return
     let name = String(e.getName().getString())
-    if (now[name] || !UNDER_FOLK[name]) return e.discard()
+    let own = UNDER_FOLK[name] || UNDER_DWELLERS[name]
+    if (now[name] || !own) return e.discard()
     now[name] = e
     if (String(underFolk[name] && underFolk[name].uuid) !== String(e.uuid)) { // new, or after a reload
       e.getBrain().setSchedule($UnderSchedule.EMPTY)
-      underOffers(e, UNDER_FOLK[name].trades)
+      underOffers(e, own.trades)
     }
   })
-  underData().folk.forEach(one => {
+  underData().folk.concat(Object.keys(UNDER_DWELLERS).map(name => [name, UNDER_DWELLERS[name].posts[0][1]])).forEach(one => {
     let [name, at] = one
     if (now[name] || !underLoaded(level, at)) return
-    let own = UNDER_FOLK[name]
+    let own = UNDER_FOLK[name] || UNDER_DWELLERS[name]
     let e = level.createEntity('minecraft:villager')
     e.mergeNbt($UnderParser.parseTag(`{PersistenceRequired:1b,Invulnerable:1b,Xp:1,VillagerData:{profession:"${own.job}",level:1,type:"minecraft:${own.type}"},Tags:["under_folk"]}`))
     e.setPosition(at[0] + 0.5, at[1], at[2] + 0.5)
@@ -363,13 +366,17 @@ ServerEvents.tick(event => {
       underBeastRound(level)
       underFolkRound(level)
       underFolkStep(level)
+      underDwellersStep(level)
       underGatorStep(level) // these two also with nobody on, so that all are where they belong when somebody comes
     }
     if (underTicks % 40 === 27) underHatchRound(level)
     if (!level.getPlayers().length) return
     underGatorStep(level)
     underRatStep(level)
-    if (underTicks % 20 === 17) underFolkStep(level)
+    if (underTicks % 20 === 17) {
+      underFolkStep(level)
+      underDwellersStep(level)
+    }
   } catch (e) {
     if (underTicks > underQuiet) {
       console.error(`[under] failed: ${e} (line ${e.lineNumber})`)
