@@ -22,7 +22,8 @@ const UNDER_GATOR_LOSES = 13
 const UNDER_GATOR_AGAIN = 24000
 const UNDER_UNSEEN = 24 // nothing turns up nearer to a player than this
 const UNDER_TALK_NEAR = 6
-const UNDER_TALK_REST = [500, 1100]
+const UNDER_TALK_REST = [1600, 3600]
+const UNDER_TALK_GAP = 160 // and after one of them has spoken, nobody else does for this long
 const UNDER_ODDS = 0.45 // that Old Snapper does as the wager says; it pays double
 
 const UNDER_FOLK = { // trades: [what they want, how many, what they give, how many, its data]
@@ -92,6 +93,7 @@ let underGators = {} // n: the gator
 let underGone = {} // n: tick from which another may come
 let underFolk = {} // name: the villager
 let underSaid = {} // name: tick from which they may speak again
+let underHeard = 0 // tick from which anybody may
 let underWager = false
 let underHung = {} // rat: how often it was found up on a wall
 
@@ -311,6 +313,14 @@ function underFolkRound(level) {
   underFolk = now
 }
 
+// whether this one may speak now; if so, not again for a good while
+function underSpeaks(name) {
+  if (underTicks < (underSaid[name] || 0) || underTicks < underHeard) return false
+  underSaid[name] = underTicks + UNDER_TALK_REST[0] + Math.floor(Math.random() * (UNDER_TALK_REST[1] - UNDER_TALK_REST[0]))
+  underHeard = underTicks + UNDER_TALK_GAP
+  return true
+}
+
 function underSay(name, list) {
   let who = underFolk[name]
   let words = list[Math.floor(Math.random() * list.length)]
@@ -331,8 +341,8 @@ function underFolkStep(level) {
     let near = level.getPlayers().filter(p => !p.isSpectator() && p.distanceToEntity(who) < UNDER_TALK_NEAR && who.hasLineOfSight(p))[0]
     if (near) who.getLookControl().setLookAt(near.x, near.eyeY, near.z)
     else if (far <= 0.9) who.getLookControl().setLookAt(see[0] + 0.5, see[1] + 0.5, see[2] + 0.5)
-    if (!near || who.isTrading() || underTicks < (underSaid[name] || 0)) return
-    underSaid[name] = underTicks + UNDER_TALK_REST[0] + Math.floor(Math.random() * (UNDER_TALK_REST[1] - UNDER_TALK_REST[0]))
+    who.ambientSoundTime = -2000 // heard when they speak, and only then (as in reece_talk.js)
+    if (!near || who.isTrading() || !underSpeaks(name)) return
     underSay(name, UNDER_FOLK[name].lines)
   })
 }
@@ -372,7 +382,7 @@ ServerEvents.tick(event => {
   try {
     if (underTicks % 200 === 47) {
       if (!underBuilt(level)) return
-      underData().doors.forEach(door => { if (!underOpen[door.name] && underLoaded(level, door.cells[0]) && door.cells.some(c => String(level.getBlock(c[0], c[1], c[2]).id) === 'minecraft:air')) underShut(level, door) }) // the server stopped while it was open
+      underData().doors.forEach(door => { if (!underOpen[door.name] && underLoaded(level, door.cells[0]) && door.cells.some(c => ['minecraft:air', 'minecraft:ladder', 'minecraft:water'].includes(String(level.getBlock(c[0], c[1], c[2]).id)))) underShut(level, door) }) // the server stopped while it was open
       underBeastRound(level)
       underFolkRound(level)
       underFolkStep(level)

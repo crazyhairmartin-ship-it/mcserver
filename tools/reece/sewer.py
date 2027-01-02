@@ -12,7 +12,7 @@ import sys
 from collections import Counter, defaultdict
 from pathlib import Path
 sys.path.insert(0, str(Path(__file__).parent))
-import crypt
+import crypt, ridge_cave
 import sewer_east
 
 F = 53
@@ -719,6 +719,6 @@ if __name__ == "__main__":
     for n, at in sorted(s.clash().items(), key=lambda q: -len(q[1])): print("  over", n, len(at), at[:4])
     pickle.dump({k: getattr(s, k) for k in ("put", "nbt", "doors", "hatches", "gators", "rats", "folk", "breaks", "calm", "patrols")}, open(sys.argv[2], "wb"))
     import json
-    s.doors.append(crypt.DOOR); s.calm = sorted({tuple(c) for c in s.calm + crypt.CALM})  # under the church
+    s.doors.append(crypt.DOOR); s.calm = sorted({tuple(c) for c in s.calm + crypt.CALM + ridge_cave.CALM})  # under the church, and where a cave opens by the pens
     rows = lambda l: "[\n    " + ",\n    ".join(json.dumps(e) for e in l) + "\n  ]"
     (Path(__file__).parents[2] / "kubejs/data/fotf/reece/sewer.json").write_text("{\n  " + ",\n  ".join(f'"{k}": {rows(getattr(s, k))}' for k in ("doors", "hatches", "gators", "rats", "folk", "calm", "patrols")) + "\n}\n", encoding="utf-8", newline="\n")

@@ -208,8 +208,8 @@ function underDwellersStep(level) {
     let near = level.getPlayers().filter(p => !p.isSpectator() && p.distanceToEntity(who) < UNDER_TALK_NEAR && who.hasLineOfSight(p))[0]
     if (near) who.getLookControl().setLookAt(near.x, near.eyeY, near.z)
     else if (there) who.getLookControl().setLookAt(post[1][0] + 0.5, post[1][1] + 0.5, post[1][2] + 0.5)
-    if (!near || who.isTrading() || underTicks < (underSaid[name] || 0)) return
-    underSaid[name] = underTicks + UNDER_TALK_REST[0] + Math.floor(Math.random() * (UNDER_TALK_REST[1] - UNDER_TALK_REST[0]))
+    who.ambientSoundTime = -2000
+    if (!near || who.isTrading() || !underSpeaks(name)) return
     let lines = who.y > 60 && own.above ? own.above : own.lines
     if (own.loot && underLost && underLost.day === underDay(level) && Math.random() < 0.6) lines = own.loot.map(underFill)
     underSay(name, lines)
@@ -427,8 +427,8 @@ function underGuardStep(level) { // every second: on to the next stop, and back 
     if (!w || !w.who.isAlive() || w.who.isRemoved()) return
     let e = w.who
     let near = level.getPlayers().filter(q => !q.isSpectator() && q.distanceToEntity(e) < UNDER_TALK_NEAR && e.hasLineOfSight(q))[0]
-    if (near && underTicks >= (underSaid['guard ' + name] || 0)) {
-      underSaid['guard ' + name] = underTicks + 900 + Math.floor(Math.random() * 900)
+    e.ambientSoundTime = -2000
+    if (near && underSpeaks('guard ' + name)) {
       let words = underAny(UNDER_GUARD_LINES)
       reeceTalkSay({ who: e, id: String(e.uuid), kind: 'guard', trade: '', name: name }, words, reeceTalkTime(words))
     }
