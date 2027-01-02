@@ -41,7 +41,7 @@ class Sewer:
     def __init__(self, grid):
         self.X0, self.Y0, self.Z0, self.G, self.N = pickle.load(open(grid, "rb"))
         self.r = random.Random("sewer"); self.put = {}; self.nbt = {}; self.notes = []
-        self.doors, self.hatches, self.gators, self.rats, self.folk = [], [], [], [], []
+        self.doors, self.hatches, self.gators, self.rats, self.folk = [], [], [], [], []; self.gloom = (0, 0, 0, 0); self.row_doors, self.posted = [], []
 
     def was(self, x, y, z): return self.N[self.G[y - self.Y0, z - self.Z0, x - self.X0]]
     def airy(self, x, y, z): return self.was(x, y, z).split("[")[0] in ("minecraft:air", "minecraft:cave_air")
@@ -439,10 +439,253 @@ class Sewer:
                 y = F + 3 if self.near[x, z][3] <= 1 else F + 2
                 if self.put.get((x, y, z)) == "air" and "brick" in self.put.get((x, y + 1, z), "") or self.put.get((x, y + 1, z)) == "stone": self.set(x, y, z, LAMP); break
 
+    # ---- second round (Dylan, 2027-01-01, having walked it): "the entrances to be more hidden", "too bright down here", "too many webs directly on the
+    # pathway", "blank colored signs that are color coded towards landmarks", "trails of blood", "basements to existing buildings with hidden entrances"
+    def top(self, x, z):
+        """the block one walks on up there"""
+        ground = lambda n: any(k in n for k in ("grass_block", "dirt", "podzol", "stone", "sand", "gravel", "brick", "planks", "clay", "mud", "water")) and not any(k in n for k in ("wall", "stairs", "slab"))
+        y = 90
+        while y > 55 and not ground(self.was(x, y, z).split("[")[0]): y -= 1
+        return y
+
+    def steps(self, line, feet, up):
+        """a stair of a tunnel, gutter in the middle: line is [(x, z)] of the gutter, feet the height of the walk at each; up is the way uphill"""
+        ax = up in ("east", "west")
+        for (x, z), h in zip(line, feet):
+            for d in range(-2, 3):
+                a, b = (x, z + d) if ax else (x + d, z)
+                for y in range(F - 3, h + 4):
+                    if y < self.top(a, b): self.set(a, y, b, self.brick(low=True))
+        for i, ((x, z), h) in enumerate(zip(line, feet)):
+            for d in (-1, 0, 1):
+                a, b = (x, z + d) if ax else (x + d, z)
+                for y in range(h, min(h + 3, self.top(a, b))): self.set(a, y, b, "air")
+                if d and i and feet[i - 1] > h: self.set(a, h, b, f"{self.r2.choice(['stone_brick', 'mossy_stone_brick'])}_stairs[facing={up},waterlogged=false]")
+            self.set(x, h - 1, z, "water"); self.set(x, h - 2, z, "mossy_stone_bricks")
+
+    def outfall(self):
+        """under the main dock: a drowned arch, and steps down beside the falling water"""
+        xs = list(range(3419, 3410, -1)); self.steps([(x, -4069) for x in xs], [min(60, 53 + x - 3411) for x in xs], "east")
+        for x in range(3420, 3424):
+            for z in (-4070, -4069, -4068):
+                for y in range(59, 63 if x < 3422 else 62 if x < 3423 else 60): self.set(x, y, z, self.brick(low=True))
+            self.fill(x, 60, -4069, x, 61, -4069, "water")
+        for y in (60, 61): self.set(3423, y, -4070, "iron_bars[waterlogged=true]")
+        self.set(3423, 60, -4068, "iron_bars[waterlogged=true]")
+
+    def open_drain(self):
+        """a ditch from the lake behind the barn of Barn Street, into a dark arch"""
+        ditch = [(3496, z) for z in range(-4103, -4107, -1)] + [(x, -4107) for x in range(3496, 3503)] + [(3502, z) for z in range(-4108, -4114, -1)]
+        edge = lambda: self.r2.choice(["mossy_cobblestone", "mossy_stone_bricks", "stone_bricks", "cobblestone", "cracked_stone_bricks"])
+        for x, z in ditch:
+            for a in (-1, 0, 1):
+                for b in (-1, 0, 1):
+                    if (x + a, z + b) not in ditch and "water" not in self.was(x + a, 62, z + b): self.set(x + a, 62, z + b, edge())
+                    self.set(x + a, 61, z + b, "mossy_stone_bricks")
+            self.set(x, 62, z, "water"); self.airy(x, 63, z) or self.set(x, 63, z, "air")
+        self.set(3499, 62, -4107, "stone_brick_slab[type=top,waterlogged=true]")
+        zs = list(range(-4114, -4124, -1)); feet = [62 - i for i in range(len(zs))]; self.steps([(3502, z) for z in zs], feet, "south")
+        for z in (-4114, -4115):  # the hood
+            for x in range(3500, 3505): self.set(x, 64, z, self.r2.choice(["mossy_stone_bricks", "stone_bricks", "mossy_cobblestone", "cracked_stone_bricks"]))
+            for x in (3500, 3504): self.fill(x, 62, z, x, 63, z, lambda: self.brick(low=True))
+            for x in (3501, 3502, 3503): self.set(x, 63, z, "air")
+        for x in (3501, 3503): self.set(x, 62, -4114, "mossy_stone_brick_stairs[facing=south]")
+        self.set(3501, 63, -4114, "iron_bars"); self.set(3501, 63, -4113, "air")
+        for x in (3500, 3501): self.set(x, F - 1, -4123, "stone_brick_slab[type=top,waterlogged=true]")
+        self.fill(3501, F, -4123, 3501, F + 1, -4123, "air")
+
+    def dry_well(self):
+        """boarded up by Stump Lane, but one board is gone"""
+        cx, cz = 3343, -4140
+        for x in range(cx - 2, cx + 3):
+            for z in range(cz - 2, cz + 3):
+                rim = abs(x - cx) == 2 or abs(z - cz) == 2
+                for y in range(F - 1, 66): self.set(x, y, z, self.brick(low=True) if rim or y < F else "air")
+                self.set(x, 66, z, self.r2.choice(["cobblestone", "mossy_cobblestone", "stone_bricks", "mossy_stone_bricks"]) if rim else "spruce_slab[type=bottom]")
+                if not rim: self.set(x, F - 1, z, self.r2.choice(["mud", "gravel", "coarse_dirt", "mossy_cobblestone"]))
+        for x, z in ((cx - 2, cz - 2), (cx + 2, cz + 2)): self.fill(x, 67, z, x, 68 if x < cx else 67, z, "stone_brick_wall")
+        self.fill(cx + 1, F, cz - 1, cx + 1, 65, cz - 1, "ladder[facing=west]"); self.set(cx + 1, 66, cz - 1, "air")
+        self.set(cx - 1, F, cz + 1, "skeleton_skull[rotation=6]"); self.set(cx, 64, cz - 1, "cobweb"); self.set(cx - 1, 65, cz + 1, "cobweb")
+        self.fill(cx + 3, F - 1, cz - 1, cx + 4, F + 2, cz + 1, lambda: self.brick(low=True)); self.fill(cx + 2, F, cz, cx + 5, F + 1, cz, "air")
+        self.sign(cx + 3, 66, cz, "east", "DRY", "Keep off", "the boards")
+
+    def cellar(self, x1, z1, x2, z2, floor, high, roof="spruce_planks"):
+        self.fill(x1 - 1, floor, z1 - 1, x2 + 1, floor + high + 1, z2 + 1, lambda: self.brick()); self.fill(x1, floor + high + 1, z1, x2, floor + high + 1, z2, roof)
+        self.fill(x1, floor, z1, x2, floor, z2, lambda: self.r2.choice(["cobblestone", "stone_bricks", "mossy_cobblestone", "packed_mud"])); self.fill(x1, floor + 1, z1, x2, floor + high, z2, "air")
+
+    def cellars(self):
+        """under the wine shop, the inn and the library; in each a wall that gives way to a ladder down"""
+        # The Crooked Cork: the lamp on the back wall, and the flag before it drops away
+        f = 61; self.cellar(3426, -4160, 3432, -4156, f, 3)
+        self.fill(3430, f + 1, -4160, 3430, 66, -4160, "ladder[facing=south]"); self.fill(3430, f + 1, -4161, 3430, 66, -4161, lambda: self.brick())
+        self.set(3430, 69, -4160, "supplementaries:sconce_wall[facing=south,lit=true]")
+        self.doors.append({"name": "wine shop", "cells": [[3430, 67, -4160, self.was(3430, 67, -4160)]], "knock": [[3430, 69, -4160]], "flat": True}); self.hand((3429, f + 3, -4161), "wine shop")
+        for z in (-4159, -4158, -4157): self.set(3432, f + 1, z, "vinery:fermentation_barrel[facing=west]"); self.set(3432, f + 2, z, "vinery:spruce_wine_rack_mid[facing=west,open=false]")
+        for x in (3426, 3427): self.set(x, f + 1, -4160, "barrel[facing=up]")
+        self.set(3426, f + 2, -4160, "barrel[facing=south]"); self.set(3426, f + 1, -4158, "vinery:fermentation_barrel[facing=east]"); self.set(3426, f + 1, -4157, "supplementaries:sack"); self.set(3429, f + 3, -4158, LAMP)
+        self.secret("wine cellar", [(3429, y, -4155) for y in (f + 1, f + 2)], (3430, f + 2, -4155)); self.down(3429, -4154, 3429, -4153, "north", f, (3428, f + 2, -4154), "wine cellar")
+        # The Copper Pot: an honest hatch behind the bar, and a wall behind the casks that isn't
+        f = 59; self.cellar(3463, -4117, 3474, -4112, f, 3)
+        self.fill(3463, f + 1, -4117, 3463, 63, -4117, "ladder[facing=east]"); self.set(3463, 64, -4117, "spruce_trapdoor[facing=east,half=top,open=false]"); self.hatches.append([3463, 64, -4117])
+        for x in (3466, 3468, 3470): self.set(x, f + 1, -4112, "vinery:fermentation_barrel[facing=north]"); self.set(x, f + 2, -4112, "barrel[facing=north]")
+        for x in (3466, 3467, 3470, 3471): self.set(x, f + 1, -4117, "barrel[facing=up]")
+        self.set(3466, f + 2, -4117, "barrel[facing=south]"); self.set(3474, f + 1, -4112, "barrel[facing=up]"); self.set(3474, f + 1, -4114, "supplementaries:sack"); self.set(3474, f + 1, -4113, "supplementaries:sack"); self.set(3463, f + 1, -4112, "supplementaries:jar")
+        for x in (3466, 3472): self.set(x, f + 3, -4115, LAMP)
+        self.secret("inn", [(3473, y, -4118) for y in (f + 1, f + 2)], (3472, f + 2, -4118))
+        self.fill(3472, f, -4122, 3474, f + 3, -4119, lambda: self.brick(low=True)); self.fill(3473, f + 1, -4122, 3473, f + 2, -4119, "air"); self.down(3473, -4122, 3473, -4123, "south", f, (3474, f + 2, -4119), "inn", wide=False)
+        # Reece Library: the bookcase in the corner, and a room for the books that aren't on the list
+        f = 57; self.cellar(3387, -4134, 3394, -4129, f, 3, "dark_oak_planks")
+        self.fill(3394, f + 1, -4129, 3394, 63, -4129, "ladder[facing=west]"); self.fill(3395, f + 1, -4129, 3395, 62, -4129, lambda: self.brick()); self.fill(3394, 62, -4128, 3394, 62, -4128, lambda: self.brick())
+        self.fill(3393, 62, -4129, 3393, 62, -4129, "stone_bricks"); self.fill(3394, 62, -4130, 3394, 62, -4130, "stone_bricks")
+        self.doors.append({"name": "library", "cells": [[3394, y, -4129, self.was(3394, y, -4129)] for y in (64, 65)], "knock": [[3394, 64, -4129], [3394, 65, -4129]]})
+        for x in range(3387, 3393):
+            if x != 3390: self.fill(x, f + 1, -4134, x, f + 3, -4134, "bookshelf")
+        self.set(3388, f + 2, -4134, "chiseled_bookshelf[facing=south]"); self.set(3391, f + 1, -4134, "cobweb"); self.set(3390, f + 1, -4134, "lectern[facing=south]"); self.fill(3387, f + 1, -4129, 3387, f + 2, -4129, "bookshelf")
+        self.set(3390, f + 1, -4131, "another_furniture:dark_oak_table[facing=north]"); self.set(3390, f + 2, -4131, "supplementaries:candle_holder[face=floor,facing=north,candles=3,lit=true]"); self.set(3391, f + 1, -4131, "spruce_stairs[facing=east]"); self.set(3391, f + 3, -4132, LAMP.replace("lantern", "soul_lantern"))
+        self.secret("library vault", [(3386, y, -4131) for y in (f + 1, f + 2)], (3386, f + 2, -4130)); self.down(3385, -4131, 3384, -4131, "east", f, (3385, f + 2, -4130), "library vault")
+
+    def down(self, lx, lz, x, z, wall, f, hand, door, wide=True):
+        """from a landing behind a hidden wall (floor f) a ladder down the wall of the tunnel at (x, z)"""
+        face = {"east": "west", "west": "east", "south": "north", "north": "south"}[wall]; dx, dz = x - lx, z - lz
+        for a in (-1, 0, 1):
+            for b in (-1, 0, 1):
+                for y in range(F + 3, f + 4):
+                    if (x + a, y, z + b) not in self.put: self.set(x + a, y, z + b, self.brick(low=True))
+        if wide:
+            for e in (-1, 1): self.fill(lx + (e if dx == 0 else 0), f, lz + (e if dz == 0 else 0), lx + (e if dx == 0 else 0), f + 3, lz + (e if dz == 0 else 0), lambda: self.brick(low=True))
+            self.set(lx, f, lz, "stone_bricks"); self.set(lx, f + 3, lz, "stone_bricks"); self.fill(lx, f + 1, lz, lx, f + 2, lz, "air")
+        self.fill(lx, F, lz, lx, f, lz, "mossy_stone_bricks"); self.fill(x, F, z, x, f, z, f"ladder[facing={face}]"); self.fill(x, f + 1, z, x, f + 2, z, "air"); self.hand(hand, door)
+
+    def hide(self):
+        """the hatches in the streets were too plain: only grates like the others now, and no ladders under them"""
+        for x, y, z in self.hatches:
+            self.set(x, y, z, "iron_trapdoor[facing=north,half=top,open=false]")
+            for q in range(F, y):
+                if "ladder" in self.put.get((x, q, z), ""): self.set(x, q, z, "air")
+        self.hatches = []
+
+    def clear_walks(self):
+        """webs hang over the water of the small drains, not across the walk"""
+        for (x, y, z), b in list(self.put.items()):
+            if b != "cobweb" or y > F + 1: continue
+            if (x, z) in self.inside:
+                self.set(x, y, z, "air"); near = [(x + a, z + c) for a, c in ((1, 0), (-1, 0), (0, 1), (0, -1)) if (x + a, z + c) in self.channel and self.put.get((x + a, F + 2, z + c)) == "air"]
+                if near and self.r2.random() < .5: self.set(near[0][0], F + 2, near[0][1], "cobweb")
+            elif x in (3600, 3601) and z < -4218: self.set(x, y, z, "air")
+
+    def ways(self, goals):
+        """from every cell of the tunnels the next one towards the goals, and how far: {cell: (far, next)}"""
+        import heapq
+        out = {g: (0, None) for g in goals}; q = [(0, g) for g in goals]
+        while q:
+            d, c = heapq.heappop(q)
+            if d > out[c][0]: continue
+            for a, b in ((1, 0), (-1, 0), (0, 1), (0, -1)):
+                o = (c[0] + a, c[1] + b)
+                if o not in self.inside: continue
+                n = d + (7 if o in self.deep else 2 if o in self.channel and o not in self.bridge else 1)
+                if n < out.get(o, (1e9,))[0]: out[o] = (n, c); heapq.heappush(q, (n, o))
+        return out
+
+    def walk_near(self, x, z): return min((c for c in self.inside - self.channel), key=lambda c: abs(c[0] - x) + abs(c[1] - z))
+
+    def posts(self):
+        """signposts standing in the water where tunnels meet, their arms blank: the wood is the colour ("use sign posts to denote directions").
+        Only for what is open to all; nobody puts up a post to the mint or the den"""
+        meet = {c for line in list(MAINS.values()) + list(DRAINS.values()) for c in line}
+        spines = [set(steps) for _, _, _, steps in self.lines()]; meet |= {c for i, a in enumerate(spines) for b in spines[:i] for c in a & b}
+        marks = {"mangrove": (140, [(3383, -4085)]), "cherry": (140, [(3414, -4100)]), "warped": (140, [(3418, -4087)]), "acacia": (140, self.row_doors), "birch": (70, [(3429, -4153), (3473, -4123), (3384, -4131), (3348, -4140), (3501, -4123), (3411, -4070)])}
+        ways = {w: (far, self.ways([self.walk_near(*g) for g in goals])) for w, (far, goals) in marks.items() if goals}
+        self.posted, used = [], Counter()
+        for m in sorted(meet):
+            x, z = m; exits = sum((x + 5 * a, z + 5 * b) in self.channel for a, b in ((1, 0), (-1, 0), (0, 1), (0, -1)))
+            if old(x, z) or exits < 3 or m not in self.channel or m in self.bridge or any(abs(x - a) + abs(z - b) < 9 for a, b in self.posted): continue
+            c0 = self.walk_near(x, z); arms = []
+            for wood, (far, way) in ways.items():
+                if c0 not in way or not 7 < way[c0][0] < far: continue
+                c = c0
+                while way[c][1] and max(abs(c[0] - x), abs(c[1] - z)) < 5: c = way[c][1]
+                i, k = c[0] - x, c[1] - z; arms.append((way[c0][0], wood, (0, 1 if k > 0 else -1) if abs(k) > abs(i) else (1 if i > 0 else -1, 0)))
+            if not arms: continue
+            arms = [a[1:] for a in sorted(arms)[:4]]; self.posted.append(m)
+            def arm(wood, side, left):
+                yaw = {(0, 1): 0, (1, 0): 90, (0, -1): 180, (-1, 0): -90}[side] - (180 if left else 0)
+                return f"{{Active:1b,Left:{int(left)}b,Yaw:{yaw + 360 if yaw < -180 else yaw}.0f,WoodType:\"minecraft:{wood}\"}}"
+            if m in self.deep: self.set(x, F - 2, z, "oak_fence[waterlogged=true]")
+            self.set(x, F - 1, z, "oak_fence[waterlogged=true]"); self.set(x, F, z, "oak_fence")
+            pairs = [arms[:2], arms[2:]] if len(arms) > 2 else [arms]
+            for n, pair in enumerate(reversed(pairs)):
+                self.set(x, F + 1 + n, z, "supplementaries:sign_post", '{Mimic:{Name:"minecraft:oak_fence"},Waxed:1b,SignUp:' + arm(*pair[0], True) + (",SignDown:" + arm(*pair[1], False) if len(pair) > 1 else "") + "}")
+            y = F + 1 + len(pairs)
+            if m in self.deep:
+                if y < F + 3: self.set(x, y, z, "chain")
+                self.set(x, F + 3, z, LAMP)
+            elif y < F + 3: self.set(x, y, z, LAMP)
+            for w, _ in arms: used[w] += 1
+        self.notes.append(f"signposts: {len(self.posted)} {dict(used)}")
+
+    def open_up(self):
+        """"i also dont want every entrance to be behind a hidden door": the tavern, the market and the inn's cellar are open to whoever finds them"""
+        self.doors = [d for d in self.doors if d["name"] not in ("tavern", "black market", "inn")]
+        self.fill(3381, F, -4084, 3384, F + 2, -4083, "spruce_log"); self.fill(3382, F, -4084, 3383, F + 1, -4083, "air"); self.fill(3381, F + 2, -4084, 3384, F + 2, -4083, "spruce_log[axis=x]")
+        self.sign(3382, F + 2, -4085, "north", "", "THE DROWNED", "RAT", wood="dark_oak")
+        for x in (3381, 3384): self.set(x, F + 1, -4085, "supplementaries:sconce_wall[facing=north,lit=true]")
+        self.fill(3412, F, -4101, 3413, F + 2, -4098, "spruce_log[axis=y]"); self.fill(3412, F, -4100, 3413, F + 1, -4099, "air"); self.fill(3412, F + 2, -4101, 3413, F + 2, -4098, "spruce_log[axis=z]")
+        for z in (-4101, -4098): self.set(3414, F + 1, z, "supplementaries:sconce_wall_green[facing=east,lit=true]")
+        for y, h in ((60, "lower"), (61, "upper")): self.set(3473, y, -4118, f"spruce_door[facing=north,half={h},hinge=left,open=false]")
+        self.set(3472, 61, -4118, "stone_bricks"); self.set(3474, 61, -4119, "stone_bricks")
+
+    def blood(self):
+        """somebody was dragged: to the gators' nest, to the spiders' cave, and to a wall under the graves that isn't one"""
+        n = 0
+        for start, goal, name in (((3349, -4143), (3306, -4132), "nest"), ((3560, -4187), (3600, -4217), "spiders"), ((3404, -4172), (3418, -4197), "crypt")):
+            way = self.ways([self.walk_near(*goal)]); c = self.walk_near(*start); total = way[c][0]; drag = 0
+            while c:
+                part = 1 - way[c][0] / total; x, z = c; c = way[c][1]
+                if drag <= 0 and self.r2.random() < .1 + .1 * part: drag = self.r2.choice([2, 2, 3, 4])
+                if drag <= 0 and self.r2.random() > .22 + .2 * part: continue
+                drag -= 1; under = self.put.get((x, F - 1, z), "")
+                if self.put.get((x, F, z)) in ("air", "moss_carpet") and "water" not in under and not any(k in under for k in ("air", "stairs", "ladder")):
+                    self.set(x, F, z, "redstone_wire"); n += 1
+        self.notes.append(f"blood: {n}")
+
+    def dim(self):
+        """a lantern now and then; between them only so much light, from nowhere, that nothing dark comes up"""
+        lamps = [p for p, b in self.put.items() if b == LAMP and (p[0], p[2]) in self.inside and (p[0], p[2]) not in self.posted]; keep = [(x, F + 2, z) for x, z in self.posted]
+        for p in sorted(lamps, key=lambda p: (self.near[p[0], p[2]][3] > 1, p)):
+            if min((abs(p[0] - a) + abs(p[2] - c) for a, _, c in keep), default=99) >= (36 if self.near[p[0], p[2]][3] <= 1 else 44): keep.append(p)
+            else: self.set(*p, "air")
+        n = 0
+        while True:
+            dark = self.dark()
+            if not dark: break
+            took = []
+            for x, y, z in sorted(dark):
+                if any(abs(x - a) + abs(y - b) + abs(z - c) < 6 for a, b, c in took): continue
+                took.append((x, y, z)); up = (x, y + 1, z) if self.put.get((x, y + 1, z)) == "air" else (x, y, z); self.set(*up, "light[level=5]"); n += 1
+        self.notes.append(f"lanterns kept {len(keep)} of {len(lamps)}, faint lights {n}")
+
+    def move_crypt(self):
+        """it lay right beside the gators' nest ("i dont like that the gator pit and the monster room are right next to each other"): now under the
+        graves by the Miners' Guild, off Guild Street. What was there before closes up again"""
+        dx, dz = 118, -95; box = [(x, y, z) for x in range(3291, 3310) for y in range(F - 1, F + 6) for z in range(-4117, -4105)]
+        was = {p: (self.put[p], self.nbt.get(p)) for p in box}
+        for p in box: self.set(*p, self.was(*p).replace("minecraft:", "", 1))
+        for (x, y, z), (b, n) in was.items(): self.set(x + dx, y, z + dz, self.brick(low=True) if z == -4106 else b, n)
+        for x, y in ((3300, F), (3300, F + 1), (3301, F + 1)): self.set(x, y, -4105, self.brick(low=True))
+        self.fill(3417, F - 1, -4200, 3419, F + 2, -4199, lambda: self.brick(low=True)); self.fill(3418, F, -4201, 3418, F + 1, -4199, "air")
+        self.doors = [d for d in self.doors if d["name"] != "crypt"]; self.secret("crypt", [(3418, F, -4198), (3418, F + 1, -4198)], (3419, F + 1, -4198)); self.hand((3417, F + 1, -4199), "crypt")
+        self.gloom = (3409, -4212, 3427, -4199)
+
+    def second(self):
+        self.r2 = random.Random("sewer, second round"); self.r = random.Random("bricks, second round")
+        self.move_crypt(); self.hide(); self.clear_walks(); self.outfall(); self.open_drain(); self.dry_well(); self.cellars(); self.open_up(); self.posts(); self.blood(); self.dim(); self.loose()
+
     def all(self):
         self.tunnels(); self.lamps(); self.holes(); self.dress(); self.tavern(); self.market(); self.mint(); self.den(); self.landing(); self.nest(); self.crypt(); self.seals(); self.openings(); self.more_light(); self.loose()
         for at, box in (((3500, F - 2, -4167), [3470, -4172, 3532, -4164]), ((3400, F - 2, -4087), [3370, -4090, 3432, -4084]), ((3565, F - 2, -4189), [3530, -4192, 3602, -4186]), ((3440, F - 2, -4138), [3414, -4141, 3500, -4136])): self.gators.append({"at": list(at), "box": box})
         self.rats = [[3382, F, -4140], [3350, F, -4089], [3366, F, -4100], [3430, F, -4136], [3460, F, -4165], [3405, F, -4170], [3391, F, -4074], [3400, F, -4099]]
+        self.second()
 
     def loose(self):
         """gravel and sand with nothing under it would fall"""
@@ -455,16 +698,16 @@ class Sewer:
         from collections import deque
         light, q = {}, deque()
         for p, b in self.put.items():
-            n = b.split("[")[0]; v = 15 if n in ("lantern", "glowstone", "lava_cauldron") else 10 if n == "soul_lantern" else 14 if "sconce" in n else 7 if n == "glow_lichen" else 0
+            n = b.split("[")[0]; v = 15 if n in ("lantern", "glowstone", "lava_cauldron") else 10 if n == "soul_lantern" else 14 if "sconce" in n else 7 if n == "glow_lichen" else int(b.split("level=")[1][0]) if n == "light" else 0
             if v: light[p] = v; q.append(p)
-        through = lambda b: any(k in b for k in ("air", "water", "lantern", "web", "carpet", "vine", "lichen", "bars", "trapdoor", "mushroom", "ladder", "sign", "chain", "fence", "slab", "stairs", "skull"))
+        through = lambda b: any(k in b for k in ("air", "water", "lantern", "web", "carpet", "vine", "lichen", "bars", "trapdoor", "mushroom", "ladder", "sign", "chain", "fence", "slab", "stairs", "skull", "redstone", "light["))
         while q:
             x, y, z = p = q.popleft(); v = light[p] - 1
             if v < 1: continue
             for d in ((1, 0, 0), (-1, 0, 0), (0, 1, 0), (0, -1, 0), (0, 0, 1), (0, 0, -1)):
                 o = (x + d[0], y + d[1], z + d[2])
                 if light.get(o, 0) < v and through(self.put.get(o, "stone")): light[o] = v; q.append(o)
-        return [p for p, b in self.put.items() if b == "air" and not old(p[0], p[2]) and p[2] > -4200 and light.get(p, 0) == 0 and self.put.get((p[0], p[1] - 1, p[2]), "air") not in ("air", "water")]
+        return [p for p, b in self.put.items() if b == "air" and not old(p[0], p[2]) and not (self.gloom[0] <= p[0] <= self.gloom[2] and self.gloom[1] <= p[2] <= self.gloom[3]) and p[2] > -4200 and light.get(p, 0) == 0 and self.put.get((p[0], p[1] - 1, p[2]), "air") not in ("air", "water")]
 
     def clash(self):
         """what people made, or what holds something, that this would replace"""

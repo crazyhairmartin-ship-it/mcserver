@@ -2,7 +2,9 @@
 //
 // The tunnels and rooms are drawn by tools/reece/sewer.py, which also writes kubejs/data/fotf/reece/sewer.json: where the doors,
 // hatches, gators, rats and folk are. A hidden door is a piece of wall beside a chiseled stone at eye level: press the stone, and the
-// wall gives way for a moment. One opens by touching a statue. Hatches in the street fall shut by themselves.
+// wall gives way for a moment. One opens by touching a statue, one by a lamp in the wine shop, one by a bookcase in the library.
+// The hatch behind the inn's bar falls shut by itself. Signposts where tunnels meet have blank arms, the wood is the colour: red
+// (mangrove) the tavern, pink (cherry) the market, teal (warped) the landing, pale (birch) a way up. Blood leads to where one had better not go.
 // The gators keep to their stretch of water and go for a player who comes close; one killed is followed by another a day later.
 // The folk stay at their trade, sell (and buy) for emeralds, and mutter at whoever comes near. Hob takes wagers on the gator in the pit.
 // They aren't of the town (their tag is under_folk, not reece_...), so the town's scripts leave them alone, and nothing hurts them.
@@ -12,6 +14,7 @@
 
 const UNDER_OPEN = 100 // ticks a hidden door stands open
 const UNDER_HATCH = 160
+const UNDER_FLOOR = 53 // the height one stands at, down there
 const UNDER_GATOR_SEES = 7
 const UNDER_GATOR_LOSES = 13
 const UNDER_GATOR_AGAIN = 24000
@@ -27,7 +30,7 @@ const UNDER_FOLK = { // trades: [what they want, how many, what they give, how m
       ['minecraft:emerald', 1, 'brewery:beer_wheat', 2], ['minecraft:emerald', 1, 'brewery:beer_barley', 2], ['minecraft:emerald', 1, 'brewery:beer_nettle', 2], ['minecraft:emerald', 3, 'brewery:whiskey_highland_hearth', 1],
       ['minecraft:emerald', 1, 'minecraft:rabbit_stew', 2], ['minecraft:emerald', 1, 'naturalist:cooked_catfish', 4],
     ],
-    lines: ['Drink up, or clear out.', 'You ne\'er saw this place. Nor did I see you.', 'The ale\'s honest. \'Tis the only thing here that is.', 'Mind the pit. We shan\'t fish you out.', 'Watchmen? They\'ve good boots. They\'ll not bring \'em down here.', 'That stool\'s Hob\'s. So\'s the debt that goes with it.'],
+    lines: ['Drink up, or clear out.', 'You ne\'er saw this place. Nor did I see you.', 'The ale\'s honest. \'Tis the only thing here that is.', 'Mind the pit. We shan\'t fish you out.', 'Watchmen? They\'ve good boots. They\'ll not bring \'em down here.', 'That stool\'s Hob\'s. So\'s the debt that goes with it.', 'Lost? Follow the red arms. They all point to drink.'],
   },
   Hob: {
     job: 'minecraft:nitwit', type: 'swamp', trades: [],
@@ -41,7 +44,7 @@ const UNDER_FOLK = { // trades: [what they want, how many, what they give, how m
       ['minecraft:emerald', 3, 'minecraft:ender_pearl', 1], ['minecraft:emerald', 4, 'minecraft:name_tag', 1], ['minecraft:emerald', 5, 'minecraft:saddle', 1], ['minecraft:emerald', 2, 'minecraft:spyglass', 1],
       ['minecraft:emerald', 2, 'minecraft:gunpowder', 4], ['minecraft:emerald', 3, 'supplementaries:bomb', 2], ['minecraft:emerald', 2, 'supplementaries:rope_arrow', 1], ['minecraft:emerald', 2, 'minecraft:lead', 2],
     ],
-    lines: ['It fell off a cart. Carts are dreadful unsteady things.', 'No names, no questions, no coming back with it.', 'For you? The same as for everyone. Too much.', 'If \'tis missed above, \'tis found below.', 'Keep your hood up and your voice down.'],
+    lines: ['It fell off a cart. Carts are dreadful unsteady things.', 'No names, no questions, no coming back with it.', 'For you? The same as for everyone. Too much.', 'If \'tis missed above, \'tis found below.', 'Keep your hood up and your voice down.', 'Pink arms on the posts point to me. There\'s places no arm points to, and don\'t ask.', 'Pale arm means up and out. Learn that one first.'],
   },
   Grig: {
     job: 'minecraft:cleric', type: 'swamp',
@@ -76,6 +79,7 @@ const UNDER_FOLK = { // trades: [what they want, how many, what they give, how m
 }
 
 let $UnderParser = Java.loadClass('net.minecraft.nbt.TagParser')
+let $UnderVec3 = Java.loadClass('net.minecraft.world.phys.Vec3')
 let $UnderSchedule = Java.loadClass('net.minecraft.world.entity.schedule.Schedule')
 let underPlan = null
 let underTicks = 0
@@ -87,9 +91,19 @@ let underGone = {} // n: tick from which another may come
 let underFolk = {} // name: the villager
 let underSaid = {} // name: tick from which they may speak again
 let underWager = false
+let underHung = {} // rat: how often it was found up on a wall
 
 function underData() {
   return underPlan || (underPlan = JSON.parse(String(JsonIO.readString('kubejs/data/fotf/reece/sewer.json'))))
+}
+
+let underMarks = null // 'x y z' of what one presses: its door
+
+function underKnocks() {
+  if (underMarks) return underMarks
+  underMarks = {}
+  underData().doors.forEach(d => d.knock.forEach(k => { underMarks[k.join(' ')] = d }))
+  return underMarks
 }
 
 function underLoaded(level, at) {
@@ -138,8 +152,7 @@ BlockEvents.rightClicked(event => {
   let { block, level } = event
   if (level.isClientSide() || String(event.hand) !== 'MAIN_HAND' || String(level.dimension) !== 'minecraft:overworld') return
   let id = String(block.id)
-  if (id !== 'minecraft:chiseled_stone_bricks' && !id.startsWith('fotf:statue')) return
-  let door = underData().doors.filter(d => d.knock.some(k => k[0] === block.x && (k[1] === block.y || id.startsWith('fotf:') && k[1] + 1 === block.y) && k[2] === block.z))[0]
+  let door = underKnocks()[`${block.x} ${block.y} ${block.z}`] || (id.startsWith('fotf:statue') ? underKnocks()[`${block.x} ${block.y - 1} ${block.z}`] : null)
   if (!door) return
   if (id.startsWith('fotf:') && /pickaxe/.test(String(event.item.id))) return // that carves it (statues.js)
   underKnock(level, door)
@@ -200,6 +213,23 @@ function underBeastRound(level) {
     rat.setPosition(at[0] + 0.5, at[1], at[2] + 0.5)
     rat.spawn()
   }
+}
+
+// they climb as spiders do, and then hang under the vault for good
+function underRatStep(level) {
+  global.CREATURES_OF(level, 'naturalist:rat').forEach(e => {
+    if (!e.isAlive() || !e.tags.contains('under_rat')) return
+    let high = e.y > UNDER_FLOOR + 0.6
+    if (!high || e.onGround()) return
+    e.getNavigation().stop()
+    e.setDeltaMovement(new $UnderVec3(0, -0.4, 0))
+    let n = (underHung[e.uuid] || 0) + 1
+    underHung[e.uuid] = n
+    if (n < 4) return
+    delete underHung[e.uuid]
+    let at = underData().rats.slice().sort((a, b) => Math.hypot(a[0] - e.x, a[2] - e.z) - Math.hypot(b[0] - e.x, b[2] - e.z))[0]
+    e.teleportTo(at[0] + 0.5, at[1], at[2] + 0.5)
+  })
 }
 
 function underGatorStep(level) {
@@ -338,6 +368,7 @@ ServerEvents.tick(event => {
     if (underTicks % 40 === 27) underHatchRound(level)
     if (!level.getPlayers().length) return
     underGatorStep(level)
+    underRatStep(level)
     if (underTicks % 20 === 17) underFolkStep(level)
   } catch (e) {
     if (underTicks > underQuiet) {

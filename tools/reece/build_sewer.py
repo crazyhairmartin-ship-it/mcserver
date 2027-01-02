@@ -11,7 +11,7 @@ import re
 import subprocess
 import sys
 
-LATE = re.compile(r"torch|lantern|ladder|vine|lichen|carpet|mushroom|sign|sconce|trapdoor|candle|potted|skull|rope|chain|cobweb|egg|mug|goblet|jar|awning|fern|sleeping_bag|trophy|flower|comforts|barrel|rack|spawner")
+LATE = re.compile(r"torch|lantern|ladder|vine|lichen|carpet|mushroom|sign|sconce|trapdoor|candle|potted|skull|rope|chain|cobweb|egg|mug|goblet|jar|awning|fern|sleeping_bag|trophy|flower|comforts|barrel|rack|spawner|redstone_wire")
 
 
 def rcon(box, lines):
