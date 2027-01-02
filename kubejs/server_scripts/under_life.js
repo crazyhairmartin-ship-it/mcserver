@@ -9,6 +9,8 @@
 // is on Moll's stall for two emeralds. Whoever brings it back to its owner gets five.
 // The tunnels have no lamps ("only soul lanterns and candles, moss, and skylights"), so monsters are kept from coming up there by themselves, out of the
 // old works, the crypt and the spiders' cave; what wanders in from a cave, wanders in.
+// Eight Blackguards walk the tunnels ("dark guards with black leather armour and eye patches"): guards like the town's, to and fro on the beats in
+// sewer.json, after any monster they meet. One that falls is followed by another a day later. Their faces: tools/skins/villagers.py.
 //
 // `/kubejs custom_command under_life` writes to the server log who is where and what is missing.
 
@@ -44,7 +46,7 @@ const UNDER_DWELLERS = {
     lines: ['I see water. ...Well, we\'re in a sewer. Give me a moment.', 'You\'ll lose something small and find something you didn\'t want.', 'The bones say two emeralds. The bones always say two emeralds.', 'Half the fine folk o\' Reece have sat on that chair, hoods up. I know them all by their shoes.', 'Ask me aught but the day. I shan\'t tell anyone their day.'],
     above: ['A word of what\'s to come, traveller? It costs less after dark.', 'You\'ve a look o\' deep water about you.', 'That statue knows more than it lets on.'],
   },
-  Edric: { // lends, and remembers
+  Nape: { // lends, and remembers
     job: 'minecraft:librarian', type: 'snow',
     posts: [[0, [3561, 53, -4159], [3561, 54, -4162]], [13000, [3468, 65, -4117], [3471, 66, -4118], 'above'], [17000, [3561, 53, -4159], [3561, 54, -4162]]],
     trades: [['minecraft:gold_nugget', 24, 'minecraft:emerald', 1], ['minecraft:clock', 1, 'minecraft:emerald', 2], ['minecraft:spyglass', 1, 'minecraft:emerald', 1], ['minecraft:emerald', 6, 'minecraft:diamond', 1], ['minecraft:emerald', 2, 'minecraft:golden_apple', 1]],
@@ -94,6 +96,12 @@ const UNDER_GUEST_LINES = ['You haven\'t seen me here.', 'I came in for the quie
 const UNDER_MISSING_LINES = ['Has anyone seen my {thing}? \'Twas on the sill last night.', 'My {thing}! Gone! And the door still barred!', 'I\'d pay good emeralds to have my {thing} back.', 'First the spoons at the neighbours\', now my {thing}.', 'They say what goes missing here turns up below. I\'d not know where to look.']
 const UNDER_BACK_LINES = ['My {thing}! Where ever did you... Nay. I shan\'t ask. Here, and my thanks.', 'You found it! Bless you, friend. Take this, I\'ll not hear a no.']
 
+const UNDER_GUARD_LINES = ['Move along. And quietly.', 'We\'ve the same law as above. We only keep less of it.', 'One eye\'s enough. There\'s but half as much to see.', 'You saw me. I didn\'t see you. That\'s how it goes, down here.', 'The watch has the streets. We\'ve what\'s under \'em.', 'Mind the water by the east road. It has teeth.', 'Who sent you? ...Nobody? Good answer.', 'Keep off the old works. We don\'t patrol there. Ask why.', 'Lose your way, follow the orange boards. Lose your purse, don\'t come to me.', 'Quiet night. I don\'t trust \'em.']
+const UNDER_GUARD_GEAR = '{PersistenceRequired:1b,Tags:["under_guard"],HandItems:[{id:"minecraft:iron_sword",Count:1b},{id:"minecraft:soul_lantern",Count:1b}],ArmorItems:[' +
+  ['boots', 'leggings', 'chestplate'].map(p => `{id:"minecraft:leather_${p}",Count:1b,tag:{display:{color:1381653}}}`).join(',') + ',{}]}'
+
+let underWatch = {} // name: { who, stop, step, still, x, z }
+let underFell = {} // name: tick from which another may come
 let underCalm = null
 let underGuests = {} // id: { who, seat, from }
 let underGuestDay = -1
@@ -332,8 +340,82 @@ EntityEvents.checkSpawn(event => {
   if (String(event.level.dimension) === 'minecraft:overworld' && event.entity.isMonster()) event.cancel()
 })
 
+// ---- the Blackguards ----
+
+function underGuardRound(level) {
+  let there = {}
+  global.CREATURES_OF(level, 'guardvillagers:guard').forEach(e => {
+    if (!e.isAlive() || !e.tags.contains('under_guard')) return
+    let name = String(e.getName().getString()).split(' ').pop()
+    if (there[name]) return e.discard()
+    there[name] = e
+  })
+  underData().patrols.forEach(p => {
+    let [name, beat] = p
+    let w = underWatch[name]
+    if (w && !there[name] && !w.who.isAlive()) underFell[name] = underTicks + 24000
+    if (there[name]) {
+      if (!w || String(w.who.uuid) !== String(there[name].uuid)) underWatch[name] = { who: there[name], stop: 0, step: 1, still: 0, x: 0, z: 0 }
+      return
+    }
+    delete underWatch[name]
+    if (underTicks < (underFell[name] || 0) || !underLoaded(level, beat[0]) || !underAlone(level, beat[0])) return
+    let e = level.createEntity('guardvillagers:guard')
+    e.setPosition(beat[0][0] + 0.5, beat[0][1], beat[0][2] + 0.5)
+    e.mergeNbt($UnderParser.parseTag(UNDER_GUARD_GEAR))
+    e.setCustomName(Text.of('Blackguard ' + name))
+    e.setHealth(e.getMaxHealth())
+    e.spawn()
+    underWatch[name] = { who: e, stop: 0, step: 1, still: 0, x: 0, z: 0 }
+    console.info(`[under] Blackguard ${name} at ${beat[0].join(' ')}`)
+  })
+}
+
+function underGuardWay(w, name) { // how far from it, and whether a way leads there
+  let to = underData().patrols.filter(p => p[0] === name)[0][1][w.stop]
+  let way = w.who.getNavigation().getPath()
+  return `${Math.hypot(w.who.x - to[0], w.who.z - to[2]).toFixed(0)} off, ${way ? way.canReach() ? 'a way' : 'half a way' : 'no way'}${w.who.getNavigation().isDone() ? ', standing' : ''}`
+}
+
+function underGuardStep(level) { // every second: on to the next stop, and back again from the last
+  underData().patrols.forEach(p => {
+    let [name, beat] = p
+    let w = underWatch[name]
+    if (!w || !w.who.isAlive() || w.who.isRemoved()) return
+    let e = w.who
+    let near = level.getPlayers().filter(q => !q.isSpectator() && q.distanceToEntity(e) < UNDER_TALK_NEAR && e.hasLineOfSight(q))[0]
+    if (near && underTicks >= (underSaid['guard ' + name] || 0)) {
+      underSaid['guard ' + name] = underTicks + 900 + Math.floor(Math.random() * 900)
+      let words = underAny(UNDER_GUARD_LINES)
+      reeceTalkSay({ who: e, id: String(e.uuid), kind: 'guard', trade: '', name: name }, words, reeceTalkTime(words))
+    }
+    if (e.getTarget()) return
+    let to = beat[w.stop]
+    if (Math.hypot(e.x - to[0] - 0.5, e.z - to[2] - 0.5) < 1.8 && Math.abs(e.y - to[1]) < 1.5) {
+      if (w.stop + w.step < 0 || w.stop + w.step >= beat.length) w.step = -w.step
+      w.stop += w.step
+      to = beat[w.stop]
+    }
+    if (w.who.getAttributeValue('minecraft:generic.follow_range') < 48) e.getAttribute('minecraft:generic.follow_range').setBaseValue(48) // or the way ends after 20 blocks
+    w.still = Math.abs(e.x - w.x) + Math.abs(e.z - w.z) < 0.5 ? w.still + 1 : 0
+    w.x = e.x
+    w.z = e.z
+    if (w.still > 20 && underAlone(level, [e.x, e.y, e.z]) && underAlone(level, to)) {
+      w.still = 0
+      return e.teleportTo(to[0] + 0.5, to[1], to[2] + 0.5)
+    }
+    e.setPatrolPos(new BlockPos(to[0], to[1], to[2]))
+    e.setPatrolling(true)
+    // their own goals (strolling, looking about) take the lead now and then: the way is asked for anew unless it already leads there
+    let way = e.getNavigation().getPath()
+    let end = way && !e.getNavigation().isDone() ? way.getTarget() : null
+    if (!end || Math.abs(end.x - to[0]) + Math.abs(end.z - to[2]) > 1 || w.still > 3) e.getNavigation().moveTo(to[0] + 0.5, to[1], to[2] + 0.5, 0.55)
+  })
+}
+
 ServerEvents.customCommand('under_life', event => {
   let level = event.server.overworld()
+  Object.keys(underWatch).forEach(name => { let w = underWatch[name]; console.info(`[under] Blackguard ${name} at ${w.who.x.toFixed(1)} ${w.who.y.toFixed(1)} ${w.who.z.toFixed(1)}, stop ${w.stop} (${underGuardWay(w, name)}), still ${w.still}${w.who.getTarget() ? ', after ' + w.who.getTarget().getName().getString() : ''}`) })
   Object.keys(UNDER_DWELLERS).forEach(name => { let e = underFolk[name]; console.info(`[under] ${name}: ${e ? `at ${e.x.toFixed(1)} ${e.y.toFixed(1)} ${e.z.toFixed(1)}, ${e.getOffers().size()} trades` : 'not there'}, should be at ${underPost(level, name)[0].join(' ')}`) })
   Object.keys(UNDER_DWELLERS).forEach(name => UNDER_DWELLERS[name].posts.forEach(p => { if (!p[3] && !global.REECE_OPEN_SPOT(level, p[1][0], p[1][1], p[1][2])) console.info(`[under] ${name} can't stand at ${p[1].join(' ')}: ${level.getBlock(p[1][0], p[1][1], p[1][2]).id}`) }))
   console.info(`[under] down for the evening: ${Object.keys(underGuests).map(id => underGuests[id].who.getName().getString() + (underGuests[id].there ? '' : ' (not yet)')).join(', ') || 'nobody'}; missing: ${JSON.stringify(underLost)}`)
@@ -342,11 +424,13 @@ ServerEvents.customCommand('under_life', event => {
 let underLifeQuiet = 0
 ServerEvents.tick(event => {
   underGuestHold()
-  if (underTicks % 100 !== 63) return
+  if (underTicks % 20 !== 3) return
   let server = event.server
   let level = server.overworld()
   try {
-    if (!underBuilt(level)) return
+    underGuardStep(level)
+    if (underTicks % 100 !== 63 || !underBuilt(level)) return
+    underGuardRound(level)
     if (!underLost) underTheftRead(server)
     let hour = level.getDayTime() % 24000
     underGuestRound(server, level, hour)

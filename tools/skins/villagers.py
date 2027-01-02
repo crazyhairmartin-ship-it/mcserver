@@ -202,6 +202,31 @@ def guard_face(ground, villager):
     return im
 
 
+def blackguard(im, ground, left):
+    """the guards of the sewer: the uniform gone black, and a patch over one eye, its string round the head (the head's sheet begins at 49, 99)"""
+    px, plain = im.load(), ground.load()
+    for y in range(im.height):
+        for x in range(im.width):
+            r, g, b, a = px[x, y]
+            if a and not (49 <= x < 81 and 99 <= y < 117) and not (54 <= x < 62 and y < 6) and not (plain[x, y][0] >= 150 and plain[x, y][0] - plain[x, y][2] > 50):
+                by = (r + g + b) / 3
+                px[x, y] = (round(14 + by * .16), round(13 + by * .15), round(16 + by * .17), a)
+    front = lambda x, y: (57 + x, 107 + y)
+    black, edge = (18, 15, 17, 255), (38, 32, 34, 255)
+    near, far = (5, 6) if left else (2, 1)  # beside the nose, and out towards the ear; the eyes are in the seventh row
+    for x in (near, far):
+        for y in (5, 6, 7):
+            px[front(x, y)] = edge if y == 5 else black
+    px[front(7 if left else 0, 6)] = edge
+    for x, y in ((4, 4), (3, 3), (2, 3), (1, 2), (0, 2)) if left else ((3, 4), (4, 3), (5, 3), (6, 2), (7, 2)): px[front(x, y)] = black
+    px[front(7 if left else 0, 5)] = black
+    for x in range(8):  # the string round the head: one side, the other, the back
+        px[49 + x, 107 + (2 if left else 3 + x // 4)] = black
+        px[65 + x, 107 + (4 - x // 4 if left else 2)] = black
+        px[73 + x, 107 + (3 if left and x < 4 or not left and x > 3 else 2)] = black
+    return im
+
+
 def dyed(robe, colour):
     im = robe.copy()
     px = im.load()
@@ -242,6 +267,8 @@ def main():
     crew = [(w["name"], w["name"], w["name"].split()[-1], "") for w in roster["workers"]]
 
     watch = [g["name"] for g in roster["guards"]] + re.findall(r"name: '(Guard \w+)'", source("reece_lookouts.js"))
+    below = ["Blackguard " + p[0] for p in json.loads((PACK / "kubejs/data/fotf/reece/sewer.json").read_text(encoding="utf8"))["patrols"]]
+    watch += below
 
     dice = {full: random.Random("reece " + full) for full in [p[0] for p in town + crew] + watch}
     looks = {full: born(full, first, dice[full]) for full, _, first, _ in town + crew}
@@ -287,6 +314,7 @@ def main():
         first = full.split()[-1]
         head = face(base, first, born(full, first, dice[full], True), dice[full])
         im = guard_face(ground, head)
+        if full in below: im = blackguard(im, ground, below.index(full) % 2 == 0)
         im.save(out / f"guard{number}.png", optimize=True)
         sheet.append((full, head, None, ""))
     rules(out, "guard", [(n, [full]) for n, full in enumerate(watch, 2)])

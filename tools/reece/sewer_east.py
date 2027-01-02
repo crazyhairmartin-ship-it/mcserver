@@ -169,8 +169,8 @@ class East:
         for x, z, f in ((3557, -4176, "south"), (3567, -4176, "south"), (3577, -4176, "south"), (3564, -4166, "north"), (3574, -4166, "north"), (3584, -4166, "north")): self.set(x, F + 1, z, f"supplementaries:candle_holder[face=wall,facing={f},candles=3,lit=true]")
         for x, z in ((3559, -4174), (3572, -4167)): self.set(x, F, z, "barrel[facing=up]"); self.set(x, F + 1, z, "supplementaries:candle_holder[face=floor,facing=north,candles=4,lit=true]")
         page = lambda *l: "'" + '{"text":"' + "\\\\n".join(l) + '"}' + "'"
-        pages = [page("WHAT IS OWED", "", "Kept by Edric Nape.", "Paid is struck out.", "Nothing is struck out."), page("Hob: 41, and a boot", "Yorick A.: 6, for drink", "R. Barrow: 12, and Mabel is not to hear of it", "Perkin W.: 3, dice"), page("A watchman, unnamed: 9. Looks the other way at 1 each.", "", "Coll: pays in his own coin. Refused."), page("The one who comes veiled: nothing. Lends to ME.")]
-        self.set(3560, F, -4161, "lectern[facing=east,has_book=true]", '{Page:0,Book:{id:"minecraft:written_book",Count:1b,tag:{title:"What Is Owed",author:"Edric Nape",pages:[' + ",".join(pages) + "]}}}")
+        pages = [page("WHAT IS OWED", "", "Kept by me, Nape.", "Paid is struck out.", "Nothing is struck out."), page("Hob: 41, and a boot", "Yorick A.: 6, for drink", "R. Barrow: 12, and Mabel is not to hear of it", "Perkin W.: 3, dice"), page("A watchman, unnamed: 9. Looks the other way at 1 each.", "", "Coll: pays in his own coin. Refused."), page("The one who comes veiled: nothing. Lends to ME.")]
+        self.set(3560, F, -4161, "lectern[facing=east,has_book=true]", '{Page:0,Book:{id:"minecraft:written_book",Count:1b,tag:{title:"What Is Owed",author:"Nape",pages:[' + ",".join(pages) + "]}}}")
 
     def cistern(self):
         x1, z1, x2, z2 = 3507, -4162, 3523, -4146; h = 8; r = self.r
@@ -361,6 +361,23 @@ class East:
         """where nothing evil comes up by itself: squares of 8 x 8, all but the old works, the crypt, the spiders' and the broken end"""
         bad = lambda x, z: self.old(x, z) or x < 3324 and z > -4144 or self.gloom[0] <= x <= self.gloom[2] and self.gloom[1] <= z <= self.gloom[3] or x > 3594 and z < -4214 or x > 3618 and z > -4126
         self.calm = sorted({(x >> 3, z >> 3) for (x, y, z), b in self.put.items() if y == F and b == "air" and not bad(x, z)})
+
+    def beats(self):
+        """where the Blackguards walk (under_life.js): to and fro between these places, a stop every dozen steps, on the walks beside the water"""
+        out = []
+        for name, *by in (("Rook", (3382, -4167), (3463, -4167)), ("Crake", (3470, -4167), (3526, -4171), (3546, -4173)), ("Thorne", (3590, -4173), (3600, -4187), (3626, -4187), (3626, -4130)),
+                          ("Hask", (3412, -4138), (3498, -4138)), ("Sable", (3335, -4087), (3414, -4087)), ("Ulf", (3404, -4196), (3472, -4196), (3474, -4186), (3496, -4184)),
+                          ("Dreng", (3500, -4130), (3500, -4160)), ("Mordan", (3369, -4112), (3369, -4134), (3380, -4138), (3375, -4156))):
+            stops = [self.walk_near(*p) for p in by]; line = [stops[0]]
+            for goal in stops[1:]:
+                way = self.ways([goal]); c = line[-1]; assert c in way, (name, goal)
+                while way[c][1]: c = way[c][1]; line.append(c)
+            dry = lambda c: c not in self.channel and self.put.get((*(c[0], F, c[1]),)) in ("air", "moss_carpet", "redstone_wire")
+            beat = []
+            for i, c in enumerate(line):
+                if dry(c) and (not beat or i - last >= 12 or i == len(line) - 1): beat.append([c[0], F, c[1]]); last = i
+            out.append([name, beat])
+        self.patrols = out
 
     def third(self):
         self.r = self.r2 = random.Random("sewer, the east")

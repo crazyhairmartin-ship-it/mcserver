@@ -2734,7 +2734,7 @@ hash = "35bf1870c7bdbc5a85736f84d65bc52897c7335d3bf694e1905fb65b3dfd5448"
 
 [[files]]
 file = "kubejs/assets/guardvillagers/optifine/random/entity/guard/guard.properties"
-hash = "ccd0beef262cb6b1db08237bc31bb81ffe68e18869b55b216a194a3bdd56b3c6"
+hash = "45a0aac164c00fd877624cc1051d7a355ed4d8307e03519c21d204bfa871a1b8"
 
 [[files]]
 file = "kubejs/assets/guardvillagers/optifine/random/entity/guard/guard10.png"
@@ -2806,19 +2806,19 @@ hash = "2218940ed5f8343827694335b2e3efd988ad19c7983ec891cce8555b52395ef9"
 
 [[files]]
 file = "kubejs/assets/guardvillagers/optifine/random/entity/guard/guard26.png"
-hash = "16a954b345cea4d3276be5a1451c1fca342206b50fcb6090abe9a07a41426df3"
+hash = "5ea3ad59b78d0def7f40f613dcd5b7bcbb055abe41cd330c7f4e54ef692cce53"
 
 [[files]]
 file = "kubejs/assets/guardvillagers/optifine/random/entity/guard/guard27.png"
-hash = "5f9613da7e81846d42f75e198545219f4fd6c019a795a45ad656fac84c6a757b"
+hash = "b8247358bead062fae273bbea2063a930fa52a0e7cec83d185d7fa142f900c74"
 
 [[files]]
 file = "kubejs/assets/guardvillagers/optifine/random/entity/guard/guard28.png"
-hash = "19ef8e279dc6148f6dc1d9fae559ad1fddf78aa9bf1d7421e10be2ecddfa7b17"
+hash = "38a36b16bd66d5550e3472522b5c115f4661b909d29e97bb0f72582160d836ed"
 
 [[files]]
 file = "kubejs/assets/guardvillagers/optifine/random/entity/guard/guard29.png"
-hash = "0ffa420732e37597dcdb6d7fa575565cda21547c2251b8dfeb2ab9e853d7fa47"
+hash = "48365705d9995127b15ee054aa46b384ff4b51400a92c596be7f4e8af6a59417"
 
 [[files]]
 file = "kubejs/assets/guardvillagers/optifine/random/entity/guard/guard3.png"
@@ -2826,27 +2826,127 @@ hash = "8658c831575e152e7475e2d83fb17d68dad129ad0171d13e5676ae61ad6f1ecf"
 
 [[files]]
 file = "kubejs/assets/guardvillagers/optifine/random/entity/guard/guard30.png"
-hash = "5fc66ee167c543afcd44dd1d8fd86ee99931696bbfb3208d52a92290d99df341"
+hash = "7fcd7c7c4e22783d5ca59dd12bddc58bdbcc7988cc948beecbc13863bc629b53"
 
 [[files]]
 file = "kubejs/assets/guardvillagers/optifine/random/entity/guard/guard31.png"
-hash = "79b902418e0536565e0369266515ee3eac31ce21ab5baf062e5a8b05cfd6a6a9"
+hash = "54924325ddb58c64399e290f52d43568cf62cd110af0d3f9c510b0b5f38aec7b"
 
 [[files]]
 file = "kubejs/assets/guardvillagers/optifine/random/entity/guard/guard32.png"
-hash = "2c933f9bc6b534ad986aa674efe62fe1444d331ba8699c0fe644abbf38ade9fc"
+hash = "04db780f2038502a1c4a6833db31ebd8705b3b4af2e94ed4d1015c36d5e507bc"
 
 [[files]]
 file = "kubejs/assets/guardvillagers/optifine/random/entity/guard/guard33.png"
-hash = "685d4816dea6c60373d1781eca6c930d09085145da360c4f503bf1e4e9f529bf"
+hash = "5cb98ce0fd0ffc339a0f8851cb990171cd5dba5ac2543847e1af26f6f5d6ddb2"
+
+[[files]]
+file = "kubejs/assets/guardvillagers/optifine/random/entity/guard/guard34.png"
+hash = "cfad6eac186648c5aae2f5bd81041ba9099f29383e40370d1872cc9545ffcae8"
+
+[[files]]
+file = "kubejs/assets/guardvillagers/optifine/random/entity/guard/guard35.png"
+hash = "afba7492472822c55f00fdfccbc4cebcf1f1ee772dcc25e9045fc907297a14e8"
+
+[[files]]
+file = "kubejs/assets/guardvillagers/optifine/random/entity/guard/guard36.png"
+hash = "a0d6dcd1b2b86de6d66d7bf98b7f9dc410d4294bd09d53b3b1fdc3f4d89261d9"
+
+[[files]]
+file = "kubejs/assets/guardvillagers/optifine/random/entity/guard/guard37.png"
+hash = "c62eb71c563a2298d3807b77f50f3cadc7f5ac8c8c7cb52cb344b556c9b6e7db"
+
+[[files]]
+file = "kubejs/assets/guardvillagers/optifine/random/entity/guard/guard38.png"
+hash = "d26accf61f66556317378c98d49a7ab27d4a2e561927d2111e5f2805e859445f"
+
+[[files]]
+file = "kubejs/assets/guardvillagers/optifine/random/entity/guard/guard39.png"
+hash = "9792e935315c9c3a89a9e1d567532ab49655c6809dee2be1711c2ea32e291136"
 
 [[files]]
 file = "kubejs/assets/guardvillagers/optifine/random/entity/guard/guard4.png"
 hash = "d8636ae0dada2d230c737bcc6a77dd808baa8c202ea5160469b744d5db41914f"
 
 [[files]]
+file = "kubejs/assets/guardvillagers/optifine/random/entity/guard/guard40.png"
+hash = "8c0cc33508ad1ac3509c5cfa45e69525f7e06b3c4e8ce46889609f27859a2923"
+
+[[files]]
+file = "kubejs/assets/guardvillagers/optifine/random/entity/guard/guard41.png"
+hash = "d65369f6d85a37d1ef8a2d3b59b711db4a7603bf9975deaf1cef788d601bd496"
+
+[[files]]
+file = "kubejs/assets/guardvillagers/optifine/random/entity/guard/guard42.png"
+hash = "dc62bc03545bb2735957ce3efe38da7dcfe5204f87cadef090c22cbc5b3d8967"
+
+[[files]]
+file = "kubejs/assets/guardvillagers/optifine/random/entity/guard/guard43.png"
+hash = "16a954b345cea4d3276be5a1451c1fca342206b50fcb6090abe9a07a41426df3"
+
+[[files]]
+file = "kubejs/assets/guardvillagers/optifine/random/entity/guard/guard44.png"
+hash = "5f9613da7e81846d42f75e198545219f4fd6c019a795a45ad656fac84c6a757b"
+
+[[files]]
+file = "kubejs/assets/guardvillagers/optifine/random/entity/guard/guard45.png"
+hash = "19ef8e279dc6148f6dc1d9fae559ad1fddf78aa9bf1d7421e10be2ecddfa7b17"
+
+[[files]]
+file = "kubejs/assets/guardvillagers/optifine/random/entity/guard/guard46.png"
+hash = "0ffa420732e37597dcdb6d7fa575565cda21547c2251b8dfeb2ab9e853d7fa47"
+
+[[files]]
+file = "kubejs/assets/guardvillagers/optifine/random/entity/guard/guard47.png"
+hash = "5fc66ee167c543afcd44dd1d8fd86ee99931696bbfb3208d52a92290d99df341"
+
+[[files]]
+file = "kubejs/assets/guardvillagers/optifine/random/entity/guard/guard48.png"
+hash = "79b902418e0536565e0369266515ee3eac31ce21ab5baf062e5a8b05cfd6a6a9"
+
+[[files]]
+file = "kubejs/assets/guardvillagers/optifine/random/entity/guard/guard49.png"
+hash = "2c933f9bc6b534ad986aa674efe62fe1444d331ba8699c0fe644abbf38ade9fc"
+
+[[files]]
 file = "kubejs/assets/guardvillagers/optifine/random/entity/guard/guard5.png"
 hash = "0526e06a3cf804d1786a8511ff841340954136ba0bb26868c7621010a9a618d4"
+
+[[files]]
+file = "kubejs/assets/guardvillagers/optifine/random/entity/guard/guard50.png"
+hash = "685d4816dea6c60373d1781eca6c930d09085145da360c4f503bf1e4e9f529bf"
+
+[[files]]
+file = "kubejs/assets/guardvillagers/optifine/random/entity/guard/guard51.png"
+hash = "03a2df546b0bccd07dcc514d14b3bd79f859d800e51f8ba3fa8a6c099b02ff1e"
+
+[[files]]
+file = "kubejs/assets/guardvillagers/optifine/random/entity/guard/guard52.png"
+hash = "064642fdd8079636ddf97567102ec1ca06e5e3a53ccffc2e427ba09fd25a8f0c"
+
+[[files]]
+file = "kubejs/assets/guardvillagers/optifine/random/entity/guard/guard53.png"
+hash = "40684c8a32ee494d62845aff9cd0d7f8320ecf3c0f48433ef257b6ecb7fd7dbc"
+
+[[files]]
+file = "kubejs/assets/guardvillagers/optifine/random/entity/guard/guard54.png"
+hash = "fa66f269f6bf853adb141e195ea6278648a31ceb894506c879d7ad39bbe2b533"
+
+[[files]]
+file = "kubejs/assets/guardvillagers/optifine/random/entity/guard/guard55.png"
+hash = "9a8725687b17bc54f235dcef7c02a184205faa47332313ad465fa421951f243c"
+
+[[files]]
+file = "kubejs/assets/guardvillagers/optifine/random/entity/guard/guard56.png"
+hash = "0ab5368a52fdc8c5beedc2c2a1dabad915b7534a320886ec648bcc8ebc6344c1"
+
+[[files]]
+file = "kubejs/assets/guardvillagers/optifine/random/entity/guard/guard57.png"
+hash = "1d888d608ec5816654a5d7f164a9d8560382eafc0be0c677a7f0a8baa453be1f"
+
+[[files]]
+file = "kubejs/assets/guardvillagers/optifine/random/entity/guard/guard58.png"
+hash = "55c460827815ec9260af32f0820f99f6075c7e4394fd13c0994d053cd7f3a2b3"
 
 [[files]]
 file = "kubejs/assets/guardvillagers/optifine/random/entity/guard/guard6.png"
@@ -4022,7 +4122,7 @@ hash = "414856e9bf8f10a825acbbeeafceb7c6b3758ea4b37bbc7a04be3e897dfe712f"
 
 [[files]]
 file = "kubejs/data/fotf/reece/sewer.json"
-hash = "6d95cfb6f2871fa9b12cee55f9a5441df2e8776a5e8e146723c4c02699e227bf"
+hash = "dd9beae728332a6b84df13080e6a19efc90ad6e1d581f15ca4f71cf641ceef2c"
 
 [[files]]
 file = "kubejs/data/fotf/reece/streets.json"
@@ -4934,7 +5034,7 @@ hash = "a020fbcfad25cb9f85481ab086209bb80f221c80f5ad9f7e24c33ae1750d3cd2"
 
 [[files]]
 file = "kubejs/server_scripts/under_life.js"
-hash = "54523f911abad120e9cbae6369031b1455dd8aadcf8611914fec3facb716d90e"
+hash = "e598c8153780284631e13db05c5577817c3cb828227bac642681a6e07a904cbb"
 
 [[files]]
 file = "kubejs/server_scripts/under_reece.js"

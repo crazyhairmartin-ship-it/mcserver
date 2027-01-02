@@ -666,7 +666,7 @@ class Sewer(sewer_east.East):
     def second(self):
         self.r2 = random.Random("sewer, second round"); self.r = random.Random("bricks, second round")
         self.move_crypt(); self.hide(); self.clear_walks(); self.outfall(); self.open_drain(); self.dry_well(); self.cellars(); self.mill(); self.open_up(); self.blood(); self.third()
-        self.line_sets = [(MAINS, DRAINS), (sewer_east.MAINS, sewer_east.DRAINS)]; self.boards(); self.soul_light(); self.moss(); self.leaves(); self.quiet(); self.loose()
+        self.line_sets = [(MAINS, DRAINS), (sewer_east.MAINS, sewer_east.DRAINS)]; self.boards(); self.soul_light(); self.moss(); self.leaves(); self.quiet(); self.beats(); self.loose()
 
     def all(self):
         self.tunnels(); self.lamps(); self.holes(); self.dress(); self.tavern(); self.market(); self.mint(); self.den(); self.landing(); self.nest(); self.crypt(); self.seals(); self.openings(); self.more_light(); self.loose()
@@ -713,8 +713,8 @@ if __name__ == "__main__":
     print(len(s.put), "blocks", Counter(b.split("[")[0] for b in s.put.values()).most_common(12))
     d = s.dark(); print("dark", len(d), d[:12])
     for n, at in sorted(s.clash().items(), key=lambda q: -len(q[1])): print("  over", n, len(at), at[:4])
-    pickle.dump({k: getattr(s, k) for k in ("put", "nbt", "doors", "hatches", "gators", "rats", "folk", "breaks", "calm")}, open(sys.argv[2], "wb"))
+    pickle.dump({k: getattr(s, k) for k in ("put", "nbt", "doors", "hatches", "gators", "rats", "folk", "breaks", "calm", "patrols")}, open(sys.argv[2], "wb"))
     import json
     from pathlib import Path
     rows = lambda l: "[\n    " + ",\n    ".join(json.dumps(e) for e in l) + "\n  ]"
-    (Path(__file__).parents[2] / "kubejs/data/fotf/reece/sewer.json").write_text("{\n  " + ",\n  ".join(f'"{k}": {rows(getattr(s, k))}' for k in ("doors", "hatches", "gators", "rats", "folk", "calm")) + "\n}\n", encoding="utf-8", newline="\n")
+    (Path(__file__).parents[2] / "kubejs/data/fotf/reece/sewer.json").write_text("{\n  " + ",\n  ".join(f'"{k}": {rows(getattr(s, k))}' for k in ("doors", "hatches", "gators", "rats", "folk", "calm", "patrols")) + "\n}\n", encoding="utf-8", newline="\n")

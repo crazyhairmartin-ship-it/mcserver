@@ -57,6 +57,7 @@ All in `kubejs/server_scripts/`. Every file starts with what it does, its global
 | File | What it does | How often |
 |---|---|---|
 | `under_reece.js` | The sewer's hidden doors and hatches, its gators and rats, and the seven folk down there | doors on a click; 10, 20, 40 and 200 |
+| `under_life.js` | The nine who live in the Sink and their day, Reece's own in the tavern of an evening, the daily theft, the eight Blackguards on their beats, and no monsters from the dark | 20 and 100; every monster that would spawn there |
 
 The tunnels are drawn by `tools/reece/sewer.py` (which also writes `kubejs/data/fotf/reece/sewer.json`) and dug by
 `tools/reece/build_sewer.py`; how to run them, and how to undo it, is at the top of each. Streets that move don't move the sewer.
