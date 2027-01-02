@@ -31,6 +31,7 @@ for j in range(open_.shape[0]):
         if ok(a, b) and i + gx > 3560: c[b, a] = True
 c &= ~walk; lab, n = nd.label(c | walk & False); near = nd.binary_dilation(walk, iterations=3); keep = [i for i in range(1, n + 1) if (near & (lab == i)).any() and (lab == i).sum() > 60]; cave = np.isin(lab, keep)
 walk = nd.binary_closing(walk, iterations=1)
+lab, n = nd.label(walk); walk &= (np.bincount(lab.ravel()) > 20)[lab]; wet &= walk  # a shaft by itself is only a speck
 # by hand: everything a little crooked
 yy, xx = np.mgrid[0:PH * U, 0:PW * U].astype(float); jig = lambda s, k: nd.zoom(rng.normal(0, 1, (PH * U // k + 4, PW * U // k + 4)), k, order=3)[:PH * U, :PW * U] * s
 dx, dy = jig(3.2, 46) + jig(1.1, 9), jig(3.2, 46) + jig(1.1, 9)
@@ -75,10 +76,13 @@ rimmed(MUG, 3379, -4077, 3); rimmed(GEM, 3400, -4099, 3); rimmed(BOAT, 3427, -40
 # names of what is down there
 def name(t, x, z, k=3, col=INKC): say(s, t, *at(x, z), k, col=col, rim=rm)
 for t, x, z in (('The Sink', 3568, -4151), ('Cistern', 3515, -4138), ('The Drowned Rat', 3352, -4062), ('Night Market', 3402, -4110), ('The Landing', 3456, -4077), ('Old Works', 3303, -4093), ('Old Graves', 3418, -4218), ('Webs', 3640, -4236)): name(t, x, z, 3)
-# the ways in: a red cross, a number of steps of red ink to its name
+# the ways up: a red cross where one leaves the sewer, not where one comes out above (Dylan, 2027-01-02), a number of steps of red ink to its name
 # Dylan, 2027-01-01: real shop names, and plain names for the rest ("i dont like the nicknames")
-WAYS = [('Main Dock', 3423, -4069, 3436, -4050), ('Open Drain', 3502, -4114, 3530, -4120), ('Dry Well', 3343, -4140, 3331, -4126), ('Well on Manor Row', 3435, -4146, 3446, -4128 + 2), ('Lake Bed', 3445, -4087, 3474, -4087), ('Old Statue', 3296, -4141, 3300, -4152),
-        ('The Crooked Cork', 3430, -4160, 3425, -4180 + 2), ('The Copper Pot', 3463, -4117, 3488, -4108), ('Reece Library', 3394, -4129, 3399, -4119), ('Church Crypt', 3368, -4101, 3391, -4095), ("Hesk's Mill", 3440, -4092, 3468, -4097), ('The Great Barn', 3526, -4223, 3526, -4235), ('Ivy Moss', 3521, -4164, 3513, -4177), ('Reece Observatory', 3586, -4168, 3604, -4157), ('The Gorge', 3626, -4108, 3600, -4098), ('Ridge Cave', 3660, -4156, 3642, -4143)]
+WAYS = [('Main Dock', 3419, -4069, 3436, -4050), ('Open Drain', 3502, -4117, 3530, -4120), ('Dry Well', 3343, -4141, 3331, -4126), ('Well on Manor Row', 3435, -4146, 3437, -4128 + 2), ('Lake Bed', 3431, -4085, 3474, -4087), ('Old Statue', 3296, -4141, 3300, -4152),
+        ('The Crooked Cork', 3429, -4152, 3425, -4180 + 2), ('The Copper Pot', 3474, -4123, 3488, -4108), ('Reece Library', 3384, -4130, 3399, -4119), ('Church Crypt', 3368, -4101, 3391, -4095), ("Hesk's Mill", 3433, -4091, 3468, -4097), ('The Great Barn', 3526, -4222, 3526, -4235), ('Ivy Moss', 3522, -4162, 3513, -4177), ('Reece Observatory', 3586, -4169, 3604, -4157), ('The Gorge', 3626, -4108, 3600, -4098), ('Ridge Cave', 3645, -4157, 3642, -4143)]
+def on_tunnel(x, z):  # the nearest spot of what is drawn, a little in from its edge
+    a, b = cell(x, z); deep = nd.binary_erosion(walk, iterations=1) | cave; js, is_ = np.where(deep); i = np.argmin((is_ - a) ** 2 + (js - b) ** 2); return x + int(is_[i]) - a, z + int(js[i]) - b
+WAYS = [(t, *on_tunnel(x, z), lx, lz) for t, x, z, lx, lz in WAYS]; print([(t, x, z) for t, x, z, *_ in WAYS])
 B = np.asarray(s.im).copy()
 def stroke(B, a, b, col, r=2):
     n = int(max(abs(b[0] - a[0]), abs(b[1] - a[1]))) + 1

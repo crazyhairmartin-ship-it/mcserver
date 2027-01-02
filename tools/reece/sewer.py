@@ -211,8 +211,8 @@ class Sewer(sewer_east.East):
         self.fill(x1, F, z1, x2, F + high - 1, z2, "air")
 
     def secret(self, name, cells, *knock):
-        """wall blocks that give way for a moment. The mark is a chiseled stone beside them"""
-        for c in cells: self.set(*c, "mossy_stone_bricks" if c[1] == F else "cracked_stone_bricks")
+        """wall blocks that give way for a moment: a doorway somebody filled with rubble (Dylan, 2027-01-02: "a little more obvious like by changing material"). The mark is a chiseled stone beside them"""
+        for c in cells: self.set(*c, "mossy_cobblestone" if c[1] == min(k[1] for k in cells) else "cobblestone")
         for k in knock: self.set(*k, "chiseled_stone_bricks")
         self.doors.append({"name": name, "cells": [[*c, "minecraft:" + self.put[tuple(c)]] for c in cells], "knock": [list(k) for k in knock]})
 
@@ -378,8 +378,8 @@ class Sewer(sewer_east.East):
         self.set(3324, F + 1, -4143, "air"); self.sign(3324, F + 1, -4143, "south", "OLD WORKS", "Turn back.", "They bite.")
         for z in range(-4111, -4106):
             for y in range(F - 1, F + 3): self.set(3318, y, z, "cobblestone" if self.r.random() < .5 else "bricks")
-        self.secret("old works", [(3318, F, -4108), (3318, F + 1, -4108)], (3318, F + 1, -4109)); self.put[3318, F, -4108] = self.put[3318, F + 1, -4108] = "bricks"
-        for c in self.doors[-1]["cells"]: c[3] = "minecraft:bricks"
+        self.secret("old works", [(3318, F, -4108), (3318, F + 1, -4108)], (3318, F + 1, -4109)); self.put[3318, F, -4108] = self.put[3318, F + 1, -4108] = "stone_bricks"
+        for c in self.doors[-1]["cells"]: c[3] = "minecraft:stone_bricks"  # the wall round it is brick and cobble
 
     def shaft(self, x, z, wall, top, bottom=F):
         """a ladder on the wall on that side, from the walk up to y = top"""
