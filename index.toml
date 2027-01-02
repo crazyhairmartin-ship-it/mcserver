@@ -5042,7 +5042,7 @@ hash = "e598c8153780284631e13db05c5577817c3cb828227bac642681a6e07a904cbb"
 
 [[files]]
 file = "kubejs/server_scripts/under_reece.js"
-hash = "6d68c269729c21c5cfbbc7bd7e5ae3abc606f2d735e8934ffcdb2ff93d5a443c"
+hash = "60bd3ecf620296f46a0864de8385d0c41eb1652e8427b0752518e85b42ff2d98"
 
 [[files]]
 file = "kubejs/server_scripts/unify_duplicates.js"

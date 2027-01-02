@@ -163,6 +163,8 @@ BlockEvents.rightClicked(event => {
   if (level.isClientSide() || String(event.hand) !== 'MAIN_HAND' || String(level.dimension) !== 'minecraft:overworld') return
   let id = String(block.id)
   let door = underKnocks()[`${block.x} ${block.y} ${block.z}`] || (id.startsWith('fotf:statue') ? underKnocks()[`${block.x} ${block.y - 1} ${block.z}`] : null)
+  // from the ladder one presses the stone overhead
+  if (!door && String(event.facing) === 'down') door = underData().doors.find(d => d.flat && d.cells[0][0] === block.x && d.cells[0][1] === block.y && d.cells[0][2] === block.z)
   if (!door) return
   if (id.startsWith('fotf:') && /pickaxe/.test(String(event.item.id))) return // that carves it (statues.js)
   underKnock(level, door)
@@ -400,3 +402,4 @@ function underTry(command, name) {
 
 underTry('under_knock_crypt', 'church crypt')
 underTry('under_knock_well', 'manor well')
+underTry('under_knock_wine', 'wine shop')
